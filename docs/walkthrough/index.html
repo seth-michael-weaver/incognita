@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=160">
+<link rel="stylesheet" href="style.css?v=161">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -127,7 +127,7 @@
 
 <section class="coda" id="code">
   <h2 data-i18n="coda_h2">Where this lives in the code</h2>
-  <p data-i18n="coda_p1">Each stage above is a package in <code>physics/hf</code>, and the engine calls them in the order you just read. The engine is a port of TALYS-2.x, the established reaction code. What it adds sits behind named switches inside the same packages: most are off by default, a few corrections are on, and each one can be switched back to plain TALYS on its own.</p>
+  <p data-i18n="coda_p1">Each stage above is a package in <code>physics/hf</code>, and the engine calls them in the order you just read. The engine is a port of TALYS-2.x, the established reaction code. What it adds sits behind named switches inside the same packages: the production engine runs with the additions listed below switched on, and each one can be switched back to plain TALYS on its own.</p>
   <table class="code-map" data-i18n="coda_table">
     <thead><tr><th>Chapter</th><th>What it does</th><th>Code</th></tr></thead>
     <tbody>
@@ -149,33 +149,43 @@
   </table>
 
   <h3 data-i18n="coda_h3_added">Added beyond TALYS</h3>
-  <p data-i18n="coda_p_added">Rows marked <b>On</b> run by default, so a default run no longer matches TALYS exactly; each can be switched back with one keyword or environment variable. The rest stay off unless set.</p>
-  <table class="code-map" data-i18n="coda_table_added">
+  <p data-i18n="coda_p_added">These are the additions the production engine (engine-20261121-1) runs with; each can be switched back to TALYS behaviour with one keyword or environment variable. Code marked † is in the production engine but not yet in the public repository.</p>
+  <table class="code-map code-map-run" data-i18n="coda_table_added">
     <thead><tr><th>Chapter</th><th>What it changes</th><th>Code</th></tr></thead>
     <tbody>
-      <tr><td><a href="#cascade">11</a></td><td><b>On.</b> Flux bookkeeping closed: residuals kept down to 10⁻⁹ mb (TALYS: 10⁻³ mb), residuals one step past TALYS's cascade window kept, up to 8 of each ejectile in exclusive channels, a level's repeated decay branches all counted</td><td><code>emission/fluxclose.py</code><br><code>emission/channels.py</code><br><code>kevleak2.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>On.</b> The top bin of the first compound nucleus is filled as primary photons fill it (weighted by E<sub>γ</sub>³), not evenly</td><td><code>compound/nnleak.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>On.</b> No averaged compound elastic below the first resonances (under 1 keV), where elastic is potential scattering</td><td><code>lowepot.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>On.</b> Deformed targets without fission: neutron exits to levels outside the coupled band use the coupled-channel transmission</td><td><code>compound/ccexitnb.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td><b>On.</b> Alpha emission sees a potential that depends on the residual's temperature; alpha projectiles enter through alpha model 6; triton and helion potentials include the projectile's size</td><td><code>omp/alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/tfold.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td><b>On.</b> Exact one-dimensional transmission through each barrier hump</td><td><code>fission/wkb.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td><b>On.</b> Per-nucleus E1/M1 strength factors, where a run supplies them, replaced by one global function of deformation</td><td><code>gamma/ftglobal.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td><b>On.</b> Targets with no measured resonance spacing D₀ of their own: the target's continuum level density above max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV is raised by a factor from one global rule of parity, shell and deformation features. Added to turn the (n,p)-near-threshold loss against TALYS-2's default input into a tie; it makes a few capture, (n,2n) and (n,α) views slightly worse, a harm accepted and recorded</td><td><code>density/npwindow.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>A stronger scissors mode in deformed nuclei, from newer systematics that match Oslo measurements (about 4–5× in actinides); or a variant that scales its energy and strength with deformation</td><td><code>gamma/scissors.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>Photon strength rescaled so each nucleus matches its measured radiative strength ⟨Γγ⟩/D₀, for every nucleus in the cascade, not only the first</td><td><code>gamma/ggnorm.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>Stronger scissors and ⟨Γγ⟩ normalisation for the heaviest nuclei (Z ≥ 88) only, aimed at capture at keV energies</td><td><code>gamma/actphys.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>Our own E1-width constant in place of TALYS's TENDL-derived table (the shipped no-data recipe sets it)</td><td><code>gamma/e1_width.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>Collective E2 strength of rotational bands in the quasi-continuum</td><td><code>gamma/isoe2.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>A regional adjustment of the optical well for deformed rare-earth targets, fitted to measured S₀ and S₁ with no capture data</td><td><code>omp/regional.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>Measured neutron strength functions S₀, S₁ set the low-energy neutron transmission</td><td><code>omp/sfunc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>Direct capture into bound orbits, with an upstream fix: in stock TALYS it returns zero unless every optical-model output is also requested</td><td><code>direct/racapcalc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>The target's coupling scheme (rotor, vibrator, spherical) chosen from its measured levels</td><td><code>structure/collrule.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>The continuum starts where the measured level scheme stops being complete</td><td><code>structure/levcomplete.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>A level whose listed spin is impossible for its nucleus (integer in odd-A) is treated as a level of unknown spin</td><td><code>structure/levjpar.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td>Constant-temperature level density anchored on the complete part of the discrete levels</td><td><code>density/ctwindow2.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td>Rotational bands of transition states at the fission saddles</td><td><code>fission/barriers.py</code></td></tr>
-      <tr><td><a href="#resonance">15</a></td><td>Capture where only a few resonances fall in the stellar window: the typical value of one resonance ladder instead of the average</td><td><code>fewres.py</code></td></tr>
-      <tr><td></td><td>Four guards far from stability: direct flux capped by unitarity, a limit on the Fermi energy, no default collectivity for odd-odd nuclei, pre-equilibrium spin spread normalised</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>The continuum starts where the measured level scheme stops being complete</td><td><code>structure/<wbr>levcomplete.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>A level whose listed spin is impossible for its nucleus (integer in odd-A) is treated as a level of unknown spin</td><td><code>structure/<wbr>levjpar.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>Capture never hits a radiative dead end: where the listed levels below S<sub>n</sub> give the capture state no dipole partner, the incomplete list is cut and the continuum takes over</td><td><code>structure/<wbr>ggdeadend.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>A nucleus is coupled as a rotor only if every member of its band is in the level list (TALYS checks only the last), so no direct flux is lost</td><td><code>structure/<wbr>deformation.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>Actinides (Z 90–97, A 228–249) with no deformation entry in RIPL couple with the optical potential's own β₂ and β₄ instead of the mass-table values</td><td><code>structure/<wbr>deformation.py</code>†</td></tr>
+      <tr><td><a href="#omp">5</a></td><td>Alpha emission sees a potential that depends on the residual's temperature; alpha projectiles enter through alpha model 6; triton and helion potentials include the projectile's size</td><td><code>omp/<wbr>alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/<wbr>tfold.py</code></td></tr>
+      <tr><td><a href="#omp">5</a></td><td>Measured neutron strength functions S₀, S₁ set the low-energy neutron transmission</td><td><code>omp/<wbr>sfunc.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>The target's coupling scheme (rotor, vibrator, spherical) chosen from its measured levels (N − Z ≥ 20)</td><td><code>structure/<wbr>collrule.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>Spherical targets: first-order direct inelastic scattering can no longer exceed the reaction cross section</td><td><code>direct/<wbr>dwbaunit.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>Direct flux (DWBA levels, giant resonances, collective continuum) never exceeds what the coupled channels leave of the reaction cross section</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>Deuteron projectiles: direct stripping, (d,p) and (d,n), added on top of the compound flux and capped at 90 % of the reaction cross section</td><td><code>direct/<wbr>dstrip.py</code>†<br><code>direct/<wbr>dstrip_dwba.py</code>†</td></tr>
+      <tr><td><a href="#direct">6</a></td><td>Rotational nuclei (A ≥ 150, |β₂| ≥ 0.15): the low-energy octupole continuum is placed at 21.9·A<sup>−1/3</sup> MeV with a width of 2 MeV</td><td><code>direct/<wbr>dwba.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>Each continuum bin's pre-equilibrium spin spread is normalised to 1, so the bin receives exactly its pre-equilibrium population</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>Pre-equilibrium feeding of discrete levels: every level, the ground state included, gets the exact integral of the spectrum over its window, in the right units and with exact Pauli onsets; a negative boundary fraction is set to zero</td><td><code>preeq/<wbr>exciton.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>Knockout: the average cross section is a continuous window average and is never set to zero</td><td><code>preeq/<wbr>complex.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>Photon projectiles: pre-equilibrium flux that TALYS books nowhere is placed on the residual's discrete levels</td><td><code>preeq/<wbr>pecons.py</code>†</td></tr>
+      <tr><td><a href="#compound">8</a></td><td>Targets with no measured resonance spacing D₀ of their own: the target's continuum level density above max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV is raised by a factor from one global rule of parity, shell and deformation features. Added to turn the (n,p)-near-threshold loss against TALYS-2's default input into a tie; it makes a few capture, (n,2n) and (n,α) views slightly worse, a harm accepted and recorded</td><td><code>density/<wbr>npwindow.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>Constant-temperature level density anchored on the complete part of the discrete levels</td><td><code>density/<wbr>ctwindow2.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>Tabulated level densities: each row is rescaled so its spin columns add up to the table's own total; for neutrons on targets with Z ≥ 90 the table is refitted to the complete count of discrete levels, with the density at S<sub>n</sub> held</td><td><code>density/<wbr>ldtabnorm.py</code>†<br><code>density/<wbr>ldmatch.py</code>†</td></tr>
+      <tr><td><a href="#decay">9</a></td><td>The top bin of the first compound nucleus is filled as primary photons fill it (weighted by E<sub>γ</sub>³), not evenly</td><td><code>compound/<wbr>nnleak.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>No averaged compound elastic below the first resonances (under 1 keV), where elastic is potential scattering</td><td><code>lowepot.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>Deformed targets without fission: neutron exits to levels outside the coupled band use the coupled-channel transmission</td><td><code>compound/<wbr>ccexitnb.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>Coupled-channel targets: compound flux is what remains after direct, pre-equilibrium and giant-resonance flux, and π/k² is taken at the energy the coupled channels were solved at, so the channels add up to the nonelastic cross section</td><td><code>compound/<wbr>wfcnorm.py</code>†<br><code>compound/<wbr>norm_reference.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>Transmission coefficients are interpolated in energy on logit T, which stays smooth on both sides of a barrier top</td><td><code>compound/<wbr>tlog.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>Per-nucleus E1/M1 strength factors, where a run supplies them, replaced by one global function of deformation; for 60 ≤ Z ≤ 83 with |β₂| ≥ 0.2 the global factor is 1 (no dipole boost for rotors)</td><td><code>gamma/<wbr>ftglobal.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>Collective E2 strength of rotational bands in the quasi-continuum; each nucleus's dipole strength is reduced to keep the radiative width it had without it</td><td><code>gamma/<wbr>isoe2.py</code><br><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>Rotational nuclei: the spin-flip M1 strength comes from its own model, split by deformation into K = 0 and K = 1 parts, and the same strength is taken off E1 so the total dipole strength is unchanged</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>No low-energy M1 upbend for decaying nuclei with a magic neutron number</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>Flux bookkeeping closed: residuals kept down to 10⁻⁹ mb (TALYS: 10⁻³ mb), residuals one step past TALYS's cascade window kept, up to 8 of each ejectile in exclusive channels, a level's repeated decay branches all counted</td><td><code>emission/<wbr>fluxclose.py</code><br><code>emission/<wbr>channels.py</code><br><code>kevleak2.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>More flux bookkeeping: decays of the first compound nucleus after its own photon emission, such as (n,γn), count in the exclusive channels; flux stranded on a discrete level follows that level's own γ branching instead of being spread and lost; roundoff-negative pre-equilibrium shares are zero; four more closures make residuals plus fission equal the reaction cross section minus compound elastic</td><td><code>emission/<wbr>multiple.py</code><br><code>preeq/<wbr>exciton.py</code>†<br><code>pebook.py</code>†</td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>The outgoing-energy grid reaches 1 MeV above the top of every exit, not only the photon's, so alpha exits of heavy targets are no longer cut off</td><td><code>core/<wbr>grids.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>Exact one-dimensional transmission through each barrier hump</td><td><code>fission/<wbr>wkb.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>Rotational bands of transition states at the fission saddles</td><td><code>fission/<wbr>barriers.py</code></td></tr>
     </tbody>
   </table>
 
@@ -194,7 +204,7 @@
 <script src="js/scoreboard-data.js?v=91"></script>
 <script src="js/i18n.js?v=154"></script>
 <!-- Spanish text loads only for Spanish readers (synchronous, in order, before the chapters) -->
-<script>WT.load(["ui", "instructors", "glossary", "structure", "omp", "direct", "preeq", "compound", "decay", "gamma", "cascade", "fission", "resonance", "measure", "intro", "layers", "hauser", "optical", "densities", "strength", "exciton", "averages", "xsec", "binding", "landscape", "neutrons", "fisout", "products", "tof", "slowing", "pipeline"], 139);</script>
+<script>WT.load(["ui", "instructors", "glossary", "structure", "omp", "direct", "preeq", "compound", "decay", "gamma", "cascade", "fission", "resonance", "measure", "intro", "layers", "hauser", "optical", "densities", "strength", "exciton", "averages", "xsec", "binding", "landscape", "neutrons", "fisout", "products", "tof", "slowing", "pipeline"], 141);</script>
 <script src="js/glossary.js?v=146"></script>
 <script src="js/nav.js?v=152"></script>
 <script src="js/kit.js?v=151"></script>

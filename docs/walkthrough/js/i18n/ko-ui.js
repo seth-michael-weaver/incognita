@@ -19,7 +19,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "또는 그림의 아무 곳이나 클릭",
   credit_idx: "INCOGNITA 엔진은 <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a>(A. J. Koning, S. Hilaire, S. Goriely)를 이식한 것으로, TALYS 핵구조 데이터베이스를 사용합니다. INCOGNITA가 더한 것은 <a href=\"#code\">이 페이지 끝에 스위치별로 정리되어 있습니다</a>.",
   coda_h2: "코드에서 이것이 있는 곳",
-  coda_p1: "위의 각 단계는 <code>physics/hf</code> 안의 패키지 하나이며, 엔진은 방금 읽은 순서대로 이들을 호출합니다. 엔진은 검증된 핵반응 코드인 TALYS-2.x를 이식한 것입니다. 추가된 기능은 같은 패키지 안에서 이름 붙은 스위치 뒤에 있습니다. 대부분은 기본값이 꺼져 있고, 몇몇 보정은 켜져 있으며, 각각을 따로 원래의 TALYS로 되돌릴 수 있습니다.",
+  coda_p1: "위의 각 단계는 <code>physics/hf</code> 안의 패키지 하나이며, 엔진은 방금 읽은 순서대로 이들을 호출합니다. 엔진은 검증된 핵반응 코드인 TALYS-2.x를 이식한 것입니다. 추가된 기능은 같은 패키지 안에서 이름 붙은 스위치 뒤에 있습니다. 프로덕션 엔진은 아래에 나열한 추가 기능을 켠 채로 실행되며, 각각을 따로 원래의 TALYS로 되돌릴 수 있습니다.",
   coda_table: `
     <thead><tr><th>장</th><th>하는 일</th><th>코드</th></tr></thead>
     <tbody>
@@ -40,33 +40,43 @@ Object.assign(WT.L.ui, {
     </tbody>
   `,
   coda_h3_added: "TALYS를 넘어 추가된 것",
-  coda_p_added: "<b>켜짐</b>으로 표시된 행은 기본으로 실행되므로, 기본 실행 결과는 더 이상 TALYS와 정확히 일치하지 않습니다. 각각은 키워드 하나나 환경 변수 하나로 되돌릴 수 있습니다. 나머지는 설정하지 않는 한 꺼져 있습니다.",
+  coda_p_added: "프로덕션 엔진(engine-20261121-1)이 실제로 쓰는 추가 기능입니다. 각각은 키워드 하나나 환경 변수 하나로 TALYS 동작으로 되돌릴 수 있습니다. †로 표시된 코드는 프로덕션 엔진에 들어 있지만 아직 공개 저장소에는 없습니다.",
   coda_table_added: `
     <thead><tr><th>장</th><th>바뀌는 것</th><th>코드</th></tr></thead>
     <tbody>
-      <tr><td><a href="#cascade">11</a></td><td><b>켜짐.</b> 선속 장부를 닫음: 잔류핵을 10⁻⁹ mb까지 유지(TALYS: 10⁻³ mb), TALYS 캐스케이드 창보다 한 단계 더 나아간 잔류핵 유지, 배타적 채널에서 방출 입자 종류별로 최대 8개, 한 준위의 반복되는 붕괴 갈래를 모두 셈</td><td><code>emission/fluxclose.py</code><br><code>emission/channels.py</code><br><code>kevleak2.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>켜짐.</b> 첫 번째 복합핵의 맨 위 구간을 고르게 채우지 않고, 1차 광자가 채우는 방식대로(E<sub>γ</sub>³ 가중치로) 채움</td><td><code>compound/nnleak.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>켜짐.</b> 첫 공명들보다 아래(1 keV 미만)에서는 평균 복합핵 탄성 산란을 넣지 않음. 그곳의 탄성 산란은 퍼텐셜 산란임</td><td><code>lowepot.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>켜짐.</b> 핵분열하지 않는 변형 표적: 결합된 띠 밖의 준위로 가는 중성자 출구에 결합 채널 투과를 사용</td><td><code>compound/ccexitnb.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td><b>켜짐.</b> 알파 방출은 잔류핵의 온도에 의존하는 퍼텐셜을 봄. 입사 알파는 알파 모형 6으로 들어옴. 삼중양성자와 헬륨-3 퍼텐셜에 입사 입자의 크기를 포함</td><td><code>omp/alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/tfold.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td><b>켜짐.</b> 장벽의 각 봉우리를 지나는 정확한 1차원 투과</td><td><code>fission/wkb.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td><b>켜짐.</b> 실행에서 원자핵별 E1/M1 세기 인자를 주는 경우, 이를 변형에 대한 하나의 전역 함수로 대체</td><td><code>gamma/ftglobal.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td><b>켜짐.</b> 자체 측정된 공명 간격 D₀가 없는 표적: max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV 위에서 표적의 연속 영역 준위 밀도를, 홀짝성·껍질·변형 특징에 기반한 하나의 전역 규칙이 주는 인자만큼 높입니다. TALYS-2 기본 입력에 대한 문턱 근처 (n,p)의 패배를 무승부로 바꾸려고 추가했으며, 포획·(n,2n)·(n,α)의 몇몇 관점을 조금 나쁘게 만드는 손해는 받아들이고 기록해 두었습니다</td><td><code>density/npwindow.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>오슬로 측정에 맞는 새 계통성에 따른, 변형된 원자핵의 더 강한 가위 모드(악티늄족에서 약 4–5배). 또는 그 에너지와 세기를 변형에 따라 조정하는 변종</td><td><code>gamma/scissors.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>첫 번째 원자핵만이 아니라 캐스케이드의 모든 원자핵이 측정된 복사 세기 ⟨Γγ⟩/D₀와 일치하도록 감마 세기 함수를 재조정</td><td><code>gamma/ggnorm.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>가장 무거운 원자핵(Z ≥ 88)에만 적용하는 더 강한 가위 모드와 ⟨Γγ⟩ 규격화. keV 에너지에서의 포획이 목표</td><td><code>gamma/actphys.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>TENDL에서 유도한 TALYS의 표 대신 자체 E1 폭 상수 사용(함께 배포하는 무데이터 레시피가 이를 설정)</td><td><code>gamma/e1_width.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>준연속 영역에서 회전 띠의 집단 E2 세기</td><td><code>gamma/isoe2.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>변형된 희토류 표적에 대한 광학 우물의 지역적 조정. 포획 데이터 없이 측정된 S₀와 S₁에 맞춤</td><td><code>omp/regional.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>측정된 중성자 세기 함수 S₀, S₁이 저에너지 중성자 투과를 정함</td><td><code>omp/sfunc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>속박 궤도로의 직접 포획, 원본에 대한 수정 포함: 기본 TALYS에서는 광학 모형 출력을 모두 함께 요청하지 않으면 0을 반환함</td><td><code>direct/racapcalc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>표적의 결합 방식(회전체, 진동체, 구형)을 측정된 준위로부터 선택</td><td><code>structure/collrule.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>측정된 준위 도식이 더 이상 완전하지 않은 곳에서 연속 영역이 시작</td><td><code>structure/levcomplete.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>목록의 스핀이 그 원자핵에 불가능한(홀수 A인데 정수인) 준위를 스핀을 모르는 준위로 취급</td><td><code>structure/levjpar.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td>불연속 준위 중 완전한 부분에 고정한 일정 온도 준위 밀도</td><td><code>density/ctwindow2.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td>핵분열 안장점에서 전이 상태의 회전 띠</td><td><code>fission/barriers.py</code></td></tr>
-      <tr><td><a href="#resonance">15</a></td><td>항성 창에 공명이 몇 개만 들어오는 경우의 포획: 평균 대신 공명 사다리 하나의 전형적인 값</td><td><code>fewres.py</code></td></tr>
-      <tr><td></td><td>안정성에서 먼 곳을 위한 네 가지 안전장치: 유니터리성으로 제한한 직접 선속, 페르미 에너지의 한계, 홀수–홀수 원자핵에는 기본 집단성 없음, 전평형 스핀 분포의 규격화</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>측정된 준위 도식이 더 이상 완전하지 않은 곳에서 연속 영역이 시작</td><td><code>structure/<wbr>levcomplete.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>목록의 스핀이 그 원자핵에 불가능한(홀수 A인데 정수인) 준위를 스핀을 모르는 준위로 취급</td><td><code>structure/<wbr>levjpar.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>포획이 복사 막다른 길에 빠지지 않음: S<sub>n</sub> 아래에 나열된 준위가 포획 상태에 쌍극자 짝을 주지 못하면, 불완전한 목록을 잘라 내고 연속 영역이 이어받음</td><td><code>structure/<wbr>ggdeadend.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>띠의 모든 구성원이 준위 목록에 있을 때만 핵을 회전체로 결합함 (TALYS는 마지막 구성원만 확인함). 그래서 직접 선속이 사라지지 않음</td><td><code>structure/<wbr>deformation.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>RIPL에 변형 항목이 없는 악티늄족 (Z 90–97, A 228–249)은 질량표 값 대신 광학 퍼텐셜 자체의 β₂, β₄로 결합함</td><td><code>structure/<wbr>deformation.py</code>†</td></tr>
+      <tr><td><a href="#omp">5</a></td><td>알파 방출은 잔류핵의 온도에 의존하는 퍼텐셜을 봄. 입사 알파는 알파 모형 6으로 들어옴. 삼중양성자와 헬륨-3 퍼텐셜에 입사 입자의 크기를 포함</td><td><code>omp/<wbr>alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/<wbr>tfold.py</code></td></tr>
+      <tr><td><a href="#omp">5</a></td><td>측정된 중성자 세기 함수 S₀, S₁이 저에너지 중성자 투과를 정함</td><td><code>omp/<wbr>sfunc.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>표적의 결합 방식(회전체, 진동체, 구형)을 측정된 준위로부터 선택 (N − Z ≥ 20)</td><td><code>structure/<wbr>collrule.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>구형 표적: 1차 직접 비탄성 산란이 더 이상 반응 단면적을 넘지 못함</td><td><code>direct/<wbr>dwbaunit.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>직접 선속 (DWBA 준위, 거대 공명, 집단 연속 상태)이 결합 채널이 반응 단면적에서 남기는 몫을 넘지 않음</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>중양성자 입사: 직접 스트리핑 (d,p)와 (d,n)을 복합핵 선속에 더하고, 반응 단면적의 90 %를 상한으로 둠</td><td><code>direct/<wbr>dstrip.py</code>†<br><code>direct/<wbr>dstrip_dwba.py</code>†</td></tr>
+      <tr><td><a href="#direct">6</a></td><td>회전핵 (A ≥ 150, |β₂| ≥ 0.15): 저에너지 팔중극 연속 상태를 21.9·A<sup>−1/3</sup> MeV, 폭 2 MeV에 둠</td><td><code>direct/<wbr>dwba.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>연속 영역 각 구간의 전평형 스핀 분포를 1로 규격화하여, 구간이 정확히 자기 전평형 점유수를 받음</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>불연속 준위의 전평형 공급: 바닥 상태를 포함한 모든 준위가 자기 창에 걸친 스펙트럼의 정확한 적분을 올바른 단위와 정확한 파울리 문턱으로 받음; 음의 경계 비율은 0으로 둠</td><td><code>preeq/<wbr>exciton.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>녹아웃: 평균 단면적을 창에 걸친 연속 평균으로 두고 0으로 만들지 않음</td><td><code>preeq/<wbr>complex.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>광자 입사: TALYS가 어디에도 기록하지 않는 전평형 선속을 잔류핵의 불연속 준위에 배정함</td><td><code>preeq/<wbr>pecons.py</code>†</td></tr>
+      <tr><td><a href="#compound">8</a></td><td>자체 측정된 공명 간격 D₀가 없는 표적: max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV 위에서 표적의 연속 영역 준위 밀도를, 홀짝성·껍질·변형 특징에 기반한 하나의 전역 규칙이 주는 인자만큼 높입니다. TALYS-2 기본 입력에 대한 문턱 근처 (n,p)의 패배를 무승부로 바꾸려고 추가했으며, 포획·(n,2n)·(n,α)의 몇몇 관점을 조금 나쁘게 만드는 손해는 받아들이고 기록해 두었습니다</td><td><code>density/<wbr>npwindow.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>불연속 준위 중 완전한 부분에 고정한 일정 온도 준위 밀도</td><td><code>density/<wbr>ctwindow2.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>표로 주어진 준위 밀도: 각 행의 스핀 열 합이 표 자체의 총합이 되도록 다시 맞춤; Z ≥ 90인 표적에 중성자가 입사할 때는 S<sub>n</sub>에서의 밀도를 고정한 채 불연속 준위의 완전한 개수에 맞게 표를 다시 맞춤</td><td><code>density/<wbr>ldtabnorm.py</code>†<br><code>density/<wbr>ldmatch.py</code>†</td></tr>
+      <tr><td><a href="#decay">9</a></td><td>첫 번째 복합핵의 맨 위 구간을 고르게 채우지 않고, 1차 광자가 채우는 방식대로(E<sub>γ</sub>³ 가중치로) 채움</td><td><code>compound/<wbr>nnleak.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>첫 공명들보다 아래(1 keV 미만)에서는 평균 복합핵 탄성 산란을 넣지 않음. 그곳의 탄성 산란은 퍼텐셜 산란임</td><td><code>lowepot.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>핵분열하지 않는 변형 표적: 결합된 띠 밖의 준위로 가는 중성자 출구에 결합 채널 투과를 사용</td><td><code>compound/<wbr>ccexitnb.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>결합 채널 표적: 직접, 전평형, 거대 공명 선속을 뺀 나머지를 복합핵 선속으로 삼고, π/k²는 결합 채널을 푼 에너지에서 취하여 채널 합이 비탄성 단면적과 같아짐</td><td><code>compound/<wbr>wfcnorm.py</code>†<br><code>compound/<wbr>norm_reference.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>투과 계수를 에너지에 대해 logit T로 보간함. logit T는 장벽 꼭대기 양쪽에서 매끄러움</td><td><code>compound/<wbr>tlog.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>실행에서 원자핵별 E1/M1 세기 인자를 주는 경우, 이를 변형에 대한 하나의 전역 함수로 대체; 60 ≤ Z ≤ 83이고 |β₂| ≥ 0.2인 핵은 전역 계수를 1로 둠 (회전핵 쌍극자 증강 없음)</td><td><code>gamma/<wbr>ftglobal.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>준연속 영역에서 회전 띠의 집단 E2 세기; 각 핵의 쌍극자 세기를 줄여 이 추가가 없을 때의 복사 폭을 유지함</td><td><code>gamma/<wbr>isoe2.py</code><br><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>회전핵: 스핀 뒤집힘 M1 세기를 자체 모형에서 얻어 변형에 따라 K = 0과 K = 1 부분으로 나누고, 같은 세기를 E1에서 빼서 쌍극자 세기 합은 그대로 둠</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>중성자 수가 마법수인 붕괴 핵에는 저에너지 M1 상승을 넣지 않음</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>선속 장부를 닫음: 잔류핵을 10⁻⁹ mb까지 유지(TALYS: 10⁻³ mb), TALYS 캐스케이드 창보다 한 단계 더 나아간 잔류핵 유지, 배타적 채널에서 방출 입자 종류별로 최대 8개, 한 준위의 반복되는 붕괴 갈래를 모두 셈</td><td><code>emission/<wbr>fluxclose.py</code><br><code>emission/<wbr>channels.py</code><br><code>kevleak2.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>선속 수지 추가: 첫 복합핵이 자기 광자 방출 뒤에 붕괴하는 과정 ((n,γn) 등)을 배타 채널에 셈; 불연속 준위에 갇힌 선속은 흩어져 사라지는 대신 그 준위 자신의 γ 분기를 따름; 반올림 때문에 음이 된 전평형 몫은 0; 수지 닫힘을 네 가지 더 넣어 잔류핵과 핵분열의 합이 반응 단면적에서 복합핵 탄성을 뺀 값과 같아짐</td><td><code>emission/<wbr>multiple.py</code><br><code>preeq/<wbr>exciton.py</code>†<br><code>pebook.py</code>†</td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>방출 에너지 격자가 광자뿐 아니라 모든 출구의 최댓값보다 1 MeV 위까지 이어지므로, 무거운 표적의 알파 출구가 더 이상 잘리지 않음</td><td><code>core/<wbr>grids.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>장벽의 각 봉우리를 지나는 정확한 1차원 투과</td><td><code>fission/<wbr>wkb.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>핵분열 안장점에서 전이 상태의 회전 띠</td><td><code>fission/<wbr>barriers.py</code></td></tr>
     </tbody>
   `,
   coda_h3_outside: "엔진 바깥",

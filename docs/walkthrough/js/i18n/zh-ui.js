@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "或点击图中任意位置",
   credit_idx: "INCOGNITA 引擎移植自 <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a>（A. J. Koning、S. Hilaire、S. Goriely），并使用 TALYS 的核结构数据库。INCOGNITA 新增的内容<a href=\"#code\">在本页末尾逐个开关地列出</a>。",
   coda_h2: "这些内容在代码中的位置",
-  coda_p1: "上面的每个阶段都是 <code>physics/hf</code> 中的一个程序包，引擎按照你刚才阅读的顺序调用它们。引擎移植自成熟的反应程序 TALYS-2.x。新增的内容位于同一批程序包中、由具名开关控制：大多数默认关闭，少数修正默认开启，而且每一项都可以单独切换回原版 TALYS。",
+  coda_p1: "上面的每个阶段都是 <code>physics/hf</code> 中的一个程序包，引擎按照你刚才阅读的顺序调用它们。引擎移植自成熟的反应程序 TALYS-2.x。新增的内容位于同一批程序包中、由具名开关控制：生产引擎在下面列出的新增内容全部开启的状态下运行，而且每一项都可以单独切换回原版 TALYS。",
   coda_table: `
     <thead><tr><th>章节</th><th>功能</th><th>代码</th></tr></thead>
     <tbody>
@@ -44,33 +44,43 @@ Object.assign(WT.L.ui, {
     </tbody>
   `,
   coda_h3_added: "TALYS 之外的新增内容",
-  coda_p_added: "标为<b>开启</b>的行默认运行，因此默认运行的结果不再与 TALYS 完全一致；每一项都可以用一个关键字或环境变量关闭。其余各项除非设置，否则保持关闭。",
+  coda_p_added: "以下是生产引擎（engine-20261121-1）实际运行时使用的新增内容；每一项都可以用一个关键字或环境变量切回 TALYS 的行为。标有 † 的代码已在生产引擎中，但尚未进入公开仓库。",
   coda_table_added: `
     <thead><tr><th>章节</th><th>改动内容</th><th>代码</th></tr></thead>
     <tbody>
-      <tr><td><a href="#cascade">11</a></td><td><b>开启。</b>通量记账闭合：剩余核保留到 10⁻⁹ mb（TALYS：10⁻³ mb），保留超出 TALYS 级联窗口一步的剩余核，排他反应道中每种出射粒子最多计 8 个，一个能级重复出现的退激分支全部计入</td><td><code>emission/fluxclose.py</code><br><code>emission/channels.py</code><br><code>kevleak2.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>开启。</b>第一个复合核的最高能量区间按初级光子的填充方式（以 E<sub>γ</sub>³ 加权）填充，而不是均匀填充</td><td><code>compound/nnleak.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>开启。</b>在最低的几个共振以下（低于 1 keV）不计平均复合弹性散射，那里的弹性散射是势散射</td><td><code>lowepot.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>开启。</b>无裂变的形变靶核：通往耦合带以外能级的中子出射道采用耦合道穿透系数</td><td><code>compound/ccexitnb.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td><b>开启。</b>α发射所见的势依赖于剩余核的温度；α入射粒子通过 α 模型 6 进入；氚核与氦-3 的势计入入射粒子的尺寸</td><td><code>omp/alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/tfold.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td><b>开启。</b>精确计算穿过每个势垒峰的一维穿透</td><td><code>fission/wkb.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td><b>开启。</b>运行中若提供了逐核的 E1/M1 强度因子，则以一个关于形变的全局函数取代</td><td><code>gamma/ftglobal.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td><b>开启。</b>对没有自身实测共振间距 D₀ 的靶核：在 max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV 以上，将靶核连续区的能级密度乘以一个因子，该因子由一条基于宇称、壳层和形变特征的全局规则给出。加入它是为了把阈能附近 (n,p) 对 TALYS-2 默认输入的落后变为持平；它使俘获、(n,2n) 和 (n,α) 的几个视角略有变差，这一代价已被接受并记录</td><td><code>density/npwindow.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>形变核中更强的剪刀模式，采用与 Oslo 测量相符的较新系统学（在锕系核中约为 4–5 倍）；或一种按形变缩放其能量和强度的变体</td><td><code>gamma/scissors.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>重新标定光子强度，使每个原子核与其测得的辐射强度 ⟨Γγ⟩/D₀ 一致，适用于级联中的每个原子核，而不仅是第一个</td><td><code>gamma/ggnorm.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>仅对最重的原子核（Z ≥ 88）采用更强的剪刀模式和 ⟨Γγ⟩ 归一化，面向 keV 能区的俘获</td><td><code>gamma/actphys.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>用我们自己的 E1 宽度常数取代 TALYS 由 TENDL 导出的表格（随附的无数据配方会设定它）</td><td><code>gamma/e1_width.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>准连续区中转动带的集体 E2 强度</td><td><code>gamma/isoe2.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>针对形变稀土靶核的光学势阱区域性调整，拟合测得的 S₀ 和 S₁，不使用俘获数据</td><td><code>omp/regional.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>由测得的中子强度函数 S₀、S₁ 确定低能中子穿透</td><td><code>omp/sfunc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>直接俘获到束缚轨道，并修复了上游问题：在原版 TALYS 中，除非同时要求输出光学模型的全部结果，否则它返回零</td><td><code>direct/racapcalc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>根据靶核测得的能级选择其耦合方案（转动核、振动核、球形核）</td><td><code>structure/collrule.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>连续区从实测能级纲图不再完整的位置开始</td><td><code>structure/levcomplete.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>若某能级列出的自旋对该原子核不可能（奇 A 核却为整数），则按自旋未知的能级处理</td><td><code>structure/levjpar.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td>恒温能级密度锚定在分立能级的完整部分上</td><td><code>density/ctwindow2.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td>裂变鞍点上过渡态的转动带</td><td><code>fission/barriers.py</code></td></tr>
-      <tr><td><a href="#resonance">15</a></td><td>恒星窗口中只有少数几个共振时的俘获：取一个共振序列的典型值，而不是平均值</td><td><code>fewres.py</code></td></tr>
-      <tr><td></td><td>远离稳定线时的四项防护：直接通量受幺正性限制，费米能设上限，奇奇核默认不加集体性，预平衡自旋分布归一化</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>连续区从实测能级纲图不再完整的位置开始</td><td><code>structure/<wbr>levcomplete.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>若某能级列出的自旋对该原子核不可能（奇 A 核却为整数），则按自旋未知的能级处理</td><td><code>structure/<wbr>levjpar.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>俘获不会陷入辐射死路：若 S<sub>n</sub> 以下所列能级无法为俘获态提供偶极伙伴，就截断这份不完整的能级表，由连续区接手</td><td><code>structure/<wbr>ggdeadend.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>只有当转动带的每个成员都在能级表中时，才把原子核按转动核耦合（TALYS 只检查最后一个），因此不会丢失直接通量</td><td><code>structure/<wbr>deformation.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>RIPL 中没有形变条目的锕系核（Z 90–97，A 228–249）使用光学势自身的 β₂、β₄ 耦合，而不是质量表的数值</td><td><code>structure/<wbr>deformation.py</code>†</td></tr>
+      <tr><td><a href="#omp">5</a></td><td>α发射所见的势依赖于剩余核的温度；α入射粒子通过 α 模型 6 进入；氚核与氦-3 的势计入入射粒子的尺寸</td><td><code>omp/<wbr>alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/<wbr>tfold.py</code></td></tr>
+      <tr><td><a href="#omp">5</a></td><td>由测得的中子强度函数 S₀、S₁ 确定低能中子穿透</td><td><code>omp/<wbr>sfunc.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>根据靶核测得的能级选择其耦合方案（转动核、振动核、球形核） (N − Z ≥ 20)</td><td><code>structure/<wbr>collrule.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>球形靶：一阶直接非弹性散射不再超过反应截面</td><td><code>direct/<wbr>dwbaunit.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>直接通量（DWBA 能级、巨共振、集体连续区）永不超过耦合道在反应截面中留下的部分</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>氘核入射：在复合核通量之外加入直接剥裂 (d,p) 与 (d,n)，上限为反应截面的 90 %</td><td><code>direct/<wbr>dstrip.py</code>†<br><code>direct/<wbr>dstrip_dwba.py</code>†</td></tr>
+      <tr><td><a href="#direct">6</a></td><td>转动核（A ≥ 150，|β₂| ≥ 0.15）：低能八极连续区放在 21.9·A<sup>−1/3</sup> MeV，宽度 2 MeV</td><td><code>direct/<wbr>dwba.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>连续区每个能量区间的预平衡自旋分布归一化为 1，使该区间恰好得到其预平衡布居</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>分立能级的预平衡馈入：每个能级（含基态）都得到谱在其窗口上的精确积分，单位正确，并采用精确的泡利阈；负的边界份额置零</td><td><code>preeq/<wbr>exciton.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>敲出：平均截面取窗口上的连续平均，永不置零</td><td><code>preeq/<wbr>complex.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>光子入射：TALYS 未在任何地方记账的预平衡通量，放到剩余核的分立能级上</td><td><code>preeq/<wbr>pecons.py</code>†</td></tr>
+      <tr><td><a href="#compound">8</a></td><td>对没有自身实测共振间距 D₀ 的靶核：在 max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeV 以上，将靶核连续区的能级密度乘以一个因子，该因子由一条基于宇称、壳层和形变特征的全局规则给出。加入它是为了把阈能附近 (n,p) 对 TALYS-2 默认输入的落后变为持平；它使俘获、(n,2n) 和 (n,α) 的几个视角略有变差，这一代价已被接受并记录</td><td><code>density/<wbr>npwindow.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>恒温能级密度锚定在分立能级的完整部分上</td><td><code>density/<wbr>ctwindow2.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>表格形式的能级密度：每一行重新标定，使各自旋列之和等于该表自身的总数；对 Z ≥ 90 靶核的中子入射，在保持 S<sub>n</sub> 处密度不变的前提下，把表重新拟合到完整的分立能级数</td><td><code>density/<wbr>ldtabnorm.py</code>†<br><code>density/<wbr>ldmatch.py</code>†</td></tr>
+      <tr><td><a href="#decay">9</a></td><td>第一个复合核的最高能量区间按初级光子的填充方式（以 E<sub>γ</sub>³ 加权）填充，而不是均匀填充</td><td><code>compound/<wbr>nnleak.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>在最低的几个共振以下（低于 1 keV）不计平均复合弹性散射，那里的弹性散射是势散射</td><td><code>lowepot.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>无裂变的形变靶核：通往耦合带以外能级的中子出射道采用耦合道穿透系数</td><td><code>compound/<wbr>ccexitnb.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>耦合道靶：复合核通量取扣除直接、预平衡和巨共振通量后的剩余部分，π/k² 取求解耦合道时所用的能量，使各道之和等于非弹性截面</td><td><code>compound/<wbr>wfcnorm.py</code>†<br><code>compound/<wbr>norm_reference.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>透射系数在能量上对 logit T 插值，它在势垒顶两侧都保持光滑</td><td><code>compound/<wbr>tlog.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>运行中若提供了逐核的 E1/M1 强度因子，则以一个关于形变的全局函数取代；对 60 ≤ Z ≤ 83 且 |β₂| ≥ 0.2 的核，全局因子取 1（转动核无偶极增强）</td><td><code>gamma/<wbr>ftglobal.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>准连续区中转动带的集体 E2 强度；降低每个核的偶极强度，使其保持没有这项附加时的辐射宽度</td><td><code>gamma/<wbr>isoe2.py</code><br><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>转动核：自旋翻转 M1 强度来自独立模型，按形变分为 K = 0 与 K = 1 两部分，并从 E1 中扣除相同强度，使偶极总强度不变</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>对中子数为幻数的衰变核，不加低能 M1 上翘</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>通量记账闭合：剩余核保留到 10⁻⁹ mb（TALYS：10⁻³ mb），保留超出 TALYS 级联窗口一步的剩余核，排他反应道中每种出射粒子最多计 8 个，一个能级重复出现的退激分支全部计入</td><td><code>emission/<wbr>fluxclose.py</code><br><code>emission/<wbr>channels.py</code><br><code>kevleak2.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>更多通量记账：第一个复合核在自身光子发射之后的衰变（如 (n,γn)）计入排他道；滞留在分立能级上的通量按该能级自身的 γ 分支衰变，而不是被摊开后丢失；舍入造成的负预平衡份额为零；再加四项收支闭合，使剩余核加裂变等于反应截面减去复合核弹性</td><td><code>emission/<wbr>multiple.py</code><br><code>preeq/<wbr>exciton.py</code>†<br><code>pebook.py</code>†</td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>出射能量网格延伸到每个出射道（不仅是光子道）上限之上 1 MeV，重靶的 α 出射道不再被截断</td><td><code>core/<wbr>grids.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>精确计算穿过每个势垒峰的一维穿透</td><td><code>fission/<wbr>wkb.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>裂变鞍点上过渡态的转动带</td><td><code>fission/<wbr>barriers.py</code></td></tr>
     </tbody>
   `,
   coda_h3_outside: "引擎之外",

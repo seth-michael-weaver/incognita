@@ -282,6 +282,7 @@ input[type=range] { min-height: 32px; }
   .coda th, .coda td { padding: 8px 6px; }
   .coda td code { word-break: break-all; }
   .coda .code-map td:last-child { white-space: normal; }
+  .coda .code-map-run td code { word-break: normal; overflow-wrap: normal; } /* 'Added beyond TALYS': break code paths only at the <wbr> after each '/' */
   .story h2 { font-size: clamp(30px, 8.4vw, 40px); }
 }
 

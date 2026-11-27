@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "または図のどこかをクリック",
   credit_idx: "INCOGNITAエンジンは<a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a>（A. J. Koning、S. Hilaire、S. Goriely）を移植したもので、TALYSの原子核構造データベースを使っています。INCOGNITAが追加したものは、<a href=\"#code\">このページの最後にスイッチごとに一覧</a>しています。",
   coda_h2: "コードのどこにあるか",
-  coda_p1: "ここまでの各段階は<code>physics/hf</code>内のパッケージで、エンジンはそれらを今読んできた順に呼び出します。エンジンは定評ある反応コードTALYS-2.xの移植です。追加した機能は同じパッケージ内の名前つきスイッチの奥にあります。ほとんどは既定でオフで、いくつかの修正はオンになっており、それぞれ個別に元のTALYSの動作へ戻せます。",
+  coda_p1: "ここまでの各段階は<code>physics/hf</code>内のパッケージで、エンジンはそれらを今読んできた順に呼び出します。エンジンは定評ある反応コードTALYS-2.xの移植です。追加した機能は同じパッケージ内の名前つきスイッチの奥にあります。本番エンジンは下に挙げた追加をオンにして動いており、それぞれ個別に元のTALYSの動作へ戻せます。",
   coda_table: `
     <thead><tr><th>章</th><th>内容</th><th>コード</th></tr></thead>
     <tbody>
@@ -44,33 +44,43 @@ Object.assign(WT.L.ui, {
     </tbody>
   `,
   coda_h3_added: "TALYSへの追加機能",
-  coda_p_added: "<b>オン</b>と記した行は既定で動作するため、既定の実行はもはやTALYSと完全には一致しません。それぞれキーワード1つか環境変数1つで元に戻せます。それ以外は設定しないかぎりオフのままです。",
+  coda_p_added: "本番エンジン（engine-20261121-1）はこれらの追加を使って計算しています。それぞれキーワード1つか環境変数1つでTALYSの動作に戻せます。†印のコードは本番エンジンに含まれますが、公開リポジトリにはまだありません。",
   coda_table_added: `
     <thead><tr><th>章</th><th>変更点</th><th>コード</th></tr></thead>
     <tbody>
-      <tr><td><a href="#cascade">11</a></td><td><b>オン。</b>流束の収支を閉じる：残留核を10⁻⁹ mbまで保持（TALYSは10⁻³ mb）、TALYSのカスケード窓の1段先の残留核も保持、排他的チャネルで各放出粒子を最大8個まで、ある準位からの繰り返しの脱励起分岐をすべて計上</td><td><code>emission/fluxclose.py</code><br><code>emission/channels.py</code><br><code>kevleak2.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>オン。</b>最初の複合核の最上位ビンを、一様ではなく一次光子による埋まり方（E<sub>γ</sub>³の重み）で埋める</td><td><code>compound/nnleak.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>オン。</b>最初の共鳴より下（1 keV未満）では平均化された複合核弾性散乱を含めない。そこでの弾性散乱はポテンシャル散乱</td><td><code>lowepot.py</code></td></tr>
-      <tr><td><a href="#decay">9</a></td><td><b>オン。</b>核分裂しない変形標的：結合バンド外の準位への中性子の出口にチャネル結合の透過を使う</td><td><code>compound/ccexitnb.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td><b>オン。</b>α粒子放出では残留核の温度に依存するポテンシャルを使い、α粒子の入射はアルファ模型6で扱う。三重陽子とヘリウム3のポテンシャルには入射粒子の大きさを含める</td><td><code>omp/alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/tfold.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td><b>オン。</b>障壁の各こぶを通る厳密な1次元透過</td><td><code>fission/wkb.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td><b>オン。</b>実行時に原子核ごとのE1/M1強度因子が与えられた場合、変形の単一の大域的関数で置き換える</td><td><code>gamma/ftglobal.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td><b>オン。</b>自身の測定された共鳴間隔D₀を持たない標的核について、max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeVより上の標的核の連続領域の準位密度を、パリティ・殻・変形の特徴に基づく単一の大域的規則が与える因子で引き上げる。TALYS-2の既定入力に対するしきい値付近の(n,p)の負けを引き分けにするために追加。捕獲、(n,2n)、(n,α)のいくつかの見方をわずかに悪化させるが、その害は受け入れて記録済み</td><td><code>density/npwindow.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>変形核でより強いシザーズモード。オスロの測定に合う新しい系統式を使用（アクチノイドで約4〜5倍）。または、エネルギーと強度を変形に応じてスケールする変種</td><td><code>gamma/scissors.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>各原子核が測定された放射強度⟨Γγ⟩/D₀に一致するよう光子強度関数を再スケール。最初の原子核だけでなく、カスケードのすべての原子核で</td><td><code>gamma/ggnorm.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>最も重い原子核（Z ≥ 88）に限ったより強いシザーズモードと⟨Γγ⟩の規格化。keVエネルギーでの捕獲向け</td><td><code>gamma/actphys.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>TENDLから導かれたTALYSの表の代わりに独自のE1幅定数を使用（配布しているデータなしのレシピで固定）</td><td><code>gamma/e1_width.py</code></td></tr>
-      <tr><td><a href="#gamma">10</a></td><td>準連続領域での回転バンドの集団的E2強度</td><td><code>gamma/isoe2.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>変形した希土類標的向けの光学ポテンシャルの井戸の領域的調整。捕獲データを使わず、測定されたS₀とS₁に合わせたもの</td><td><code>omp/regional.py</code></td></tr>
-      <tr><td><a href="#omp">5</a></td><td>測定された中性子強度関数S₀、S₁で低エネルギーの中性子透過を固定</td><td><code>omp/sfunc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>束縛軌道への直接捕獲。元のコードの修正を含む：標準のTALYSでは、光学模型の全出力も要求しないかぎりゼロを返す</td><td><code>direct/racapcalc.py</code></td></tr>
-      <tr><td><a href="#direct">6</a></td><td>標的の結合スキーム（回転体、振動体、球形）を測定された準位から選ぶ</td><td><code>structure/collrule.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>連続領域は、測定された準位図が完全でなくなるところから始まる</td><td><code>structure/levcomplete.py</code></td></tr>
-      <tr><td><a href="#structure">1</a></td><td>登録されたスピンがその原子核ではありえない（奇数Aで整数）準位は、スピン不明の準位として扱う</td><td><code>structure/levjpar.py</code></td></tr>
-      <tr><td><a href="#compound">8</a></td><td>離散準位の完全な部分に固定した定温度模型の準位密度</td><td><code>density/ctwindow2.py</code></td></tr>
-      <tr><td><a href="#fission">12</a></td><td>核分裂の鞍点での遷移状態の回転バンド</td><td><code>fission/barriers.py</code></td></tr>
-      <tr><td><a href="#resonance">15</a></td><td>恒星の窓に共鳴が数個しか入らない場合の捕獲：平均ではなく共鳴列の典型値を使う</td><td><code>fewres.py</code></td></tr>
-      <tr><td></td><td>安定から遠い原子核のための4つの安全策：ユニタリー性で制限した直接流束、フェルミエネルギーの上限、奇奇核では既定で集団性なし、前平衡のスピン分布の規格化</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>連続領域は、測定された準位図が完全でなくなるところから始まる</td><td><code>structure/<wbr>levcomplete.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>登録されたスピンがその原子核ではありえない（奇数Aで整数）準位は、スピン不明の準位として扱う</td><td><code>structure/<wbr>levjpar.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>捕獲が放射の行き止まりに陥らない：S<sub>n</sub> より下に記載された準位が捕獲状態に双極子の相手を与えない場合、不完全な準位リストを打ち切り、連続領域に引き継ぐ</td><td><code>structure/<wbr>ggdeadend.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>バンドのすべての構成準位が準位リストにある場合にだけ、原子核を回転体として結合する（TALYS は最後の1つしか確認しない）。これで直接過程の流束が失われない</td><td><code>structure/<wbr>deformation.py</code></td></tr>
+      <tr><td><a href="#structure">1</a></td><td>RIPL に変形の記載がないアクチノイド（Z 90–97、A 228–249）は、質量表の値ではなく光学ポテンシャル自身の β₂、β₄ で結合する</td><td><code>structure/<wbr>deformation.py</code>†</td></tr>
+      <tr><td><a href="#omp">5</a></td><td>α粒子放出では残留核の温度に依存するポテンシャルを使い、α粒子の入射はアルファ模型6で扱う。三重陽子とヘリウム3のポテンシャルには入射粒子の大きさを含める</td><td><code>omp/<wbr>alphatemp.py</code><br><code>alphaentr.py</code><br><code>omp/<wbr>tfold.py</code></td></tr>
+      <tr><td><a href="#omp">5</a></td><td>測定された中性子強度関数S₀、S₁で低エネルギーの中性子透過を固定</td><td><code>omp/<wbr>sfunc.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>標的の結合スキーム（回転体、振動体、球形）を測定された準位から選ぶ (N − Z ≥ 20)</td><td><code>structure/<wbr>collrule.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>球形標的：1次の直接非弾性散乱が反応断面積を超えないようにする</td><td><code>direct/<wbr>dwbaunit.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>直接過程の流束（DWBA 準位、巨大共鳴、集団的連続状態）が、結合チャネルが反応断面積から残す分を超えないようにする</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#direct">6</a></td><td>重陽子入射：直接ストリッピング (d,p) と (d,n) を複合核の流束に加え、反応断面積の 90 % を上限とする</td><td><code>direct/<wbr>dstrip.py</code>†<br><code>direct/<wbr>dstrip_dwba.py</code>†</td></tr>
+      <tr><td><a href="#direct">6</a></td><td>回転核（A ≥ 150、|β₂| ≥ 0.15）：低エネルギーの八重極連続状態を 21.9·A<sup>−1/3</sup> MeV、幅 2 MeV に置く</td><td><code>direct/<wbr>dwba.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>連続領域の各ビンで前平衡のスピン分布を 1 に規格化し、ビンがちょうどその前平衡の占有数を受け取るようにする</td><td><code>engphys.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>離散準位への前平衡の供給：基底状態を含むすべての準位が、正しい単位で、厳密なパウリ閾値を用いて、自分の窓にわたるスペクトルの厳密な積分を受け取る。負の境界割合はゼロにする</td><td><code>preeq/<wbr>exciton.py</code>†</td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>ノックアウト：平均断面積を窓にわたる連続的な平均とし、ゼロにはしない</td><td><code>preeq/<wbr>complex.py</code></td></tr>
+      <tr><td><a href="#preeq">7</a></td><td>光子入射：TALYS がどこにも計上しない前平衡の流束を、残留核の離散準位に割り当てる</td><td><code>preeq/<wbr>pecons.py</code>†</td></tr>
+      <tr><td><a href="#compound">8</a></td><td>自身の測定された共鳴間隔D₀を持たない標的核について、max(E<sub>cut</sub> + 2, S<sub>n</sub> − 6) MeVより上の標的核の連続領域の準位密度を、パリティ・殻・変形の特徴に基づく単一の大域的規則が与える因子で引き上げる。TALYS-2の既定入力に対するしきい値付近の(n,p)の負けを引き分けにするために追加。捕獲、(n,2n)、(n,α)のいくつかの見方をわずかに悪化させるが、その害は受け入れて記録済み</td><td><code>density/<wbr>npwindow.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>離散準位の完全な部分に固定した定温度模型の準位密度</td><td><code>density/<wbr>ctwindow2.py</code></td></tr>
+      <tr><td><a href="#compound">8</a></td><td>表形式の準位密度：各行を、スピンの列の和が表自身の合計になるよう規格化する。Z ≥ 90 の標的への中性子入射では、S<sub>n</sub> での密度を固定したまま、表を離散準位の完全な数に合わせ直す</td><td><code>density/<wbr>ldtabnorm.py</code>†<br><code>density/<wbr>ldmatch.py</code>†</td></tr>
+      <tr><td><a href="#decay">9</a></td><td>最初の複合核の最上位ビンを、一様ではなく一次光子による埋まり方（E<sub>γ</sub>³の重み）で埋める</td><td><code>compound/<wbr>nnleak.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>最初の共鳴より下（1 keV未満）では平均化された複合核弾性散乱を含めない。そこでの弾性散乱はポテンシャル散乱</td><td><code>lowepot.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>核分裂しない変形標的：結合バンド外の準位への中性子の出口にチャネル結合の透過を使う</td><td><code>compound/<wbr>ccexitnb.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>結合チャネルの標的：直接過程・前平衡・巨大共鳴の流束を差し引いた残りを複合核の流束とし、π/k² は結合チャネルを解いたエネルギーで取る。これで各チャネルの和が非弾性断面積に一致する</td><td><code>compound/<wbr>wfcnorm.py</code>†<br><code>compound/<wbr>norm_reference.py</code></td></tr>
+      <tr><td><a href="#decay">9</a></td><td>透過係数をエネルギーについて logit T で補間する。logit T は障壁の頂上の両側でなめらかなまま</td><td><code>compound/<wbr>tlog.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>実行時に原子核ごとのE1/M1強度因子が与えられた場合、変形の単一の大域的関数で置き換える。60 ≤ Z ≤ 83 かつ |β₂| ≥ 0.2 の核では大域係数を 1 とする（回転核への双極子増強なし）</td><td><code>gamma/<wbr>ftglobal.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>準連続領域での回転バンドの集団的E2強度。各原子核の双極子強度を減らし、この追加がない場合の放射幅を保つ</td><td><code>gamma/<wbr>isoe2.py</code><br><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>回転核：スピン反転 M1 強度を独自のモデルから求め、変形に応じて K = 0 と K = 1 に分け、同じ強度を E1 から差し引いて双極子強度の合計を変えない</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#gamma">10</a></td><td>中性子数が魔法数の崩壊核では、低エネルギーの M1 立ち上がりを入れない</td><td><code>gamma/<wbr>parameters.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>流束の収支を閉じる：残留核を10⁻⁹ mbまで保持（TALYSは10⁻³ mb）、TALYSのカスケード窓の1段先の残留核も保持、排他的チャネルで各放出粒子を最大8個まで、ある準位からの繰り返しの脱励起分岐をすべて計上</td><td><code>emission/<wbr>fluxclose.py</code><br><code>emission/<wbr>channels.py</code><br><code>kevleak2.py</code></td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>流束の収支をさらに閉じる：最初の複合核が自らの光子放出の後に崩壊する過程（(n,γn) など）を排他的チャネルに数える。離散準位に取り残された流束は、ばらまかれて失われるのではなく、その準位自身のγ分岐に従う。丸め誤差による負の前平衡の割合はゼロ。さらに4つの収支の閉じを加え、残留核と核分裂の和が反応断面積から複合核弾性を引いた値に一致する</td><td><code>emission/<wbr>multiple.py</code><br><code>preeq/<wbr>exciton.py</code>†<br><code>pebook.py</code>†</td></tr>
+      <tr><td><a href="#cascade">11</a></td><td>放出エネルギーの格子を、光子だけでなくすべての出口チャネルの上端より 1 MeV 上まで広げる。重い標的のα放出が途中で切れなくなる</td><td><code>core/<wbr>grids.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>障壁の各こぶを通る厳密な1次元透過</td><td><code>fission/<wbr>wkb.py</code></td></tr>
+      <tr><td><a href="#fission">12</a></td><td>核分裂の鞍点での遷移状態の回転バンド</td><td><code>fission/<wbr>barriers.py</code></td></tr>
     </tbody>
   `,
   coda_h3_outside: "エンジンの外側",
