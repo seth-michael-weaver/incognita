@@ -19,7 +19,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "또는 그림의 아무 곳이나 클릭",
   credit_idx: "INCOGNITA 엔진은 <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a>(A. J. Koning, S. Hilaire, S. Goriely)를 이식한 것으로, TALYS 핵구조 데이터베이스를 사용합니다. INCOGNITA가 더한 것은 <a href=\"#code\">이 페이지 끝에 스위치별로 정리되어 있습니다</a>.",
   coda_h2: "코드에서 이것이 있는 곳",
-  coda_p1: "위의 각 단계는 <code>physics/hf</code> 안의 패키지 하나이며, 엔진은 방금 읽은 순서대로 이들을 호출합니다. 엔진은 검증된 핵반응 코드인 TALYS-2.x를 이식한 것입니다. 추가된 기능은 같은 패키지 안에서 이름 붙은 스위치 뒤에 있습니다. 대부분은 기본값이 꺼져 있고, 몇몇 보정은 켜져 있으며, 각각을 따로 원래의 TALYS로 되돌릴 수 있습니다.",
+  coda_p1: "위의 각 단계는 <code>physics/hf</code> 안의 패키지 하나이며, 엔진은 방금 읽은 순서대로 이들을 호출합니다. 엔진은 검증된 핵반응 코드인 TALYS-2.x를 이식한 것입니다. 추가된 기능은 같은 패키지 안에서 이름 붙은 스위치 뒤에 있습니다. 프로덕션 엔진은 아래에 나열한 추가 기능을 켠 채로 실행되며, 각각을 따로 원래의 TALYS로 되돌릴 수 있습니다.",
   coda_table: `
     <thead><tr><th>장</th><th>하는 일</th><th>코드</th></tr></thead>
     <tbody>

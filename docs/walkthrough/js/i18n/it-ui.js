@@ -25,7 +25,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "o fai clic in un punto qualsiasi dell'immagine",
   credit_idx: "Il motore INCOGNITA è un port di <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) e usa la banca dati di struttura nucleare di TALYS. Ciò che INCOGNITA aggiunge è <a href=\"#code\">elencato, opzione per opzione, alla fine di questa pagina</a>.",
   coda_h2: "Dove vive tutto questo nel codice",
-  coda_p1: "Ogni fase descritta sopra è un pacchetto in <code>physics/hf</code>, e il motore li chiama nell'ordine in cui li hai appena letti. Il motore è un port di TALYS-2.x, il consolidato codice di reazioni. Ciò che aggiunge sta dietro opzioni con un nome all'interno degli stessi pacchetti: la maggior parte è disattivata per impostazione predefinita, alcune correzioni sono attive, e ciascuna può essere riportata da sola al TALYS originale.",
+  coda_p1: "Ogni fase descritta sopra è un pacchetto in <code>physics/hf</code>, e il motore li chiama nell'ordine in cui li hai appena letti. Il motore è un port di TALYS-2.x, il consolidato codice di reazioni. Ciò che aggiunge sta dietro opzioni con un nome all'interno degli stessi pacchetti: il motore di produzione gira con le aggiunte elencate sotto attivate, e ciascuna può essere riportata da sola al TALYS originale.",
   coda_table: `
     <thead><tr><th>Capitolo</th><th>Che cosa fa</th><th>Codice</th></tr></thead>
     <tbody>

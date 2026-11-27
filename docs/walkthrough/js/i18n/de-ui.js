@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "oder klick irgendwo ins Bild",
   credit_idx: "Die Engine INCOGNITA ist eine Portierung von <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) und nutzt die Kernstrukturdatenbank von TALYS. Was INCOGNITA hinzufügt, ist <a href=\"#code\">am Ende dieser Seite Schalter für Schalter aufgelistet</a>.",
   coda_h2: "Wo das im Code steckt",
-  coda_p1: "Jede Stufe oben ist ein Paket in <code>physics/hf</code>, und die Engine ruft sie in genau der Reihenfolge auf, in der du sie gerade gelesen hast. Die Engine ist eine Portierung von TALYS-2.x, dem etablierten Reaktionscode. Was sie hinzufügt, liegt hinter benannten Schaltern in denselben Paketen: Die meisten sind standardmäßig aus, einige Korrekturen sind an, und jede lässt sich einzeln auf das reine TALYS zurückschalten.",
+  coda_p1: "Jede Stufe oben ist ein Paket in <code>physics/hf</code>, und die Engine ruft sie in genau der Reihenfolge auf, in der du sie gerade gelesen hast. Die Engine ist eine Portierung von TALYS-2.x, dem etablierten Reaktionscode. Was sie hinzufügt, liegt hinter benannten Schaltern in denselben Paketen: Die Produktions-Engine läuft mit den unten aufgeführten Ergänzungen eingeschaltet, und jede lässt sich einzeln auf das reine TALYS zurückschalten.",
   coda_table: `
     <thead><tr><th>Kapitel</th><th>Was es macht</th><th>Code</th></tr></thead>
     <tbody>

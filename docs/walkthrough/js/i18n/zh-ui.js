@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "或点击图中任意位置",
   credit_idx: "INCOGNITA 引擎移植自 <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a>（A. J. Koning、S. Hilaire、S. Goriely），并使用 TALYS 的核结构数据库。INCOGNITA 新增的内容<a href=\"#code\">在本页末尾逐个开关地列出</a>。",
   coda_h2: "这些内容在代码中的位置",
-  coda_p1: "上面的每个阶段都是 <code>physics/hf</code> 中的一个程序包，引擎按照你刚才阅读的顺序调用它们。引擎移植自成熟的反应程序 TALYS-2.x。新增的内容位于同一批程序包中、由具名开关控制：大多数默认关闭，少数修正默认开启，而且每一项都可以单独切换回原版 TALYS。",
+  coda_p1: "上面的每个阶段都是 <code>physics/hf</code> 中的一个程序包，引擎按照你刚才阅读的顺序调用它们。引擎移植自成熟的反应程序 TALYS-2.x。新增的内容位于同一批程序包中、由具名开关控制：生产引擎在下面列出的新增内容全部开启的状态下运行，而且每一项都可以单独切换回原版 TALYS。",
   coda_table: `
     <thead><tr><th>章节</th><th>功能</th><th>代码</th></tr></thead>
     <tbody>

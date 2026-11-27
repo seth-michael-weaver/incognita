@@ -25,7 +25,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "ou cliquez n'importe où sur l'image",
   credit_idx: "Le moteur INCOGNITA est un portage de <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) et utilise la base de données de structure nucléaire de TALYS. Ce qu'INCOGNITA ajoute est <a href=\"#code\">détaillé, option par option, à la fin de cette page</a>.",
   coda_h2: "Où cela se trouve dans le code",
-  coda_p1: "Chaque étape ci-dessus est un paquet de <code>physics/hf</code>, et le moteur les appelle dans l'ordre où vous venez de les lire. Le moteur est un portage de TALYS-2.x, le code de réactions de référence. Ce qu'il ajoute se trouve derrière des options nommées, dans ces mêmes paquets : la plupart sont désactivées par défaut, quelques corrections sont activées, et chacune peut être ramenée séparément au comportement de TALYS d'origine.",
+  coda_p1: "Chaque étape ci-dessus est un paquet de <code>physics/hf</code>, et le moteur les appelle dans l'ordre où vous venez de les lire. Le moteur est un portage de TALYS-2.x, le code de réactions de référence. Ce qu'il ajoute se trouve derrière des options nommées, dans ces mêmes paquets : le moteur de production tourne avec les ajouts listés ci-dessous activés, et chacune peut être ramenée séparément au comportement de TALYS d'origine.",
   coda_table: `
     <thead><tr><th>Chapitre</th><th>Ce qu'il fait</th><th>Code</th></tr></thead>
     <tbody>

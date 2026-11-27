@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=160">
+<link rel="stylesheet" href="style.css?v=161">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -127,7 +127,7 @@
 
 <section class="coda" id="code">
   <h2 data-i18n="coda_h2">Where this lives in the code</h2>
-  <p data-i18n="coda_p1">Each stage above is a package in <code>physics/hf</code>, and the engine calls them in the order you just read. The engine is a port of TALYS-2.x, the established reaction code. What it adds sits behind named switches inside the same packages: most are off by default, a few corrections are on, and each one can be switched back to plain TALYS on its own.</p>
+  <p data-i18n="coda_p1">Each stage above is a package in <code>physics/hf</code>, and the engine calls them in the order you just read. The engine is a port of TALYS-2.x, the established reaction code. What it adds sits behind named switches inside the same packages: the production engine runs with the additions listed below switched on, and each one can be switched back to plain TALYS on its own.</p>
   <table class="code-map" data-i18n="coda_table">
     <thead><tr><th>Chapter</th><th>What it does</th><th>Code</th></tr></thead>
     <tbody>
@@ -150,7 +150,7 @@
 
   <h3 data-i18n="coda_h3_added">Added beyond TALYS</h3>
   <p data-i18n="coda_p_added">These are the additions the production engine (engine-20261121-1) runs with; each can be switched back to TALYS behaviour with one keyword or environment variable. Code marked † is in the production engine but not yet in the public repository.</p>
-  <table class="code-map" data-i18n="coda_table_added">
+  <table class="code-map code-map-run" data-i18n="coda_table_added">
     <thead><tr><th>Chapter</th><th>What it changes</th><th>Code</th></tr></thead>
     <tbody>
       <tr><td><a href="#structure">1</a></td><td>The continuum starts where the measured level scheme stops being complete</td><td><code>structure/<wbr>levcomplete.py</code></td></tr>
@@ -204,7 +204,7 @@
 <script src="js/scoreboard-data.js?v=91"></script>
 <script src="js/i18n.js?v=154"></script>
 <!-- Spanish text loads only for Spanish readers (synchronous, in order, before the chapters) -->
-<script>WT.load(["ui", "instructors", "glossary", "structure", "omp", "direct", "preeq", "compound", "decay", "gamma", "cascade", "fission", "resonance", "measure", "intro", "layers", "hauser", "optical", "densities", "strength", "exciton", "averages", "xsec", "binding", "landscape", "neutrons", "fisout", "products", "tof", "slowing", "pipeline"], 140);</script>
+<script>WT.load(["ui", "instructors", "glossary", "structure", "omp", "direct", "preeq", "compound", "decay", "gamma", "cascade", "fission", "resonance", "measure", "intro", "layers", "hauser", "optical", "densities", "strength", "exciton", "averages", "xsec", "binding", "landscape", "neutrons", "fisout", "products", "tof", "slowing", "pipeline"], 141);</script>
 <script src="js/glossary.js?v=146"></script>
 <script src="js/nav.js?v=152"></script>
 <script src="js/kit.js?v=151"></script>

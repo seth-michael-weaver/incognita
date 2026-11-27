@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "eller klik et vilkårligt sted på billedet",
   credit_idx: "INCOGNITA-motoren er en portering af <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) og bruger TALYS' database over kernestruktur. Det, INCOGNITA tilføjer, er <a href=\"#code\">listet, kontakt for kontakt, nederst på denne side</a>.",
   coda_h2: "Hvor det her findes i koden",
-  coda_p1: "Hvert trin ovenfor er en pakke i <code>physics/hf</code>, og motoren kalder dem i den rækkefølge, du lige har læst dem. Motoren er en portering af TALYS-2.x, den veletablerede reaktionskode. Det, den tilføjer, ligger bag navngivne kontakter i de samme pakker: de fleste er slået fra som standard, nogle få rettelser er slået til, og hver enkelt kan for sig selv skiftes tilbage til almindelig TALYS.",
+  coda_p1: "Hvert trin ovenfor er en pakke i <code>physics/hf</code>, og motoren kalder dem i den rækkefølge, du lige har læst dem. Motoren er en portering af TALYS-2.x, den veletablerede reaktionskode. Det, den tilføjer, ligger bag navngivne kontakter i de samme pakker: produktionsmotoren kører med tilføjelserne nedenfor slået til, og hver enkelt kan for sig selv skiftes tilbage til almindelig TALYS.",
   coda_table: `
     <thead><tr><th>Kapitel</th><th>Hvad det gør</th><th>Kode</th></tr></thead>
     <tbody>

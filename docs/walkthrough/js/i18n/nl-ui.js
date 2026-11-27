@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "of klik ergens op de afbeelding",
   credit_idx: "De INCOGNITA-motor is een port van <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) en gebruikt de kernstructuurdatabase van TALYS. Wat INCOGNITA toevoegt, staat <a href=\"#code\">schakelaar voor schakelaar onderaan deze pagina</a>.",
   coda_h2: "Waar dit in de code zit",
-  coda_p1: "Elke stap hierboven is een pakket in <code>physics/hf</code>, en de motor roept ze aan in de volgorde waarin je ze net hebt gelezen. De motor is een port van TALYS-2.x, de gevestigde reactiecode. Wat hij toevoegt, zit achter benoemde schakelaars in dezelfde pakketten: de meeste staan standaard uit, een paar correcties staan aan, en elke schakelaar kan afzonderlijk terug naar gewone TALYS.",
+  coda_p1: "Elke stap hierboven is een pakket in <code>physics/hf</code>, en de motor roept ze aan in de volgorde waarin je ze net hebt gelezen. De motor is een port van TALYS-2.x, de gevestigde reactiecode. Wat hij toevoegt, zit achter benoemde schakelaars in dezelfde pakketten: de productie-engine draait met de toevoegingen hieronder aan, en elke schakelaar kan afzonderlijk terug naar gewone TALYS.",
   coda_table: `
     <thead><tr><th>Hoofdstuk</th><th>Wat het doet</th><th>Code</th></tr></thead>
     <tbody>

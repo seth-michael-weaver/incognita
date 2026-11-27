@@ -23,7 +23,7 @@ Object.assign(WT.L.ui, {
   hero_hint: "ou clica em qualquer parte da imagem",
   credit_idx: "O motor INCOGNITA é uma adaptação (port) do <a href=\"https://doi.org/10.1140/epja/s10050-023-01034-3\">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) e usa a base de dados de estrutura nuclear do TALYS. O que o INCOGNITA acrescenta está <a href=\"#code\">listado, interruptor a interruptor, no fim desta página</a>.",
   coda_h2: "Onde isto vive no código",
-  coda_p1: "Cada etapa acima é um pacote em <code>physics/hf</code>, e o motor chama-os pela ordem em que acabaste de os ler. O motor é uma adaptação do TALYS-2.x, o código de reações de referência. O que acrescenta está atrás de interruptores com nome dentro dos mesmos pacotes: a maioria está desligada por defeito, algumas correções estão ligadas, e cada uma pode ser revertida, por si só, para o TALYS original.",
+  coda_p1: "Cada etapa acima é um pacote em <code>physics/hf</code>, e o motor chama-os pela ordem em que acabaste de os ler. O motor é uma adaptação do TALYS-2.x, o código de reações de referência. O que acrescenta está atrás de interruptores com nome dentro dos mesmos pacotes: o motor de produção corre com as adições listadas abaixo ligadas, e cada uma pode ser revertida, por si só, para o TALYS original.",
   coda_table: `
     <thead><tr><th>Capítulo</th><th>O que faz</th><th>Código</th></tr></thead>
     <tbody>
