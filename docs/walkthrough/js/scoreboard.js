@@ -183,8 +183,6 @@
       const pcm = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
       const inO = K.filter((k) => Math.abs(k.ours) <= k.sig).length, withR = K.filter((k) => k.ref != null), inR = withR.filter((k) => Math.abs(k.ref) <= k.sig).length;
       const miss = K.filter((k) => k.ref == null).map((k) => k.name);
-      $("#sb3-k-sum").innerHTML = fill(T("sb3_k_sum", "With this project’s data, {a} of {n} assemblies land inside the experiment’s uncertainty. With ENDF/B-VIII.1, {b} of {m} do."), { a: inO, n: K.length, b: inR, m: withR.length })
-        + (miss.length ? " " + fill(T("sb3_k_miss", "ENDF/B-VIII.1 has no result here for {names}."), { names: esc(miss.join(", ")) }) : "");
       const lab = T("sb3_k_lg_ref", "ENDF/B-VIII.1");
       box.innerHTML = K.map((k) => {
         const say = fill(T("sb3_k_row", "{ours} pcm"), { ours: pcm(k.ours) }) + (k.ref != null ? ` <span class="sb3-kref">${esc(lab)} ${fill(T("sb3_k_row", "{ours} pcm"), { ours: pcm(k.ref) })}</span>` : "");

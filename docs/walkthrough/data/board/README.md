@@ -9,20 +9,22 @@ they come from (see [What is not here](#what-is-not-here)).
 |---|---|---|
 | 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
 | 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
-| 3. How low can it go? | the score of a perfect library, today's candidate, the rivals, a predicted next candidate | `scoreboard_v4.json` |
+| 3. How low can it go? | the score of a perfect library, today's candidate, the rivals and the released library (measured values only) | `scoreboard_v4.json` |
 | 4. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
 | 5. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
-| 6. Four fast assemblies | the released library on four metal spheres, against ENDF/B-VIII.1 | the table in `../../scoreboard.html` |
+| 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for the blind test and not shown | the table in `../../scoreboard.html` |
 
 - **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
   scored by χ² per case: for each benchmark (calculated k − measured k)² divided by the square of the benchmark's
   stated uncertainty, averaged over the 76. A library that matched every experiment within its uncertainty would
   score about 1. Scored on 27 November 2026 by the project's frozen scorer (card KADJ3d). Candidate library (LFX210,
   not yet released) 1.397; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA's released library (LFX186)
-  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. The
-  next-candidate value on part 3, 1.21 (range 1.19–1.30), is a prediction, not a measurement. A blind test on a
+  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. A blind test on a
   separate set of 197 sealed benchmarks is pending (results about 29 November 2026). Per family, see
   [Criticality by family](#criticality-by-family).
+- Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
+  production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
+  Flattop-Pu and Flattop-25 were removed from the page: they belong to the held-out test sets.
 - **Engine board (part 5).** Scored with engine `engine-20261022-3` on 23 October 2026. Its TALYS rival is the
   TALYS-2.24 program at default input (stored runs, scored 23 October 2026); the project's port of TALYS-2, the TALYS
   rival before that date, is still listed as `TALYS-port` but not counted. Counted: 47 WIN / 19 TIE / 0 LOSS, 14 N/A.
@@ -64,7 +66,7 @@ datasets excluded by the curation review of the same day is used by the board.
 | `measurements.csv.gz` | 119 kB | The EXFOR measurements each scored row rests on, by EXFOR entry and subentry, with energy, value, uncertainty and the curation decision. |
 | `recompute.py` | 18 kB | Recomputes every engine cell from these files and checks the result against `cells.csv`; also counts the WINs that survive a correction for multiple comparisons. |
 | `familywise.csv` | 12 kB | Written by `python3 recompute.py --familywise`: for each of the 66 counted, scored engine cells, its interval after a Bonferroni correction over 19 views and over 66 cells (bootstrap percentiles and a normal approximation), and whether a WIN rests on 10 or fewer nuclei (`small_n`) or has an interval ending within 0.005 dex of zero (`near_zero`). |
-| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–3 (criticality scores by library and by family, the perfect-library band, the prediction) and the engine counts drawn as squares in part 5. |
+| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–3 (criticality scores by library and by family, the perfect-library band) and the engine counts drawn as squares in part 5. |
 | `make_sb4.py` | 10 kB | Draws the charts of parts 1–3 and the squares of part 5 from `scoreboard_v4.json` into `../../scoreboard.html` (`python3 make_sb4.py`; it rewrites only the marked blocks). |
 | `sb4_i18n.py` | 50 kB | The page's version-4 words in the 13 other languages of the site. |
 | `apply_sb4_i18n.py` | 1 kB | Writes those words into `../../js/i18n/<language>-scoreboard.js` (`python3 apply_sb4_i18n.py`). |

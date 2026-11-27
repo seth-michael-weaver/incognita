@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA e la candidata sono state regolate con molte delle misure su cui vengono valutate; le altre librerie sono state costruite con altri dati, spesso più vecchi.",
  "sb4_how_k_h": "Punteggio di criticità",
  "sb4_how_k": "χ² per caso: per ogni benchmark, (k calcolato − k misurato)² diviso per il quadrato dell’incertezza dichiarata del benchmark, mediato sui 76 benchmark dell’insieme di sviluppo (configurazioni critiche del manuale ICSBEP). Una libreria che riproducesse ogni esperimento entro la sua incertezza otterrebbe circa 1. La candidata è stata costruita guardando questi benchmark; un insieme separato di 197 benchmark è stato sigillato e non è stato guardato.",
- "sb4_data_link": "I numeri dietro ogni grafico di questa pagina"
+ "sb4_data_link": "I numeri dietro ogni grafico di questa pagina",
+ "sb4_k_h2": "Criticità: due sfere veloci classiche",
+ "sb4_k_sub2": "La versione attuale su due sfere metalliche nude. Punto: quanto il calcolo si discosta dalla misura; zona ombreggiata: l’incertezza dell’esperimento.",
+ "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 è più vicino. Jezebel: INCOGNITA è più vicino. Su entrambe le sfere, entrambe le librerie restano dentro l’incertezza dell’esperimento.",
+ "sb4_k_blind": "Altre due sfere classiche (Flattop-Pu, Flattop-25) fanno parte del test alla cieca e non sono mostrate finché non arrivano i risultati.",
+ "sb4_k_p2": "Due sfere nude ben misurate, una di uranio-235 e una di plutonio, simulate in 3-D completo con i dati pubblicati di questo progetto e con ENDF/B-VIII.1. Il k-efficace vale 1 quando una reazione a catena si autosostiene esattamente; ogni riga mostra quanto il valore calcolato si discosta da quello misurato, in pcm (0,001 %). La banda ombreggiata è l’incertezza propria dell’esperimento (±1σ). Valori INCOGNITA: media di tre calcoli del 26 novembre 2026 (incertezza statistica di circa ±22 pcm)."
 });
 /* end sb4 */

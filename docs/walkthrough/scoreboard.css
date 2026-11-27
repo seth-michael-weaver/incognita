@@ -111,14 +111,19 @@
 .sb4-w-tie { background: var(--sb3-b); }
 .sb4-w-loss { background: var(--sb3-c); }
 .sb4-w-na { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px); outline: 1px solid var(--line); outline-offset: -1px; }
-.sb4-wleg { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--sans); font-size: 14px; color: var(--soft); margin-bottom: 18px; }
-.sb4-wleg span { display: inline-flex; align-items: baseline; gap: 6px; }
-.sb4-wleg span::before { content: ""; width: 12px; height: 12px; border-radius: 2px; align-self: center; }
-.sb4-wleg .sb4-w-win, .sb4-wleg .sb4-w-tie, .sb4-wleg .sb4-w-loss, .sb4-wleg .sb4-w-na { background: none; outline: none; }
-.sb4-wleg .sb4-w-win::before { background: var(--sb3-a); } .sb4-wleg .sb4-w-tie::before { background: var(--sb3-b); }
-.sb4-wleg .sb4-w-loss::before { background: var(--sb3-c); }
-.sb4-wleg .sb4-w-na::before { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px); outline: 1px solid var(--line); }
-.sb4-wleg b { font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--ink); }
+/* engine tally: four stat tiles (number on top, label under, colour edge = waffle colour) */
+.sb4-wleg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 20px; font-family: var(--sans); }
+.sb4-wleg > span { --c: var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px;
+  padding: 10px 14px 12px; font-size: 13px; line-height: 1.3; color: var(--soft); outline: none; }
+.sb4-wleg > span::before { content: none; }
+.sb4-wleg b { font-family: var(--display); font-size: 30px; line-height: 1.1; font-weight: 600; color: var(--ink); }
+.sb4-wleg > .sb4-w-win { --c: var(--sb3-a); background: var(--card); }
+.sb4-wleg > .sb4-w-tie { --c: var(--sb3-b); background: var(--card); }
+.sb4-wleg > .sb4-w-loss { --c: var(--sb3-c); background: var(--card); }
+.sb4-wleg > .sb4-w-na { --c: var(--line); background: var(--card); border-top-style: dashed; }
+.sb4-wleg .sb4-w-win b { color: var(--sb3-a); }
+@media (max-width: 560px) { .sb4-wleg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sb4-wleg b { font-size: 26px; } }
 
 .sb4 .sb3-legend { margin-top: 4px; }
 .sb4 .sb3-say { margin: 6px 0 12px; }

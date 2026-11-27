@@ -117,14 +117,12 @@ def floor():
     lo, hi, H, PAD = 0.8, 2.2, 420, 30
     y = lambda v: PAD + (hi - v) / (hi - lo) * H
     C = {l["key"]: l for l in D["criticality"]["libs"]}
-    P = D["prediction"]
     marks = [
         ("rel", C["rel"]["chi2"], "INCOGNITA", ("sb4_lib_rel", "current release"), "rel"),
         ("jendl", C["jendl"]["chi2"], "JENDL-5", None, "rival"),
         ("jeff", C["jeff"]["chi2"], "JEFF-4.0", None, "rival"),
         ("viii", C["viii"]["chi2"], "ENDF/B-VIII.1", None, "rival"),
         ("cand", C["cand"]["chi2"], "INCOGNITA", ("sb4_lib_cand_s", "candidate, today"), "cand"),
-        ("pred", P["value"], "INCOGNITA", ("sb4_pred", "next candidate, predicted"), "pred"),
     ]
     # de-overlap label positions (min 30 px apart), keep order top->bottom
     ys = [y(v) for _, v, *_ in marks]
@@ -146,12 +144,10 @@ def floor():
                     f'<svg class="sb4-lk" style="top:{min(yy, lyy):.1f}px;height:{abs(lyy - yy) + 1:.1f}px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 {abs(lyy - yy) + 1:.1f}">'
                     f'<path d="M0 {0 if yy <= lyy else abs(lyy - yy):.1f} L24 {abs(lyy - yy) if yy <= lyy else 0:.1f}" /></svg>')
     band = f'<div class="sb4-lband" style="top:{y(D["floor"]["hi"]):.1f}px;height:{y(D["floor"]["lo"]) - y(D["floor"]["hi"]):.1f}px"><span>{t("sb4_floor_band", "a perfect library scores about 1")}</span></div>'
-    prange = f'<div class="sb4-lrange" style="top:{y(P["hi"]):.1f}px;height:{y(P["lo"]) - y(P["hi"]):.1f}px"></div>'
     ticks = "".join(f'<div class="sb4-ltick" style="top:{y(v):.1f}px"><span class="n" data-num>{v:.1f}</span></div>' for v in (1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2))
     aria = "; ".join(f"{m[2]} {m[1]:.2f}" for m in marks)
     return (f'<div class="sb4-ladder" dir="ltr" style="height:{H + 2 * PAD}px" role="img" aria-label="Score scale, lower is better: {aria}; perfect library about 1">'
-            f'<div class="sb4-laxis"></div>{ticks}{band}{prange}{"".join(rows)}</div>'
-            f'<p class="sb4-cap"><span class="sb4-hollow" aria-hidden="true"></span>{t("sb4_pred_note", "Predicted from the fixes being tested now: 1.21 (range 1.19–1.30). The measured result is due 28 November.")}</p>')
+            f'<div class="sb4-laxis"></div>{ticks}{band}{"".join(rows)}</div>')
 
 
 def waffle():

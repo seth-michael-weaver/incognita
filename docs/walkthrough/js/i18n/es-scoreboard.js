@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA y la candidata se ajustaron usando muchas de las medidas con las que se puntúan; las otras bibliotecas se construyeron con otros datos, a menudo más antiguos.",
  "sb4_how_k_h": "Puntuación de criticidad",
  "sb4_how_k": "χ² por caso: para cada benchmark, (k calculada − k medida)² dividido por el cuadrado de la incertidumbre declarada del benchmark, promediado sobre los 76 benchmarks del conjunto de desarrollo (conjuntos críticos del manual ICSBEP). Una biblioteca que reprodujera cada experimento dentro de su incertidumbre puntuaría alrededor de 1. La candidata se construyó mirando estos benchmarks; otro conjunto de 197 benchmarks se selló y no se ha mirado.",
- "sb4_data_link": "Los números detrás de cada gráfico de esta página"
+ "sb4_data_link": "Los números detrás de cada gráfico de esta página",
+ "sb4_k_h2": "Criticidad: dos esferas rápidas clásicas",
+ "sb4_k_sub2": "La versión actual en dos esferas metálicas desnudas. Punto: cuánto se aleja el cálculo de la medida; sombreado: la incertidumbre del experimento.",
+ "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 está más cerca. Jezebel: INCOGNITA está más cerca. En ambas esferas, las dos bibliotecas quedan dentro de la incertidumbre del experimento.",
+ "sb4_k_blind": "Otras dos esferas clásicas (Flattop-Pu, Flattop-25) forman parte de la prueba ciega y no se muestran hasta que esta informe.",
+ "sb4_k_p2": "Dos esferas desnudas bien medidas, una de uranio-235 y otra de plutonio, simuladas en 3-D completo con los datos publicados de este proyecto y con ENDF/B-VIII.1. k-efectiva vale 1 cuando una reacción en cadena se sostiene exactamente; cada línea muestra cuánto se aleja el valor calculado del medido, en pcm (0,001 %). La banda sombreada es la incertidumbre propia del experimento (±1σ). Valores de INCOGNITA: media de tres cálculos del 26 de noviembre de 2026 (incertidumbre estadística de unos ±22 pcm)."
 });
 /* end sb4 */

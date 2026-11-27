@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA und der Kandidat wurden mit vielen der Messungen angepasst, an denen sie bewertet werden; die anderen Bibliotheken entstanden mit anderen, oft älteren Daten.",
  "sb4_how_k_h": "Kritikalitätswert",
  "sb4_how_k": "χ² pro Fall: für jeden Benchmark (berechnetes k − gemessenes k)² geteilt durch das Quadrat der angegebenen Unsicherheit des Benchmarks, gemittelt über die 76 Benchmarks des Entwicklungssatzes (kritische Anordnungen aus dem ICSBEP-Handbuch). Eine Bibliothek, die jedes Experiment innerhalb seiner Unsicherheit träfe, käme auf etwa 1. Der Kandidat wurde mit Blick auf diese Benchmarks erstellt; ein getrennter Satz von 197 Benchmarks wurde versiegelt und nicht angesehen.",
- "sb4_data_link": "Die Zahlen hinter jedem Diagramm dieser Seite"
+ "sb4_data_link": "Die Zahlen hinter jedem Diagramm dieser Seite",
+ "sb4_k_h2": "Kritikalität: zwei klassische schnelle Kugeln",
+ "sb4_k_sub2": "Die aktuelle Version auf zwei nackten Metallkugeln. Punkt: wie weit die Rechnung von der Messung abweicht; schattiert: die Unsicherheit des Experiments.",
+ "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 liegt näher. Jezebel: INCOGNITA liegt näher. Bei beiden Kugeln liegen beide Bibliotheken innerhalb der Unsicherheit des Experiments.",
+ "sb4_k_blind": "Zwei weitere klassische Kugeln (Flattop-Pu, Flattop-25) gehören zum Blindtest und werden erst gezeigt, wenn er berichtet.",
+ "sb4_k_p2": "Zwei gut vermessene nackte Kugeln, eine aus Uran-235 und eine aus Plutonium, voll dreidimensional simuliert mit den veröffentlichten Daten dieses Projekts und mit ENDF/B-VIII.1. k-effektiv ist 1, wenn sich eine Kettenreaktion genau selbst erhält; jede Zeile zeigt, wie weit der berechnete Wert vom gemessenen abweicht, in pcm (0,001 %). Das schattierte Band ist die eigene Unsicherheit des Experiments (±1σ). INCOGNITA-Werte: Mittel aus drei Rechnungen vom 26. November 2026 (statistische Unsicherheit etwa ±22 pcm)."
 });
 /* end sb4 */

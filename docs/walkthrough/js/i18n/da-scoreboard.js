@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA og kandidaten er justeret med mange af de målinger, de scores på; de andre biblioteker er bygget med andre, ofte ældre data.",
  "sb4_how_k_h": "Kritikalitetsscore",
  "sb4_how_k": "χ² pr. tilfælde: for hver benchmark (beregnet k − målt k)² divideret med kvadratet på benchmarkens angivne usikkerhed, gennemsnit over de 76 benchmarks i udviklingssættet (kritiske opstillinger fra ICSBEP-håndbogen). Et bibliotek, der ramte hvert eksperiment inden for usikkerheden, ville score omkring 1. Kandidaten er bygget med blik på disse benchmarks; et separat sæt på 197 benchmarks er forseglet og ikke set på.",
- "sb4_data_link": "Tallene bag hver graf på denne side"
+ "sb4_data_link": "Tallene bag hver graf på denne side",
+ "sb4_k_h2": "Kritikalitet: to klassiske hurtige kugler",
+ "sb4_k_sub2": "Den nuværende udgivelse på to nøgne metalkugler. Prik: hvor langt beregningen ligger fra målingen; skygge: eksperimentets usikkerhed.",
+ "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 er tættere på. Jezebel: INCOGNITA er tættere på. På begge kugler ligger begge biblioteker inden for eksperimentets usikkerhed.",
+ "sb4_k_blind": "To andre klassiske kugler (Flattop-Pu, Flattop-25) indgår i blindtesten og vises først, når den rapporterer.",
+ "sb4_k_p2": "To velmålte nøgne kugler, en af uran-235 og en af plutonium, simuleret i fuld 3-D med projektets udgivne data og med ENDF/B-VIII.1. k-effektiv er 1, når en kædereaktion præcis holder sig selv i gang; hver linje viser, hvor langt den beregnede værdi ligger fra den målte, i pcm (0,001 %). Det skyggede bånd er eksperimentets egen usikkerhed (±1σ). INCOGNITA-værdier: gennemsnit af tre beregninger fra 26. november 2026 (statistisk usikkerhed omkring ±22 pcm)."
 });
 /* end sb4 */

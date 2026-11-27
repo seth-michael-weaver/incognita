@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA en de kandidaat zijn aangepast met veel van de metingen waarop ze worden gescoord; de andere bibliotheken zijn gebouwd met andere, vaak oudere data.",
  "sb4_how_k_h": "Kritikaliteitsscore",
  "sb4_how_k": "χ² per geval: voor elke benchmark (berekende k − gemeten k)² gedeeld door het kwadraat van de opgegeven onzekerheid van de benchmark, gemiddeld over de 76 benchmarks van de ontwikkelset (kritische opstellingen uit het ICSBEP-handboek). Een bibliotheek die elk experiment binnen de onzekerheid trof, zou ongeveer 1 scoren. De kandidaat is gebouwd terwijl naar deze benchmarks werd gekeken; een aparte set van 197 benchmarks is verzegeld en niet bekeken.",
- "sb4_data_link": "De getallen achter elke grafiek op deze pagina"
+ "sb4_data_link": "De getallen achter elke grafiek op deze pagina",
+ "sb4_k_h2": "Kritikaliteit: twee klassieke snelle bollen",
+ "sb4_k_sub2": "De huidige versie op twee kale metalen bollen. Stip: hoe ver de berekening van de meting afligt; gearceerd: de onzekerheid van het experiment.",
+ "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 zit dichterbij. Jezebel: INCOGNITA zit dichterbij. Op beide bollen blijven beide bibliotheken binnen de onzekerheid van het experiment.",
+ "sb4_k_blind": "Twee andere klassieke bollen (Flattop-Pu, Flattop-25) horen bij de blinde test en worden pas getoond als die rapporteert.",
+ "sb4_k_p2": "Twee goed gemeten kale bollen, een van uranium-235 en een van plutonium, volledig in 3-D gesimuleerd met de gepubliceerde gegevens van dit project en met ENDF/B-VIII.1. k-effectief is 1 als een kettingreactie zichzelf precies in stand houdt; elke regel toont hoe ver de berekende waarde van de gemeten waarde afligt, in pcm (0,001 %). De gearceerde band is de eigen onzekerheid van het experiment (±1σ). INCOGNITA-waarden: gemiddelde van drie berekeningen van 26 november 2026 (statistische onzekerheid ongeveer ±22 pcm)."
 });
 /* end sb4 */

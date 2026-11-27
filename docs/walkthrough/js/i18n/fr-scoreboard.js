@@ -250,6 +250,11 @@ Object.assign(WT.L.ui, {
  "sb4_keep_fit": "TERRA et la candidate ont été ajustées avec beaucoup des mesures sur lesquelles elles sont évaluées ; les autres bibliothèques ont été construites avec d’autres données, souvent plus anciennes.",
  "sb4_how_k_h": "Score de criticité",
  "sb4_how_k": "χ² par cas : pour chaque benchmark, (k calculé − k mesuré)² divisé par le carré de l’incertitude annoncée du benchmark, moyenné sur les 76 benchmarks de l’ensemble de développement (assemblages critiques du manuel ICSBEP). Une bibliothèque qui reproduirait chaque expérience dans son incertitude obtiendrait environ 1. La candidate a été construite en regardant ces benchmarks ; un ensemble séparé de 197 benchmarks a été scellé et n’a pas été regardé.",
- "sb4_data_link": "Les chiffres derrière chaque graphique de cette page"
+ "sb4_data_link": "Les chiffres derrière chaque graphique de cette page",
+ "sb4_k_h2": "Criticité : deux sphères rapides classiques",
+ "sb4_k_sub2": "La version actuelle sur deux sphères métalliques nues. Point : l’écart entre le calcul et la mesure ; zone grisée : l’incertitude de l’expérience.",
+ "sb4_k_sum2": "Godiva : ENDF/B-VIII.1 est plus proche. Jezebel : INCOGNITA est plus proche. Sur les deux sphères, les deux bibliothèques restent dans l’incertitude de l’expérience.",
+ "sb4_k_blind": "Deux autres sphères classiques (Flattop-Pu, Flattop-25) font partie du test à l’aveugle et ne sont pas montrées avant ses résultats.",
+ "sb4_k_p2": "Deux sphères nues bien mesurées, l’une d’uranium 235, l’autre de plutonium, simulées en 3-D complète avec les données publiées de ce projet et avec ENDF/B-VIII.1. Le k-effectif vaut 1 quand une réaction en chaîne s’entretient exactement ; chaque ligne montre l’écart entre la valeur calculée et la valeur mesurée, en pcm (0,001 %). La bande grisée est l’incertitude propre de l’expérience (±1σ). Valeurs INCOGNITA : moyenne de trois calculs du 26 novembre 2026 (incertitude statistique d’environ ±22 pcm)."
 });
 /* end sb4 */
