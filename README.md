@@ -17,13 +17,15 @@ on nuclei not used in the fit and a registry of predictions made before the data
   [Inside a Nuclear Reaction](https://www.incognitanuclear.org/?lang=en) is a teaching walkthrough of what the engine
   computes; [Every nuclide](https://www.incognitanuclear.org/data?lang=en) shows the predicted curves for 6,168 nuclides
   beside every curated measurement; the [comparison page](https://www.incognitanuclear.org/scoreboard?lang=en) compares
-  the engine with other reaction codes, losses first.
+  INCOGNITA's data with the major evaluated libraries (criticality benchmarks, measured cross sections) and the engine
+  with other reaction codes.
 - **Comparison result** (against existing measurements that were available during development, so not a prediction
   test): against the
   TALYS-2.24 program, 10 wins, 9 ties, 0 losses; against all rivals together, 47 wins, 19 ties, 0 losses in 66 decided
   comparisons (14 more are not applicable).
 - **Data package:** [`docs/walkthrough/data/board/`](docs/walkthrough/data/board/) holds the per-nucleus rows behind
-  every comparison cell, and [`recompute.py`](docs/walkthrough/data/board/recompute.py) recomputes the verdicts from them.
+  every engine comparison and the numbers behind every chart on the comparison page;
+  [`recompute.py`](docs/walkthrough/data/board/recompute.py) recomputes the engine verdicts from them.
 - **Prediction registry:** [`predictions/2026-10-23/`](predictions/2026-10-23/) holds predictions registered on
   2026-10-23 for measurements not yet published, with a fixed scoring rule; 16 of the targets had no measurement available to us when registered and
   decide the headline verdict.
