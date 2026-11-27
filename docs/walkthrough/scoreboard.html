@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comparisons · Inside a Nuclear Reaction</title>
-<meta name="description" content="How the INCOGNITA reaction engine compares with the TALYS-2.24 program it was ported from, two independent reaction codes and a TENDL-style recipe, and the TERRA data product, an in-sample fit, with four evaluated libraries, on measured neutron cross sections.">
+<meta name="description" content="How INCOGNITA's nuclear data compares with ENDF/B-VIII.1, JEFF-4.0, JENDL-5 and TENDL-2025: criticality benchmarks, measured cross sections, and the reaction engine against other codes.">
 <link rel="canonical" href="https://www.incognitanuclear.org/scoreboard">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://www.incognitanuclear.org/scoreboard">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=161">
+<link rel="stylesheet" href="scoreboard.css?v=1">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -32,89 +33,133 @@
   <button type="button" class="site-burger" aria-expanded="false" aria-label="Menu" data-i18n-aria="menu">☰</button>
 </nav>
 
-<main class="sb sb3">
-  <header class="sb3-hero" aria-labelledby="sb3-h1">
-    <h1 id="sb3-h1">Against measured data, TERRA is closer than each of the four major libraries more often than it is further away.</h1>
-    <p class="sb3-lede" data-i18n="sb3_lede">TERRA is this project’s set of neutron cross sections: calculations from its own reaction engine, adjusted to measurements. Here it is checked against measured points from experiments around the world, side by side with the four evaluated libraries most used in reactor and research work.</p>
+<main class="sb sb3 sb4">
+
+  <header class="sb4-top">
+    <p class="sb4-kicker" data-i18n="sb4_kicker">Scoreboard</p>
+    <h1 data-i18n="sb4_h1">How close to experiment? INCOGNITA against the major nuclear-data libraries</h1>
+  </header>
+
+  <!-- 1. Criticality headline -->
+  <section class="sb4-sec" aria-labelledby="sb4-crit-h">
+    <h2 id="sb4-crit-h" data-i18n="sb4_crit_h">Criticality: 76 benchmark reactors</h2>
+    <p class="sb4-sub" data-i18n="sb4_crit_sub">Average miss per benchmark (χ² per case). Shorter bar = closer to the measured value.</p>
+<!--sb4:hero-->
+<div class="sb4-hero-card"><div class="sb4-badge"><span class="sb4-badge-n"><span class="n" data-num>12</span>&#8239;%</span><span class="sb4-badge-t" data-i18n="sb4_badge">lower score (closer to experiment) than ENDF/B-VIII.1, the US reference library</span></div><div class="sb4-hchart" dir="ltr" role="img" aria-label="Criticality score per library: INCOGNITA 1.397; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA 2.081" style="--p:41.67%"><div class="sb4-hrow is-cand"><div class="sb4-hname"><b>INCOGNITA</b> <span class="sub" data-i18n="sb4_lib_cand">next release (candidate)</span></div><div class="sb4-htrack"><i class="sb4-hbar" style="width:58.21%"></i><span class="sb4-hval" style="left:58.21%"><span class="n" data-num>1.397</span></span></div></div><div class="sb4-hrow is-rival"><div class="sb4-hname"><b>ENDF/B-VIII.1</b> <span class="sub" data-i18n="sb4_usa">USA</span></div><div class="sb4-htrack"><i class="sb4-hbar" style="width:66.38%"></i><span class="sb4-hval" style="left:66.38%"><span class="n" data-num>1.593</span></span></div></div><div class="sb4-hrow is-rival"><div class="sb4-hname"><b>JEFF-4.0</b> <span class="sub" data-i18n="sb4_eu">Europe</span></div><div class="sb4-htrack"><i class="sb4-hbar" style="width:68.21%"></i><span class="sb4-hval" style="left:68.21%"><span class="n" data-num>1.637</span></span></div></div><div class="sb4-hrow is-rival"><div class="sb4-hname"><b>JENDL-5</b> <span class="sub" data-i18n="sb4_jp">Japan</span></div><div class="sb4-htrack"><i class="sb4-hbar" style="width:76.92%"></i><span class="sb4-hval" style="left:76.92%"><span class="n" data-num>1.846</span></span></div></div><div class="sb4-hrow is-rel"><div class="sb4-hname"><b>INCOGNITA</b> <span class="sub" data-i18n="sb4_lib_rel">current release</span></div><div class="sb4-htrack"><i class="sb4-hbar" style="width:86.71%"></i><span class="sb4-hval" style="left:86.71%"><span class="n" data-num>2.081</span></span></div></div><div class="sb4-haxis"><span style="left:0">0</span><span class="sb4-hp" style="left:41.67%"><span data-i18n="sb4_perfect">perfect ≈ 1</span></span><span style="left:83.33%"><span class="n" data-num>2.0</span></span></div></div><div class="sb4-chips"><span class="chip" data-i18n="sb4_chip1">Candidate: not yet released</span><span class="chip" data-i18n="sb4_chip2">Built while watching these benchmarks: not a blind test</span><span class="chip chip-go" data-i18n="sb4_chip3">Blind test on 197 sealed benchmarks: results about 29 November</span></div></div>
+<!--/sb4:hero-->
+    <p class="sb4-cap" data-i18n="sb4_crit_asof">Scored 27 November 2026.</p>
+  </section>
+
+  <!-- 2. By kind of reactor -->
+  <section class="sb4-sec" aria-labelledby="sb4-fam-h">
+    <h2 id="sb4-fam-h" data-i18n="sb4_fam_h">By kind of reactor</h2>
+    <p class="sb4-sub" data-i18n="sb4_fam_sub">The same score in nine groups. Shorter bar = closer.</p>
+<!--sb4:fams-->
+<div class="sb4-tally"><div class="sb4-tdots" aria-hidden="true"><i class="sb4-td sb4-st-ahead" title="Low-enriched uranium solutions"></i><i class="sb4-td sb4-st-ahead" title="Plutonium solutions"></i><i class="sb4-td sb4-st-ahead" title="Plutonium metal, fast"></i><i class="sb4-td sb4-st-ahead" title="Low-enriched uranium fuel lattices"></i><i class="sb4-td sb4-st-even" title="Mixed-oxide fuel lattices"></i><i class="sb4-td sb4-st-behind" title="Highly enriched uranium metal, fast"></i><i class="sb4-td sb4-st-behind" title="Highly enriched uranium solutions"></i><i class="sb4-td sb4-st-behind" title="Uranium, intermediate spectrum"></i><i class="sb4-td sb4-st-behind" title="Uranium-233 systems"></i></div><div class="sb4-tnums"><span class="sb4-st-ahead"><b class="n">4</b> <span data-i18n="sb4_ahead">ahead</span></span><span class="sb4-st-even"><b class="n">1</b> <span data-i18n="sb4_even">even</span></span><span class="sb4-st-behind"><b class="n">4</b> <span data-i18n="sb4_behind">behind</span></span></div></div><div class="sb4-fams"><figure class="sb4-fam sb4-st-ahead" aria-label="Low-enriched uranium solutions: INCOGNITA 2.74, ENDF/B-VIII.1 5.92, JEFF-4.0 4.29"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_lst">Low-enriched uranium solutions</span><span class="sb4-pill"><span aria-hidden="true">✓</span> <span data-i18n="sb4_ahead">ahead</span></span></figcaption><div class="sb4-fn">n = <span class="n">7</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:39.22%"></i></span><span class="sb4-fv"><span class="n" data-num>2.74</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>5.92</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:61.41%"></i></span><span class="sb4-fv"><span class="n" data-num>4.29</span></span></div></figure><figure class="sb4-fam sb4-st-ahead" aria-label="Plutonium solutions: INCOGNITA 0.86, ENDF/B-VIII.1 1.43, JEFF-4.0 0.99"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_pst">Plutonium solutions</span><span class="sb4-pill"><span aria-hidden="true">✓</span> <span data-i18n="sb4_ahead">ahead</span></span></figcaption><div class="sb4-fn">n = <span class="n">14</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:50.97%"></i></span><span class="sb4-fv"><span class="n" data-num>0.86</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>1.43</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:58.67%"></i></span><span class="sb4-fv"><span class="n" data-num>0.99</span></span></div></figure><figure class="sb4-fam sb4-st-ahead" aria-label="Plutonium metal, fast: INCOGNITA 0.64, ENDF/B-VIII.1 1.05, JEFF-4.0 0.75"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_pmf">Plutonium metal, fast</span><span class="sb4-pill"><span aria-hidden="true">✓</span> <span data-i18n="sb4_ahead">ahead</span></span></figcaption><div class="sb4-fn">n = <span class="n">12</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:51.65%"></i></span><span class="sb4-fv"><span class="n" data-num>0.64</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>1.05</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:60.53%"></i></span><span class="sb4-fv"><span class="n" data-num>0.75</span></span></div></figure><figure class="sb4-fam sb4-st-ahead" aria-label="Low-enriched uranium fuel lattices: INCOGNITA 0.17, ENDF/B-VIII.1 0.51, JEFF-4.0 0.22"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_lct">Low-enriched uranium fuel lattices</span><span class="sb4-pill"><span aria-hidden="true">✓</span> <span data-i18n="sb4_ahead">ahead</span></span></figcaption><div class="sb4-fn">n = <span class="n">2</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:28.25%"></i></span><span class="sb4-fv"><span class="n" data-num>0.17</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>0.51</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:36.56%"></i></span><span class="sb4-fv"><span class="n" data-num>0.22</span></span></div></figure><figure class="sb4-fam sb4-st-even" aria-label="Mixed-oxide fuel lattices: INCOGNITA 0.50, ENDF/B-VIII.1 0.45, JEFF-4.0 0.25"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_mct">Mixed-oxide fuel lattices</span><span class="sb4-pill"><span aria-hidden="true">=</span> <span data-i18n="sb4_even">even</span></span></figcaption><div class="sb4-fn">n = <span class="n">1</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>0.50</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:76.27%"></i></span><span class="sb4-fv"><span class="n" data-num>0.45</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:42.37%"></i></span><span class="sb4-fv"><span class="n" data-num>0.25</span></span></div><p class="sb4-fnote" data-i18n="sb4_mct_note">One benchmark; all three land within its uncertainty.</p></figure><figure class="sb4-fam sb4-st-behind" aria-label="Highly enriched uranium metal, fast: INCOGNITA 1.06, ENDF/B-VIII.1 0.84, JEFF-4.0 1.36"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_hmf">Highly enriched uranium metal, fast</span><span class="sb4-pill"><span aria-hidden="true">↓</span> <span data-i18n="sb4_behind">behind</span></span></figcaption><div class="sb4-fn">n = <span class="n">20</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:66.05%"></i></span><span class="sb4-fv"><span class="n" data-num>1.06</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:52.34%"></i></span><span class="sb4-fv"><span class="n" data-num>0.84</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>1.36</span></span></div></figure><figure class="sb4-fam sb4-st-behind" aria-label="Highly enriched uranium solutions: INCOGNITA 2.44, ENDF/B-VIII.1 1.84, JEFF-4.0 2.53"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_hst">Highly enriched uranium solutions</span><span class="sb4-pill"><span aria-hidden="true">↓</span> <span data-i18n="sb4_behind">behind</span></span></figcaption><div class="sb4-fn">n = <span class="n">11</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:81.73%"></i></span><span class="sb4-fv"><span class="n" data-num>2.44</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:61.63%"></i></span><span class="sb4-fv"><span class="n" data-num>1.84</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>2.53</span></span></div><p class="sb4-fnote" data-i18n="sb4_hst_note">Most of this gap is one benchmark series that every library misses by 800–1100 pcm, likely a problem in the benchmark model.</p></figure><figure class="sb4-fam sb4-st-behind" aria-label="Uranium, intermediate spectrum: INCOGNITA 2.72, ENDF/B-VIII.1 1.20, JEFF-4.0 2.21"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_imf">Uranium, intermediate spectrum</span><span class="sb4-pill"><span aria-hidden="true">↓</span> <span data-i18n="sb4_behind">behind</span></span></figcaption><div class="sb4-fn">n = <span class="n">6</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>2.72</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:37.39%"></i></span><span class="sb4-fv"><span class="n" data-num>1.20</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:68.86%"></i></span><span class="sb4-fv"><span class="n" data-num>2.21</span></span></div></figure><figure class="sb4-fam sb4-st-behind" aria-label="Uranium-233 systems: INCOGNITA 1.17, ENDF/B-VIII.1 0.37, JEFF-4.0 0.81"><figcaption><span class="sb4-ftitle" data-i18n="sb4_f_u233">Uranium-233 systems</span><span class="sb4-pill"><span aria-hidden="true">↓</span> <span data-i18n="sb4_behind">behind</span></span></figcaption><div class="sb4-fn">n = <span class="n">3</span></div><div class="sb4-fb sb4-fb-ours" dir="ltr"><span class="sb4-fl">INCOGNITA</span><span class="sb4-ft"><i style="width:84.75%"></i></span><span class="sb4-fv"><span class="n" data-num>1.17</span></span></div><div class="sb4-fb sb4-fb-viii" dir="ltr"><span class="sb4-fl">ENDF/B-VIII.1</span><span class="sb4-ft"><i style="width:26.80%"></i></span><span class="sb4-fv"><span class="n" data-num>0.37</span></span></div><div class="sb4-fb sb4-fb-jeff" dir="ltr"><span class="sb4-fl">JEFF-4.0</span><span class="sb4-ft"><i style="width:58.67%"></i></span><span class="sb4-fv"><span class="n" data-num>0.81</span></span></div></figure></div>
+<!--/sb4:fams-->
+    <p class="sb4-cap" data-i18n="sb4_fix_note">Fixes for the four groups behind are being tested now.</p>
+  </section>
+
+  <!-- 3. How low can it go -->
+  <section class="sb4-sec" aria-labelledby="sb4-floor-h">
+    <h2 id="sb4-floor-h" data-i18n="sb4_floor_h">How low can it go?</h2>
+    <p class="sb4-sub" data-i18n="sb4_floor_sub">A perfect library would score about 1: it would miss each benchmark only by the experiment’s own uncertainty.</p>
+<!--sb4:floor-->
+<div class="sb4-ladder" dir="ltr" style="height:480px" role="img" aria-label="Score scale, lower is better: INCOGNITA 2.08; JENDL-5 1.85; JEFF-4.0 1.64; ENDF/B-VIII.1 1.59; INCOGNITA 1.40; INCOGNITA 1.21; perfect library about 1"><div class="sb4-laxis"></div><div class="sb4-ltick" style="top:390.0px"><span class="n" data-num>1.0</span></div><div class="sb4-ltick" style="top:330.0px"><span class="n" data-num>1.2</span></div><div class="sb4-ltick" style="top:270.0px"><span class="n" data-num>1.4</span></div><div class="sb4-ltick" style="top:210.0px"><span class="n" data-num>1.6</span></div><div class="sb4-ltick" style="top:150.0px"><span class="n" data-num>1.8</span></div><div class="sb4-ltick" style="top:90.0px"><span class="n" data-num>2.0</span></div><div class="sb4-ltick" style="top:30.0px"><span class="n" data-num>2.2</span></div><div class="sb4-lband" style="top:360.0px;height:60.0px"><span><span data-i18n="sb4_floor_band">a perfect library scores about 1</span></span></div><div class="sb4-lrange" style="top:300.0px;height:33.0px"></div><div class="sb4-lm sb4-lm-rel" style="top:65.7px"></div><div class="sb4-ll sb4-lm-rel" style="top:65.7px"><b>INCOGNITA</b> <span class="sub" data-i18n="sb4_lib_rel">current release</span> <span class="v"><span class="n" data-num>2.081</span></span></div><svg class="sb4-lk" style="top:65.7px;height:1.0px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 1.0"><path d="M0 0.0 L24 0.0" /></svg><div class="sb4-lm sb4-lm-rival" style="top:136.2px"></div><div class="sb4-ll sb4-lm-rival" style="top:136.2px"><b>JENDL-5</b> <span class="v"><span class="n" data-num>1.846</span></span></div><svg class="sb4-lk" style="top:136.2px;height:1.0px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 1.0"><path d="M0 0.0 L24 0.0" /></svg><div class="sb4-lm sb4-lm-rival" style="top:198.9px"></div><div class="sb4-ll sb4-lm-rival" style="top:198.9px"><b>JEFF-4.0</b> <span class="v"><span class="n" data-num>1.637</span></span></div><svg class="sb4-lk" style="top:198.9px;height:1.0px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 1.0"><path d="M0 0.0 L24 0.0" /></svg><div class="sb4-lm sb4-lm-rival" style="top:212.1px"></div><div class="sb4-ll sb4-lm-rival" style="top:228.9px"><b>ENDF/B-VIII.1</b> <span class="v"><span class="n" data-num>1.593</span></span></div><svg class="sb4-lk" style="top:212.1px;height:17.8px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 17.8"><path d="M0 0.0 L24 16.8" /></svg><div class="sb4-lm sb4-lm-cand" style="top:270.9px"></div><div class="sb4-ll sb4-lm-cand" style="top:270.9px"><b>INCOGNITA</b> <span class="sub" data-i18n="sb4_lib_cand_s">candidate, today</span> <span class="v"><span class="n" data-num>1.397</span></span></div><svg class="sb4-lk" style="top:270.9px;height:1.0px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 1.0"><path d="M0 0.0 L24 0.0" /></svg><div class="sb4-lm sb4-lm-pred" style="top:327.0px"></div><div class="sb4-ll sb4-lm-pred" style="top:327.0px"><b>INCOGNITA</b> <span class="sub" data-i18n="sb4_pred">next candidate, predicted</span> <span class="v"><span class="n" data-num>1.21</span></span></div><svg class="sb4-lk" style="top:327.0px;height:1.0px" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 1.0"><path d="M0 0.0 L24 0.0" /></svg></div><p class="sb4-cap"><span class="sb4-hollow" aria-hidden="true"></span><span data-i18n="sb4_pred_note">Predicted from the fixes being tested now: 1.21 (range 1.19–1.30). The measured result is due 28 November.</span></p>
+<!--/sb4:floor-->
+  </section>
+
+  <!-- 4. Cross sections (v3 data and renderer) -->
+  <section class="sb4-sec" aria-labelledby="sb3-h1">
+    <p class="sb4-kicker" data-i18n="sb4_xs_k">Cross sections</p>
+    <h2 id="sb3-h1">Against measured data, TERRA is closer than each of the four major libraries more often than it is further away.</h2>
+    <p class="sb4-sub" data-i18n="sb4_xs_sub">TERRA is this project’s set of neutron cross sections. Each bar sorts millions of measured points by who comes closer.</p>
     <div class="sb3-legend" aria-hidden="true"><span class="k-a" data-i18n="sb3_lg_closer">TERRA closer</span><span class="k-b" data-i18n="sb3_lg_equal">about equal (within 5 %)</span><span class="k-c" data-i18n="sb3_lg_further">library closer</span><span class="k-h" data-i18n="sb3_half">half the points</span></div>
-    <div class="sb3-bars sb3-half" id="sb3-terra" dir="ltr"></div>
+    <div class="sb3-bars sb3-half sb4-card" id="sb3-terra" dir="ltr"></div>
     <p class="sb3-foot" id="sb3-terra-foot"></p>
     <details class="sb-more sb3-all">
       <summary data-i18n="sb3_terra_all">All TERRA numbers</summary>
+      <p class="sb4-small" data-i18n="sb3_lede">TERRA is this project’s set of neutron cross sections: calculations from its own reaction engine, adjusted to measurements. Here it is checked against measured points from experiments around the world, side by side with the four evaluated libraries most used in reactor and research work.</p>
       <p id="sb3-terra-extra"></p>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-t2rival-cap">
-            <table class="sb-table" id="sb-t2rival"><caption id="sb-t2rival-cap" data-i18n="sb_t2rival_cap">TERRA against each library, weighted by measured points.</caption></table>
-          </div>
+        <table class="sb-table" id="sb-t2rival"><caption id="sb-t2rival-cap" data-i18n="sb_t2rival_cap">TERRA against each library, weighted by measured points.</caption></table>
+      </div>
       <h3 data-i18n="sb_terra2_h2f">By kind of reaction</h3>
       <p class="sb-note" data-i18n="sb_terra2_pf">Share of measured points where TERRA is closer than ENDF/B-VIII.1. The thin mark is 50 %.</p>
       <div class="sb-fam" id="sb-terra2-fam" role="img" data-i18n-aria="sb3_fam_aria" aria-label="Share of measured points where TERRA is closer than ENDF/B-VIII.1, by kind of reaction"></div>
       <p class="sb-note" id="sb-terra2-tension"></p>
     </details>
-  </header>
+  </section>
 
-  <section class="sb-sec sb3-sec" aria-labelledby="sb3-eng-h">
+  <!-- 5. Engine vs reaction codes -->
+  <section class="sb4-sec" aria-labelledby="sb3-eng-h">
+    <p class="sb4-kicker" data-i18n="sb4_eng_k">Reaction engine</p>
     <h2 id="sb3-eng-h" data-i18n="sb3_eng_h">How the reaction engine compares with other codes</h2>
-    <p data-i18n="sb3_eng_p">The engine is the calculation underneath TERRA: a port of the TALYS-2 code with added physics, run with one set of rules for every nucleus. Each comparison takes one kind of measurement, such as capture between 10 and 100 keV, and asks which of two codes comes closer to it.</p>
+    <p class="sb4-sub" data-i18n="sb4_waffle_sub">One square per comparison with another reaction code (TALYS-2.24, CoH3, YAHFC, a TENDL-style recipe).</p>
+<!--sb4:waffle-->
+<div class="sb4-waffle" dir="ltr" role="img" aria-label="80 comparisons: 47 engine closer, 19 too close to call, 0 other code closer, 14 not comparable"><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-win"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-tie"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i><i class="sb4-w-na"></i></div><div class="sb4-wleg"><span class="sb4-w-win"><b class="n">47</b> <span data-i18n="sb3_lg_eng_closer">engine closer</span></span><span class="sb4-w-tie"><b class="n">19</b> <span data-i18n="sb3_lg_eng_tie">too close to call</span></span><span class="sb4-w-loss"><b class="n">0</b> <span data-i18n="sb3_lg_eng_further">other code closer</span></span><span class="sb4-w-na"><b class="n">14</b> <span data-i18n="sb4_na">not comparable</span></span></div>
+<!--/sb4:waffle-->
     <p class="sb3-say" id="sb3-eng-sum"></p>
-    <div class="sb3-legend" aria-hidden="true"><span class="k-a" data-i18n="sb3_lg_eng_closer">engine closer</span><span class="k-b" data-i18n="sb3_lg_eng_tie">too close to call</span><span class="k-c" data-i18n="sb3_lg_eng_further">other code closer</span></div>
-    <div class="sb3-bars" id="sb3-eng" dir="ltr"></div>
-    <h3 class="sb3-h3" id="sb3-weak-h" data-i18n="sb3_weak_h">Where it does not win</h3>
-    <p id="sb3-weak-p"></p>
-    <ul class="sb3-weak" id="sb3-weak"></ul>
+    <div class="sb3-bars sb4-card" id="sb3-eng" dir="ltr"></div>
     <details class="sb-more sb3-all">
       <summary data-i18n="sb3_eng_all">All comparisons</summary>
+      <p class="sb4-small" data-i18n="sb3_eng_p">The engine is the calculation underneath TERRA: a port of the TALYS-2 code with added physics, run with one set of rules for every nucleus. Each comparison takes one kind of measurement, such as capture between 10 and 100 keV, and asks which of two codes comes closer to it.</p>
+      <h3 class="sb3-h3" id="sb3-weak-h" data-i18n="sb3_weak_h">Where it does not win</h3>
+      <p id="sb3-weak-p"></p>
+      <ul class="sb3-weak" id="sb3-weak"></ul>
       <p class="sb-note"><span data-i18n="sb_asof">As of</span> <time id="sb-date"></time>.</p>
       <p class="sb-note" id="sb-scope"></p>
       <p class="sb-note" id="sb-inc-note"></p>
       <h3 data-i18n="sb_care_h">Wins to read with care</h3>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-care-cap">
-            <table class="sb-table" id="sb-care"><caption id="sb-care-cap"></caption></table>
-          </div>
+        <table class="sb-table" id="sb-care"><caption id="sb-care-cap"></caption></table>
+      </div>
       <h3 data-i18n="sb_open_h">Every comparison that is not a win</h3>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-open-cap">
-            <table class="sb-table" id="sb-open"><caption id="sb-open-cap" data-i18n="sb_open_cap">Closest to a loss first (highest upper end of the interval). In dex; a negative gap means the engine is closer to the data.</caption></table>
-          </div>
+        <table class="sb-table" id="sb-open"><caption id="sb-open-cap" data-i18n="sb_open_cap">Closest to a loss first (highest upper end of the interval). In dex; a negative gap means the engine is closer to the data.</caption></table>
+      </div>
       <h3 data-i18n="sb_rival_h">By rival</h3>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-rival-cap">
-            <table class="sb-table" id="sb-rival"><caption id="sb-rival-cap" data-i18n="sb_rival_cap">N/A: not scored and not counted (reasons above).</caption></table>
-          </div>
+        <table class="sb-table" id="sb-rival"><caption id="sb-rival-cap" data-i18n="sb_rival_cap">N/A: not scored and not counted (reasons above).</caption></table>
+      </div>
       <p class="sb-data"><a href="https://github.com/seth-michael-weaver/incognita/tree/main/docs/walkthrough/data/board" data-i18n="sb_data_link">Check the numbers yourself: data and a script that recomputes every engine comparison</a></p>
     </details>
   </section>
 
-  <section class="sb-sec sb3-sec" aria-labelledby="sb3-k-h">
+  <!-- 6. Four classic fast assemblies (released library) -->
+  <section class="sb4-sec" aria-labelledby="sb3-k-h">
+    <p class="sb4-kicker" data-i18n="sb4_k_k">Released library</p>
     <h2 id="sb3-k-h" data-i18n="sb3_k_h">Criticality: four fast-neutron assemblies</h2>
-    <p data-i18n="sb3_k_p">Four well-measured assemblies of uranium and plutonium, simulated in full 3-D with this project’s data and with ENDF/B-VIII.1. k-effective is 1 when a chain reaction exactly sustains itself; each line shows how far the calculated value lands from the measured one, in pcm (0.001 %). The shaded band is the experiment’s own uncertainty (±1σ).</p>
+    <p class="sb4-sub" data-i18n="sb4_k_sub">The current release on four classic metal spheres. Dot: how far the calculation lands from the measurement; shaded: the experiment’s uncertainty.</p>
     <p class="sb3-say" id="sb3-k-sum"></p>
     <div class="sb3-legend sb3-klegend" aria-hidden="true"><span class="k-dot" data-i18n="sb3_k_lg_ours">this project’s data</span><span class="k-ring" data-i18n="sb3_k_lg_ref">ENDF/B-VIII.1</span><span class="k-band" data-i18n="sb3_k_lg_band">benchmark ±1σ</span></div>
-    <div class="sb3-k" id="sb3-k" dir="ltr"></div>
-    <p class="sb-caveat" data-i18n="sb_k_caveat">ENDF/B-VIII.1 is closer on Godiva and Jezebel. These results were viewed during development, so this is not a blind test.</p>
+    <div class="sb3-k sb4-card" id="sb3-k" dir="ltr"></div>
+    <p class="sb4-cap" data-i18n="sb4_k_caveat">ENDF/B-VIII.1 is closer on three of the four.</p>
     <details class="sb-more sb3-all">
       <summary data-i18n="sb3_k_all">The numbers</summary>
-      <p data-i18n="sb_k_p">Four ICSBEP fast benchmarks in full 3-D OpenMC models, run with INCOGNITA data and with ENDF/B-VIII.1. <i>k</i><sub>eff</sub> is not used in the fit. <a href="topics.html#kcalc" data-keep-lang>Lesson: Computing criticality</a></p>
+      <p class="sb4-small" data-i18n="sb3_k_p">Four well-measured assemblies of uranium and plutonium, simulated in full 3-D with this project’s data and with ENDF/B-VIII.1. k-effective is 1 when a chain reaction exactly sustains itself; each line shows how far the calculated value lands from the measured one, in pcm (0.001 %). The shaded band is the experiment’s own uncertainty (±1σ).</p>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-k-cap">
-            <table class="sb-table" id="sb-k">
-              <caption id="sb-k-cap" data-i18n="sb_k_cap">Calculated minus experimental <i>k</i><sub>eff</sub>, in pcm (1 pcm = 10⁻⁵). Bar: the benchmark's ±1σ; solid mark: INCOGNITA; hollow mark: ENDF/B-VIII.1.</caption>
-              <thead><tr><th scope="col" data-i18n="sb_k_th1">Assembly</th><th scope="col" class="r" data-i18n="sb_k_th2">Benchmark ±1σ</th><th scope="col" class="r" data-i18n="sb_k_th3">INCOGNITA k</th><th scope="col" class="r" data-i18n="sb_k_th4">INCOGNITA C − E</th><th scope="col" class="r" data-i18n="sb_k_th5">VIII.1 C − E</th><th scope="col" data-i18n="sb_k_th6">−320 · 0 · +320 pcm</th></tr></thead>
-              <tbody>
+        <table class="sb-table" id="sb-k">
+          <caption id="sb-k-cap" data-i18n="sb_k_cap">Calculated minus experimental <i>k</i><sub>eff</sub>, in pcm (1 pcm = 10⁻⁵). Bar: the benchmark's ±1σ; solid mark: INCOGNITA; hollow mark: ENDF/B-VIII.1.</caption>
+          <thead><tr><th scope="col" data-i18n="sb_k_th1">Assembly</th><th scope="col" class="r" data-i18n="sb_k_th2">Benchmark ±1σ</th><th scope="col" class="r" data-i18n="sb_k_th3">INCOGNITA k</th><th scope="col" class="r" data-i18n="sb_k_th4">INCOGNITA C − E</th><th scope="col" class="r" data-i18n="sb_k_th5">VIII.1 C − E</th><th scope="col" data-i18n="sb_k_th6">−320 · 0 · +320 pcm</th></tr></thead>
+          <tbody>
             <tr><td><div class="sb-cell">Godiva</div><div class="sb-gl" data-i18n="sb_k_d1">bare uranium-235 sphere</div></td><td class="r num">±100</td><td class="r num">0.99964</td><td class="r num">−36</td><td class="r num">+7</td><td class="sb-citd"><span class="sb-ci sb-kci" aria-hidden="true"><i class="z"></i><i class="bar" style="left:34.38%;width:31.25%"></i><i class="pt ref" style="left:51.09%"></i><i class="pt" style="left:44.38%"></i></span></td></tr>
             <tr><td><div class="sb-cell">Jezebel</div><div class="sb-gl" data-i18n="sb_k_d2">bare plutonium sphere</div></td><td class="r num">±200</td><td class="r num">1.00179</td><td class="r num">+179</td><td class="r num">−47</td><td class="sb-citd"><span class="sb-ci sb-kci" aria-hidden="true"><i class="z"></i><i class="bar" style="left:18.75%;width:62.50%"></i><i class="pt ref" style="left:42.66%"></i><i class="pt" style="left:77.97%"></i></span></td></tr>
             <tr><td><div class="sb-cell">Flattop-Pu</div><div class="sb-gl" data-i18n="sb_k_d3">plutonium core, natural-uranium shell</div></td><td class="r num">±300</td><td class="r num">0.99942</td><td class="r num">−58</td><td class="r num">−50</td><td class="sb-citd"><span class="sb-ci sb-kci" aria-hidden="true"><i class="z"></i><i class="bar" style="left:3.12%;width:93.75%"></i><i class="pt ref" style="left:42.19%"></i><i class="pt" style="left:40.94%"></i></span></td></tr>
             <tr><td><div class="sb-cell">Flattop-25</div><div class="sb-gl" data-i18n="sb_k_d4">uranium-235 core, natural-uranium shell</div></td><td class="r num">±300</td><td class="r num">1.00127</td><td class="r num">+127</td><td class="r num">—</td><td class="sb-citd"><span class="sb-ci sb-kci" aria-hidden="true"><i class="z"></i><i class="bar" style="left:3.12%;width:93.75%"></i><i class="pt" style="left:69.84%"></i></span></td></tr>
-              </tbody>
-            </table>
-          </div>
+          </tbody>
+        </table>
+      </div>
       <p class="sb-note" data-i18n="sb_k_note">OpenSn (discrete ordinates) minus OpenMC on identical 33-group data: −11.0 pcm (Godiva), −12.5 pcm (Jezebel).</p>
     </details>
   </section>
 
-  <section class="sb3-keep" aria-labelledby="sb3-keep-h">
+  <section class="sb3-keep sb4-keep" aria-labelledby="sb3-keep-h">
     <h2 id="sb3-keep-h" data-i18n="sb_keep_h">What to keep in mind</h2>
     <ul>
-      <li data-i18n="sb_terra2_caveat">TERRA was fitted to many of these measurements, while the libraries were evaluated with other, often older, data and with integral benchmarks. The comparison therefore favours TERRA; it is not a prediction.</li>
+      <li data-i18n="sb4_keep_blind">None of this is a blind test: every result here was seen while the data were being built. The blind test on 197 sealed criticality benchmarks reports about 29 November.</li>
+      <li data-i18n="sb4_keep_fit">TERRA and the candidate were adjusted using many of the measurements they are scored on; the other libraries were built with other, often older, data.</li>
       <li id="sb3-keep-chi"></li>
-      <li data-i18n="sb_keep_1">These are not independent tests: the engine’s global rules were chosen while watching these comparisons.</li>
-      <li data-i18n="sb3_keep_blind">None of this is a blind test. Every result on this page was seen while the project was being built.</li>
     </ul>
   </section>
 
@@ -122,64 +167,72 @@
 
   <details class="sb-more sb3-method">
     <summary data-i18n="sb3_method">How the comparisons are made, and the terms used</summary>
+    <h3 data-i18n="sb4_how_k_h">Criticality score</h3>
+    <p data-i18n="sb4_how_k">χ² per case: for each benchmark, (calculated k − measured k)² divided by the square of the benchmark’s stated uncertainty, averaged over the 76 benchmarks of the development set (critical assemblies from the ICSBEP handbook). A library that matched every experiment within its uncertainty would score about 1. The candidate was built while watching these benchmarks; a separate set of 197 benchmarks was sealed and has not been looked at.</p>
     <h3 data-i18n="sb_read_h">How to read this</h3>
-        <ul class="sb-list">
-          <li data-i18n="sb_read_1"><b>Error</b>: how far a code's values are from the measurements, as a root-mean-square in dex (log10 units; 0.01 dex ≈ 2.3 %).</li>
-          <li data-i18n="sb_read_2"><b>Gap</b>: the engine's error minus the rival's, on the same nuclei. Negative means the engine is closer to the data.</li>
-          <li data-i18n="sb_read_3"><b>WIN</b>: the whole 95 % interval of the gap is below zero. <b>LOSS</b>: the whole interval is above zero. <b>TIE</b>: the interval contains zero, so the data cannot tell the two apart. A tie is not a win.</li>
-          <li data-i18n="sb_read_4"><b>Second scoring</b>: the same measurements, with each code's curve read on a fixed 0.25 MeV grid. <b>Second data set</b>: another, partly overlapping selection of nuclei and measurements. <b>Capture, nuclei far from stability</b>: the compound nucleus has at least one proton fewer than the valley of stability at its mass.</li>
-        </ul>
+    <ul class="sb-list">
+      <li data-i18n="sb_read_1"><b>Error</b>: how far a code's values are from the measurements, as a root-mean-square in dex (log10 units; 0.01 dex ≈ 2.3 %).</li>
+      <li data-i18n="sb_read_2"><b>Gap</b>: the engine's error minus the rival's, on the same nuclei. Negative means the engine is closer to the data.</li>
+      <li data-i18n="sb_read_3"><b>WIN</b>: the whole 95 % interval of the gap is below zero. <b>LOSS</b>: the whole interval is above zero. <b>TIE</b>: the interval contains zero, so the data cannot tell the two apart. A tie is not a win.</li>
+      <li data-i18n="sb_read_4"><b>Second scoring</b>: the same measurements, with each code's curve read on a fixed 0.25 MeV grid. <b>Second data set</b>: another, partly overlapping selection of nuclei and measurements. <b>Capture, nuclei far from stability</b>: the compound nucleus has at least one proton fewer than the valley of stability at its mass.</li>
+    </ul>
     <h3 data-i18n="sb3_more_keep">More to keep in mind</h3>
     <ul class="sb-list">
-        <li data-i18n="sb_keep_2">We ran the rival codes ourselves at their default input; their authors did not tune them.</li>
-        <li id="sb-keep-3">Some comparisons reuse the same measurements (for example a second scoring of the same (n,2n) data), so the comparisons are not independent; no correction for multiple comparisons is applied.</li>
-        <li id="sb-keep-5"></li>
-      </ul>
+      <li data-i18n="sb_keep_1">These are not independent tests: the engine’s global rules were chosen while watching these comparisons.</li>
+      <li data-i18n="sb_keep_2">We ran the rival codes ourselves at their default input; their authors did not tune them.</li>
+      <li id="sb-keep-3">Some comparisons reuse the same measurements (for example a second scoring of the same (n,2n) data), so the comparisons are not independent; no correction for multiple comparisons is applied.</li>
+      <li id="sb-keep-5"></li>
+    </ul>
     <h3 data-i18n="sb_how_h">How this is scored</h3>
     <dl>
-            <dt data-i18n="sb_how_err_t">Error</dt>
-            <dd data-i18n="sb_how_err_d">The root-mean-square of log10(code / measured), in dex. In most comparisons every measured point counts, with weight 1 / (0.1² + u²) for a point of uncertainty u (dex), so nuclei with many points weigh more; in fission and stellar capture each nucleus counts equally. Both codes are scored on the same points. The 0.1 dex in the weight is a floor: no point counts as more precise than about 26 %, so a few very precise points cannot dominate.</dd>
-            <dt data-i18n="sb_how_ci_t">Interval</dt>
-            <dd data-i18n="sb_how_ci_d">A paired bootstrap over nuclei: 2,000 resamples, with both codes scored on each; the interval runs from the 2.5th to the 97.5th percentile of the gap.</dd>
-            <dt data-i18n="sb_how_fw_t">Correction for multiple comparisons</dt>
-            <dd id="sb-how-fw"></dd>
-            <dt data-i18n="sb_how_na_t">Not scored (N/A)</dt>
-            <dd data-i18n="sb_how_na_d">A comparison is N/A when the rival gives no value, when 5 or fewer nuclei can be scored, or when the rival's error exceeds 1 dex (a factor of 10: its run failed). The rule is the same whatever the verdict would have been; the data package still lists these gaps. The TERRA board keeps its own rule: N/A with 3 or fewer nuclei for plain accuracy, fewer than 5 otherwise.</dd>
-            <dt data-i18n="sb_how_cls_t">Kinds of tie</dt>
-            <dd data-i18n="sb_how_cls_d"><i>Engine behind</i>: the gap is zero or positive. <i>Engine ahead, not resolved</i>: the gap is negative but the interval contains zero; this label is given when a power estimate finds that at most four times as many nuclei would put the interval below zero. <i>About level</i>: the other ties.</dd>
-            <dt data-i18n="sb_how_cls2_t">Which rivals count</dt>
-            <dd data-i18n="sb_how_cls2_d">Only model calculations. Evaluated libraries are fitted to the same measurements, so the engine is not scored against them; TERRA is (section 2).</dd>
-            <dt data-i18n="sb_how_riv_t">The rivals</dt>
-            <dd data-i18n="sb_how_riv_d"><b>TALYS-2.24</b>: the TALYS program at default input, from runs we made and stored earlier. This project's own port of TALYS-2, the TALYS rival before 23 October 2026, matches the program to within 0.002 dex rms for capture, stellar capture and fission, and 0.013–0.023 dex for (n,p) and (n,α). The program's results are stored on its 64-point energy grid; for (n,2n), which rises steeply above threshold, the engine is read on the same grid (read on its own finer grid, it would win those four comparisons, mostly because of the grid). <b>TENDL-style recipe</b>: this project's reproduction, in its own engine, of the recipe TENDL uses for nuclei without fitted inputs; not the TENDL library. <b>CoH3</b> 3.6.1 and <b>YAHFC</b> 3.67: independent Hauser–Feshbach codes; by default YAHFC emits no alpha particles, so it has no (n,α) comparisons.</dd>
-            <dt data-i18n="sb_how_k_t">Stellar capture</dt>
-            <dd id="sb-how-k">Maxwellian-averaged capture cross sections (MACS) at 30 keV, grouped by proton number Z, scored on the nuclides whose compiled value is measured, not estimated. The bands Z &lt; 20 and Z ≥ 84 hold no such nuclide and are not counted.</dd>
-            <dt data-i18n="sb_how_ov_t">Overlaps</dt>
-            <dd data-i18n="sb_how_ov_d">For example, “(n,2n) near threshold” and its second scoring use the same measurements; “capture, all” contains the narrower capture comparisons; each all-Z stellar-capture comparison contains its Z bands.</dd>
-            <dt data-i18n="sb_how_blind_t">Independent test</dt>
-            <dd data-i18n="sb_how_blind_d">None has been run on this engine yet. A test on measurements not used during development is planned for later.</dd>
-            <dt data-i18n="sb_how_terms_t">Terms</dt>
-            <dd><ul class="sb-gloss">
-              <li data-i18n="sb_gl_1"><b>EXFOR</b>: the international library of measured nuclear reaction data (IAEA and partners).</li>
-              <li data-i18n="sb_gl_2"><b>Evaluated library</b>: a recommended set of cross sections for applications (ENDF/B, JEFF, JENDL, TENDL), built by fitting models to measurements.</li>
-              <li data-i18n="sb_gl_3"><b>MACS</b>: Maxwellian-averaged capture cross section, the capture rate in a star at a given temperature.</li>
-              <li data-i18n="sb_gl_4"><b>Hauser–Feshbach</b>: the statistical model of a compound nucleus decaying through every open channel; every code here uses it.</li>
-              <li data-i18n="sb_gl_5"><b>Surrogate measurement</b>: a cross section inferred from a different reaction that forms the same compound nucleus.</li>
-              <li data-i18n="sb_gl_6"><b>Near threshold</b>: energies just above the lowest energy at which a reaction can occur, where its cross section rises steeply.</li>
-              <li data-i18n="sb_gl_7"><b>Curated set, selected nuclei</b>: smaller subsets of nuclei and measurements chosen by this project; the data package lists them.</li>
-            </ul></dd>
-            <dt data-i18n="sb_how_ver_t">Version</dt>
-            <dd id="sb-src"></dd>
-          </dl>
+      <dt data-i18n="sb_how_err_t">Error</dt>
+      <dd data-i18n="sb_how_err_d">The root-mean-square of log10(code / measured), in dex. In most comparisons every measured point counts, with weight 1 / (0.1² + u²) for a point of uncertainty u (dex), so nuclei with many points weigh more; in fission and stellar capture each nucleus counts equally. Both codes are scored on the same points. The 0.1 dex in the weight is a floor: no point counts as more precise than about 26 %, so a few very precise points cannot dominate.</dd>
+      <dt data-i18n="sb_how_ci_t">Interval</dt>
+      <dd data-i18n="sb_how_ci_d">A paired bootstrap over nuclei: 2,000 resamples, with both codes scored on each; the interval runs from the 2.5th to the 97.5th percentile of the gap.</dd>
+      <dt data-i18n="sb_how_fw_t">Correction for multiple comparisons</dt>
+      <dd id="sb-how-fw"></dd>
+      <dt data-i18n="sb_how_na_t">Not scored (N/A)</dt>
+      <dd data-i18n="sb_how_na_d">A comparison is N/A when the rival gives no value, when 5 or fewer nuclei can be scored, or when the rival's error exceeds 1 dex (a factor of 10: its run failed). The rule is the same whatever the verdict would have been; the data package still lists these gaps. The TERRA board keeps its own rule: N/A with 3 or fewer nuclei for plain accuracy, fewer than 5 otherwise.</dd>
+      <dt data-i18n="sb_how_cls_t">Kinds of tie</dt>
+      <dd data-i18n="sb_how_cls_d"><i>Engine behind</i>: the gap is zero or positive. <i>Engine ahead, not resolved</i>: the gap is negative but the interval contains zero; this label is given when a power estimate finds that at most four times as many nuclei would put the interval below zero. <i>About level</i>: the other ties.</dd>
+      <dt data-i18n="sb_how_cls2_t">Which rivals count</dt>
+      <dd data-i18n="sb_how_cls2_d">Only model calculations. Evaluated libraries are fitted to the same measurements, so the engine is not scored against them; TERRA is (section 2).</dd>
+      <dt data-i18n="sb_how_riv_t">The rivals</dt>
+      <dd data-i18n="sb_how_riv_d"><b>TALYS-2.24</b>: the TALYS program at default input, from runs we made and stored earlier. This project's own port of TALYS-2, the TALYS rival before 23 October 2026, matches the program to within 0.002 dex rms for capture, stellar capture and fission, and 0.013–0.023 dex for (n,p) and (n,α). The program's results are stored on its 64-point energy grid; for (n,2n), which rises steeply above threshold, the engine is read on the same grid (read on its own finer grid, it would win those four comparisons, mostly because of the grid). <b>TENDL-style recipe</b>: this project's reproduction, in its own engine, of the recipe TENDL uses for nuclei without fitted inputs; not the TENDL library. <b>CoH3</b> 3.6.1 and <b>YAHFC</b> 3.67: independent Hauser–Feshbach codes; by default YAHFC emits no alpha particles, so it has no (n,α) comparisons.</dd>
+      <dt data-i18n="sb_how_k_t">Stellar capture</dt>
+      <dd id="sb-how-k">Maxwellian-averaged capture cross sections (MACS) at 30 keV, grouped by proton number Z, scored on the nuclides whose compiled value is measured, not estimated. The bands Z &lt; 20 and Z ≥ 84 hold no such nuclide and are not counted.</dd>
+      <dt data-i18n="sb_how_ov_t">Overlaps</dt>
+      <dd data-i18n="sb_how_ov_d">For example, “(n,2n) near threshold” and its second scoring use the same measurements; “capture, all” contains the narrower capture comparisons; each all-Z stellar-capture comparison contains its Z bands.</dd>
+      <dt data-i18n="sb_how_blind_t">Independent test</dt>
+      <dd data-i18n="sb_how_blind_d">None has been run on this engine yet. A test on measurements not used during development is planned for later.</dd>
+      <dt data-i18n="sb_how_terms_t">Terms</dt>
+      <dd><ul class="sb-gloss">
+        <li data-i18n="sb_gl_1"><b>EXFOR</b>: the international library of measured nuclear reaction data (IAEA and partners).</li>
+        <li data-i18n="sb_gl_2"><b>Evaluated library</b>: a recommended set of cross sections for applications (ENDF/B, JEFF, JENDL, TENDL), built by fitting models to measurements.</li>
+        <li data-i18n="sb_gl_3"><b>MACS</b>: Maxwellian-averaged capture cross section, the capture rate in a star at a given temperature.</li>
+        <li data-i18n="sb_gl_4"><b>Hauser–Feshbach</b>: the statistical model of a compound nucleus decaying through every open channel; every code here uses it.</li>
+        <li data-i18n="sb_gl_5"><b>Surrogate measurement</b>: a cross section inferred from a different reaction that forms the same compound nucleus.</li>
+        <li data-i18n="sb_gl_6"><b>Near threshold</b>: energies just above the lowest energy at which a reaction can occur, where its cross section rises steeply.</li>
+        <li data-i18n="sb_gl_7"><b>Curated set, selected nuclei</b>: smaller subsets of nuclei and measurements chosen by this project; the data package lists them.</li>
+      </ul></dd>
+      <dt data-i18n="sb_how_ver_t">Version</dt>
+      <dd id="sb-src"></dd>
+    </dl>
     <h3 data-i18n="sb_t2how_h">How this comparison is made</h3>
     <p data-i18n="sb_t2how_1">Each comparison is one nuclide, one reaction and one energy band. On it, TERRA and each library are scored by chi-squared against the same measured points. Only measured values are used: evaluations and derived values stored in EXFOR are left out, data with documented defects are excluded, and entries that quote only statistical uncertainties get a systematic floor.</p>
-      <p data-i18n="sb_t2how_2">Some comparisons cannot be won by any single curve, because the laboratories disagree with each other by more than their stated uncertainties. They are counted, and their share is shown above.</p>
-      <p data-i18n="sb_t2how_3">The comparisons cannot be recomputed from the data package: that would need values derived from the evaluated libraries, which this project does not redistribute.</p>
+    <p data-i18n="sb_t2how_2">Some comparisons cannot be won by any single curve, because the laboratories disagree with each other by more than their stated uncertainties. They are counted, and their share is shown above.</p>
+    <p data-i18n="sb_t2how_3">The comparisons cannot be recomputed from the data package: that would need values derived from the evaluated libraries, which this project does not redistribute.</p>
+    <p class="sb-data"><a href="https://github.com/seth-michael-weaver/incognita/tree/main/docs/walkthrough/data/board" data-i18n="sb4_data_link">The numbers behind every chart on this page</a></p>
   </details>
 </main>
 
 <script src="js/i18n.js?v=154"></script>
-<script>WT.load(["instructors", "scoreboard", "pipeline"], 159);</script>
+<script>WT.load(["instructors", "scoreboard", "pipeline"], 160);</script>
 <script src="js/nav.js?v=152"></script>
+<script>
+/* decimal comma for the static chart numbers (data-num), in languages that use one */
+(function () { if (!window.WT || !WT.dec) return; document.querySelectorAll("[data-num]").forEach((el) => { el.textContent = WT.dec(el.textContent); }); })();
+</script>
 <script src="js/scoreboard-data.js?v=91"></script>
 <script>
 /* Family-wise (Bonferroni) count and the WINs to read with care: from data/board/familywise.csv, written by

@@ -1,17 +1,45 @@
-# Benchmark comparison data
+# Comparison page data
 
-The numbers behind the [benchmark comparison](../../scoreboard.html), so that anyone can check them. Section 1 of the board (the
-INCOGNITA engine against other reaction codes) can be recomputed from the files in this folder, down to the
-95 % intervals. Section 2 (the TERRA data product against evaluated libraries) is listed cell by cell, but cannot be
-recomputed from this folder (see [What is not here](#what-is-not-here)).
+The numbers behind the [comparison page](../../scoreboard.html) (page version 4, 27 November 2026), so that anyone can
+check them. The page has six parts. Only part 5 (the INCOGNITA engine against other reaction codes) can be recomputed
+from the files in this folder, down to the 95 % intervals; for the others this folder gives the numbers and says where
+they come from (see [What is not here](#what-is-not-here)).
 
-- Engine board: production engine `engine-20261022-3`, 23 October 2026. Its TALYS rival is the TALYS-2.24 program
-  at default input (stored runs, scored 23 October 2026); the project's port of TALYS-2, the TALYS rival before that
-  date, is still listed as `TALYS-port` but not counted. Counted: 47 WIN / 19 TIE / 0 LOSS, 14 N/A.
-- TERRA board: product R072w, 11 October 2026, on an older engine. Counted: 217 WIN / 108 TIE / 1 LOSS, 28 N/A.
+| Page part | What it shows | Where the numbers come from |
+|---|---|---|
+| 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
+| 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
+| 3. How low can it go? | the score of a perfect library, today's candidate, the rivals, a predicted next candidate | `scoreboard_v4.json` |
+| 4. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
+| 5. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
+| 6. Four fast assemblies | the released library on four metal spheres, against ENDF/B-VIII.1 | the table in `../../scoreboard.html` |
+
+- **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
+  scored by χ² per case: for each benchmark (calculated k − measured k)² divided by the square of the benchmark's
+  stated uncertainty, averaged over the 76. A library that matched every experiment within its uncertainty would
+  score about 1. Scored on 27 November 2026 by the project's frozen scorer (card KADJ3d). Candidate library (LFX210,
+  not yet released) 1.397; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA's released library (LFX186)
+  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. The
+  next-candidate value on part 3, 1.21 (range 1.19–1.30), is a prediction, not a measurement. A blind test on a
+  separate set of 197 sealed benchmarks is pending (results about 29 November 2026). Per family, see
+  [Criticality by family](#criticality-by-family).
+- **Engine board (part 5).** Scored with engine `engine-20261022-3` on 23 October 2026. Its TALYS rival is the
+  TALYS-2.24 program at default input (stored runs, scored 23 October 2026); the project's port of TALYS-2, the TALYS
+  rival before that date, is still listed as `TALYS-port` but not counted. Counted: 47 WIN / 19 TIE / 0 LOSS, 14 N/A.
+  The current production engine is `engine-20261121-1` (promoted 21 November 2026); the engine board has not been
+  re-scored with it.
+- **Cross sections (part 4).** As of 20 November 2026: 2,489 comparisons (each one nuclide, one reaction and one energy
+  band), 2,799,083 measured points. Share of points where TERRA is closer / about equal (within 5 %) / further, as the
+  page rounds them: ENDF/B-VIII.1 47 / 13 / 40 %, JEFF-4.0 51 / 9 / 40 %, JENDL-5 48 / 9 / 43 %, TENDL-2025
+  55 / 6 / 39 %. The page also states, from the same file, that TERRA's average χ² per point on the same comparisons
+  is higher than that of ENDF/B-VIII.1, JEFF-4.0 and JENDL-5.
+- **Older TERRA cell board (in `cells.csv`, not on the page).** Product R072w, 11 October 2026, on an older engine.
+  Counted: 217 WIN / 108 TIE / 1 LOSS, 28 N/A. It was on the page until 20 November 2026 and is kept here as it was
+  scored.
 
 These are **development comparisons**. The engine's global rules were chosen while watching these same comparisons,
-and TERRA is scored in-sample except where a row says otherwise. Neither board is an independent test.
+TERRA is scored in-sample except where a row says otherwise, and the criticality candidate was built while watching
+its benchmarks. None of these boards is an independent test.
 
 The measurements were curated by this project: of the 6,425 measurement rows in `d_rows.csv.gz`, 985 are not scored
 (776 excluded by the project's curation register, 143 for documented defects, 66 MACS labels that are estimates), and
@@ -36,8 +64,33 @@ datasets excluded by the curation review of the same day is used by the board.
 | `measurements.csv.gz` | 119 kB | The EXFOR measurements each scored row rests on, by EXFOR entry and subentry, with energy, value, uncertainty and the curation decision. |
 | `recompute.py` | 18 kB | Recomputes every engine cell from these files and checks the result against `cells.csv`; also counts the WINs that survive a correction for multiple comparisons. |
 | `familywise.csv` | 12 kB | Written by `python3 recompute.py --familywise`: for each of the 66 counted, scored engine cells, its interval after a Bonferroni correction over 19 views and over 66 cells (bootstrap percentiles and a normal approximation), and whether a WIN rests on 10 or fewer nuclei (`small_n`) or has an interval ending within 0.005 dex of zero (`near_zero`). |
+| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–3 (criticality scores by library and by family, the perfect-library band, the prediction) and the engine counts drawn as squares in part 5. |
+| `make_sb4.py` | 10 kB | Draws the charts of parts 1–3 and the squares of part 5 from `scoreboard_v4.json` into `../../scoreboard.html` (`python3 make_sb4.py`; it rewrites only the marked blocks). |
+| `sb4_i18n.py` | 50 kB | The page's version-4 words in the 13 other languages of the site. |
+| `apply_sb4_i18n.py` | 1 kB | Writes those words into `../../js/i18n/<language>-scoreboard.js` (`python3 apply_sb4_i18n.py`). |
 
 The `.gz` files are gzip-compressed CSV; Python, R and spreadsheet tools read them directly, or run `gunzip`.
+
+## Criticality by family
+
+χ² per case on the 76 development benchmarks, 27 November 2026 (lower is better; `scoreboard_v4.json`). ENDF/B-VIII.1
+and JEFF-4.0 are shown because they are the closest rivals; the page gives JENDL-5 only as a total.
+
+| Family | Benchmarks | Candidate (LFX210) | ENDF/B-VIII.1 | JEFF-4.0 | On the page |
+|---|---|---|---|---|---|
+| Low-enriched uranium solutions | 7 | 2.74 | 5.92 | 4.29 | ahead |
+| Plutonium solutions | 14 | 0.86 | 1.43 | 0.99 | ahead |
+| Plutonium metal, fast | 12 | 0.64 | 1.05 | 0.75 | ahead |
+| Low-enriched uranium fuel lattices | 2 | 0.17 | 0.51 | 0.22 | ahead |
+| Mixed-oxide fuel lattices | 1 | 0.50 | 0.45 | 0.25 | even (one benchmark; all three within its uncertainty) |
+| Highly enriched uranium metal, fast | 20 | 1.06 | 0.84 | 1.36 | behind |
+| Highly enriched uranium solutions | 11 | 2.44 | 1.84 | 2.53 | behind (mostly one benchmark series that every library misses by 800–1100 pcm) |
+| Uranium, intermediate spectrum | 6 | 2.72 | 1.20 | 2.21 | behind |
+| Uranium-233 systems | 3 | 1.17 | 0.37 | 0.81 | behind |
+
+The fast-spectrum family values come from a second measurement of the same library the night before (26 November
+2026); scored that way, the candidate's total is 1.417 instead of 1.397. The difference is Monte Carlo noise between
+the two runs.
 
 ## Check it yourself
 
@@ -49,7 +102,7 @@ python3 recompute.py --familywise # also write familywise.csv and list the flagg
 ```
 
 It needs Python 3 and nothing else; with numpy installed the intervals come out the same as the board's. Our run
-(Python 3.12, numpy 1.26) prints:
+(Python 3.12, numpy 1.26; checked again on 27 November 2026 with Python 3.11, numpy 2.4, same output) prints:
 
 ```
 --rows: d_pernuc.csv rebuilt from d_rows.csv.gz: 1808 nucleus entries, same nuclei and order, max relative difference 8.7e-12
@@ -166,7 +219,7 @@ which are fitted to the same measurements.
 
 | Column | Meaning |
 |---|---|
-| `section` | `engine` (board section 1) or `terra` (section 2) |
+| `section` | `engine` (page part 5) or `terra` (the older TERRA cell board, not on the page since 20 November 2026) |
 | `block` | Engine: `D` = data view, `K` = MACS band. TERRA: the family of the cell (accuracy, series-aware, uncertainty coverage, …) |
 | `view` | The data view or band. For engine views, `SURR <view>` is the same view scored on rows from surrogate-reaction measurements |
 | `rival` | The rival code or library |
@@ -272,12 +325,17 @@ EXFOR entries can be looked up at <https://www-nds.iaea.org/exfor/> by entry (5 
   compiled source can be looked up by name. The `macs_Zge20` rows have no EXFOR identifier for the same reason.
 - **The engine's sensitivity variants.** The census also scores two variants of how documented data defects are
   applied. Only the headline view, the one on the board, is published here.
+- **The criticality runs.** The k values behind parts 1–3 (OpenMC runs of the 76 benchmark models with each library) stay in the project's development repository: the benchmark models come from the ICSBEP
+  handbook, which is distributed by the OECD Nuclear Energy Agency under its own terms, and the runs depend on the
+  evaluated libraries' processed files, which this repository does not redistribute. Only the scores are given, in
+  `scoreboard_v4.json`. The 197 sealed benchmarks of the blind test are not named here, so that the test stays blind.
 - **No independent validation measurements** are in this package. Every row is from the development set the board is
-  scored on.
+  scored on, and the criticality scores are from the development set too.
 
 ## Licence
 
-Data files (`*.csv`, `*.csv.gz`, this README) are licensed under CC BY 4.0; `recompute.py` is under Apache-2.0. See
+Data files (`*.csv`, `*.csv.gz`, `scoreboard_v4.json`, this README) are licensed under CC BY 4.0; `recompute.py`,
+`make_sb4.py`, `sb4_i18n.py` and `apply_sb4_i18n.py` are under Apache-2.0. See
 `LICENSE-DATA` and `LICENSE` at the repository root. The measurement values and identifiers in
 `measurements.csv.gz` and `d_rows.csv.gz` come from the EXFOR library (IAEA Nuclear Data Section and the NRDC
 network), which the IAEA distributes under CC BY 4.0. Cite N. Otuka et al., Nucl. Data Sheets 120 (2014) 272,
