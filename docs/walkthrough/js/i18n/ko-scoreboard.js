@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "점수판",
- "sb4_h1": "실험에 얼마나 가까운가? INCOGNITA와 주요 핵데이터 라이브러리 비교",
+ "sb4_h1": "INCOGNITA 대 주요 라이브러리",
  "sb4_crit_h": "임계도: 벤치마크 원자로 76개",
  "sb4_crit_sub": "벤치마크당 평균 오차(사례당 χ²). 막대가 짧을수록 측정값에 가깝습니다.",
  "sb4_badge": "ENDF/B-VIII.1(미국 기준 라이브러리)보다 낮은 점수(실험에 더 가까움)",

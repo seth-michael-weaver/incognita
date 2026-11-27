@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "记分板",
- "sb4_h1": "离实验有多近？INCOGNITA 对比主要核数据库",
+ "sb4_h1": "INCOGNITA 对比主要核数据库",
  "sb4_crit_h": "临界：76 个基准反应堆",
  "sb4_crit_sub": "每个基准的平均偏差（每例 χ²）。条越短，越接近测量值。",
  "sb4_badge": "比 ENDF/B-VIII.1（美国参考数据库）得分更低（更接近实验）",

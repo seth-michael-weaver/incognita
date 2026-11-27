@@ -201,7 +201,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Resultattavle",
- "sb4_h1": "Hvor tæt på eksperimentet? INCOGNITA mod de store kernedatabiblioteker",
+ "sb4_h1": "INCOGNITA mod de store biblioteker",
  "sb4_crit_h": "Kritikalitet: 76 benchmarkreaktorer",
  "sb4_crit_sub": "Gennemsnitlig afvigelse pr. benchmark (χ² pr. tilfælde). Kortere søjle = tættere på måleværdien.",
  "sb4_badge": "lavere score (tættere på eksperimentet) end ENDF/B-VIII.1, det amerikanske referencebibliotek",

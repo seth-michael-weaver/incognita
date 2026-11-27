@@ -201,7 +201,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Scorebord",
- "sb4_h1": "Hoe dicht bij het experiment? INCOGNITA tegenover de grote kerndatabibliotheken",
+ "sb4_h1": "INCOGNITA tegen de grote bibliotheken",
  "sb4_crit_h": "Kritikaliteit: 76 benchmarkreactoren",
  "sb4_crit_sub": "Gemiddelde afwijking per benchmark (χ² per geval). Kortere balk = dichter bij de meetwaarde.",
  "sb4_badge": "lagere score (dichter bij het experiment) dan ENDF/B-VIII.1, de Amerikaanse referentiebibliotheek",

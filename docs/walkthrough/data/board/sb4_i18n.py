@@ -10,7 +10,7 @@ T = {}
 
 T["es"] = [
  "Marcador",
- "¿Qué tan cerca del experimento? INCOGNITA frente a las principales bibliotecas de datos nucleares",
+ "INCOGNITA frente a las grandes bibliotecas",
  "Criticidad: 76 reactores de referencia",
  "Desviación media por benchmark (χ² por caso). Barra más corta = más cerca del valor medido.",
  "de puntuación más baja (más cerca del experimento) que ENDF/B-VIII.1, la biblioteca de referencia de EE. UU.",
@@ -52,7 +52,7 @@ T["es"] = [
 
 T["de"] = [
  "Vergleich",
- "Wie nah am Experiment? INCOGNITA im Vergleich mit den großen Kerndatenbibliotheken",
+ "INCOGNITA gegen die großen Bibliotheken",
  "Kritikalität: 76 Benchmark-Reaktoren",
  "Mittlere Abweichung pro Benchmark (χ² pro Fall). Kürzerer Balken = näher am Messwert.",
  "niedrigerer Wert (näher am Experiment) als ENDF/B-VIII.1, die US-Referenzbibliothek",
@@ -94,7 +94,7 @@ T["de"] = [
 
 T["pt"] = [
  "Placar",
- "Quão perto do experimento? INCOGNITA frente às principais bibliotecas de dados nucleares",
+ "INCOGNITA contra as grandes bibliotecas",
  "Criticidade: 76 reatores de referência",
  "Desvio médio por benchmark (χ² por caso). Barra mais curta = mais perto do valor medido.",
  "de pontuação mais baixa (mais perto do experimento) que a ENDF/B-VIII.1, a biblioteca de referência dos EUA",
@@ -136,7 +136,7 @@ T["pt"] = [
 
 T["nl"] = [
  "Scorebord",
- "Hoe dicht bij het experiment? INCOGNITA tegenover de grote kerndatabibliotheken",
+ "INCOGNITA tegen de grote bibliotheken",
  "Kritikaliteit: 76 benchmarkreactoren",
  "Gemiddelde afwijking per benchmark (χ² per geval). Kortere balk = dichter bij de meetwaarde.",
  "lagere score (dichter bij het experiment) dan ENDF/B-VIII.1, de Amerikaanse referentiebibliotheek",
@@ -178,7 +178,7 @@ T["nl"] = [
 
 T["da"] = [
  "Resultattavle",
- "Hvor tæt på eksperimentet? INCOGNITA mod de store kernedatabiblioteker",
+ "INCOGNITA mod de store biblioteker",
  "Kritikalitet: 76 benchmarkreaktorer",
  "Gennemsnitlig afvigelse pr. benchmark (χ² pr. tilfælde). Kortere søjle = tættere på måleværdien.",
  "lavere score (tættere på eksperimentet) end ENDF/B-VIII.1, det amerikanske referencebibliotek",
@@ -220,7 +220,7 @@ T["da"] = [
 
 T["fr"] = [
  "Tableau des scores",
- "À quelle distance de l’expérience ? INCOGNITA face aux grandes bibliothèques de données nucléaires",
+ "INCOGNITA face aux grandes bibliothèques",
  "Criticité : 76 réacteurs de référence",
  "Écart moyen par benchmark (χ² par cas). Barre plus courte = plus près de la valeur mesurée.",
  "de score en moins (plus près de l’expérience) qu’ENDF/B-VIII.1, la bibliothèque de référence américaine",
@@ -262,7 +262,7 @@ T["fr"] = [
 
 T["it"] = [
  "Tabellone",
- "Quanto vicino all’esperimento? INCOGNITA contro le grandi librerie di dati nucleari",
+ "INCOGNITA contro le grandi librerie",
  "Criticità: 76 reattori di riferimento",
  "Scarto medio per benchmark (χ² per caso). Barra più corta = più vicino al valore misurato.",
  "di punteggio in meno (più vicino all’esperimento) rispetto a ENDF/B-VIII.1, la libreria di riferimento statunitense",
@@ -304,7 +304,7 @@ T["it"] = [
 
 T["ru"] = [
  "Табло",
- "Насколько близко к эксперименту? INCOGNITA против крупнейших библиотек ядерных данных",
+ "INCOGNITA против крупнейших библиотек",
  "Критичность: 76 эталонных реакторов",
  "Среднее отклонение на бенчмарк (χ² на случай). Короче полоса — ближе к измеренному значению.",
  "ниже оценка (ближе к эксперименту), чем у ENDF/B-VIII.1, эталонной библиотеки США",
@@ -346,7 +346,7 @@ T["ru"] = [
 
 T["ko"] = [
  "점수판",
- "실험에 얼마나 가까운가? INCOGNITA와 주요 핵데이터 라이브러리 비교",
+ "INCOGNITA 대 주요 라이브러리",
  "임계도: 벤치마크 원자로 76개",
  "벤치마크당 평균 오차(사례당 χ²). 막대가 짧을수록 측정값에 가깝습니다.",
  "ENDF/B-VIII.1(미국 기준 라이브러리)보다 낮은 점수(실험에 더 가까움)",
@@ -388,7 +388,7 @@ T["ko"] = [
 
 T["zh"] = [
  "记分板",
- "离实验有多近？INCOGNITA 对比主要核数据库",
+ "INCOGNITA 对比主要核数据库",
  "临界：76 个基准反应堆",
  "每个基准的平均偏差（每例 χ²）。条越短，越接近测量值。",
  "比 ENDF/B-VIII.1（美国参考数据库）得分更低（更接近实验）",
@@ -430,7 +430,7 @@ T["zh"] = [
 
 T["ja"] = [
  "スコアボード",
- "実験にどこまで近いか？主要な核データライブラリと比べた INCOGNITA",
+ "INCOGNITA 対 主要ライブラリ",
  "臨界性：ベンチマーク炉 76 体系",
  "ベンチマークあたりの平均のずれ（1 ケースあたりの χ²）。棒が短いほど測定値に近い。",
  "ENDF/B-VIII.1（米国の基準ライブラリ）より低いスコア（実験により近い）",
@@ -472,7 +472,7 @@ T["ja"] = [
 
 T["hi"] = [
  "स्कोरबोर्ड",
- "प्रयोग के कितने क़रीब? प्रमुख नाभिकीय-डेटा लाइब्रेरियों के मुक़ाबले INCOGNITA",
+ "INCOGNITA बनाम प्रमुख लाइब्रेरियाँ",
  "क्रांतिकता: 76 बेंचमार्क रिएक्टर",
  "प्रति बेंचमार्क औसत चूक (प्रति केस χ²)। छोटी पट्टी = मापे गए मान के अधिक क़रीब।",
  "ENDF/B-VIII.1 (अमेरिकी संदर्भ लाइब्रेरी) से कम स्कोर (प्रयोग के अधिक क़रीब)",
@@ -514,7 +514,7 @@ T["hi"] = [
 
 T["ar"] = [
  "لوحة النتائج",
- "ما مدى القرب من التجربة؟ INCOGNITA مقابل مكتبات البيانات النووية الكبرى",
+ "INCOGNITA مقابل المكتبات الكبرى",
  "الحرجية: 76 مفاعلًا مرجعيًا",
  "متوسط الانحراف لكل معيار (χ² لكل حالة). الشريط الأقصر = أقرب إلى القيمة المقيسة.",
  "درجة أقل (أقرب إلى التجربة) من ENDF/B-VIII.1، المكتبة المرجعية الأمريكية",

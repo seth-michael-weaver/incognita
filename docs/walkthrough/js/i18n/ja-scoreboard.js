@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "スコアボード",
- "sb4_h1": "実験にどこまで近いか？主要な核データライブラリと比べた INCOGNITA",
+ "sb4_h1": "INCOGNITA 対 主要ライブラリ",
  "sb4_crit_h": "臨界性：ベンチマーク炉 76 体系",
  "sb4_crit_sub": "ベンチマークあたりの平均のずれ（1 ケースあたりの χ²）。棒が短いほど測定値に近い。",
  "sb4_badge": "ENDF/B-VIII.1（米国の基準ライブラリ）より低いスコア（実験により近い）",

@@ -201,7 +201,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Tabellone",
- "sb4_h1": "Quanto vicino all’esperimento? INCOGNITA contro le grandi librerie di dati nucleari",
+ "sb4_h1": "INCOGNITA contro le grandi librerie",
  "sb4_crit_h": "Criticità: 76 reattori di riferimento",
  "sb4_crit_sub": "Scarto medio per benchmark (χ² per caso). Barra più corta = più vicino al valore misurato.",
  "sb4_badge": "di punteggio in meno (più vicino all’esperimento) rispetto a ENDF/B-VIII.1, la libreria di riferimento statunitense",

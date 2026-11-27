@@ -201,7 +201,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Placar",
- "sb4_h1": "Quão perto do experimento? INCOGNITA frente às principais bibliotecas de dados nucleares",
+ "sb4_h1": "INCOGNITA contra as grandes bibliotecas",
  "sb4_crit_h": "Criticidade: 76 reatores de referência",
  "sb4_crit_sub": "Desvio médio por benchmark (χ² por caso). Barra mais curta = mais perto do valor medido.",
  "sb4_badge": "de pontuação mais baixa (mais perto do experimento) que a ENDF/B-VIII.1, a biblioteca de referência dos EUA",

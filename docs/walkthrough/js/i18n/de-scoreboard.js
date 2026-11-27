@@ -201,7 +201,7 @@ Object.assign(WT.L.ui, {
 /* sb4 */
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Vergleich",
- "sb4_h1": "Wie nah am Experiment? INCOGNITA im Vergleich mit den großen Kerndatenbibliotheken",
+ "sb4_h1": "INCOGNITA gegen die großen Bibliotheken",
  "sb4_crit_h": "Kritikalität: 76 Benchmark-Reaktoren",
  "sb4_crit_sub": "Mittlere Abweichung pro Benchmark (χ² pro Fall). Kürzerer Balken = näher am Messwert.",
  "sb4_badge": "niedrigerer Wert (näher am Experiment) als ENDF/B-VIII.1, die US-Referenzbibliothek",
