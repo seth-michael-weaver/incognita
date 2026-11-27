@@ -1,0 +1,30 @@
+{
+  "_about": "Numbers for the picture-first scoreboard (v4). make_sb4.py turns this file into the charts in ../../scoreboard.html. Criticality: chi-squared per case, (C-E)^2 / sigma_E^2 averaged over the cases, on the 76-case ICSBEP TRAIN board (KADJ1 split), frozen scorer of card KADJ3d (nucleus-incognita commit 79c9368237, 2026-11-27). These are development comparisons: the candidate was built while watching these benchmarks. Cross sections, engine and the four fast assemblies come from the v3 data files (js/terra2-data.js, js/scoreboard-data.js, the #sb-k table).",
+  "asof": "2026-11-27",
+  "criticality": {
+    "cases": 76,
+    "libs": [
+      {"key": "cand", "name": "INCOGNITA", "role": "candidate", "chi2": 1.397},
+      {"key": "viii", "name": "ENDF/B-VIII.1", "region": "usa", "chi2": 1.593},
+      {"key": "jeff", "name": "JEFF-4.0", "region": "eu", "chi2": 1.637},
+      {"key": "jendl", "name": "JENDL-5", "region": "jp", "chi2": 1.846},
+      {"key": "rel", "name": "INCOGNITA", "role": "release", "chi2": 2.081}
+    ],
+    "sealed_cases": 197,
+    "sealed_due": "2026-11-29"
+  },
+  "families": [
+    {"key": "lst",  "n": 7,  "ours": 2.74, "viii": 5.92, "jeff": 4.29, "status": "ahead"},
+    {"key": "pst",  "n": 14, "ours": 0.86, "viii": 1.43, "jeff": 0.99, "status": "ahead"},
+    {"key": "pmf",  "n": 12, "ours": 0.64, "viii": 1.05, "jeff": 0.75, "status": "ahead"},
+    {"key": "lct",  "n": 2,  "ours": 0.17, "viii": 0.51, "jeff": 0.22, "status": "ahead"},
+    {"key": "mct",  "n": 1,  "ours": 0.50, "viii": 0.45, "jeff": 0.25, "status": "even", "note": "sb4_mct_note"},
+    {"key": "hmf",  "n": 20, "ours": 1.06, "viii": 0.84, "jeff": 1.36, "status": "behind"},
+    {"key": "hst",  "n": 11, "ours": 2.44, "viii": 1.84, "jeff": 2.53, "status": "behind", "note": "sb4_hst_note"},
+    {"key": "imf",  "n": 6,  "ours": 2.72, "viii": 1.20, "jeff": 2.21, "status": "behind"},
+    {"key": "u233", "n": 3,  "ours": 1.17, "viii": 0.37, "jeff": 0.81, "status": "behind"}
+  ],
+  "floor": {"lo": 0.9, "hi": 1.1, "perfect": 1.0},
+  "prediction": {"value": 1.21, "lo": 1.19, "hi": 1.30, "due": "2026-11-28"},
+  "engine": {"win": 47, "tie": 19, "loss": 0, "na": 14}
+}
