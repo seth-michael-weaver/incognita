@@ -9,7 +9,6 @@ they come from (see [What is not here](#what-is-not-here)).
 |---|---|---|
 | 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
 | 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
-| 3. How low can it go? | the score of a perfect library, today's candidate, the rivals and the released library (measured values only) | `scoreboard_v4.json` |
 | 4. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
 | 5. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
 | 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for blind testing and not shown | the table in `../../scoreboard.html` |
@@ -64,7 +63,7 @@ datasets excluded by the curation review of the same day is used by the board.
 | `measurements.csv.gz` | 119 kB | The EXFOR measurements each scored row rests on, by EXFOR entry and subentry, with energy, value, uncertainty and the curation decision. |
 | `recompute.py` | 18 kB | Recomputes every engine cell from these files and checks the result against `cells.csv`; also counts the WINs that survive a correction for multiple comparisons. |
 | `familywise.csv` | 12 kB | Written by `python3 recompute.py --familywise`: for each of the 66 counted, scored engine cells, its interval after a Bonferroni correction over 19 views and over 66 cells (bootstrap percentiles and a normal approximation), and whether a WIN rests on 10 or fewer nuclei (`small_n`) or has an interval ending within 0.005 dex of zero (`near_zero`). |
-| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–3 (criticality scores by library and by family, the perfect-library band) and the engine counts drawn as squares in part 5. |
+| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–2 (criticality scores by library and by family) and the engine counts drawn as squares in part 5. |
 | `make_sb4.py` | 10 kB | Draws the charts of parts 1–3 and the squares of part 5 from `scoreboard_v4.json` into `../../scoreboard.html` (`python3 make_sb4.py`; it rewrites only the marked blocks). |
 | `sb4_i18n.py` | 50 kB | The page's version-4 words in the 13 other languages of the site. |
 | `apply_sb4_i18n.py` | 1 kB | Writes those words into `../../js/i18n/<language>-scoreboard.js` (`python3 apply_sb4_i18n.py`). |

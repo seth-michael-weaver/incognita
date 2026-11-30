@@ -163,7 +163,7 @@ def waffle():
             f'{E["loss"]} other code closer, {E["na"]} not comparable">{cells}</div>{leg}')
 
 
-BLOCKS = {"hero": hero, "fams": fams, "floor": floor, "waffle": waffle}
+BLOCKS = {"hero": hero, "fams": fams, "waffle": waffle}
 s = PAGE.read_text(encoding="utf-8")
 for k, fn in BLOCKS.items():
     pat = re.compile(rf"(<!--sb4:{k}-->).*?(<!--/sb4:{k}-->)", re.S)
