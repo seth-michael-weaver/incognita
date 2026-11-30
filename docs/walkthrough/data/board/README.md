@@ -1,7 +1,7 @@
 # Comparison page data
 
 The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 30 November 2026), so that anyone can
-check them. The page has six parts. Only part 5 (the INCOGNITA engine against other reaction codes) can be recomputed
+check them. The page has six parts. Only part 4 (the INCOGNITA engine against other reaction codes) can be recomputed
 from the files in this folder, down to the 95 % intervals; for the others this folder gives the numbers and says where
 they come from (see [What is not here](#what-is-not-here)).
 
@@ -9,8 +9,8 @@ they come from (see [What is not here](#what-is-not-here)).
 |---|---|---|
 | 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
 | 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
-| 4. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
-| 5. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
+| 3. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
+| 4. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
 | 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for blind testing and not shown | the table in `../../scoreboard.html` |
 
 - **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
@@ -22,16 +22,15 @@ they come from (see [What is not here](#what-is-not-here)).
 - Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
   production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
   Flattop-Pu and Flattop-25 were removed from the page: they belong to the held-out test sets.
-- **Engine board (part 5).** Scored with engine `engine-20261022-3` on 23 October 2026. Its TALYS rival is the
+- **Engine board (part 4).** Scored with engine `engine-20261022-3` on 23 October 2026. Its TALYS rival is the
   TALYS-2.24 program at default input (stored runs, scored 23 October 2026); the project's port of TALYS-2, the TALYS
   rival before that date, is still listed as `TALYS-port` but not counted. Counted: 47 WIN / 19 TIE / 0 LOSS, 14 N/A.
   The current production engine is `engine-20261121-1` (promoted 21 November 2026); the engine board has not been
   re-scored with it.
-- **Cross sections (part 4).** As of 20 November 2026: 2,489 comparisons (each one nuclide, one reaction and one energy
-  band), 2,799,083 measured points. Share of points where TERRA is closer / about equal (within 5 %) / further, as the
-  page rounds them: ENDF/B-VIII.1 47 / 13 / 40 %, JEFF-4.0 51 / 9 / 40 %, JENDL-5 48 / 9 / 43 %, TENDL-2025
-  55 / 6 / 39 %. The page also states, from the same file, that TERRA's average χ² per point on the same comparisons
-  is higher than that of ENDF/B-VIII.1, JEFF-4.0 and JENDL-5.
+- **Cross sections (part 3).** As of 24 November 2026: 2,674 comparisons (each one nuclide, one reaction and one energy
+  band), 2,819,664 measured points. Share of points where TERRA is closer / about equal (within 5 %) / further, as the
+  page rounds them: ENDF/B-VIII.1 42 / 27 / 31 %, JEFF-4.0 50 / 18 / 33 %, JENDL-5 47 / 17 / 36 %, TENDL-2025 58 / 11 / 31 %. Average χ² per point on the same comparisons (TERRA against the library, lower is better):
+  ENDF/B-VIII.1 53.0 against 60.6, JEFF-4.0 52.8 against 68.9, JENDL-5 52.3 against 61.1, TENDL-2025 48.1 against 72.2.
 - **Older TERRA cell board (in `cells.csv`, not on the page).** Product R072w, 11 October 2026, on an older engine.
   Counted: 217 WIN / 108 TIE / 1 LOSS, 28 N/A. It was on the page until 20 November 2026 and is kept here as it was
   scored.
@@ -63,8 +62,8 @@ datasets excluded by the curation review of the same day is used by the board.
 | `measurements.csv.gz` | 119 kB | The EXFOR measurements each scored row rests on, by EXFOR entry and subentry, with energy, value, uncertainty and the curation decision. |
 | `recompute.py` | 18 kB | Recomputes every engine cell from these files and checks the result against `cells.csv`; also counts the WINs that survive a correction for multiple comparisons. |
 | `familywise.csv` | 12 kB | Written by `python3 recompute.py --familywise`: for each of the 66 counted, scored engine cells, its interval after a Bonferroni correction over 19 views and over 66 cells (bootstrap percentiles and a normal approximation), and whether a WIN rests on 10 or fewer nuclei (`small_n`) or has an interval ending within 0.005 dex of zero (`near_zero`). |
-| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–2 (criticality scores by library and by family) and the engine counts drawn as squares in part 5. |
-| `make_sb4.py` | 10 kB | Draws the charts of parts 1–3 and the squares of part 5 from `scoreboard_v4.json` into `../../scoreboard.html` (`python3 make_sb4.py`; it rewrites only the marked blocks). |
+| `scoreboard_v4.json` | 2 kB | The numbers for page parts 1–2 (criticality scores by library and by family) and the engine counts drawn as squares in part 4. |
+| `make_sb4.py` | 10 kB | Draws the charts of parts 1–3 and the squares of part 4 from `scoreboard_v4.json` into `../../scoreboard.html` (`python3 make_sb4.py`; it rewrites only the marked blocks). |
 | `sb4_i18n.py` | 50 kB | The page's version-4 words in the 13 other languages of the site. |
 | `apply_sb4_i18n.py` | 1 kB | Writes those words into `../../js/i18n/<language>-scoreboard.js` (`python3 apply_sb4_i18n.py`). |
 
@@ -218,7 +217,7 @@ which are fitted to the same measurements.
 
 | Column | Meaning |
 |---|---|
-| `section` | `engine` (page part 5) or `terra` (the older TERRA cell board, not on the page since 20 November 2026) |
+| `section` | `engine` (page part 4) or `terra` (the older TERRA cell board, not on the page since 20 November 2026) |
 | `block` | Engine: `D` = data view, `K` = MACS band. TERRA: the family of the cell (accuracy, series-aware, uncertainty coverage, …) |
 | `view` | The data view or band. For engine views, `SURR <view>` is the same view scored on rows from surrogate-reaction measurements |
 | `rival` | The rival code or library |
