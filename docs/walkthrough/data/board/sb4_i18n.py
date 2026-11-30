@@ -572,3 +572,129 @@ T["hi"] += ["क्रांतिकता: दो क्लासिक ते
 T["ja"] += ["臨界性：2つの古典的な高速球体", "現行リリースによる2つの裸の金属球。点：計算値が測定値からどれだけずれるか。網掛け：実験の不確かさ。", "Godiva：ENDF/B-VIII.1 のほうが近い。Jezebel：INCOGNITA のほうが近い。どちらの球でも、両ライブラリとも実験の不確かさの範囲内です。", "ほかの2つの古典的な球体（Flattop-Pu、Flattop-25）はブラインドテストの対象のため、その結果が出るまで表示しません。", "よく測定された2つの裸の球体（ウラン235とプルトニウム）を、本プロジェクトの公開データと ENDF/B-VIII.1 で完全3次元シミュレーションしました。連鎖反応がちょうど自らを維持するとき実効増倍率 k は 1 です。各行は計算値が測定値からどれだけずれるかを pcm（0.001 %）で示します。網掛けの帯は実験自体の不確かさ（±1σ）です。INCOGNITA の値：2026年11月26日の3回の計算の平均（統計的不確かさ約 ±22 pcm）。"]
 T["ko"] += ["임계: 고전적인 고속 구체 두 개", "현재 릴리스로 계산한 두 개의 맨 금속 구체. 점: 계산이 측정에서 얼마나 벗어나는지; 음영: 실험의 불확도.", "Godiva: ENDF/B-VIII.1이 더 가깝습니다. Jezebel: INCOGNITA가 더 가깝습니다. 두 구체 모두에서 두 라이브러리 모두 실험 불확도 안에 있습니다.", "다른 고전적인 구체 두 개(Flattop-Pu, Flattop-25)는 블라인드 테스트에 포함되어 결과가 나올 때까지 표시하지 않습니다.", "잘 측정된 맨 구체 두 개(우라늄-235 하나, 플루토늄 하나)를 이 프로젝트의 공개 데이터와 ENDF/B-VIII.1로 완전한 3차원에서 시뮬레이션했습니다. 연쇄 반응이 정확히 스스로 유지될 때 유효 증배 계수 k는 1입니다. 각 줄은 계산값이 측정값에서 얼마나 벗어나는지 pcm(0.001 %) 단위로 보여 줍니다. 음영 띠는 실험 자체의 불확도(±1σ)입니다. INCOGNITA 값: 2026년 11월 26일 세 번 계산의 평균(통계적 불확도 약 ±22 pcm)."]
 T["zh"] += ["临界：两个经典快中子球", "当前发布版在两个裸金属球上的结果。圆点：计算值偏离测量值的程度；阴影：实验的不确定度。", "Godiva：ENDF/B-VIII.1 更接近。Jezebel：INCOGNITA 更接近。在两个球上，两个库都落在实验不确定度之内。", "另外两个经典球体（Flattop-Pu、Flattop-25）属于盲测，在盲测结果公布前不予展示。", "两个测量精良的裸球（一个铀-235，一个钚），用本项目已发布的数据和 ENDF/B-VIII.1 进行完整三维模拟。当链式反应恰好自持时，有效增殖因子 k 等于 1；每一行显示计算值偏离测量值多少，单位 pcm（0.001 %）。阴影带是实验自身的不确定度（±1σ）。INCOGNITA 数值：2026 年 11 月 26 日三次计算的平均（统计不确定度约 ±22 pcm）。"]
+
+# --- update 2026-11-30 (FINAL2 board; blind-test wording) ---
+_UPD = {
+"es": [
+"en desarrollo",
+"En desarrollo: no publicada",
+"Una biblioteca solo se publica tras una prueba ciega con benchmarks que no se usaron en su desarrollo",
+"Se están probando correcciones para los tres grupos por detrás.",
+"en desarrollo, hoy",
+"Nada de esto es una prueba ciega: cada resultado se vio mientras se construían los datos. Una biblioteca solo se publica tras superar una prueba ciega con benchmarks que no se usaron en su desarrollo.",
+"Otras dos esferas clásicas (Flattop-Pu, Flattop-25) se reservan para pruebas ciegas y no se muestran aquí."
+],
+"de": [
+"in Entwicklung",
+"In Entwicklung: nicht veröffentlicht",
+"Eine Bibliothek wird erst nach einem Blindtest mit Benchmarks veröffentlicht, die bei der Entwicklung nicht verwendet wurden",
+"Korrekturen für die drei Gruppen, die hinten liegen, werden gerade getestet.",
+"in Entwicklung, heute",
+"Nichts davon ist ein Blindtest: Jedes Ergebnis hier war bekannt, während die Daten erstellt wurden. Eine Bibliothek wird erst veröffentlicht, wenn sie einen Blindtest mit Benchmarks besteht, die bei der Entwicklung nicht verwendet wurden.",
+"Zwei weitere klassische Kugeln (Flattop-Pu, Flattop-25) sind für Blindtests zurückgehalten und werden hier nicht gezeigt."
+],
+"pt": [
+"em desenvolvimento",
+"Em desenvolvimento: não publicada",
+"Uma biblioteca só é publicada após um teste cego com benchmarks que não foram usados no seu desenvolvimento",
+"Estão a ser testadas correções para os três grupos atrás.",
+"em desenvolvimento, hoje",
+"Nada disto é um teste cego: cada resultado foi visto enquanto os dados eram construídos. Uma biblioteca só é publicada depois de passar um teste cego com benchmarks que não foram usados no seu desenvolvimento.",
+"Outras duas esferas clássicas (Flattop-Pu, Flattop-25) estão reservadas para testes cegos e não são mostradas aqui."
+],
+"nl": [
+"in ontwikkeling",
+"In ontwikkeling: niet uitgebracht",
+"Een bibliotheek wordt pas uitgebracht na een blinde test met benchmarks die niet bij de ontwikkeling zijn gebruikt",
+"Correcties voor de drie groepen die achterliggen worden nu getest.",
+"in ontwikkeling, vandaag",
+"Niets hiervan is een blinde test: elk resultaat hier was bekend terwijl de data werden gemaakt. Een bibliotheek wordt pas uitgebracht als ze slaagt voor een blinde test met benchmarks die niet bij de ontwikkeling zijn gebruikt.",
+"Nog twee klassieke bollen (Flattop-Pu, Flattop-25) worden achtergehouden voor blinde tests en staan hier niet."
+],
+"da": [
+"under udvikling",
+"Under udvikling: ikke udgivet",
+"Et bibliotek udgives først efter en blindtest på benchmarks, der ikke er brugt i udviklingen",
+"Rettelser til de tre grupper, der er bagud, testes nu.",
+"under udvikling, i dag",
+"Intet af dette er en blindtest: hvert resultat her var kendt, mens dataene blev bygget. Et bibliotek udgives først, når det har bestået en blindtest på benchmarks, der ikke er brugt i udviklingen.",
+"To andre klassiske kugler (Flattop-Pu, Flattop-25) holdes tilbage til blindtest og vises ikke her."
+],
+"fr": [
+"en développement",
+"En développement : non publiée",
+"Une bibliothèque n'est publiée qu'après un test à l'aveugle sur des benchmarks écartés du développement",
+"Des corrections pour les trois groupes derrière sont en cours de test.",
+"en développement, aujourd'hui",
+"Rien de tout cela n'est un test à l'aveugle : chaque résultat a été vu pendant la construction des données. Une bibliothèque n'est publiée qu'après avoir réussi un test à l'aveugle sur des benchmarks écartés du développement.",
+"Deux autres sphères classiques (Flattop-Pu, Flattop-25) sont réservées aux tests à l'aveugle et ne sont pas montrées ici."
+],
+"it": [
+"in sviluppo",
+"In sviluppo: non pubblicata",
+"Una libreria viene pubblicata solo dopo un test alla cieca su benchmark esclusi dallo sviluppo",
+"Si stanno provando correzioni per i tre gruppi indietro.",
+"in sviluppo, oggi",
+"Niente di tutto questo è un test alla cieca: ogni risultato è stato visto mentre i dati venivano costruiti. Una libreria viene pubblicata solo dopo aver superato un test alla cieca su benchmark esclusi dallo sviluppo.",
+"Altre due sfere classiche (Flattop-Pu, Flattop-25) sono riservate ai test alla cieca e non sono mostrate qui."
+],
+"ru": [
+"в разработке",
+"В разработке: не выпущена",
+"Библиотека выпускается только после слепого теста на бенчмарках, не использованных при разработке",
+"Исправления для трёх отстающих групп сейчас проверяются.",
+"в разработке, сегодня",
+"Ничто из этого не является слепым тестом: каждый результат здесь был виден во время построения данных. Библиотека выпускается только после того, как пройдёт слепой тест на бенчмарках, не использованных при разработке.",
+"Ещё две классические сферы (Flattop-Pu, Flattop-25) отложены для слепых тестов и здесь не показаны."
+],
+"ko": [
+"개발 중",
+"개발 중: 미출시",
+"라이브러리는 개발에 쓰이지 않은 벤치마크로 블라인드 테스트를 통과한 뒤에만 출시됩니다",
+"뒤처진 세 그룹에 대한 수정을 지금 시험하고 있습니다.",
+"개발 중, 오늘",
+"이 중 어느 것도 블라인드 테스트가 아닙니다. 여기의 모든 결과는 데이터를 만드는 동안 이미 본 것입니다. 라이브러리는 개발에 쓰이지 않은 벤치마크로 블라인드 테스트를 통과한 뒤에만 출시됩니다.",
+"고전적인 구 두 개(Flattop-Pu, Flattop-25)는 블라인드 테스트용으로 남겨 두어 여기에는 표시하지 않습니다."
+],
+"zh": [
+"开发中",
+"开发中：未发布",
+"只有在未用于开发的基准上通过盲测后，库才会发布",
+"针对落后三组的修正正在测试。",
+"开发中，今天",
+"这些都不是盲测：这里的每个结果在构建数据时都已看到。只有在未用于开发的基准上通过盲测后，库才会发布。",
+"另外两个经典球体（Flattop-Pu、Flattop-25）留作盲测，此处不显示。"
+],
+"ja": [
+"開発中",
+"開発中：未リリース",
+"ライブラリは、開発に使っていないベンチマークでのブラインドテストに合格して初めてリリースされます",
+"劣勢の 3 グループに向けた修正を現在テスト中です。",
+"開発中、今日",
+"ここにあるものはどれもブラインドテストではありません。すべての結果はデータを作る過程で見えていました。ライブラリは、開発に使っていないベンチマークでのブラインドテストに合格して初めてリリースされます。",
+"さらに 2 つの古典的な球体（Flattop-Pu、Flattop-25）はブラインドテスト用に取っておき、ここには表示していません。"
+],
+"hi": [
+"विकास में",
+"विकास में: जारी नहीं",
+"कोई लाइब्रेरी तभी जारी होती है जब वह विकास में इस्तेमाल न हुए बेंचमार्क पर ब्लाइंड टेस्ट पास कर ले",
+"पीछे चल रहे तीन समूहों के लिए सुधार अभी परखे जा रहे हैं।",
+"विकास में, आज",
+"इनमें से कोई भी ब्लाइंड टेस्ट नहीं है: यहाँ का हर परिणाम डेटा बनाते समय देखा गया था। कोई लाइब्रेरी तभी जारी होती है जब वह विकास में इस्तेमाल न हुए बेंचमार्क पर ब्लाइंड टेस्ट पास कर ले।",
+"दो और क्लासिक गोले (Flattop-Pu, Flattop-25) ब्लाइंड टेस्ट के लिए अलग रखे गए हैं और यहाँ नहीं दिखाए गए।"
+],
+"ar": [
+"قيد التطوير",
+"قيد التطوير: غير منشورة",
+"لا تُنشر أي مكتبة إلا بعد اختبار أعمى على مقاييس لم تُستخدم في تطويرها",
+"تُختبر الآن تصحيحات للمجموعات الثلاث المتأخرة.",
+"قيد التطوير، اليوم",
+"لا شيء من هذا اختبار أعمى: كل نتيجة هنا كانت معروفة أثناء بناء البيانات. لا تُنشر أي مكتبة إلا بعد أن تجتاز اختبارًا أعمى على مقاييس لم تُستخدم في تطويرها.",
+"كرتان كلاسيكيتان أخريان (Flattop-Pu وFlattop-25) محفوظتان للاختبار الأعمى ولا تُعرضان هنا."
+]
+}
+_UK = ["sb4_lib_cand", "sb4_chip1", "sb4_chip3", "sb4_fix_note", "sb4_lib_cand_s", "sb4_keep_blind", "sb4_k_blind"]
+for _l, _v in _UPD.items():
+    for _k, _s in zip(_UK, _v):
+        T[_l][K.index(_k)] = _s
+    _i = K.index('sb4_crit_asof'); T[_l][_i] = T[_l][_i].replace('27', '28')

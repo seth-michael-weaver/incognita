@@ -51,7 +51,7 @@ def hero():
     rows = []
     for l in libs:
         if l.get("role") == "candidate":
-            name = f'<b>{l["name"]}</b> {t("sb4_lib_cand", "next release (candidate)", cls="sub")}'
+            name = f'<b>{l["name"]}</b> {t("sb4_lib_cand", "in development", cls="sub")}'
             cls = "is-cand"
         elif l.get("role") == "release":
             name = f'<b>{l["name"]}</b> {t("sb4_lib_rel", "current release", cls="sub")}'
@@ -76,9 +76,9 @@ def hero():
         + "".join(rows) +
         f'<div class="sb4-haxis"><span style="left:0">0</span><span class="sb4-hp" style="left:{1/vmax*100:.2f}%">{t("sb4_perfect", "perfect ≈ 1")}</span>'
         f'<span style="left:{2/vmax*100:.2f}%"><span class="n" data-num>2.0</span></span></div></div>'
-        f'<div class="sb4-chips">{t("sb4_chip1", "Candidate: not yet released", cls="chip")}'
+        f'<div class="sb4-chips">{t("sb4_chip1", "In development: not released", cls="chip")}'
         f'{t("sb4_chip2", "Built while watching these benchmarks: not a blind test", cls="chip")}'
-        f'{t("sb4_chip3", "Blind test on 197 sealed benchmarks: results about 29 November", cls="chip chip-go")}</div>'
+        f'{t("sb4_chip3", "A library is released only after a blind test on benchmarks kept out of development", cls="chip chip-go")}</div>'
         f'</div>')
 
 
@@ -122,7 +122,7 @@ def floor():
         ("jendl", C["jendl"]["chi2"], "JENDL-5", None, "rival"),
         ("jeff", C["jeff"]["chi2"], "JEFF-4.0", None, "rival"),
         ("viii", C["viii"]["chi2"], "ENDF/B-VIII.1", None, "rival"),
-        ("cand", C["cand"]["chi2"], "INCOGNITA", ("sb4_lib_cand_s", "candidate, today"), "cand"),
+        ("cand", C["cand"]["chi2"], "INCOGNITA", ("sb4_lib_cand_s", "in development, today"), "cand"),
     ]
     # de-overlap label positions (min 30 px apart), keep order top->bottom
     ys = [y(v) for _, v, *_ in marks]

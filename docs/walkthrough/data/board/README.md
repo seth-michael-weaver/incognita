@@ -1,6 +1,6 @@
 # Comparison page data
 
-The numbers behind the [comparison page](../../scoreboard.html) (page version 4, 27 November 2026), so that anyone can
+The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 30 November 2026), so that anyone can
 check them. The page has six parts. Only part 5 (the INCOGNITA engine against other reaction codes) can be recomputed
 from the files in this folder, down to the 95 % intervals; for the others this folder gives the numbers and says where
 they come from (see [What is not here](#what-is-not-here)).
@@ -12,15 +12,13 @@ they come from (see [What is not here](#what-is-not-here)).
 | 3. How low can it go? | the score of a perfect library, today's candidate, the rivals and the released library (measured values only) | `scoreboard_v4.json` |
 | 4. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 20 November 2026) |
 | 5. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
-| 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for the blind test and not shown | the table in `../../scoreboard.html` |
+| 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for blind testing and not shown | the table in `../../scoreboard.html` |
 
 - **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
   scored by χ² per case: for each benchmark (calculated k − measured k)² divided by the square of the benchmark's
   stated uncertainty, averaged over the 76. A library that matched every experiment within its uncertainty would
-  score about 1. Scored on 27 November 2026 by the project's frozen scorer (card KADJ3d). Candidate library (LFX210,
-  not yet released) 1.397; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA's released library (LFX186)
-  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. A blind test on a
-  separate set of 197 sealed benchmarks is pending (results about 29 November 2026). Per family, see
+  score about 1. Scored on 28 November 2026 by the project's frozen scorer (card FINAL2). Development library (not released) 1.217; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA's released library (LFX186)
+  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. A library is released only after it passes a blind test on benchmarks kept out of development. Per family, see
   [Criticality by family](#criticality-by-family).
 - Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
   production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
