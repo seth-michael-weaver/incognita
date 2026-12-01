@@ -1,6 +1,6 @@
 # Comparison page data
 
-The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 30 November 2026), so that anyone can
+The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 1 December 2026), so that anyone can
 check them. The page has five parts. Only part 4 (the INCOGNITA engine against other reaction codes) can be recomputed
 from the files in this folder, down to the 95 % intervals; for the others this folder gives the numbers and says where
 they come from (see [What is not here](#what-is-not-here)).
@@ -10,7 +10,7 @@ they come from (see [What is not here](#what-is-not-here)).
 | 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
 | 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
 | 3. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 24 November 2026) |
-| 4. Reaction engine | engine against four other codes, 47 / 19 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
+| 4. Reaction engine | engine against four other codes, 46 / 20 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
 | 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for blind testing and not shown | the table in `../../scoreboard.html` |
 
 - **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
@@ -22,11 +22,13 @@ they come from (see [What is not here](#what-is-not-here)).
 - Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
   production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
   Flattop-Pu and Flattop-25 were removed from the page: they belong to the held-out test sets.
-- **Engine board (part 4).** Scored with engine `engine-20261022-3` on 23 October 2026. Its TALYS rival is the
-  TALYS-2.24 program at default input (stored runs, scored 23 October 2026); the project's port of TALYS-2, the TALYS
-  rival before that date, is still listed as `TALYS-port` but not counted. Counted: 47 WIN / 19 TIE / 0 LOSS, 14 N/A.
-  The current production engine is `engine-20261121-1` (promoted 21 November 2026); the engine board has not been
-  re-scored with it.
+- **Engine board (part 4).** Scored with the current production engine `engine-20261121-1` (promoted 21 November 2026)
+  on 1 December 2026, with the same measurement rows, defect ledger (as of 23 October 2026), rivals and rules as before;
+  only the engine's own values changed. Its TALYS rival is the TALYS-2.24 program at default input (stored runs, scored
+  23 October 2026); the project's port of TALYS-2, the TALYS rival before that date, is still listed as `TALYS-port` but
+  not counted. Counted: 46 WIN / 20 TIE / 0 LOSS, 14 N/A. On the previous engine (`engine-20261022-3`, 23 October 2026)
+  the board was 47 / 19 / 0 / 14; the one verdict that moved is surrogate fission (`SURR fission_SELECT`, 6 nuclei)
+  against TALYS-2.24, from WIN to TIE.
 - **Cross sections (part 3).** As of 24 November 2026: 2,674 comparisons (each one nuclide, one reaction and one energy
   band), 2,819,664 measured points. Share of points where TERRA is closer / about equal (within 5 %) / further, as the
   page rounds them: ENDF/B-VIII.1 42 / 27 / 31 %, JEFF-4.0 50 / 18 / 33 %, JENDL-5 47 / 17 / 36 %, TENDL-2025 58 / 11 / 31 %. Average χ² per point on the same comparisons (TERRA against the library, lower is better):
@@ -47,8 +49,8 @@ down-weighted, 221 excluded; see `measurements.csv.gz`).
 **Check of 2026-11-06.** The REACTION-code check applied that day to the open benchmark's rows
 (`incognita/bench/reaction_check.py`: no partial-state products, no sums with another target or process, no SF9 DERIV)
 also flags 29 of the 5,332 scored rows here (Br-81, Au-197, Pt-192, Pb-208 (n,2n); Ba-138, Fe-58, Ni-58 (n,α); As-75,
-Ni-58, Ni-61, Ba-138 (n,p); all at 13-15 MeV). Excluding them moves no verdict and no count (still 47 WIN / 19 TIE /
-0 LOSS / 14 N/A); the largest change of a gap is 0.0009 dex. The files here are left as scored; none of the capture
+Ni-58, Ni-61, Ba-138 (n,p); all at 13-15 MeV). Excluding them moved no verdict and no count on the board of that time (47 WIN / 19 TIE /
+0 LOSS / 14 N/A, engine-20261022-3); the largest change of a gap is 0.0009 dex. The files here are left as scored; none of the capture
 datasets excluded by the curation review of the same day is used by the board.
 
 ## Files
@@ -100,21 +102,21 @@ python3 recompute.py --familywise # also write familywise.csv and list the flagg
 ```
 
 It needs Python 3 and nothing else; with numpy installed the intervals come out the same as the board's. Our run
-(Python 3.12, numpy 1.26; checked again on 27 November 2026 with Python 3.11, numpy 2.4, same output) prints:
+(Python 3.12, numpy 1.26, 1 December 2026) prints:
 
 ```
---rows: d_pernuc.csv rebuilt from d_rows.csv.gz: 1808 nucleus entries, same nuclei and order, max relative difference 8.7e-12
-engine cells recomputed: 140 (20 of them empty MACS bands, not counted); counted on the board: WIN 47, TIE 19, LOSS 0, N/A 14
+--rows: d_pernuc.csv rebuilt from d_rows.csv.gz: 1808 nucleus entries, same nuclei and order, max relative difference 1.0e-11
+engine cells recomputed: 140 (20 of them empty MACS bands, not counted); counted on the board: WIN 46, TIE 20, LOSS 0, N/A 14
 max |difference| vs cells.csv over gap, scores, CI ends: 4.6e-10 dex (tolerance 1e-08)
-WIN after family-wise correction (Bonferroni over 19 views): 31 of 47  (bootstrap percentiles 0.1316-99.8684; normal approximation: 24 of 47)
-WIN after family-wise correction (Bonferroni over 66 counted cells): 27 of 47  (bootstrap percentiles 0.0379-99.9621; normal approximation: 21 of 47)
-WINs resting on 10 or fewer nuclei: 5; WINs whose 95 % interval ends within 0.005 dex of zero: 9
+WIN after family-wise correction (Bonferroni over 19 views): 31 of 46  (bootstrap percentiles 0.1316-99.8684; normal approximation: 24 of 46)
+WIN after family-wise correction (Bonferroni over 66 counted cells): 28 of 46  (bootstrap percentiles 0.0379-99.9621; normal approximation: 21 of 46)
+WINs resting on 10 or fewer nuclei: 4; WINs whose 95 % interval ends within 0.005 dex of zero: 8
 REPRODUCED
 ```
 
 Every verdict, N/A reason, nucleus count, score, gap and interval end in `cells.csv` is reproduced within 1e-8 dex.
 The remaining differences come from the files being written to 10–12 significant digits. The counted totals,
-47 WIN / 19 TIE / 0 LOSS / 14 N/A, are the board's.
+46 WIN / 20 TIE / 0 LOSS / 14 N/A, are the board's.
 
 Without numpy the gaps are still exact, but the bootstrap uses Python's own random generator, so the interval ends
 move slightly. In our run (same files, numpy hidden) the counted totals are unchanged and one listed, uncounted
@@ -166,7 +168,7 @@ numpy's `default_rng`, with nuclei in the order they appear in `d_pernuc.csv` (`
 The TERRA board keeps the rule it was scored with: N/A with 3 or fewer nuclei for the plain accuracy cells, fewer
 than 5 for the series-aware and uncertainty-coverage cells (`na_reason` = `too few nuclei`).
 
-A tie is not a win. Some comparisons reuse the same measurements (for example `n2n_step1` is a second scoring of the `thrA1_n2n` rows), so the 66 counted comparisons are not independent. The verdicts above, and the board's 47 WIN, are not corrected for multiple comparisons.
+A tie is not a win. Some comparisons reuse the same measurements (for example `n2n_step1` is a second scoring of the `thrA1_n2n` rows), so the 66 counted comparisons are not independent. The verdicts above, and the board's 46 WIN, are not corrected for multiple comparisons.
 
 **Family-wise count.** `recompute.py` also reports how many WINs survive a Bonferroni correction at a 5 % family-wise
 error rate. For m comparisons the interval runs from the 0.05/2m to the 1 − 0.05/2m percentile of the same 2,000
@@ -174,17 +176,16 @@ bootstrap gaps (same seeds); a WIN survives when that upper end is below 0. Two 
 among the 66 counted cells (a view is one kind of measurement, scored against up to four rivals; 18 of them hold a
 WIN, `np_FRESH_curated` only ties), and the 66 cells themselves. With 2,000 draws these tail percentiles rest on the
 2nd to 4th most extreme draw, so they are coarse; a normal approximation, `z = −gap / ((ci_hi − ci_lo) / 3.92)`
-against the Bonferroni critical value, is reported beside them. Result: over 19 views, 31 of the 47 WINs survive by
-the bootstrap percentiles and 24 by the normal approximation (23 by both); over 66 cells, 27 and 21 (20 by both). The
+against the Bonferroni critical value, is reported beside them. Result: over 19 views, 31 of the 46 WINs survive by
+the bootstrap percentiles and 24 by the normal approximation (23 by both); over 66 cells, 28 and 21 (20 by both). The
 board shows the range, 24–31. Percentile intervals from few nuclei tend to be too narrow (three of the WINs only the
 bootstrap keeps rest on 8–10 nuclei), so the lower figure is the safer one. Per cell, see `familywise.csv`.
 
-**WINs to read with care.** Nine WINs have an interval whose upper end is within 0.005 dex of zero: `capture_all` and
+**WINs to read with care.** Eight WINs have an interval whose upper end is within 0.005 dex of zero: `capture_all` and
 `macs_Zge20` against TALYS-2.24; `n2n_SELECT` and `n2n_SELECT_RL3` against the TENDL-style recipe (`R_T`);
-`n2n_SELECT_RL3`, `n2n_step1` and `thrA1_n2n` against YAHFC; `n2n_step1` against `R_T`; and `SURR fission_SELECT`
-against TALYS-2.24. Five WINs rest on 10 or fewer nuclei (the board marks them): `SURR fission_SELECT` against
-TALYS-2.24 (6 nuclei); `na_SELECT` against CoH3 (8), TALYS-2.24 (10) and `R_T` (10); `capture_FAR` against CoH3 (9).
-Under the normal approximation none of these thirteen cells survives either correction.
+`n2n_SELECT_RL3`, `n2n_step1` and `thrA1_n2n` against YAHFC; and `n2n_step1` against `R_T`. Four WINs rest on 10 or
+fewer nuclei (the board marks them): `na_SELECT` against CoH3 (8), TALYS-2.24 (10) and `R_T` (10); `capture_FAR`
+against CoH3 (9). Under the normal approximation none of these twelve cells survives either correction.
 
 ## The rivals (engine board)
 
