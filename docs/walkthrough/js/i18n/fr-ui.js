@@ -1,6 +1,6 @@
 /* French: static page text (index.html data-i18n keys) and kit UI strings */
 Object.assign(WT.L.ui, {
-  lang_label: "Langue", nav_teach: "Enseignants",
+  lang_label: "Langue", nav_teach: "Enseignants", nav_about: "À propos",
   nav_topics: "Autres sujets nucléaires", way4_k: "Apprendre", way4_t: "Autres sujets nucléaires", way4_p: "Des leçons à côté du récit principal : rayonnement et dose, fonctionnement d'un réacteur, stabilité et pilotage, fusion. De l'initiation à l'expert.", way4_go: "Choisir une leçon →", tp_lessons: "Leçons", tp_h1: "Autres sujets nucléaires",
   tp_kicker: "Réacteurs · rayonnements · fusion", tp_tag: "Des leçons interactives, des premières idées au niveau de la recherche",
   tp_fire: "Lancer une réaction en chaîne", tp_hint: "ou cliquez sur un crayon combustible", tp_cue: "Choisissez une leçon ↓", tp_cue2: "Faites défiler pour commencer ↓",

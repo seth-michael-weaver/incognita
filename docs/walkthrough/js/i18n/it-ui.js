@@ -1,6 +1,6 @@
 /* Italian: static page text (index.html data-i18n keys) and kit UI strings */
 Object.assign(WT.L.ui, {
-  lang_label: "Lingua", nav_teach: "Docenti",
+  lang_label: "Lingua", nav_teach: "Docenti", nav_about: "Chi sono",
   nav_topics: "Altri argomenti nucleari", way4_k: "Impara", way4_t: "Altri argomenti nucleari", way4_p: "Lezioni accanto alla storia principale: radiazioni e dose, come funziona un reattore, stabilità e controllo, fusione. Dall'introduzione al livello esperto.", way4_go: "Scegli una lezione →", tp_lessons: "Lezioni", tp_h1: "Altri argomenti nucleari",
   tp_kicker: "Reattori · radiazioni · fusione", tp_tag: "Lezioni interattive, dalle prime idee al livello della ricerca",
   tp_fire: "Avvia una reazione a catena", tp_hint: "oppure fai clic su una barretta di combustibile", tp_cue: "Scegli una lezione ↓", tp_cue2: "Scorri per iniziare ↓",
