@@ -9,7 +9,7 @@ Object.assign(WT.L.ui, {
   sb_n_terra: "{n} Vergleiche werden mit ausgelassener Messreihe bewertet: TERRA wird ohne die beurteilte Messreihe neu angepasst, während die Bibliotheken, die sich nicht neu anpassen lassen, In-Sample bleiben. {ncov} davon bewerten die Unsicherheitsabdeckung und {nacc} die Resonanzintegrale des Einfangs ({win} {W}, {tie} {T}, {loss} {L}). {same} der Abdeckungsvergleiche sind mit ihrer In-Sample-Fassung identisch, weil TERRA (n,2n) und Spaltung nicht anpasst. Alle anderen Vergleiche, auch die thermischen Wirkungsquerschnitte, sind In-Sample. Ein Neuaufbau auf der aktuellen Engine ist in Arbeit.",
   sb_n_tsplit: "Genauigkeit: {aw} {W}, {at} {T}, {al} {L}. Unsicherheitsabdeckung: {cw} {W}, {ct} {T}, {cl} {L}. Weitere {na} Vergleiche haben zu wenige Kerne und werden nicht gezählt.",
   sb_n_src: "Produktions-Engine <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Sprache", nav_teach: "Lehrende",
+  lang_label: "Sprache", nav_teach: "Lehrende", nav_about: "Über",
   sb_g_macs: "stellarer Einfang (MACS), ", sb_g_allz: "alle Z", sb_g_surr: ", Surrogat-Messungen",
   sb_g_thrA1_np: "(n,p) nahe der Schwelle", sb_g_np_FRESH_curated: "(n,p), kuratierter Satz",
   sb_g_thrA1_n2n: "(n,2n) nahe der Schwelle", sb_g_n2n_step1: "(n,2n) nahe der Schwelle, zweite Bewertung",

@@ -1,6 +1,6 @@
 /* Japanese: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "言語", nav_teach: "教員向け",
+  lang_label: "言語", nav_teach: "教員向け", nav_about: "作者について",
   brand: "原子核反応の内側", nav_physics: "物理", nav_data: "全核種", nav_board: "比較", menu: "メニュー", site_nav: "サイト",
   dx_title: "全核種 · 原子核反応の内側",
   site_nav: "サイト", nav_walk: "解説", nav_board: "比較", nav_data: "全核種", nav_repo: "GitHubのコード",

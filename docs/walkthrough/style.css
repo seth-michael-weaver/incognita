@@ -1137,3 +1137,11 @@ p.sb3-say { font-family: var(--serif); font-size: 18px; line-height: 1.55; color
   .sb3-seg b { font-size: 13px; padding: 0 6px; }
   .sb3-keep { padding: 16px 16px 8px; }
 }
+
+/* top menu icons (js/nav.js) */
+.site .nav-ico { flex: none; opacity: .8; }
+.site .site-links a:hover .nav-ico, .site .site-links a.here .nav-ico, .site .toc-menu:hover .nav-ico, .site .toc-menu.here .nav-ico { opacity: 1; }
+.site .toc-menu { display: inline-flex; align-items: center; gap: 7px; }
+@media (min-width: 861px) and (max-width: 1439px) { .site .nav-ico { display: none; } }
+/* label span inside a top-menu link: ordinary text, not a chapter number (.toc a span sets mono 11px) */
+.site .site-links > a > span { font: inherit; margin: 0; opacity: 1; color: inherit; }

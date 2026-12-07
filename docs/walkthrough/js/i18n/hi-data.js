@@ -1,6 +1,6 @@
 /* Hindi: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "भाषा", nav_teach: "शिक्षकों के लिए",
+  lang_label: "भाषा", nav_teach: "शिक्षकों के लिए", nav_about: "परिचय",
   brand: "एक नाभिकीय अभिक्रिया के भीतर", nav_physics: "भौतिकी", nav_data: "सभी न्यूक्लाइड", nav_board: "तुलनाएँ", menu: "मेनू", site_nav: "साइट",
   dx_title: "सभी न्यूक्लाइड · एक नाभिकीय अभिक्रिया के भीतर",
   site_nav: "साइट", nav_walk: "पूरा सफर", nav_board: "तुलनाएँ", nav_data: "सभी न्यूक्लाइड", nav_repo: "GitHub पर कोड",

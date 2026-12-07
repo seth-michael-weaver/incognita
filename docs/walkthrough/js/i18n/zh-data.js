@@ -1,6 +1,6 @@
 /* Simplified Chinese (简体中文): data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "语言", nav_teach: "教师指南",
+  lang_label: "语言", nav_teach: "教师指南", nav_about: "关于",
   brand: "走进核反应", nav_physics: "物理原理", nav_data: "全部核素", nav_board: "对比", menu: "菜单", site_nav: "网站",
   dx_title: "全部核素 · 走进核反应",
   site_nav: "网站", nav_walk: "导览", nav_board: "对比", nav_data: "全部核素", nav_repo: "GitHub 上的代码",

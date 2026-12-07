@@ -1,6 +1,6 @@
 /* French: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Langue", nav_teach: "Enseignants",
+  lang_label: "Langue", nav_teach: "Enseignants", nav_about: "À propos",
   brand: "Au cœur d'une réaction nucléaire", nav_physics: "La physique", nav_data: "Tous les nucléides", nav_board: "Comparaisons", menu: "Menu", site_nav: "Site",
   dx_title: "Tous les nucléides · Au cœur d'une réaction nucléaire",
   site_nav: "Site", nav_walk: "Le parcours", nav_board: "Comparaisons", nav_data: "Tous les nucléides", nav_repo: "Code sur GitHub",

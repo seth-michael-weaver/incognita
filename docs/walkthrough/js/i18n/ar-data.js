@@ -1,6 +1,6 @@
 /* Arabic: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "اللغة", nav_teach: "للمعلمين",
+  lang_label: "اللغة", nav_teach: "للمعلمين", nav_about: "عن المؤلف",
   brand: "داخل تفاعل نووي", nav_physics: "الفيزياء", nav_data: "كل النويدات", nav_board: "المقارنات", menu: "القائمة", site_nav: "الموقع",
   dx_title: "كل النويدات · داخل تفاعل نووي",
   site_nav: "الموقع", nav_walk: "الجولة", nav_board: "المقارنات", nav_data: "كل النويدات", nav_repo: "الشيفرة على GitHub",

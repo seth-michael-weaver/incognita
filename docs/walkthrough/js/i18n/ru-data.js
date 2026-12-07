@@ -1,6 +1,6 @@
 /* Russian: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Язык", nav_teach: "Преподавателям",
+  lang_label: "Язык", nav_teach: "Преподавателям", nav_about: "Об авторе",
   brand: "Внутри ядерной реакции", nav_physics: "Физика", nav_data: "Все нуклиды", nav_board: "Сравнения", menu: "Меню", site_nav: "Сайт",
   dx_title: "Все нуклиды · Внутри ядерной реакции",
   site_nav: "Сайт", nav_walk: "Путеводитель", nav_board: "Сравнения", nav_data: "Все нуклиды", nav_repo: "Код на GitHub",

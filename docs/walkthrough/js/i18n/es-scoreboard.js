@@ -9,7 +9,7 @@ Object.assign(WT.es.ui, {
   sb_n_terra: "{n} comparaciones se puntúan dejando fuera una serie: TERRA se reajusta sin la serie de mediciones que se juzga, mientras que las bibliotecas, que no se pueden reajustar, siguen dentro de la muestra. {ncov} de ellas puntúan la cobertura de la incertidumbre y {nacc} las integrales de resonancia de captura ({win} {W}, {tie} {T}, {loss} {L}). {same} de las de cobertura son idénticas a su versión dentro de la muestra, porque TERRA no ajusta (n,2n) ni la fisión. Todas las demás comparaciones, incluidas las secciones eficaces térmicas, son dentro de la muestra. Hay en curso una reconstrucción sobre el motor actual.",
   sb_n_tsplit: "Precisión: {aw} {W}, {at} {T}, {al} {L}. Cobertura de la incertidumbre: {cw} {W}, {ct} {T}, {cl} {L}. Otras {na} comparaciones tienen muy pocos núcleos y no se cuentan.",
   sb_n_src: "Motor de producción <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Idioma", nav_teach: "Docentes",
+  lang_label: "Idioma", nav_teach: "Docentes", nav_about: "Acerca de",
   sb_g_macs: "captura estelar (MACS), ", sb_g_allz: "todos los Z", sb_g_surr: ", mediciones por sustitución",
   sb_g_thrA1_np: "(n,p) cerca del umbral", sb_g_np_FRESH_curated: "(n,p), conjunto depurado",
   sb_g_thrA1_n2n: "(n,2n) cerca del umbral", sb_g_n2n_step1: "(n,2n) cerca del umbral, segunda puntuación",

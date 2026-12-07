@@ -1,6 +1,6 @@
 /* German (Deutsch): data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Sprache", nav_teach: "Lehrende",
+  lang_label: "Sprache", nav_teach: "Lehrende", nav_about: "Über",
   brand: "Im Inneren einer Kernreaktion", nav_physics: "Die Physik", nav_data: "Alle Nuklide", nav_board: "Vergleiche", menu: "Menü", site_nav: "Website",
   dx_title: "Alle Nuklide · Im Inneren einer Kernreaktion",
   site_nav: "Website", nav_walk: "Der Rundgang", nav_board: "Vergleiche", nav_data: "Alle Nuklide", nav_repo: "Code auf GitHub",

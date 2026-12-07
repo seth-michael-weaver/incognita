@@ -9,7 +9,7 @@ Object.assign(WT.L.ui, {
   sb_n_terra: "{n} sammenligninger scores med én måleserie udeladt: TERRA tilpasses igen uden den måleserie, der bedømmes, mens bibliotekerne, som ikke kan tilpasses igen, forbliver in-sample. {ncov} af dem måler usikkerhedsdækning, og {nacc} måler resonansintegraler for indfangning ({win} {W}, {tie} {T}, {loss} {L}). {same} af dækningssammenligningerne er identiske med deres in-sample-udgave, fordi TERRA ikke tilpasser (n,2n) eller fission. Alle andre sammenligninger, termiske tværsnit medregnet, er in-sample. En genopbygning på den nuværende motor er i gang.",
   sb_n_tsplit: "Nøjagtighed: {aw} {W}, {at} {T}, {al} {L}. Usikkerhedsdækning: {cw} {W}, {ct} {T}, {cl} {L}. Yderligere {na} sammenligninger har for få kerner og tælles ikke med.",
   sb_n_src: "Produktionsmotor <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Sprog", nav_teach: "Undervisere",
+  lang_label: "Sprog", nav_teach: "Undervisere", nav_about: "Om",
   sb_g_macs: "stellar indfangning (MACS), ", sb_g_allz: "alle Z", sb_g_surr: ", surrogatmålinger",
   sb_g_thrA1_np: "(n,p) nær tærsklen", sb_g_np_FRESH_curated: "(n,p), kurateret sæt",
   sb_g_thrA1_n2n: "(n,2n) nær tærsklen", sb_g_n2n_step1: "(n,2n) nær tærsklen, anden scoring",

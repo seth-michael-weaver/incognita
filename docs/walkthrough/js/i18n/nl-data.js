@@ -1,6 +1,6 @@
 /* Dutch (Nederlands): data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Taal", nav_teach: "Docenten",
+  lang_label: "Taal", nav_teach: "Docenten", nav_about: "Over",
   brand: "Binnen in een kernreactie", nav_physics: "De natuurkunde", nav_data: "Alle nucliden", nav_board: "Vergelijkingen", menu: "Menu", site_nav: "Site",
   dx_title: "Alle nucliden · Binnen in een kernreactie",
   site_nav: "Site", nav_walk: "De rondleiding", nav_board: "Vergelijkingen", nav_data: "Alle nucliden", nav_repo: "Code op GitHub",

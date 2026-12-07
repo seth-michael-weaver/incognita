@@ -55,6 +55,27 @@
       const place = () => { if (wide.matches) { const b = sl.querySelector('a[href^="scoreboard.html"]'); sl.insertBefore(own, b ? b.nextSibling : sl.querySelector(".gh")); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
       place(); wide.addEventListener("change", place);
     } }
+  // icons beside the top menu entries (not GitHub, which has its logo): drawn in the text colour, 16 px.
+  // The label moves into its own span (keeping data-i18n), so a later translation pass does not wipe the icon.
+  { const P = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+    const ICO = {
+      "./": `<ellipse cx="12" cy="12" rx="9.5" ry="3.8" ${P}/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" ${P}/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" ${P}/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>`,
+      "data.html": `<rect x="3" y="15" width="5" height="5" rx="1" ${P}/><rect x="9.5" y="15" width="5" height="5" rx="1" ${P}/><rect x="9.5" y="8.5" width="5" height="5" rx="1" ${P}/><rect x="16" y="8.5" width="5" height="5" rx="1" ${P}/><rect x="16" y="2" width="5" height="5" rx="1" ${P}/>`,
+      "scoreboard.html": `<path d="M3 21h18" ${P}/><rect x="5" y="11" width="3.5" height="7" rx="1" ${P}/><rect x="10.25" y="5" width="3.5" height="13" rx="1" ${P}/><rect x="15.5" y="8.5" width="3.5" height="9.5" rx="1" ${P}/>`,
+      "topics.html": `<path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7Z" ${P}/><path d="M12 6.5V20" ${P}/>`,
+      "instructors.html": `<path d="M2 9l10-5 10 5-10 5Z" ${P}/><path d="M6 11v5c1.7 1.6 3.8 2.4 6 2.4s4.3-.8 6-2.4v-5" ${P}/><path d="M22 9v6" ${P}/>`,
+      "about.html": `<circle cx="12" cy="8" r="4" ${P}/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" ${P}/>`,
+    };
+    head.querySelectorAll(".site-links > a:not(.gh), .chap > .toc-menu").forEach((a) => {
+      if (a.querySelector(".nav-ico")) return;
+      const key = (a.getAttribute("href") || "").split(/[?#]/)[0] || "./";
+      const topics = a.dataset.i18n === "nav_topics" || a.querySelector('[data-i18n="nav_topics"]');
+      const physics = a.dataset.i18n === "nav_physics" || a.querySelector('[data-i18n="nav_physics"]');
+      const svg = topics ? ICO["topics.html"] : physics ? ICO["./"] : ICO[key];
+      if (!svg) return;
+      if (a.dataset.i18n) { const sp = document.createElement("span"); sp.dataset.i18n = a.dataset.i18n; sp.innerHTML = a.innerHTML; a.textContent = ""; a.appendChild(sp); delete a.dataset.i18n; }
+      a.insertAdjacentHTML("afterbegin", `<svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${svg}</svg>`);
+    }); }
   // language picker
   const links = head.querySelector(".site-links");
   links.appendChild(WT.langSwitch());

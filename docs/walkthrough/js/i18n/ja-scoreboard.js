@@ -8,7 +8,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "{rival} に対する (n,p) の不確かさの被覆率：差 {gap} [{lo}, {hi}]。TERRAの (n,p) の不確かさの帯は必要以上に広く、表明する68%と95%より高い頻度で測定値を含んでいます。",
   sb_n_terra: "比較のうち {n} 件は1系列除外法で採点しています。判定する測定系列を除いてTERRAを当てはめ直し、当てはめ直せないライブラリはサンプル内のままです。そのうち {ncov} 件は不確かさの被覆率を、{nacc} 件は捕獲共鳴積分を採点します（{win} {W}、{tie} {T}、{loss} {L}）。被覆率の比較のうち {same} 件は、TERRAが(n,2n)と核分裂を当てはめていないため、サンプル内のものと同じです。熱中性子断面積を含め、ほかの比較はすべてサンプル内です。現在のエンジン上での作り直しが進行中です。",
   sb_n_src: "本番エンジン <code>{engine}</code>（<code>{commit}</code>）、{date}。",
-  lang_label: "言語", nav_teach: "教員向け",
+  lang_label: "言語", nav_teach: "教員向け", nav_about: "作者について",
   sb_g_macs: "恒星内捕獲（MACS）、", sb_g_allz: "全Z", sb_g_surr: "、代理反応による測定",
   sb_g_thrA1_np: "しきい値付近の(n,p)", sb_g_np_FRESH_curated: "(n,p)、精査済みセット",
   sb_g_thrA1_n2n: "しきい値付近の(n,2n)", sb_g_n2n_step1: "しきい値付近の(n,2n)、別の採点",

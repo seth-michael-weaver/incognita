@@ -1,6 +1,6 @@
 /* Danish: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Sprog", nav_teach: "Undervisere",
+  lang_label: "Sprog", nav_teach: "Undervisere", nav_about: "Om",
   brand: "Inde i en kernereaktion", nav_physics: "Fysikken", nav_data: "Alle nuklider", nav_board: "Sammenligninger", menu: "Menu", site_nav: "Websted",
   dx_title: "Alle nuklider · Inde i en kernereaktion",
   site_nav: "Websted", nav_walk: "Gennemgangen", nav_board: "Sammenligninger", nav_data: "Alle nuklider", nav_repo: "Kode på GitHub",

@@ -1,6 +1,6 @@
 /* Portuguese (pt-PT): data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "Língua", nav_teach: "Docentes",
+  lang_label: "Língua", nav_teach: "Docentes", nav_about: "Sobre",
   brand: "Dentro de uma reação nuclear", nav_physics: "A física", nav_data: "Todos os nuclídeos", nav_board: "Comparações", menu: "Menu", site_nav: "Sítio",
   dx_title: "Todos os nuclídeos · Dentro de uma reação nuclear",
   site_nav: "Sítio", nav_walk: "O percurso", nav_board: "Comparações", nav_data: "Todos os nuclídeos", nav_repo: "Código no GitHub",

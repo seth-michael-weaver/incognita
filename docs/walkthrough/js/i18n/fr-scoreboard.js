@@ -9,7 +9,7 @@ Object.assign(WT.L.ui, {
   sb_n_terra: "{n} comparaisons sont notées en laissant une série de côté : TERRA est réajusté sans la série de mesures jugée, tandis que les bibliothèques, qui ne peuvent pas être réajustées, restent dans l'échantillon. {ncov} d'entre elles notent la couverture de l'incertitude et {nacc} les intégrales de résonance de capture ({win} {W}, {tie} {T}, {loss} {L}). {same} de celles qui portent sur la couverture sont identiques à leur version dans l'échantillon, car TERRA n'ajuste ni (n,2n) ni la fission. Toutes les autres comparaisons, sections efficaces thermiques comprises, sont dans l'échantillon. Une reconstruction sur le moteur actuel est en cours.",
   sb_n_tsplit: "Précision : {aw} {W}, {at} {T}, {al} {L}. Couverture de l'incertitude : {cw} {W}, {ct} {T}, {cl} {L}. {na} autres comparaisons ont trop peu de noyaux et ne sont pas comptées.",
   sb_n_src: "Moteur de production <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Langue", nav_teach: "Enseignants",
+  lang_label: "Langue", nav_teach: "Enseignants", nav_about: "À propos",
   sb_g_macs: "capture stellaire (MACS), ", sb_g_allz: "tous les Z", sb_g_surr: ", mesures par substitution",
   sb_g_thrA1_np: "(n,p) près du seuil", sb_g_np_FRESH_curated: "(n,p), jeu sélectionné",
   sb_g_thrA1_n2n: "(n,2n) près du seuil", sb_g_n2n_step1: "(n,2n) près du seuil, seconde notation",

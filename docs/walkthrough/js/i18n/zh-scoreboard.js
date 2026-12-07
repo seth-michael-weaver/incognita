@@ -8,7 +8,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "(n,p) 不确定度覆盖率，对手 {rival}：差距 {gap} [{lo}, {hi}]。TERRA 的 (n,p) 不确定度误差带比所需的更宽：它们包含测量值的频率高于其声称的 68 % 和 95 %。",
   sb_n_terra: "其中 {n} 项比较采用留一序列法计分：TERRA 在排除被评判的测量序列后重新拟合，而评价数据库无法重新拟合，仍属样本内。其中 {ncov} 项为不确定度覆盖率计分，{nacc} 项为俘获共振积分计分（{win} {W}，{tie} {T}，{loss} {L}）。覆盖率比较中有 {same} 项与其样本内版本相同，因为 TERRA 不拟合 (n,2n) 和裂变。其余所有比较，包括热中子截面，都是样本内的。在当前引擎上的重建正在进行。",
   sb_n_src: "生产引擎 <code>{engine}</code>（<code>{commit}</code>），{date}。",
-  lang_label: "语言", nav_teach: "教师指南",
+  lang_label: "语言", nav_teach: "教师指南", nav_about: "关于",
   sb_g_macs: "恒星俘获（MACS），", sb_g_allz: "全部 Z", sb_g_surr: "，代理反应测量",
   sb_g_thrA1_np: "阈能附近的 (n,p)", sb_g_np_FRESH_curated: "(n,p)，经整理的数据集",
   sb_g_thrA1_n2n: "阈能附近的 (n,2n)", sb_g_n2n_step1: "阈能附近的 (n,2n)，第二种计分",

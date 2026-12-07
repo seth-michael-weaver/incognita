@@ -7,7 +7,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "Cobertura da incerteza em (n,p) contra {rival}: diferença {gap} [{lo}, {hi}]. As bandas de incerteza (n,p) do TERRA são mais largas do que o necessário: contêm as medições mais vezes do que os 68 % e 95 % declarados.",
   sb_n_terra: "{n} comparações são pontuadas deixando uma série de fora: o TERRA é reajustado sem a série de medições em avaliação, enquanto as bibliotecas, que não podem ser reajustadas, continuam dentro da amostra. {ncov} delas pontuam a cobertura da incerteza e {nacc} pontuam integrais de ressonância de captura ({win} {W}, {tie} {T}, {loss} {L}). {same} das de cobertura são iguais às suas versões dentro da amostra, porque o TERRA não ajusta (n,2n) nem a fissão. Todas as outras comparações, incluindo as das secções eficazes térmicas, são dentro da amostra. Está em curso uma reconstrução sobre o motor atual.",
   sb_n_src: "Motor de produção <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Língua", nav_teach: "Docentes",
+  lang_label: "Língua", nav_teach: "Docentes", nav_about: "Sobre",
   sb_g_macs: "captura estelar (MACS), ", sb_g_allz: "todos os Z", sb_g_surr: ", medições por substituição",
   sb_g_thrA1_np: "(n,p) perto do limiar", sb_g_np_FRESH_curated: "(n,p), conjunto curado",
   sb_g_thrA1_n2n: "(n,2n) perto do limiar", sb_g_n2n_step1: "(n,2n) perto do limiar, segunda pontuação",

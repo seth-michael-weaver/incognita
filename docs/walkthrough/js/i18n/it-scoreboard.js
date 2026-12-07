@@ -7,7 +7,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "Copertura dell'incertezza in (n,p) contro {rival}: scarto {gap} [{lo}, {hi}]. Le bande di incertezza (n,p) di TERRA sono più larghe del necessario: contengono le misure più spesso del 68 % e del 95 % dichiarati.",
   sb_n_terra: "{n} confronti sono valutati lasciando fuori una serie: TERRA viene riadattato senza la serie di misure giudicata, mentre le librerie, che non si possono riadattare, restano nel campione. {ncov} di essi valutano la copertura dell'incertezza e {nacc} valutano gli integrali di risonanza di cattura ({win} {W}, {tie} {T}, {loss} {L}). {same} di quelli sulla copertura sono identici alla loro versione nel campione, perché TERRA non adatta (n,2n) né la fissione. Tutti gli altri confronti, comprese le sezioni d'urto termiche, sono nel campione. È in corso una ricostruzione sul motore attuale.",
   sb_n_src: "Motore di produzione <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Lingua", nav_teach: "Docenti",
+  lang_label: "Lingua", nav_teach: "Docenti", nav_about: "Chi sono",
   sb_g_macs: "cattura stellare (MACS), ", sb_g_allz: "tutti gli Z", sb_g_surr: ", misure surrogate",
   sb_g_thrA1_np: "(n,p) vicino alla soglia", sb_g_np_FRESH_curated: "(n,p), insieme revisionato",
   sb_g_thrA1_n2n: "(n,2n) vicino alla soglia", sb_g_n2n_step1: "(n,2n) vicino alla soglia, seconda valutazione",

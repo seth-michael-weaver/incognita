@@ -1,6 +1,6 @@
 /* Korean: data explorer (data.html, js/data.js) */
 Object.assign(WT.L.ui, {
-  lang_label: "언어", nav_teach: "교수자용",
+  lang_label: "언어", nav_teach: "교수자용", nav_about: "소개",
   brand: "핵반응의 내부", nav_physics: "물리", nav_data: "모든 핵종", nav_board: "비교", menu: "메뉴", site_nav: "사이트",
   dx_title: "모든 핵종 · 핵반응의 내부",
   site_nav: "사이트", nav_walk: "둘러보기", nav_board: "비교", nav_data: "모든 핵종", nav_repo: "GitHub의 코드",

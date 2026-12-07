@@ -7,7 +7,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "Dekking van de onzekerheid bij (n,p) tegenover {rival}: verschil {gap} [{lo}, {hi}]. De (n,p)-onzekerheidsbanden van TERRA zijn breder dan nodig: ze bevatten de metingen vaker dan de opgegeven 68 % en 95 %.",
   sb_n_terra: "{n} vergelijkingen worden gescoord met weglating van één meetreeks: TERRA wordt opnieuw gefit zonder de meetreeks die beoordeeld wordt, terwijl de bibliotheken, die niet opnieuw kunnen worden gefit, binnen de steekproef blijven. {ncov} daarvan scoren de dekking van de onzekerheid en {nacc} scoren resonantie-integralen voor vangst ({win} {W}, {tie} {T}, {loss} {L}). {same} van de dekkingsvergelijkingen zijn gelijk aan hun versie binnen de steekproef, omdat TERRA (n,2n) en splijting niet fit. Alle andere vergelijkingen, ook die voor thermische werkzame doorsneden, zijn binnen de steekproef. Een herbouw op de huidige motor is bezig.",
   sb_n_src: "Productiemotor <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "Taal", nav_teach: "Docenten",
+  lang_label: "Taal", nav_teach: "Docenten", nav_about: "Over",
   sb_g_macs: "stellaire vangst (MACS), ", sb_g_allz: "alle Z", sb_g_surr: ", surrogaatmetingen",
   sb_g_thrA1_np: "(n,p) bij de drempel", sb_g_np_FRESH_curated: "(n,p), gecureerde set",
   sb_g_thrA1_n2n: "(n,2n) bij de drempel", sb_g_n2n_step1: "(n,2n) bij de drempel, tweede scoring",

@@ -8,7 +8,7 @@ Object.assign(WT.L.ui, {
   sb_n_loss: "{rival}에 대한 (n,p) 불확도 포함률: 차이 {gap} [{lo}, {hi}]. TERRA의 (n,p) 불확도 띠는 필요 이상으로 넓어서, 내세우는 68%와 95%보다 더 자주 측정값을 포함합니다.",
   sb_n_terra: "비교 중 {n}개는 한 계열 제외 방식으로 점수를 매깁니다. 평가받는 측정 계열을 빼고 TERRA를 다시 맞추며, 다시 맞출 수 없는 라이브러리는 표본 내로 남습니다. 그중 {ncov}개는 불확도 포함률을, {nacc}개는 포획 공명 적분을 평가합니다({win} {W}, {tie} {T}, {loss} {L}). 포함률 비교 중 {same}개는 TERRA가 (n,2n)과 핵분열을 맞추지 않기 때문에 표본 내 비교와 같습니다. 열중성자 단면적을 포함한 나머지 비교는 모두 표본 내입니다. 현재 엔진 위에서 다시 구축하는 작업이 진행 중입니다.",
   sb_n_src: "운영 엔진 <code>{engine}</code> (<code>{commit}</code>), {date}.",
-  lang_label: "언어", nav_teach: "교수자용",
+  lang_label: "언어", nav_teach: "교수자용", nav_about: "소개",
   sb_g_macs: "항성 포획 (MACS), ", sb_g_allz: "전체 Z", sb_g_surr: ", 대리 반응 측정",
   sb_g_thrA1_np: "문턱 근처의 (n,p)", sb_g_np_FRESH_curated: "(n,p), 정리된 세트",
   sb_g_thrA1_n2n: "문턱 근처의 (n,2n)", sb_g_n2n_step1: "문턱 근처의 (n,2n), 두 번째 채점",
