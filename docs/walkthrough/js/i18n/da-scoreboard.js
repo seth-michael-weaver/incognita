@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Resultattavle",
  "sb4_h1": "INCOGNITA mod de store biblioteker",
- "sb4_crit_h": "Kritikalitet: 76 benchmarkreaktorer",
+ "sb4_crit_h": "Kritikalitet: 162 benchmarkreaktorer",
  "sb4_crit_sub": "Gennemsnitlig afvigelse pr. benchmark (χ² pr. tilfælde). Kortere søjle = tættere på måleværdien.",
  "sb4_badge": "lavere score (tættere på eksperimentet) end ENDF/B-VIII.1, det amerikanske referencebibliotek",
  "sb4_lib_cand": "under udvikling",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "Under udvikling: ikke udgivet",
  "sb4_chip2": "Bygget med blik på disse benchmarks: ikke en blindtest",
  "sb4_chip3": "Et bibliotek udgives først efter en blindtest på benchmarks, der ikke er brugt i udviklingen",
- "sb4_crit_asof": "Scoret 28. november 2026.",
+ "sb4_crit_asof": "Scoret 8. december 2026.",
  "sb4_fam_h": "Efter reaktortype",
- "sb4_fam_sub": "Samme score i ni grupper. Kortere søjle = tættere på.",
+ "sb4_fam_sub": "Samme score i elleve grupper. Kortere søjle = tættere på.",
  "sb4_ahead": "foran",
  "sb4_even": "lige",
  "sb4_behind": "bagud",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Én benchmark; alle tre ligger inden for dens usikkerhed.",
  "sb4_f_hmf": "Højberiget uranmetal, hurtig",
  "sb4_f_hst": "Opløsninger af højberiget uran",
- "sb4_hst_note": "Det meste af forskellen er én benchmarkserie, som alle biblioteker rammer forkert med 800–1100 pcm, sandsynligvis et problem i benchmarkmodellen.",
+ "sb4_hst_note": "Det meste af forskellen er én benchmarkserie, som alle biblioteker rammer forkert med omkring 600–1500 pcm, sandsynligvis et problem i benchmarkmodellen.",
  "sb4_f_imf": "Uran, mellemspektrum",
  "sb4_f_u233": "Uran-233-systemer",
  "sb4_fix_note": "Rettelser til de tre grupper, der er bagud, testes nu.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Intet af dette er en blindtest: hvert resultat her var kendt, mens dataene blev bygget. Et bibliotek udgives først, når det har bestået en blindtest på benchmarks, der ikke er brugt i udviklingen.",
  "sb4_keep_fit": "TERRA og kandidaten er justeret med mange af de målinger, de scores på; de andre biblioteker er bygget med andre, ofte ældre data.",
  "sb4_how_k_h": "Kritikalitetsscore",
- "sb4_how_k": "χ² pr. tilfælde: for hver benchmark (beregnet k − målt k)² divideret med kvadratet på benchmarkens angivne usikkerhed, gennemsnit over de 76 benchmarks i udviklingssættet (kritiske opstillinger fra ICSBEP-håndbogen). Et bibliotek, der ramte hvert eksperiment inden for usikkerheden, ville score omkring 1. Kandidaten er bygget med blik på disse benchmarks; et separat sæt på 197 benchmarks er forseglet og ikke set på.",
+ "sb4_how_k": "χ² pr. tilfælde: for hver benchmark (beregnet k − målt k)² divideret med kvadratet på benchmarkens angivne usikkerhed, gennemsnit over de 162 benchmarks i udviklingssættet (kritiske opstillinger fra ICSBEP-håndbogen). Et bibliotek, der ramte hvert eksperiment inden for usikkerheden, ville score omkring 1. Kandidaten er bygget med blik på disse benchmarks; et separat sæt på 197 benchmarks er forseglet og ikke set på.",
  "sb4_data_link": "Tallene bag hver graf på denne side",
  "sb4_k_h2": "Kritikalitet: to klassiske hurtige kugler",
  "sb4_k_sub2": "Den nuværende udgivelse på to nøgne metalkugler. Prik: hvor langt beregningen ligger fra målingen; skygge: eksperimentets usikkerhed.",
  "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 er tættere på. Jezebel: INCOGNITA er tættere på. På begge kugler ligger begge biblioteker inden for eksperimentets usikkerhed.",
  "sb4_k_blind": "To andre klassiske kugler (Flattop-Pu, Flattop-25) holdes tilbage til blindtest og vises ikke her.",
- "sb4_k_p2": "To velmålte nøgne kugler, en af uran-235 og en af plutonium, simuleret i fuld 3-D med projektets udgivne data og med ENDF/B-VIII.1. k-effektiv er 1, når en kædereaktion præcis holder sig selv i gang; hver linje viser, hvor langt den beregnede værdi ligger fra den målte, i pcm (0,001 %). Det skyggede bånd er eksperimentets egen usikkerhed (±1σ). INCOGNITA-værdier: gennemsnit af tre beregninger fra 26. november 2026 (statistisk usikkerhed omkring ±22 pcm)."
+ "sb4_k_p2": "To velmålte nøgne kugler, en af uran-235 og en af plutonium, simuleret i fuld 3-D med projektets udgivne data og med ENDF/B-VIII.1. k-effektiv er 1, når en kædereaktion præcis holder sig selv i gang; hver linje viser, hvor langt den beregnede værdi ligger fra den målte, i pcm (0,001 %). Det skyggede bånd er eksperimentets egen usikkerhed (±1σ). INCOGNITA-værdier: gennemsnit af tre beregninger fra 26. november 2026 (statistisk usikkerhed omkring ±22 pcm).",
+ "sb4_f_ieu": "Mellemberiget uranmetal, hurtig",
+ "sb4_f_hi": "Højberiget uran, mellemspektrum",
+ "sb4_f_mmf": "Blandet plutonium-uranmetal, hurtig",
+ "sb4_how_k2": "Ét benchmark (HEU-MET-FAST-004, tilfælde 1) har ingen usikkerhed i den tabel, scorerne tages fra; alle biblioteker scores med 300 pcm for det, en typisk værdi for dets familie. I grupperne betyder »lige«, at INCOGNITA og ENDF/B-VIII.1 adskiller sig med mindre end 0,1 pr. benchmark, eller at begge allerede ligger inden for eksperimenternes usikkerhed (score under 1)."
 });
 /* end sb4 */

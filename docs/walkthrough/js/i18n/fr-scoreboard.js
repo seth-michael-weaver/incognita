@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Tableau des scores",
  "sb4_h1": "INCOGNITA face aux grandes bibliothèques",
- "sb4_crit_h": "Criticité : 76 réacteurs de référence",
+ "sb4_crit_h": "Criticité : 162 réacteurs de référence",
  "sb4_crit_sub": "Écart moyen par benchmark (χ² par cas). Barre plus courte = plus près de la valeur mesurée.",
  "sb4_badge": "de score en moins (plus près de l’expérience) qu’ENDF/B-VIII.1, la bibliothèque de référence américaine",
  "sb4_lib_cand": "en développement",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "En développement : non publiée",
  "sb4_chip2": "Construite en regardant ces benchmarks : pas un test à l’aveugle",
  "sb4_chip3": "Une bibliothèque n'est publiée qu'après un test à l'aveugle sur des benchmarks écartés du développement",
- "sb4_crit_asof": "Évalué le 28 novembre 2026.",
+ "sb4_crit_asof": "Évalué le 8 décembre 2026.",
  "sb4_fam_h": "Par type de réacteur",
- "sb4_fam_sub": "Le même score en neuf groupes. Barre plus courte = plus près.",
+ "sb4_fam_sub": "Le même score en onze groupes. Barre plus courte = plus près.",
  "sb4_ahead": "devant",
  "sb4_even": "à égalité",
  "sb4_behind": "derrière",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Un seul benchmark ; les trois restent dans son incertitude.",
  "sb4_f_hmf": "Uranium hautement enrichi métal, rapide",
  "sb4_f_hst": "Solutions d’uranium hautement enrichi",
- "sb4_hst_note": "L’essentiel de cet écart vient d’une série de benchmarks que toutes les bibliothèques manquent de 800 à 1100 pcm, probablement un problème du modèle de benchmark.",
+ "sb4_hst_note": "L’essentiel de cet écart vient d’une série de benchmarks que toutes les bibliothèques manquent d’environ 600 à 1500 pcm, probablement un problème du modèle de benchmark.",
  "sb4_f_imf": "Uranium, spectre intermédiaire",
  "sb4_f_u233": "Systèmes à uranium 233",
  "sb4_fix_note": "Des corrections pour les trois groupes derrière sont en cours de test.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Rien de tout cela n'est un test à l'aveugle : chaque résultat a été vu pendant la construction des données. Une bibliothèque n'est publiée qu'après avoir réussi un test à l'aveugle sur des benchmarks écartés du développement.",
  "sb4_keep_fit": "TERRA et la candidate ont été ajustées avec beaucoup des mesures sur lesquelles elles sont évaluées ; les autres bibliothèques ont été construites avec d’autres données, souvent plus anciennes.",
  "sb4_how_k_h": "Score de criticité",
- "sb4_how_k": "χ² par cas : pour chaque benchmark, (k calculé − k mesuré)² divisé par le carré de l’incertitude annoncée du benchmark, moyenné sur les 76 benchmarks de l’ensemble de développement (assemblages critiques du manuel ICSBEP). Une bibliothèque qui reproduirait chaque expérience dans son incertitude obtiendrait environ 1. La candidate a été construite en regardant ces benchmarks ; un ensemble séparé de 197 benchmarks a été scellé et n’a pas été regardé.",
+ "sb4_how_k": "χ² par cas : pour chaque benchmark, (k calculé − k mesuré)² divisé par le carré de l’incertitude annoncée du benchmark, moyenné sur les 162 benchmarks de l’ensemble de développement (assemblages critiques du manuel ICSBEP). Une bibliothèque qui reproduirait chaque expérience dans son incertitude obtiendrait environ 1. La candidate a été construite en regardant ces benchmarks ; un ensemble séparé de 197 benchmarks a été scellé et n’a pas été regardé.",
  "sb4_data_link": "Les chiffres derrière chaque graphique de cette page",
  "sb4_k_h2": "Criticité : deux sphères rapides classiques",
  "sb4_k_sub2": "La version actuelle sur deux sphères métalliques nues. Point : l’écart entre le calcul et la mesure ; zone grisée : l’incertitude de l’expérience.",
  "sb4_k_sum2": "Godiva : ENDF/B-VIII.1 est plus proche. Jezebel : INCOGNITA est plus proche. Sur les deux sphères, les deux bibliothèques restent dans l’incertitude de l’expérience.",
  "sb4_k_blind": "Deux autres sphères classiques (Flattop-Pu, Flattop-25) sont réservées aux tests à l'aveugle et ne sont pas montrées ici.",
- "sb4_k_p2": "Deux sphères nues bien mesurées, l’une d’uranium 235, l’autre de plutonium, simulées en 3-D complète avec les données publiées de ce projet et avec ENDF/B-VIII.1. Le k-effectif vaut 1 quand une réaction en chaîne s’entretient exactement ; chaque ligne montre l’écart entre la valeur calculée et la valeur mesurée, en pcm (0,001 %). La bande grisée est l’incertitude propre de l’expérience (±1σ). Valeurs INCOGNITA : moyenne de trois calculs du 26 novembre 2026 (incertitude statistique d’environ ±22 pcm)."
+ "sb4_k_p2": "Deux sphères nues bien mesurées, l’une d’uranium 235, l’autre de plutonium, simulées en 3-D complète avec les données publiées de ce projet et avec ENDF/B-VIII.1. Le k-effectif vaut 1 quand une réaction en chaîne s’entretient exactement ; chaque ligne montre l’écart entre la valeur calculée et la valeur mesurée, en pcm (0,001 %). La bande grisée est l’incertitude propre de l’expérience (±1σ). Valeurs INCOGNITA : moyenne de trois calculs du 26 novembre 2026 (incertitude statistique d’environ ±22 pcm).",
+ "sb4_f_ieu": "Uranium à enrichissement intermédiaire métal, rapide",
+ "sb4_f_hi": "Uranium hautement enrichi, spectre intermédiaire",
+ "sb4_f_mmf": "Métal mixte plutonium–uranium, rapide",
+ "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, cas 1) n’a pas d’incertitude dans la table d’où viennent les scores ; toutes les bibliothèques sont évaluées avec 300 pcm pour lui, une valeur typique de sa famille. Dans les groupes, « à égalité » signifie qu’INCOGNITA et ENDF/B-VIII.1 diffèrent de moins de 0,1 par benchmark, ou que les deux tombent déjà dans l’incertitude des expériences (score inférieur à 1)."
 });
 /* end sb4 */

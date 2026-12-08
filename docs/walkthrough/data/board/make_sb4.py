@@ -33,18 +33,21 @@ FAM = {
     "hst": ("sb4_f_hst", "Highly enriched uranium solutions"),
     "imf": ("sb4_f_imf", "Uranium, intermediate spectrum"),
     "u233": ("sb4_f_u233", "Uranium-233 systems"),
+    "ieu": ("sb4_f_ieu", "Intermediate-enriched uranium metal, fast"),
+    "hi": ("sb4_f_hi", "Highly enriched uranium, intermediate spectrum"),
+    "mmf": ("sb4_f_mmf", "Mixed plutonium–uranium metal, fast"),
 }
 STATUS = {"ahead": ("sb4_ahead", "ahead", "✓"), "even": ("sb4_even", "even", "="), "behind": ("sb4_behind", "behind", "↓")}
 NOTES = {
     "sb4_mct_note": "One benchmark; all three land within its uncertainty.",
-    "sb4_hst_note": "Most of this gap is one benchmark series that every library misses by 800–1100 pcm, likely a problem in the benchmark model.",
+    "sb4_hst_note": "Most of this gap is one benchmark series that every library misses by about 600–1500 pcm, likely a problem in the benchmark model.",
 }
 
 
 def hero():
     C = D["criticality"]
     libs = C["libs"]
-    vmax = 2.4
+    vmax = 2.8
     viii = next(l for l in libs if l["key"] == "viii")["chi2"]
     cand = next(l for l in libs if l["key"] == "cand")["chi2"]
     gain = round((1 - cand / viii) * 100)

@@ -698,3 +698,59 @@ for _l, _v in _UPD.items():
     for _k, _s in zip(_UK, _v):
         T[_l][K.index(_k)] = _s
     _i = K.index('sb4_crit_asof'); T[_l][_i] = T[_l][_i].replace('27', '28')
+
+# --- update 2026-12-08 (K16MEGA 162-case board; eleven groups; HMF-004 c1 note) ---
+K += ["sb4_f_ieu", "sb4_f_hi", "sb4_f_mmf", "sb4_how_k2"]
+_D8 = {  # lang: (crit_asof, (fam_sub old, new), (hst old, new), ieu, hi, mmf, how_k2 with {E})
+"es": ("Puntuado el 8 de diciembre de 2026.", ("nueve", "once"), ("por 800–1100 pcm", "por unos 600–1500 pcm"),
+ "Uranio de enriquecimiento intermedio metálico, rápido", "Uranio muy enriquecido, espectro intermedio", "Metal mixto de plutonio y uranio, rápido",
+ "Un benchmark (HEU-MET-FAST-004, caso 1) no tiene incertidumbre en la tabla de la que salen las puntuaciones; todas las bibliotecas se puntúan con 300 pcm para él, un valor típico de su familia. En los grupos, «{E}» significa que INCOGNITA y ENDF/B-VIII.1 difieren en menos de 0,1 por benchmark, o que ambas ya quedan dentro de la incertidumbre de los experimentos (puntuación por debajo de 1)."),
+"de": ("Bewertet am 8. Dezember 2026.", ("neun", "elf"), ("um 800–1100 pcm", "um etwa 600–1500 pcm"),
+ "Mittel angereichertes Uranmetall, schnell", "Hoch angereichertes Uran, mittleres Spektrum", "Gemischtes Plutonium-Uran-Metall, schnell",
+ "Ein Benchmark (HEU-MET-FAST-004, Fall 1) hat in der Tabelle, aus der die Werte stammen, keine Unsicherheit; jede Bibliothek wird dort mit 300 pcm bewertet, einem typischen Wert für seine Familie. In den Gruppen bedeutet „{E}“, dass INCOGNITA und ENDF/B-VIII.1 um weniger als 0,1 pro Benchmark auseinanderliegen oder beide schon innerhalb der Unsicherheit der Experimente liegen (Wert unter 1)."),
+"pt": ("Pontuado a 8 de dezembro de 2026.", ("nove", "onze"), ("por 800–1100 pcm", "por cerca de 600–1500 pcm"),
+ "Urânio de enriquecimento intermédio metálico, rápido", "Urânio muito enriquecido, espectro intermédio", "Metal misto de plutónio e urânio, rápido",
+ "Um benchmark (HEU-MET-FAST-004, caso 1) não tem incerteza na tabela de onde vêm as pontuações; todas as bibliotecas são pontuadas com 300 pcm para ele, um valor típico da sua família. Nos grupos, «{E}» significa que INCOGNITA e ENDF/B-VIII.1 diferem em menos de 0,1 por benchmark, ou que ambas já ficam dentro da incerteza das experiências (pontuação abaixo de 1)."),
+"nl": ("Gescoord op 8 december 2026.", ("negen", "elf"), ("met 800–1100 pcm", "met zo’n 600–1500 pcm"),
+ "Middelverrijkt uraniummetaal, snel", "Hoogverrijkt uranium, intermediair spectrum", "Gemengd plutonium-uraniummetaal, snel",
+ "Eén benchmark (HEU-MET-FAST-004, geval 1) heeft geen onzekerheid in de tabel waaruit de scores komen; elke bibliotheek wordt daar gescoord met 300 pcm, een gangbare waarde voor zijn familie. In de groepen betekent ‘{E}’ dat INCOGNITA en ENDF/B-VIII.1 minder dan 0,1 per benchmark verschillen, of dat beide al binnen de onzekerheid van de experimenten vallen (score onder 1)."),
+"da": ("Scoret 8. december 2026.", ("i ni grupper", "i elleve grupper"), ("med 800–1100 pcm", "med omkring 600–1500 pcm"),
+ "Mellemberiget uranmetal, hurtig", "Højberiget uran, mellemspektrum", "Blandet plutonium-uranmetal, hurtig",
+ "Ét benchmark (HEU-MET-FAST-004, tilfælde 1) har ingen usikkerhed i den tabel, scorerne tages fra; alle biblioteker scores med 300 pcm for det, en typisk værdi for dets familie. I grupperne betyder »{E}«, at INCOGNITA og ENDF/B-VIII.1 adskiller sig med mindre end 0,1 pr. benchmark, eller at begge allerede ligger inden for eksperimenternes usikkerhed (score under 1)."),
+"fr": ("Évalué le 8 décembre 2026.", ("neuf", "onze"), ("de 800 à 1100 pcm", "d’environ 600 à 1500 pcm"),
+ "Uranium à enrichissement intermédiaire métal, rapide", "Uranium hautement enrichi, spectre intermédiaire", "Métal mixte plutonium–uranium, rapide",
+ "Un benchmark (HEU-MET-FAST-004, cas 1) n’a pas d’incertitude dans la table d’où viennent les scores ; toutes les bibliothèques sont évaluées avec 300 pcm pour lui, une valeur typique de sa famille. Dans les groupes, « {E} » signifie qu’INCOGNITA et ENDF/B-VIII.1 diffèrent de moins de 0,1 par benchmark, ou que les deux tombent déjà dans l’incertitude des expériences (score inférieur à 1)."),
+"it": ("Valutato l’8 dicembre 2026.", ("nove", "undici"), ("di 800–1100 pcm", "di circa 600–1500 pcm"),
+ "Uranio ad arricchimento intermedio metallico, veloce", "Uranio ad alto arricchimento, spettro intermedio", "Metallo misto plutonio–uranio, veloce",
+ "Un benchmark (HEU-MET-FAST-004, caso 1) non ha incertezza nella tabella da cui vengono i punteggi; tutte le librerie sono valutate con 300 pcm per esso, un valore tipico della sua famiglia. Nei gruppi, «{E}» significa che INCOGNITA ed ENDF/B-VIII.1 differiscono di meno di 0,1 per benchmark, oppure che entrambe rientrano già nell’incertezza degli esperimenti (punteggio sotto 1)."),
+"ru": ("Оценено 8 декабря 2026 г.", ("девяти", "одиннадцати"), ("на 800–1100 pcm", "примерно на 600–1500 pcm"),
+ "Металлический уран промежуточного обогащения, быстрые", "Высокообогащённый уран, промежуточный спектр", "Смешанный плутоний-урановый металл, быстрые",
+ "У одного бенчмарка (HEU-MET-FAST-004, случай 1) в таблице, из которой берутся оценки, нет неопределённости; для него все библиотеки оцениваются с 300 pcm — типичным значением для его семейства. В группах «{E}» означает, что INCOGNITA и ENDF/B-VIII.1 различаются меньше чем на 0,1 на бенчмарк или что обе уже укладываются в неопределённость экспериментов (оценка ниже 1)."),
+"ko": ("2026년 12월 8일 채점.", ("아홉", "열한"), ("800–1100 pcm", "약 600–1500 pcm"),
+ "중간 농축 우라늄 금속, 고속", "고농축 우라늄, 중간 스펙트럼", "플루토늄–우라늄 혼합 금속, 고속",
+ "벤치마크 하나(HEU-MET-FAST-004, 케이스 1)는 점수를 가져오는 표에 불확도가 없어, 모든 라이브러리를 그 계열의 대표값인 300 pcm으로 채점합니다. 그룹의 ‘{E}’ 표시는 INCOGNITA와 ENDF/B-VIII.1의 차이가 벤치마크당 0.1 미만이거나, 둘 다 이미 실험의 불확도 안에 든다(점수 1 미만)는 뜻입니다."),
+"zh": ("2026 年 12 月 8 日评分。", ("九组", "十一组"), ("偏差 800–1100 pcm", "偏差约 600–1500 pcm"),
+ "中浓铀金属，快谱", "高浓铀，中间能谱", "钚铀混合金属，快谱",
+ "有一个基准（HEU-MET-FAST-004，第 1 例）在得分所用的表中没有不确定度；所有数据库对它都按 300 pcm 计分，这是其类别的典型值。在分组中，“{E}”表示 INCOGNITA 与 ENDF/B-VIII.1 每个基准相差不到 0.1，或两者都已落在实验不确定度之内（得分低于 1）。"),
+"ja": ("2026 年 12 月 8 日に採点。", ("9 つのグループ", "11 のグループ"), ("800–1100 pcm", "約 600–1500 pcm"),
+ "中濃縮ウラン金属、高速", "高濃縮ウラン、中速スペクトル", "プルトニウム・ウラン混合金属、高速",
+ "1 つのベンチマーク（HEU-MET-FAST-004、ケース 1）は、スコアの元になる表に不確かさがありません。そのため、どのライブラリもこのベンチマークは同系列の代表的な値である 300 pcm で採点しています。グループの「{E}」は、INCOGNITA と ENDF/B-VIII.1 の差がベンチマークあたり 0.1 未満であるか、両方がすでに実験の不確かさの範囲内（スコア 1 未満）にあることを意味します。"),
+"hi": ("8 दिसंबर 2026 को स्कोर किया गया।", ("नौ", "ग्यारह"), ("800–1100 pcm", "लगभग 600–1500 pcm"),
+ "मध्यम-संवर्धित यूरेनियम धातु, तीव्र", "उच्च-संवर्धित यूरेनियम, मध्यवर्ती स्पेक्ट्रम", "मिश्रित प्लूटोनियम–यूरेनियम धातु, तीव्र",
+ "एक बेंचमार्क (HEU-MET-FAST-004, केस 1) की उस तालिका में कोई अनिश्चितता नहीं है जिससे स्कोर लिए जाते हैं; हर लाइब्रेरी को इसके लिए 300 pcm से आँका जाता है, जो इसके परिवार का एक सामान्य मान है। समूहों में “{E}” का अर्थ है कि INCOGNITA और ENDF/B-VIII.1 में प्रति बेंचमार्क 0.1 से कम का अंतर है, या दोनों पहले से ही प्रयोगों की अनिश्चितता के भीतर हैं (स्कोर 1 से कम)।"),
+"ar": ("قُيّم في 8 ديسمبر 2026.", ("تسع مجموعات", "إحدى عشرة مجموعة"), ("بـ 800–1100 pcm", "بنحو 600–1500 pcm"),
+ "اليورانيوم متوسط التخصيب المعدني، سريع", "اليورانيوم عالي التخصيب، طيف متوسط", "معدن مختلط من البلوتونيوم واليورانيوم، سريع",
+ "لمعيار واحد (HEU-MET-FAST-004، الحالة 1) لا يوجد عدم يقين في الجدول الذي تؤخذ منه الدرجات؛ لذلك تُقيَّم كل المكتبات فيه بـ 300 pcm، وهي قيمة نموذجية لعائلته. في المجموعات، تعني «{E}» أن INCOGNITA وENDF/B-VIII.1 تختلفان بأقل من 0.1 لكل معيار، أو أن كلتيهما تقعان أصلًا ضمن عدم يقين التجارب (درجة أقل من 1)."),
+}
+def _swap(lang, key, old, new):
+    i = K.index(key); s = T[lang][i]
+    assert s.count(old) == 1, (lang, key, old, s)
+    T[lang][i] = s.replace(old, new)
+for _l, (_asof, _fam, _hst, _ieu, _hi, _mmf, _k2) in _D8.items():
+    _swap(_l, "sb4_crit_h", "76", "162")
+    _swap(_l, "sb4_how_k", "76", "162")
+    T[_l][K.index("sb4_crit_asof")] = _asof
+    _swap(_l, "sb4_fam_sub", *_fam)
+    _swap(_l, "sb4_hst_note", *_hst)
+    T[_l] += [_ieu, _hi, _mmf, _k2.replace("{E}", T[_l][K.index("sb4_even")])]
+assert set(_D8) == set(T) and all(len(v) == len(K) for v in T.values())

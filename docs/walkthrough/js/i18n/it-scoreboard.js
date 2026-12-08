@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Tabellone",
  "sb4_h1": "INCOGNITA contro le grandi librerie",
- "sb4_crit_h": "Criticità: 76 reattori di riferimento",
+ "sb4_crit_h": "Criticità: 162 reattori di riferimento",
  "sb4_crit_sub": "Scarto medio per benchmark (χ² per caso). Barra più corta = più vicino al valore misurato.",
  "sb4_badge": "di punteggio in meno (più vicino all’esperimento) rispetto a ENDF/B-VIII.1, la libreria di riferimento statunitense",
  "sb4_lib_cand": "in sviluppo",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "In sviluppo: non pubblicata",
  "sb4_chip2": "Costruita guardando questi benchmark: non è un test alla cieca",
  "sb4_chip3": "Una libreria viene pubblicata solo dopo un test alla cieca su benchmark esclusi dallo sviluppo",
- "sb4_crit_asof": "Valutato il 28 novembre 2026.",
+ "sb4_crit_asof": "Valutato l’8 dicembre 2026.",
  "sb4_fam_h": "Per tipo di reattore",
- "sb4_fam_sub": "Lo stesso punteggio in nove gruppi. Barra più corta = più vicino.",
+ "sb4_fam_sub": "Lo stesso punteggio in undici gruppi. Barra più corta = più vicino.",
  "sb4_ahead": "avanti",
  "sb4_even": "pari",
  "sb4_behind": "indietro",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Un solo benchmark; tutte e tre restano entro la sua incertezza.",
  "sb4_f_hmf": "Uranio ad alto arricchimento metallico, veloce",
  "sb4_f_hst": "Soluzioni di uranio ad alto arricchimento",
- "sb4_hst_note": "Gran parte di questo divario è una serie di benchmark che ogni libreria manca di 800–1100 pcm, probabilmente un problema del modello del benchmark.",
+ "sb4_hst_note": "Gran parte di questo divario è una serie di benchmark che ogni libreria manca di circa 600–1500 pcm, probabilmente un problema del modello del benchmark.",
  "sb4_f_imf": "Uranio, spettro intermedio",
  "sb4_f_u233": "Sistemi a uranio-233",
  "sb4_fix_note": "Si stanno provando correzioni per i tre gruppi indietro.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Niente di tutto questo è un test alla cieca: ogni risultato è stato visto mentre i dati venivano costruiti. Una libreria viene pubblicata solo dopo aver superato un test alla cieca su benchmark esclusi dallo sviluppo.",
  "sb4_keep_fit": "TERRA e la candidata sono state regolate con molte delle misure su cui vengono valutate; le altre librerie sono state costruite con altri dati, spesso più vecchi.",
  "sb4_how_k_h": "Punteggio di criticità",
- "sb4_how_k": "χ² per caso: per ogni benchmark, (k calcolato − k misurato)² diviso per il quadrato dell’incertezza dichiarata del benchmark, mediato sui 76 benchmark dell’insieme di sviluppo (configurazioni critiche del manuale ICSBEP). Una libreria che riproducesse ogni esperimento entro la sua incertezza otterrebbe circa 1. La candidata è stata costruita guardando questi benchmark; un insieme separato di 197 benchmark è stato sigillato e non è stato guardato.",
+ "sb4_how_k": "χ² per caso: per ogni benchmark, (k calcolato − k misurato)² diviso per il quadrato dell’incertezza dichiarata del benchmark, mediato sui 162 benchmark dell’insieme di sviluppo (configurazioni critiche del manuale ICSBEP). Una libreria che riproducesse ogni esperimento entro la sua incertezza otterrebbe circa 1. La candidata è stata costruita guardando questi benchmark; un insieme separato di 197 benchmark è stato sigillato e non è stato guardato.",
  "sb4_data_link": "I numeri dietro ogni grafico di questa pagina",
  "sb4_k_h2": "Criticità: due sfere veloci classiche",
  "sb4_k_sub2": "La versione attuale su due sfere metalliche nude. Punto: quanto il calcolo si discosta dalla misura; zona ombreggiata: l’incertezza dell’esperimento.",
  "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 è più vicino. Jezebel: INCOGNITA è più vicino. Su entrambe le sfere, entrambe le librerie restano dentro l’incertezza dell’esperimento.",
  "sb4_k_blind": "Altre due sfere classiche (Flattop-Pu, Flattop-25) sono riservate ai test alla cieca e non sono mostrate qui.",
- "sb4_k_p2": "Due sfere nude ben misurate, una di uranio-235 e una di plutonio, simulate in 3-D completo con i dati pubblicati di questo progetto e con ENDF/B-VIII.1. Il k-efficace vale 1 quando una reazione a catena si autosostiene esattamente; ogni riga mostra quanto il valore calcolato si discosta da quello misurato, in pcm (0,001 %). La banda ombreggiata è l’incertezza propria dell’esperimento (±1σ). Valori INCOGNITA: media di tre calcoli del 26 novembre 2026 (incertezza statistica di circa ±22 pcm)."
+ "sb4_k_p2": "Due sfere nude ben misurate, una di uranio-235 e una di plutonio, simulate in 3-D completo con i dati pubblicati di questo progetto e con ENDF/B-VIII.1. Il k-efficace vale 1 quando una reazione a catena si autosostiene esattamente; ogni riga mostra quanto il valore calcolato si discosta da quello misurato, in pcm (0,001 %). La banda ombreggiata è l’incertezza propria dell’esperimento (±1σ). Valori INCOGNITA: media di tre calcoli del 26 novembre 2026 (incertezza statistica di circa ±22 pcm).",
+ "sb4_f_ieu": "Uranio ad arricchimento intermedio metallico, veloce",
+ "sb4_f_hi": "Uranio ad alto arricchimento, spettro intermedio",
+ "sb4_f_mmf": "Metallo misto plutonio–uranio, veloce",
+ "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, caso 1) non ha incertezza nella tabella da cui vengono i punteggi; tutte le librerie sono valutate con 300 pcm per esso, un valore tipico della sua famiglia. Nei gruppi, «pari» significa che INCOGNITA ed ENDF/B-VIII.1 differiscono di meno di 0,1 per benchmark, oppure che entrambe rientrano già nell’incertezza degli esperimenti (punteggio sotto 1)."
 });
 /* end sb4 */

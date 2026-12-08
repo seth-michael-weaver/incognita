@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Vergleich",
  "sb4_h1": "INCOGNITA gegen die großen Bibliotheken",
- "sb4_crit_h": "Kritikalität: 76 Benchmark-Reaktoren",
+ "sb4_crit_h": "Kritikalität: 162 Benchmark-Reaktoren",
  "sb4_crit_sub": "Mittlere Abweichung pro Benchmark (χ² pro Fall). Kürzerer Balken = näher am Messwert.",
  "sb4_badge": "niedrigerer Wert (näher am Experiment) als ENDF/B-VIII.1, die US-Referenzbibliothek",
  "sb4_lib_cand": "in Entwicklung",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "In Entwicklung: nicht veröffentlicht",
  "sb4_chip2": "Mit Blick auf diese Benchmarks erstellt: kein Blindtest",
  "sb4_chip3": "Eine Bibliothek wird erst nach einem Blindtest mit Benchmarks veröffentlicht, die bei der Entwicklung nicht verwendet wurden",
- "sb4_crit_asof": "Bewertet am 28. November 2026.",
+ "sb4_crit_asof": "Bewertet am 8. Dezember 2026.",
  "sb4_fam_h": "Nach Reaktortyp",
- "sb4_fam_sub": "Derselbe Wert in neun Gruppen. Kürzerer Balken = näher.",
+ "sb4_fam_sub": "Derselbe Wert in elf Gruppen. Kürzerer Balken = näher.",
  "sb4_ahead": "vorn",
  "sb4_even": "gleichauf",
  "sb4_behind": "hinten",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Ein Benchmark; alle drei liegen innerhalb seiner Unsicherheit.",
  "sb4_f_hmf": "Hoch angereichertes Uranmetall, schnell",
  "sb4_f_hst": "Lösungen aus hoch angereichertem Uran",
- "sb4_hst_note": "Der Großteil dieser Lücke ist eine Benchmark-Serie, die jede Bibliothek um 800–1100 pcm verfehlt, wahrscheinlich ein Problem im Benchmark-Modell.",
+ "sb4_hst_note": "Der Großteil dieser Lücke ist eine Benchmark-Serie, die jede Bibliothek um etwa 600–1500 pcm verfehlt, wahrscheinlich ein Problem im Benchmark-Modell.",
  "sb4_f_imf": "Uran, mittleres Spektrum",
  "sb4_f_u233": "Uran-233-Systeme",
  "sb4_fix_note": "Korrekturen für die drei Gruppen, die hinten liegen, werden gerade getestet.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Nichts davon ist ein Blindtest: Jedes Ergebnis hier war bekannt, während die Daten erstellt wurden. Eine Bibliothek wird erst veröffentlicht, wenn sie einen Blindtest mit Benchmarks besteht, die bei der Entwicklung nicht verwendet wurden.",
  "sb4_keep_fit": "TERRA und der Kandidat wurden mit vielen der Messungen angepasst, an denen sie bewertet werden; die anderen Bibliotheken entstanden mit anderen, oft älteren Daten.",
  "sb4_how_k_h": "Kritikalitätswert",
- "sb4_how_k": "χ² pro Fall: für jeden Benchmark (berechnetes k − gemessenes k)² geteilt durch das Quadrat der angegebenen Unsicherheit des Benchmarks, gemittelt über die 76 Benchmarks des Entwicklungssatzes (kritische Anordnungen aus dem ICSBEP-Handbuch). Eine Bibliothek, die jedes Experiment innerhalb seiner Unsicherheit träfe, käme auf etwa 1. Der Kandidat wurde mit Blick auf diese Benchmarks erstellt; ein getrennter Satz von 197 Benchmarks wurde versiegelt und nicht angesehen.",
+ "sb4_how_k": "χ² pro Fall: für jeden Benchmark (berechnetes k − gemessenes k)² geteilt durch das Quadrat der angegebenen Unsicherheit des Benchmarks, gemittelt über die 162 Benchmarks des Entwicklungssatzes (kritische Anordnungen aus dem ICSBEP-Handbuch). Eine Bibliothek, die jedes Experiment innerhalb seiner Unsicherheit träfe, käme auf etwa 1. Der Kandidat wurde mit Blick auf diese Benchmarks erstellt; ein getrennter Satz von 197 Benchmarks wurde versiegelt und nicht angesehen.",
  "sb4_data_link": "Die Zahlen hinter jedem Diagramm dieser Seite",
  "sb4_k_h2": "Kritikalität: zwei klassische schnelle Kugeln",
  "sb4_k_sub2": "Die aktuelle Version auf zwei nackten Metallkugeln. Punkt: wie weit die Rechnung von der Messung abweicht; schattiert: die Unsicherheit des Experiments.",
  "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 liegt näher. Jezebel: INCOGNITA liegt näher. Bei beiden Kugeln liegen beide Bibliotheken innerhalb der Unsicherheit des Experiments.",
  "sb4_k_blind": "Zwei weitere klassische Kugeln (Flattop-Pu, Flattop-25) sind für Blindtests zurückgehalten und werden hier nicht gezeigt.",
- "sb4_k_p2": "Zwei gut vermessene nackte Kugeln, eine aus Uran-235 und eine aus Plutonium, voll dreidimensional simuliert mit den veröffentlichten Daten dieses Projekts und mit ENDF/B-VIII.1. k-effektiv ist 1, wenn sich eine Kettenreaktion genau selbst erhält; jede Zeile zeigt, wie weit der berechnete Wert vom gemessenen abweicht, in pcm (0,001 %). Das schattierte Band ist die eigene Unsicherheit des Experiments (±1σ). INCOGNITA-Werte: Mittel aus drei Rechnungen vom 26. November 2026 (statistische Unsicherheit etwa ±22 pcm)."
+ "sb4_k_p2": "Zwei gut vermessene nackte Kugeln, eine aus Uran-235 und eine aus Plutonium, voll dreidimensional simuliert mit den veröffentlichten Daten dieses Projekts und mit ENDF/B-VIII.1. k-effektiv ist 1, wenn sich eine Kettenreaktion genau selbst erhält; jede Zeile zeigt, wie weit der berechnete Wert vom gemessenen abweicht, in pcm (0,001 %). Das schattierte Band ist die eigene Unsicherheit des Experiments (±1σ). INCOGNITA-Werte: Mittel aus drei Rechnungen vom 26. November 2026 (statistische Unsicherheit etwa ±22 pcm).",
+ "sb4_f_ieu": "Mittel angereichertes Uranmetall, schnell",
+ "sb4_f_hi": "Hoch angereichertes Uran, mittleres Spektrum",
+ "sb4_f_mmf": "Gemischtes Plutonium-Uran-Metall, schnell",
+ "sb4_how_k2": "Ein Benchmark (HEU-MET-FAST-004, Fall 1) hat in der Tabelle, aus der die Werte stammen, keine Unsicherheit; jede Bibliothek wird dort mit 300 pcm bewertet, einem typischen Wert für seine Familie. In den Gruppen bedeutet „gleichauf“, dass INCOGNITA und ENDF/B-VIII.1 um weniger als 0,1 pro Benchmark auseinanderliegen oder beide schon innerhalb der Unsicherheit der Experimente liegen (Wert unter 1)."
 });
 /* end sb4 */

@@ -1,23 +1,31 @@
 # Comparison page data
 
-The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 1 December 2026), so that anyone can
+The numbers behind the [comparison page](../../scoreboard.html) (page version 4, updated 8 December 2026), so that anyone can
 check them. The page has five parts. Only part 4 (the INCOGNITA engine against other reaction codes) can be recomputed
 from the files in this folder, down to the 95 % intervals; for the others this folder gives the numbers and says where
 they come from (see [What is not here](#what-is-not-here)).
 
 | Page part | What it shows | Where the numbers come from |
 |---|---|---|
-| 1. Criticality: 76 benchmark reactors | χ² per case for five libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
-| 2. By kind of reactor | the same score in nine families | `scoreboard_v4.json` |
+| 1. Criticality: 162 benchmark reactors | χ² per case for four libraries | `scoreboard_v4.json`, drawn by `make_sb4.py` |
+| 2. By kind of reactor | the same score in eleven groups | `scoreboard_v4.json` |
 | 3. Cross sections | TERRA against four evaluated libraries, split of measured points | `../../js/terra2-data.js` (as of 24 November 2026) |
 | 4. Reaction engine | engine against four other codes, 46 / 20 / 0 / 14 | `cells.csv` (engine rows), `../../js/scoreboard-data.js`; recomputable with `recompute.py` |
 | 6. Two fast spheres | the released library (LFX186) on Godiva and Jezebel, against ENDF/B-VIII.1; Flattop-Pu and Flattop-25 are held out for blind testing and not shown | the table in `../../scoreboard.html` |
 
-- **Criticality board (parts 1–3).** 76 critical assemblies from the ICSBEP handbook (the project's development set),
-  scored by χ² per case: for each benchmark (calculated k − measured k)² divided by the square of the benchmark's
-  stated uncertainty, averaged over the 76. A library that matched every experiment within its uncertainty would
-  score about 1. Scored on 28 November 2026 by the project's frozen scorer (card FINAL2). Development library (not released) 1.217; ENDF/B-VIII.1 1.593; JEFF-4.0 1.637; JENDL-5 1.846; INCOGNITA's released library (LFX186)
-  2.081. This is an in-sample development comparison: the candidate was built while watching these benchmarks. A library is released only after it passes a blind test on benchmarks kept out of development. Per family, see
+- **Criticality board (parts 1–2).** 162 critical assemblies from the ICSBEP handbook (the project's development set: 71 benchmarks
+  used to tune it, plus 91 more on which it was later checked and improved), scored by χ² per case: for each
+  benchmark (calculated k − measured k)² divided by the benchmark's stated uncertainty squared plus the Monte Carlo uncertainty
+  squared, averaged over the 162. A library that matched every experiment within its uncertainty would score about 1. Scored
+  on 8 December 2026 in one pre-registered look (card K16MEGA: 4 fresh random seeds per benchmark, 1,620 OpenMC runs), and
+  checked independently from the raw runs. Development library (not released) 1.505; ENDF/B-VIII.1 1.627; JEFF-4.0 1.763;
+  JENDL-5 2.562 (totals 243.80, 263.53, 285.55, 415.05). Split: on the first 71 the development library scores 78.15 against
+  VIII.1's 85.28, on the other 91 it scores 165.65 against 178.25. This is an in-sample development comparison: the candidate was
+  built while watching these benchmarks. A library is released only after it passes a blind test on benchmarks kept out of
+  development. The released library (LFX186) has not been run on this board, so the page no longer shows it.
+  One benchmark, HEU-MET-FAST-004 case 1, has no uncertainty in the source table (`uncertainties.csv` of the benchmark
+  models); every library is scored with 300 pcm for it, the median of its family. With a zero uncertainty it would dominate the
+  board: the development library lands +123 pcm from it, ENDF/B-VIII.1 +34 pcm. Per family, see
   [Criticality by family](#criticality-by-family).
 - Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
   production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
@@ -73,24 +81,26 @@ The `.gz` files are gzip-compressed CSV; Python, R and spreadsheet tools read th
 
 ## Criticality by family
 
-χ² per case on the 76 development benchmarks, 27 November 2026 (lower is better; `scoreboard_v4.json`). ENDF/B-VIII.1
-and JEFF-4.0 are shown because they are the closest rivals; the page gives JENDL-5 only as a total.
+χ² per case on the 162 development benchmarks, 8 December 2026 (lower is better; `scoreboard_v4.json`). ENDF/B-VIII.1
+and JEFF-4.0 are shown because they are the closest rivals; the page gives JENDL-5 only as a total. A group is **even** when
+the development library and ENDF/B-VIII.1 differ by less than 0.1 per benchmark, or when both score below 1 (both already
+within the experiments' uncertainty); otherwise it is ahead or behind ENDF/B-VIII.1. Two groups combine two ICSBEP
+families: uranium-233 (5 fast metal + 1 intermediate solution) and highly enriched uranium, intermediate spectrum (3 metal +
+7 compound).
 
-| Family | Benchmarks | Candidate (LFX210) | ENDF/B-VIII.1 | JEFF-4.0 | On the page |
+| Group | Benchmarks | Development library (M16B) | ENDF/B-VIII.1 | JEFF-4.0 | On the page |
 |---|---|---|---|---|---|
-| Low-enriched uranium solutions | 7 | 2.74 | 5.92 | 4.29 | ahead |
-| Plutonium solutions | 14 | 0.86 | 1.43 | 0.99 | ahead |
-| Plutonium metal, fast | 12 | 0.64 | 1.05 | 0.75 | ahead |
-| Low-enriched uranium fuel lattices | 2 | 0.17 | 0.51 | 0.22 | ahead |
-| Mixed-oxide fuel lattices | 1 | 0.50 | 0.45 | 0.25 | even (one benchmark; all three within its uncertainty) |
-| Highly enriched uranium metal, fast | 20 | 1.06 | 0.84 | 1.36 | behind |
-| Highly enriched uranium solutions | 11 | 2.44 | 1.84 | 2.53 | behind (mostly one benchmark series that every library misses by 800–1100 pcm) |
-| Uranium, intermediate spectrum | 6 | 2.72 | 1.20 | 2.21 | behind |
-| Uranium-233 systems | 3 | 1.17 | 0.37 | 0.81 | behind |
-
-The fast-spectrum family values come from a second measurement of the same library the night before (26 November
-2026); scored that way, the candidate's total is 1.417 instead of 1.397. The difference is Monte Carlo noise between
-the two runs.
+| Low-enriched uranium solutions | 2 | 0.20 | 2.60 | 2.04 | ahead |
+| Highly enriched uranium, intermediate spectrum | 10 | 0.78 | 2.62 | 1.42 | ahead |
+| Plutonium solutions | 19 | 0.87 | 1.68 | 1.31 | ahead |
+| Uranium-233 systems | 6 | 0.42 | 0.67 | 1.64 | even (both below 1) |
+| Plutonium metal, fast | 22 | 2.02 | 2.06 | 2.17 | even |
+| Low-enriched uranium fuel lattices | 2 | 0.54 | 0.51 | 0.23 | even |
+| Highly enriched uranium metal, fast | 49 | 1.24 | 1.20 | 1.81 | even |
+| Mixed-oxide fuel lattices | 1 | 0.59 | 0.45 | 0.25 | even (one benchmark; all three within its uncertainty) |
+| Intermediate-enriched uranium metal, fast | 7 | 1.68 | 1.47 | 2.25 | behind |
+| Highly enriched uranium solutions | 20 | 1.54 | 1.23 | 1.67 | behind (4.1 of the 6.1 gap is the HEU-SOL-THERM-004 series, which every library misses by about 600–1500 pcm) |
+| Mixed plutonium–uranium metal, fast | 24 | 2.80 | 2.31 | 1.94 | behind |
 
 ## Check it yourself
 
@@ -324,7 +334,7 @@ EXFOR entries can be looked up at <https://www-nds.iaea.org/exfor/> by entry (5 
   compiled source can be looked up by name. The `macs_Zge20` rows have no EXFOR identifier for the same reason.
 - **The engine's sensitivity variants.** The census also scores two variants of how documented data defects are
   applied. Only the headline view, the one on the board, is published here.
-- **The criticality runs.** The k values behind parts 1–3 (OpenMC runs of the 76 benchmark models with each library) stay in the project's development repository: the benchmark models come from the ICSBEP
+- **The criticality runs.** The k values behind parts 1–2 (OpenMC runs of the 162 benchmark models with each library) stay in the project's development repository: the benchmark models come from the ICSBEP
   handbook, which is distributed by the OECD Nuclear Energy Agency under its own terms, and the runs depend on the
   evaluated libraries' processed files, which this repository does not redistribute. Only the scores are given, in
   `scoreboard_v4.json`. The 197 sealed benchmarks of the blind test are not named here, so that the test stays blind.

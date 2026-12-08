@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Placar",
  "sb4_h1": "INCOGNITA contra as grandes bibliotecas",
- "sb4_crit_h": "Criticidade: 76 reatores de referência",
+ "sb4_crit_h": "Criticidade: 162 reatores de referência",
  "sb4_crit_sub": "Desvio médio por benchmark (χ² por caso). Barra mais curta = mais perto do valor medido.",
  "sb4_badge": "de pontuação mais baixa (mais perto do experimento) que a ENDF/B-VIII.1, a biblioteca de referência dos EUA",
  "sb4_lib_cand": "em desenvolvimento",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "Em desenvolvimento: não publicada",
  "sb4_chip2": "Construída a olhar para estes benchmarks: não é um teste cego",
  "sb4_chip3": "Uma biblioteca só é publicada após um teste cego com benchmarks que não foram usados no seu desenvolvimento",
- "sb4_crit_asof": "Pontuado a 28 de novembro de 2026.",
+ "sb4_crit_asof": "Pontuado a 8 de dezembro de 2026.",
  "sb4_fam_h": "Por tipo de reator",
- "sb4_fam_sub": "A mesma pontuação em nove grupos. Barra mais curta = mais perto.",
+ "sb4_fam_sub": "A mesma pontuação em onze grupos. Barra mais curta = mais perto.",
  "sb4_ahead": "à frente",
  "sb4_even": "empate",
  "sb4_behind": "atrás",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Um só benchmark; as três ficam dentro da sua incerteza.",
  "sb4_f_hmf": "Urânio muito enriquecido metálico, rápido",
  "sb4_f_hst": "Soluções de urânio muito enriquecido",
- "sb4_hst_note": "Quase toda esta diferença vem de uma série de benchmarks que todas as bibliotecas falham por 800–1100 pcm, provavelmente um problema do modelo do benchmark.",
+ "sb4_hst_note": "Quase toda esta diferença vem de uma série de benchmarks que todas as bibliotecas falham por cerca de 600–1500 pcm, provavelmente um problema do modelo do benchmark.",
  "sb4_f_imf": "Urânio, espectro intermédio",
  "sb4_f_u233": "Sistemas de urânio-233",
  "sb4_fix_note": "Estão a ser testadas correções para os três grupos atrás.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Nada disto é um teste cego: cada resultado foi visto enquanto os dados eram construídos. Uma biblioteca só é publicada depois de passar um teste cego com benchmarks que não foram usados no seu desenvolvimento.",
  "sb4_keep_fit": "A TERRA e a candidata foram ajustadas com muitas das medidas com que são pontuadas; as outras bibliotecas foram construídas com outros dados, muitas vezes mais antigos.",
  "sb4_how_k_h": "Pontuação de criticidade",
- "sb4_how_k": "χ² por caso: para cada benchmark, (k calculado − k medido)² dividido pelo quadrado da incerteza declarada do benchmark, em média sobre os 76 benchmarks do conjunto de desenvolvimento (montagens críticas do manual ICSBEP). Uma biblioteca que reproduzisse cada experimento dentro da sua incerteza pontuaria cerca de 1. A candidata foi construída a olhar para estes benchmarks; um conjunto separado de 197 benchmarks foi selado e não foi visto.",
+ "sb4_how_k": "χ² por caso: para cada benchmark, (k calculado − k medido)² dividido pelo quadrado da incerteza declarada do benchmark, em média sobre os 162 benchmarks do conjunto de desenvolvimento (montagens críticas do manual ICSBEP). Uma biblioteca que reproduzisse cada experimento dentro da sua incerteza pontuaria cerca de 1. A candidata foi construída a olhar para estes benchmarks; um conjunto separado de 197 benchmarks foi selado e não foi visto.",
  "sb4_data_link": "Os números por trás de cada gráfico desta página",
  "sb4_k_h2": "Criticalidade: duas esferas rápidas clássicas",
  "sb4_k_sub2": "A versão atual em duas esferas metálicas nuas. Ponto: quanto o cálculo se afasta da medida; sombreado: a incerteza do experimento.",
  "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 fica mais perto. Jezebel: INCOGNITA fica mais perto. Nas duas esferas, as duas bibliotecas ficam dentro da incerteza do experimento.",
  "sb4_k_blind": "Outras duas esferas clássicas (Flattop-Pu, Flattop-25) estão reservadas para testes cegos e não são mostradas aqui.",
- "sb4_k_p2": "Duas esferas nuas bem medidas, uma de urânio-235 e outra de plutônio, simuladas em 3-D completo com os dados publicados deste projeto e com ENDF/B-VIII.1. O k-efetivo vale 1 quando uma reação em cadeia se sustenta exatamente; cada linha mostra quanto o valor calculado se afasta do medido, em pcm (0,001 %). A faixa sombreada é a incerteza do próprio experimento (±1σ). Valores do INCOGNITA: média de três cálculos de 26 de novembro de 2026 (incerteza estatística de cerca de ±22 pcm)."
+ "sb4_k_p2": "Duas esferas nuas bem medidas, uma de urânio-235 e outra de plutônio, simuladas em 3-D completo com os dados publicados deste projeto e com ENDF/B-VIII.1. O k-efetivo vale 1 quando uma reação em cadeia se sustenta exatamente; cada linha mostra quanto o valor calculado se afasta do medido, em pcm (0,001 %). A faixa sombreada é a incerteza do próprio experimento (±1σ). Valores do INCOGNITA: média de três cálculos de 26 de novembro de 2026 (incerteza estatística de cerca de ±22 pcm).",
+ "sb4_f_ieu": "Urânio de enriquecimento intermédio metálico, rápido",
+ "sb4_f_hi": "Urânio muito enriquecido, espectro intermédio",
+ "sb4_f_mmf": "Metal misto de plutónio e urânio, rápido",
+ "sb4_how_k2": "Um benchmark (HEU-MET-FAST-004, caso 1) não tem incerteza na tabela de onde vêm as pontuações; todas as bibliotecas são pontuadas com 300 pcm para ele, um valor típico da sua família. Nos grupos, «empate» significa que INCOGNITA e ENDF/B-VIII.1 diferem em menos de 0,1 por benchmark, ou que ambas já ficam dentro da incerteza das experiências (pontuação abaixo de 1)."
 });
 /* end sb4 */

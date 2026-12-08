@@ -202,7 +202,7 @@ Object.assign(WT.L.ui, {
 Object.assign(WT.L.ui, {
  "sb4_kicker": "Scorebord",
  "sb4_h1": "INCOGNITA tegen de grote bibliotheken",
- "sb4_crit_h": "Kritikaliteit: 76 benchmarkreactoren",
+ "sb4_crit_h": "Kritikaliteit: 162 benchmarkreactoren",
  "sb4_crit_sub": "Gemiddelde afwijking per benchmark (χ² per geval). Kortere balk = dichter bij de meetwaarde.",
  "sb4_badge": "lagere score (dichter bij het experiment) dan ENDF/B-VIII.1, de Amerikaanse referentiebibliotheek",
  "sb4_lib_cand": "in ontwikkeling",
@@ -214,9 +214,9 @@ Object.assign(WT.L.ui, {
  "sb4_chip1": "In ontwikkeling: niet uitgebracht",
  "sb4_chip2": "Gebouwd terwijl naar deze benchmarks werd gekeken: geen blinde test",
  "sb4_chip3": "Een bibliotheek wordt pas uitgebracht na een blinde test met benchmarks die niet bij de ontwikkeling zijn gebruikt",
- "sb4_crit_asof": "Gescoord op 28 november 2026.",
+ "sb4_crit_asof": "Gescoord op 8 december 2026.",
  "sb4_fam_h": "Per soort reactor",
- "sb4_fam_sub": "Dezelfde score in negen groepen. Kortere balk = dichterbij.",
+ "sb4_fam_sub": "Dezelfde score in elf groepen. Kortere balk = dichterbij.",
  "sb4_ahead": "voor",
  "sb4_even": "gelijk",
  "sb4_behind": "achter",
@@ -228,7 +228,7 @@ Object.assign(WT.L.ui, {
  "sb4_mct_note": "Eén benchmark; alle drie vallen binnen de onzekerheid.",
  "sb4_f_hmf": "Hoogverrijkt uraniummetaal, snel",
  "sb4_f_hst": "Oplossingen van hoogverrijkt uranium",
- "sb4_hst_note": "Het grootste deel van dit verschil is één benchmarkreeks die elke bibliotheek met 800–1100 pcm mist, waarschijnlijk een probleem in het benchmarkmodel.",
+ "sb4_hst_note": "Het grootste deel van dit verschil is één benchmarkreeks die elke bibliotheek met zo’n 600–1500 pcm mist, waarschijnlijk een probleem in het benchmarkmodel.",
  "sb4_f_imf": "Uranium, intermediair spectrum",
  "sb4_f_u233": "Uranium-233-systemen",
  "sb4_fix_note": "Correcties voor de drie groepen die achterliggen worden nu getest.",
@@ -249,12 +249,16 @@ Object.assign(WT.L.ui, {
  "sb4_keep_blind": "Niets hiervan is een blinde test: elk resultaat hier was bekend terwijl de data werden gemaakt. Een bibliotheek wordt pas uitgebracht als ze slaagt voor een blinde test met benchmarks die niet bij de ontwikkeling zijn gebruikt.",
  "sb4_keep_fit": "TERRA en de kandidaat zijn aangepast met veel van de metingen waarop ze worden gescoord; de andere bibliotheken zijn gebouwd met andere, vaak oudere data.",
  "sb4_how_k_h": "Kritikaliteitsscore",
- "sb4_how_k": "χ² per geval: voor elke benchmark (berekende k − gemeten k)² gedeeld door het kwadraat van de opgegeven onzekerheid van de benchmark, gemiddeld over de 76 benchmarks van de ontwikkelset (kritische opstellingen uit het ICSBEP-handboek). Een bibliotheek die elk experiment binnen de onzekerheid trof, zou ongeveer 1 scoren. De kandidaat is gebouwd terwijl naar deze benchmarks werd gekeken; een aparte set van 197 benchmarks is verzegeld en niet bekeken.",
+ "sb4_how_k": "χ² per geval: voor elke benchmark (berekende k − gemeten k)² gedeeld door het kwadraat van de opgegeven onzekerheid van de benchmark, gemiddeld over de 162 benchmarks van de ontwikkelset (kritische opstellingen uit het ICSBEP-handboek). Een bibliotheek die elk experiment binnen de onzekerheid trof, zou ongeveer 1 scoren. De kandidaat is gebouwd terwijl naar deze benchmarks werd gekeken; een aparte set van 197 benchmarks is verzegeld en niet bekeken.",
  "sb4_data_link": "De getallen achter elke grafiek op deze pagina",
  "sb4_k_h2": "Kritikaliteit: twee klassieke snelle bollen",
  "sb4_k_sub2": "De huidige versie op twee kale metalen bollen. Stip: hoe ver de berekening van de meting afligt; gearceerd: de onzekerheid van het experiment.",
  "sb4_k_sum2": "Godiva: ENDF/B-VIII.1 zit dichterbij. Jezebel: INCOGNITA zit dichterbij. Op beide bollen blijven beide bibliotheken binnen de onzekerheid van het experiment.",
  "sb4_k_blind": "Nog twee klassieke bollen (Flattop-Pu, Flattop-25) worden achtergehouden voor blinde tests en staan hier niet.",
- "sb4_k_p2": "Twee goed gemeten kale bollen, een van uranium-235 en een van plutonium, volledig in 3-D gesimuleerd met de gepubliceerde gegevens van dit project en met ENDF/B-VIII.1. k-effectief is 1 als een kettingreactie zichzelf precies in stand houdt; elke regel toont hoe ver de berekende waarde van de gemeten waarde afligt, in pcm (0,001 %). De gearceerde band is de eigen onzekerheid van het experiment (±1σ). INCOGNITA-waarden: gemiddelde van drie berekeningen van 26 november 2026 (statistische onzekerheid ongeveer ±22 pcm)."
+ "sb4_k_p2": "Twee goed gemeten kale bollen, een van uranium-235 en een van plutonium, volledig in 3-D gesimuleerd met de gepubliceerde gegevens van dit project en met ENDF/B-VIII.1. k-effectief is 1 als een kettingreactie zichzelf precies in stand houdt; elke regel toont hoe ver de berekende waarde van de gemeten waarde afligt, in pcm (0,001 %). De gearceerde band is de eigen onzekerheid van het experiment (±1σ). INCOGNITA-waarden: gemiddelde van drie berekeningen van 26 november 2026 (statistische onzekerheid ongeveer ±22 pcm).",
+ "sb4_f_ieu": "Middelverrijkt uraniummetaal, snel",
+ "sb4_f_hi": "Hoogverrijkt uranium, intermediair spectrum",
+ "sb4_f_mmf": "Gemengd plutonium-uraniummetaal, snel",
+ "sb4_how_k2": "Eén benchmark (HEU-MET-FAST-004, geval 1) heeft geen onzekerheid in de tabel waaruit de scores komen; elke bibliotheek wordt daar gescoord met 300 pcm, een gangbare waarde voor zijn familie. In de groepen betekent ‘gelijk’ dat INCOGNITA en ENDF/B-VIII.1 minder dan 0,1 per benchmark verschillen, of dat beide al binnen de onzekerheid van de experimenten vallen (score onder 1)."
 });
 /* end sb4 */
