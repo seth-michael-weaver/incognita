@@ -27,6 +27,16 @@ they come from (see [What is not here](#what-is-not-here)).
   models); every library is scored with 300 pcm for it, the median of its family. With a zero uncertainty it would dominate the
   board: the development library lands +123 pcm from it, ENDF/B-VIII.1 +34 pcm. Per family, see
   [Criticality by family](#criticality-by-family).
+- **Both parts of the board (under the headline).** The same χ² per case on the 71 benchmarks the development library was
+  tuned on (1.10; ENDF/B-VIII.1 1.20; JEFF-4.0 1.38) and on the 91 added to the board later (1.82; 1.96; 2.06). The 91 were
+  also looked at during development, so neither part is a blind test.
+- **Biggest gains over ENDF/B-VIII.1 (after the groups).** The five benchmarks with the largest drop in χ² from ENDF/B-VIII.1
+  to the development library, chosen by that rule alone (HEU-MET-FAST-004 c1 at 300 pcm, as on the board). C − E in pcm,
+  development library / ENDF/B-VIII.1, benchmark ±1σ: HEU-MET-INTER-006 c4 +120 / +259 (±80); PU-SOL-THERM-018 c1
+  +561 / +1030 (±340); PU-SOL-THERM-018 c5 +256 / +714 (±300); HEU-MET-FAST-069 c2 −59 / −123 (±40); HEU-MET-FAST-069 c1
+  −52 / −102 (±40). The marks on the page are C − E divided by the benchmark's uncertainty. The two PU-SOL-THERM-018 cases
+  moved most with the plutonium-241 change, which was chosen while these benchmarks were being watched. The largest losses
+  by the same measure are HEU-MET-FAST-032 c1 (+445 / +165 pcm, ±160) and HEU-MET-FAST-003 c12 (+670 / −67, ±300).
 - Two fast spheres (page part 6): released library LFX186, C − E = −25 pcm (Godiva) and +8 pcm (Jezebel), mean of three
   production runs on 26 November 2026 (about ±22 pcm statistical); ENDF/B-VIII.1 +7 and −47 pcm (unchanged from the earlier page).
   Flattop-Pu and Flattop-25 were removed from the page: they belong to the held-out test sets.

@@ -132,5 +132,61 @@
   "tie": 20,
   "loss": 0,
   "na": 14
+ },
+ "split": [
+  {
+   "key": "a",
+   "n": 71,
+   "ours": 1.1,
+   "viii": 1.2,
+   "jeff": 1.38
+  },
+  {
+   "key": "b",
+   "n": 91,
+   "ours": 1.82,
+   "viii": 1.96,
+   "jeff": 2.06
+  }
+ ],
+ "gains": {
+  "_rule": "top 5 cases by chi2(VIII.1) - chi2(INCOGNITA), HMF004FIX1, K16MEGA M16B; marks are (C-E)/sigma_E",
+  "cases": [
+   {
+    "id": "HEU-MET-INTER-006 #4",
+    "fam": "hi",
+    "sE": 80,
+    "ours": 120,
+    "viii": 259
+   },
+   {
+    "id": "PU-SOL-THERM-018 #1",
+    "fam": "pst",
+    "sE": 340,
+    "ours": 561,
+    "viii": 1030
+   },
+   {
+    "id": "PU-SOL-THERM-018 #5",
+    "fam": "pst",
+    "sE": 300,
+    "ours": 256,
+    "viii": 714
+   },
+   {
+    "id": "HEU-MET-FAST-069 #2",
+    "fam": "hmf",
+    "sE": 40,
+    "ours": -59,
+    "viii": -123
+   },
+   {
+    "id": "HEU-MET-FAST-069 #1",
+    "fam": "hmf",
+    "sE": 40,
+    "ours": -52,
+    "viii": -102
+   }
+  ]
  }
 }

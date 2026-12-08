@@ -259,6 +259,12 @@ Object.assign(WT.L.ui, {
  "sb4_f_ieu": "Mittel angereichertes Uranmetall, schnell",
  "sb4_f_hi": "Hoch angereichertes Uran, mittleres Spektrum",
  "sb4_f_mmf": "Gemischtes Plutonium-Uran-Metall, schnell",
- "sb4_how_k2": "Ein Benchmark (HEU-MET-FAST-004, Fall 1) hat in der Tabelle, aus der die Werte stammen, keine Unsicherheit; jede Bibliothek wird dort mit 300 pcm bewertet, einem typischen Wert für seine Familie. In den Gruppen bedeutet „gleichauf“, dass INCOGNITA und ENDF/B-VIII.1 um weniger als 0,1 pro Benchmark auseinanderliegen oder beide schon innerhalb der Unsicherheit der Experimente liegen (Wert unter 1)."
+ "sb4_how_k2": "Ein Benchmark (HEU-MET-FAST-004, Fall 1) hat in der Tabelle, aus der die Werte stammen, keine Unsicherheit; jede Bibliothek wird dort mit 300 pcm bewertet, einem typischen Wert für seine Familie. In den Gruppen bedeutet „gleichauf“, dass INCOGNITA und ENDF/B-VIII.1 um weniger als 0,1 pro Benchmark auseinanderliegen oder beide schon innerhalb der Unsicherheit der Experimente liegen (Wert unter 1).",
+ "sb4_split_h": "Vorn in beiden Teilen der Tabelle",
+ "sb4_split_a": "71 Benchmarks, an denen sie abgestimmt wurde",
+ "sb4_split_b": "91 später hinzugekommene Benchmarks",
+ "sb4_gain_h": "Größte Verbesserungen gegenüber ENDF/B-VIII.1",
+ "sb4_gain_sub": "Die fünf Benchmarks, bei denen der Wert von INCOGNITA den von ENDF/B-VIII.1 am stärksten verbessert, allein nach dieser Regel ausgewählt. Jede Markierung zeigt, wie weit die Rechnung von der Messung abweicht, in Einheiten der Unsicherheit des Experiments (σ).",
+ "sb4_gain_th1": "Benchmark"
 });
 /* end sb4 */

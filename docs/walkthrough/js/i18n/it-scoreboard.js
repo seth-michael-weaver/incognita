@@ -259,6 +259,12 @@ Object.assign(WT.L.ui, {
  "sb4_f_ieu": "Uranio ad arricchimento intermedio metallico, veloce",
  "sb4_f_hi": "Uranio ad alto arricchimento, spettro intermedio",
  "sb4_f_mmf": "Metallo misto plutonio–uranio, veloce",
- "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, caso 1) non ha incertezza nella tabella da cui vengono i punteggi; tutte le librerie sono valutate con 300 pcm per esso, un valore tipico della sua famiglia. Nei gruppi, «pari» significa che INCOGNITA ed ENDF/B-VIII.1 differiscono di meno di 0,1 per benchmark, oppure che entrambe rientrano già nell’incertezza degli esperimenti (punteggio sotto 1)."
+ "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, caso 1) non ha incertezza nella tabella da cui vengono i punteggi; tutte le librerie sono valutate con 300 pcm per esso, un valore tipico della sua famiglia. Nei gruppi, «pari» significa che INCOGNITA ed ENDF/B-VIII.1 differiscono di meno di 0,1 per benchmark, oppure che entrambe rientrano già nell’incertezza degli esperimenti (punteggio sotto 1).",
+ "sb4_split_h": "Avanti in entrambe le parti del tabellone",
+ "sb4_split_a": "71 benchmark usati per tararla",
+ "sb4_split_b": "91 benchmark aggiunti in seguito",
+ "sb4_gain_h": "Maggiori guadagni rispetto a ENDF/B-VIII.1",
+ "sb4_gain_sub": "I cinque benchmark in cui il punteggio di INCOGNITA migliora di più quello di ENDF/B-VIII.1, scelti solo con questa regola. Ogni segno indica quanto il calcolo si discosta dalla misura, in unità dell’incertezza dell’esperimento (σ).",
+ "sb4_gain_th1": "Benchmark"
 });
 /* end sb4 */

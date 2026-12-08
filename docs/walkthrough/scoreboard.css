@@ -145,3 +145,17 @@
   .sb4-ll { font-size: 13px; white-space: normal; }
   .sb4-ll .sub { display: none; }
 }
+/* 2026-12-08: both-parts panels under the headline, biggest-gains table */
+.sb4-splith { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 26px 0 10px; }
+.sb4-gains .sb-citd { min-width: 180px; }
+.sb4-gains .sb-kci .pt:not(.ref) { background: var(--sb3-dot); width: 10px; height: 10px; top: 1px; margin-left: -5px; border-radius: 50%; }
+@media (max-width: 640px) {
+  .sb4-gains th:nth-child(2), .sb4-gains td:nth-child(2),
+  .sb4-gains th:nth-child(3), .sb4-gains td:nth-child(3),
+  .sb4-gains th:nth-child(4), .sb4-gains td:nth-child(4) { display: none; }
+  .sb4-gains { table-layout: fixed; }
+  .sb4-gains th:first-child, .sb4-gains td:first-child { width: 58%; white-space: normal; }
+  .sb4-gains .sb-cell, .sb4-gains .sb-gl { white-space: normal; overflow-wrap: anywhere; }
+  .sb4-gains .sb-citd { min-width: 0; width: 42%; }
+  .sb4-gains th:last-child { white-space: normal; }
+}

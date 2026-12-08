@@ -47,7 +47,7 @@ NOTES = {
 def hero():
     C = D["criticality"]
     libs = C["libs"]
-    vmax = 2.8
+    vmax = 3.0
     viii = next(l for l in libs if l["key"] == "viii")["chi2"]
     cand = next(l for l in libs if l["key"] == "cand")["chi2"]
     gain = round((1 - cand / viii) * 100)
@@ -166,7 +166,54 @@ def waffle():
             f'{E["loss"]} other code closer, {E["na"]} not comparable">{cells}</div>{leg}')
 
 
-BLOCKS = {"hero": hero, "fams": fams, "waffle": waffle}
+def split():
+    """Two small panels: the same score on the first 71 benchmarks and on the 91 added later."""
+    lab = {"a": ("sb4_split_a", "71 benchmarks used to tune it"), "b": ("sb4_split_b", "91 benchmarks added later")}
+    out = []
+    for f in D["split"]:
+        k, en = lab[f["key"]]
+        vmax = max(f["ours"], f["viii"], f["jeff"]) * 1.18
+        bars = ""
+        for who, key, label in (("ours", "ours", "INCOGNITA"), ("viii", "viii", "ENDF/B-VIII.1"), ("jeff", "jeff", "JEFF-4.0")):
+            v = f[key]
+            bars += (f'<div class="sb4-fb sb4-fb-{who}" dir="ltr"><span class="sb4-fl">{label}</span>'
+                     f'<span class="sb4-ft"><i style="width:{v / vmax * 100:.2f}%"></i></span>'
+                     f'<span class="sb4-fv">{num(v, 2)}</span></div>')
+        sk, sen, ico = STATUS["ahead"]
+        out.append(
+            f'<figure class="sb4-fam sb4-st-ahead" aria-label="{en}: INCOGNITA {f["ours"]:.2f}, ENDF/B-VIII.1 {f["viii"]:.2f}, JEFF-4.0 {f["jeff"]:.2f}">'
+            f'<figcaption><span class="sb4-ftitle" data-i18n="{k}">{html.escape(en)}</span>'
+            f'<span class="sb4-pill"><span aria-hidden="true">{ico}</span> {t(sk, sen)}</span></figcaption>{bars}</figure>')
+    return (f'<h3 class="sb4-splith">{t("sb4_split_h", "Ahead on both parts of the board")}</h3>'
+            f'<div class="sb4-fams sb4-split">{"".join(out)}</div>')
+
+
+def gains():
+    """Table: the five benchmarks with the largest chi2 improvement over ENDF/B-VIII.1; marks in units of sigma_E (scale +-4)."""
+    G = D["gains"]["cases"]
+    S = 4.0
+    pos = lambda z: 50 + max(-S, min(S, z)) / (2 * S) * 100
+    fmt = lambda v: ("+" if v > 0 else "−" if v < 0 else "") + str(abs(int(v)))
+    rows = []
+    for g in G:
+        k, en = FAM[g["fam"]]
+        zo, zv = g["ours"] / g["sE"], g["viii"] / g["sE"]
+        rows.append(
+            f'<tr><td><div class="sb-cell">{g["id"]}</div><div class="sb-gl" data-i18n="{k}">{html.escape(en)}</div></td>'
+            f'<td class="r num">±{g["sE"]}</td><td class="r num">{fmt(g["ours"])}</td><td class="r num">{fmt(g["viii"])}</td>'
+            f'<td class="sb-citd"><span class="sb-ci sb-kci" aria-hidden="true"><i class="z"></i>'
+            f'<i class="bar" style="left:{pos(-1):.2f}%;width:{pos(1) - pos(-1):.2f}%"></i>'
+            f'<i class="pt ref" style="left:{pos(zv):.2f}%"></i><i class="pt" style="left:{pos(zo):.2f}%"></i></span></td></tr>')
+    head = (f'<thead><tr><th scope="col">{t("sb4_gain_th1", "Benchmark")}</th>'
+            f'<th scope="col" class="r">{t("sb_k_th2", "Benchmark ±1σ")}</th>'
+            f'<th scope="col" class="r">{t("sb_k_th4", "INCOGNITA C − E")}</th>'
+            f'<th scope="col" class="r">{t("sb_k_th5", "VIII.1 C − E")}</th>'
+            f'<th scope="col">−4σ · 0 · +4σ</th></tr></thead>')
+    return (f'<div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb4-gain-h">'
+            f'<table class="sb-table sb4-gains">{head}<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+BLOCKS = {"hero": hero, "split": split, "fams": fams, "gains": gains, "waffle": waffle}
 s = PAGE.read_text(encoding="utf-8")
 for k, fn in BLOCKS.items():
     pat = re.compile(rf"(<!--sb4:{k}-->).*?(<!--/sb4:{k}-->)", re.S)

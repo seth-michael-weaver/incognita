@@ -259,6 +259,12 @@ Object.assign(WT.L.ui, {
  "sb4_f_ieu": "Middelverrijkt uraniummetaal, snel",
  "sb4_f_hi": "Hoogverrijkt uranium, intermediair spectrum",
  "sb4_f_mmf": "Gemengd plutonium-uraniummetaal, snel",
- "sb4_how_k2": "Eén benchmark (HEU-MET-FAST-004, geval 1) heeft geen onzekerheid in de tabel waaruit de scores komen; elke bibliotheek wordt daar gescoord met 300 pcm, een gangbare waarde voor zijn familie. In de groepen betekent ‘gelijk’ dat INCOGNITA en ENDF/B-VIII.1 minder dan 0,1 per benchmark verschillen, of dat beide al binnen de onzekerheid van de experimenten vallen (score onder 1)."
+ "sb4_how_k2": "Eén benchmark (HEU-MET-FAST-004, geval 1) heeft geen onzekerheid in de tabel waaruit de scores komen; elke bibliotheek wordt daar gescoord met 300 pcm, een gangbare waarde voor zijn familie. In de groepen betekent ‘gelijk’ dat INCOGNITA en ENDF/B-VIII.1 minder dan 0,1 per benchmark verschillen, of dat beide al binnen de onzekerheid van de experimenten vallen (score onder 1).",
+ "sb4_split_h": "Voor op beide delen van het bord",
+ "sb4_split_a": "71 benchmarks waarop ze is afgesteld",
+ "sb4_split_b": "91 later toegevoegde benchmarks",
+ "sb4_gain_h": "Grootste winst ten opzichte van ENDF/B-VIII.1",
+ "sb4_gain_sub": "De vijf benchmarks waarop de score van INCOGNITA die van ENDF/B-VIII.1 het sterkst verbetert, alleen met die regel gekozen. Elke markering toont hoe ver de berekening van de meting afligt, in eenheden van de onzekerheid van het experiment (σ).",
+ "sb4_gain_th1": "Benchmark"
 });
 /* end sb4 */

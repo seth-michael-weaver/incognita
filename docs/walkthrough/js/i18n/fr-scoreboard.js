@@ -259,6 +259,12 @@ Object.assign(WT.L.ui, {
  "sb4_f_ieu": "Uranium à enrichissement intermédiaire métal, rapide",
  "sb4_f_hi": "Uranium hautement enrichi, spectre intermédiaire",
  "sb4_f_mmf": "Métal mixte plutonium–uranium, rapide",
- "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, cas 1) n’a pas d’incertitude dans la table d’où viennent les scores ; toutes les bibliothèques sont évaluées avec 300 pcm pour lui, une valeur typique de sa famille. Dans les groupes, « à égalité » signifie qu’INCOGNITA et ENDF/B-VIII.1 diffèrent de moins de 0,1 par benchmark, ou que les deux tombent déjà dans l’incertitude des expériences (score inférieur à 1)."
+ "sb4_how_k2": "Un benchmark (HEU-MET-FAST-004, cas 1) n’a pas d’incertitude dans la table d’où viennent les scores ; toutes les bibliothèques sont évaluées avec 300 pcm pour lui, une valeur typique de sa famille. Dans les groupes, « à égalité » signifie qu’INCOGNITA et ENDF/B-VIII.1 diffèrent de moins de 0,1 par benchmark, ou que les deux tombent déjà dans l’incertitude des expériences (score inférieur à 1).",
+ "sb4_split_h": "Devant sur les deux parties du tableau",
+ "sb4_split_a": "71 benchmarks utilisés pour l’ajuster",
+ "sb4_split_b": "91 benchmarks ajoutés ensuite",
+ "sb4_gain_h": "Plus grands gains sur ENDF/B-VIII.1",
+ "sb4_gain_sub": "Les cinq benchmarks où le score d’INCOGNITA améliore le plus celui d’ENDF/B-VIII.1, choisis selon cette seule règle. Chaque marque indique l’écart entre le calcul et la mesure, en unités de l’incertitude de l’expérience (σ).",
+ "sb4_gain_th1": "Benchmark"
 });
 /* end sb4 */

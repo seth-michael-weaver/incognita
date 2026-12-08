@@ -259,6 +259,12 @@ Object.assign(WT.L.ui, {
  "sb4_f_ieu": "Mellemberiget uranmetal, hurtig",
  "sb4_f_hi": "Højberiget uran, mellemspektrum",
  "sb4_f_mmf": "Blandet plutonium-uranmetal, hurtig",
- "sb4_how_k2": "Ét benchmark (HEU-MET-FAST-004, tilfælde 1) har ingen usikkerhed i den tabel, scorerne tages fra; alle biblioteker scores med 300 pcm for det, en typisk værdi for dets familie. I grupperne betyder »lige«, at INCOGNITA og ENDF/B-VIII.1 adskiller sig med mindre end 0,1 pr. benchmark, eller at begge allerede ligger inden for eksperimenternes usikkerhed (score under 1)."
+ "sb4_how_k2": "Ét benchmark (HEU-MET-FAST-004, tilfælde 1) har ingen usikkerhed i den tabel, scorerne tages fra; alle biblioteker scores med 300 pcm for det, en typisk værdi for dets familie. I grupperne betyder »lige«, at INCOGNITA og ENDF/B-VIII.1 adskiller sig med mindre end 0,1 pr. benchmark, eller at begge allerede ligger inden for eksperimenternes usikkerhed (score under 1).",
+ "sb4_split_h": "Foran på begge dele af tavlen",
+ "sb4_split_a": "71 benchmarks, den er tilpasset til",
+ "sb4_split_b": "91 benchmarks tilføjet senere",
+ "sb4_gain_h": "Største forbedringer i forhold til ENDF/B-VIII.1",
+ "sb4_gain_sub": "De fem benchmarks, hvor INCOGNITAs score forbedrer ENDF/B-VIII.1's mest, valgt alene ud fra den regel. Hvert mærke viser, hvor langt beregningen ligger fra målingen, i enheder af eksperimentets usikkerhed (σ).",
+ "sb4_gain_th1": "Benchmark"
 });
 /* end sb4 */
