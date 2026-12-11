@@ -1,4 +1,4 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, arrow, Photons } from '../engine.js';
+import { THREE, camera, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, arrow, Photons } from '../engine.js';
 import { BR, ECONT, FAINT, INK, LV, SN_SHOW, SOFT, _m, _q, _s, _v, put } from './common.js';
 
 // ================================================================ step 3: energy levels, and dropping down
@@ -159,10 +159,25 @@ const levels = {
     if (this.fanFor !== d || this.fanK !== fk) {
       this.fanFor = d; this.fanK = fk; this.fan.clear(); this.fanT = []; this.pickables.length = 0; this.pickables.push(...this.shelf, this.chip, this.ceil, this.ball);
       this.fanLab.forEach((l, i) => (l.visible = this.fanPill[i].visible = false));
+      // where each % label goes: the point along its path (30-80 %) whose label box, as seen on screen from the current
+      // camera, overlaps the fewest level labels, shelves and % labels already placed; ties go to the point nearest 64 %
+      this.fan.updateMatrixWorld(true); camera.updateMatrixWorld();
+      const pv = new THREE.Vector3(), scr = (x0, x1, y0, y1, z) => { let r = [Infinity, -Infinity, Infinity, -Infinity];
+        for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { pv.set(x, y, z).applyMatrix4(this.fan.matrixWorld).project(camera); pv.x *= camera.aspect;
+          r = [Math.min(r[0], pv.x), Math.max(r[1], pv.x), Math.min(r[2], pv.y), Math.max(r[3], pv.y)]; } return r; };
+      const boxes = [];
+      for (let i = 1; i < LV.length; i++) { const x = colX(i), y = YL(LV[i][0]);
+        boxes.push(scr(x - SHW / 2 - 1.1, x - SHW / 2 - 0.05, y - 0.4, y + 0.55, 0.6), scr(x - SHW / 2, x + SHW / 2, y - 0.3, y + 0.3, 0), scr(x + SHW / 2 + 0.05, x + SHW / 2 + 1.75, y - 0.4, y + 0.5, 0.6)); }
+      const ovl = (a, b) => Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[2], b[2]));
+      const spot = (c) => { let best = null, bp = Infinity;
+        for (let t = 0.22; t <= 0.861; t += 0.02) { const q = c.getPointAt(t), x = q.x + 0.15, y = q.y + 0.45, r = scr(x - 0.8, x + 0.8, y - 0.42, y + 0.42, q.z + 0.9);
+          const pen = boxes.reduce((s2, b2) => s2 + ovl(r, b2), 0) + Math.abs(t - 0.64) * 1e-4;
+          if (pen < bp) { bp = pen; best = { q, r }; } }
+        boxes.push(best.r); return best.q; };
       if (fk >= 0) H[fk].br.forEach(([t, pr], bi) => {
         if (bi > 2) return; const c = hopCurve(H[fk].a, t, bi), m = new THREE.Mesh(this.tube(c, 0.05 + 0.24 * pr, 'fan'), this.fanMat[bi]);
         m.userData.br = { a: H[fk].a, b: t, pr }; this.fan.add(m); this.fanT.push(m); this.pickables.push(m);
-        const mp = c.getPointAt(0.64), l = this.fanLab[bi]; l.set(`${Math.round(pr * 100)}%`); l.userData.n = `${Math.round(pr * 100)}%`.length; l.position.set(mp.x + 0.15, mp.y + 0.45, mp.z + 0.9); l.visible = true;   // past mid-path, where the ways have spread apart; in front of the level labels
+        const mp = spot(c), l = this.fanLab[bi]; l.set(`${Math.round(pr * 100)}%`); l.userData.n = `${Math.round(pr * 100)}%`.length; l.position.set(mp.x + 0.15, mp.y + 0.45, mp.z + 0.9); l.visible = true;   // in front of the level labels
       });
     }
     let pickIdx = -1, lockAt = 1;
@@ -176,9 +191,9 @@ const levels = {
         const ch = bi === h.bi, hi = bi === pickIdx;
         const o = locked ? (ch ? 0.85 * (1 - fadeFall) : 0.12 * (1 - fadeFall)) : hi ? 0.85 : 0.35;
         m.material.opacity = o * grow; m.material.color.setHex(locked && ch ? C.warm : hi ? 0xf2cfa8 : 0xd9c2a8);   // not near-white: bloom must not smear the % labels
-        const lb = this.fanLab[bi]; lb.material.opacity = grow * (locked ? (ch ? 1 - fadeFall : 0.3 * (1 - fadeFall)) : hi ? 1 : 0.6);
+        const lb = this.fanLab[bi]; lb.material.opacity = grow * (locked ? (ch ? 1 - fadeFall : 0) : hi ? 1 : 0.75);   // the ways not taken drop their % once chance has picked
         lb.set(`${Math.round(h.br[bi][1] * 100)}%`, locked && ch ? HEX(C.warm) : '#ffd9b0'); const sc = (locked && ch) || (!locked && hi) ? 1.18 : 1; lb.scale.y = (SMALL ? 1.35 : 1) * 0.82 * sc; lb.scale.x = lb.scale.y * (lb.material.map.image.width / 128);
-        const pl = this.fanPill[bi], tw = lb.scale.y * 0.5 * Math.max(2, lb.userData.n || 3); pl.visible = lb.visible; pl.position.copy(lb.position); pl.scale.set(tw + lb.scale.y * 0.5, lb.scale.y * 0.95, 1); pl.material.opacity = 0.8 * lb.material.opacity;
+        const pl = this.fanPill[bi], tw = lb.scale.y * 0.5 * Math.max(2, lb.userData.n || 3); pl.visible = lb.visible; pl.position.copy(lb.position); pl.scale.set(tw + lb.scale.y * 0.7, lb.scale.y * 1.05, 1); pl.material.opacity = 0.95 * Math.min(1, lb.material.opacity * 1.4);   // solid backing: a % never reads over a level number
       });
     }
     // ---------------- focus: while the ways down are shown, the levels not involved step back
