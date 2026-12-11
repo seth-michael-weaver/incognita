@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, dashedRing, ball, line, dashed, setLine, arrow, Sparks, Photons, protonSet, nucleonMesh } from '../engine.js?v=c1b389e9';
-import { bOf, nameOf, TOP, XA, X0, X1, ZF, INK, SOFT, FAINT, GREEN, ACC, put, pack, buildChart } from './common.js?v=c1b389e9';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, dashedRing, ball, line, dashed, setLine, arrow, Sparks, Photons, protonSet, nucleonMesh } from '../engine.js?v=25825f42';
+import { bOf, nameOf, TOP, XA, X0, X1, ZF, INK, SOFT, FAINT, GREEN, ACC, put, pack, buildChart } from './common.js?v=25825f42';
 
 // ================================================================ step 2: split uranium
 // The same curve, its upper part stretched so the steps are easy to see (the axis starts at 5 MeV, marked). The uranium

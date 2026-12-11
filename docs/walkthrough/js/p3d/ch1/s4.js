@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, ease, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, Photons, arrow, hoop } from '../engine.js?v=c1b389e9';
-import { INK, SOFT, FAINT, _c, _m, _q, _s, _v, fmtTime, put, sup, weisskopf } from './common.js?v=c1b389e9';
+import { THREE, C, HEX, clamp, lerp, ease, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, Photons, arrow, hoop } from '../engine.js?v=25825f42';
+import { INK, SOFT, FAINT, _c, _m, _q, _s, _v, fmtTime, put, sup, weisskopf } from './common.js?v=25825f42';
 
 // ================================================================ step 4: a level with no easy way down
 // Three things, side by side, read left to right:

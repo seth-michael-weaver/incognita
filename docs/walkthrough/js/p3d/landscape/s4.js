@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=c1b389e9';
-import { CELLS, Chart, DARK, GREY, INK, SOFT, FAINT, floor, hoverMark, legend, put, sym, name, tipOf, wx, wz , topCaption } from './common.js?v=c1b389e9';
+import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=25825f42';
+import { CELLS, Chart, DARK, GREY, INK, SOFT, FAINT, floor, hoverMark, legend, put, sym, name, tipOf, wx, wz , topCaption } from './common.js?v=25825f42';
 
 // ================================================================ step 4: INCOGNITA coverage
 // The map coloured by what the library holds for each nucleus (the 2D chapter's tiers): green evaluated from measured

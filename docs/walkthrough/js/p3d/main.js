@@ -5,17 +5,21 @@
  *                                         frame(S, dt), pickables?, pick?(hit, S), tip?(hit, S), spin? }, ... ] }
  * S is the chapter's state, as in the 2D kit: S.to / S.set / S.on, and inputs with data-bind / buttons with data-act in
  * the step text drive it exactly as they do in 2D. Steps are built the first time they are shown. */
-import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=c1b389e9';
-import structure from './ch-structure.js?v=c1b389e9';
-import neutrons from './ch-neutrons.js?v=c1b389e9';
-import landscape from './ch-landscape.js?v=c1b389e9';
-import binding from './ch-binding.js?v=c1b389e9';
-import xsec from './ch-xsec.js?v=c1b389e9';
+import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=25825f42';
+import structure from './ch-structure.js?v=25825f42';
+import neutrons from './ch-neutrons.js?v=25825f42';
+import landscape from './ch-landscape.js?v=25825f42';
+import binding from './ch-binding.js?v=25825f42';
+import xsec from './ch-xsec.js?v=25825f42';
+import compound from './ch-compound.js?v=25825f42';
+import preeq from './ch-preeq.js?v=25825f42';
+import direct from './ch-direct.js?v=25825f42';
+import omp from './ch-omp.js?v=25825f42';
 
 // labels are drawn into canvases: wait (briefly) for the web fonts
 await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
 
-const CH3D = { structure, xsec, binding, landscape, neutrons };
+const CH3D = { structure, xsec, binding, landscape, neutrons, omp, direct, preeq, compound };
 // chapters still being built: shown only with ?dev=1 (visitors see them as 'not in 3D yet' until they pass review)
 const DEV = /[?&]dev=1(&|$)/.test(location.search), WIP = new Set([]);
 const ORDER = ['structure', 'xsec', 'binding', 'landscape', 'neutrons', 'omp', 'direct', 'preeq', 'compound', 'decay', 'gamma', 'cascade', 'fission', 'fisout', 'products', 'resonance', 'tof', 'measure', 'slowing', 'layers', 'hauser', 'optical', 'densities', 'strength', 'exciton', 'averages'];
