@@ -1,5 +1,5 @@
-import { THREE, camera, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, arrow, Photons } from '../engine.js';
-import { BR, ECONT, FAINT, INK, LV, SN_SHOW, SOFT, _m, _q, _s, _v, put } from './common.js';
+import { THREE, camera, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, arrow, Photons } from '../engine.js?v=56374e3b';
+import { BR, ECONT, FAINT, INK, LV, SN_SHOW, SOFT, _m, _q, _s, _v, put } from './common.js?v=56374e3b';
 
 // ================================================================ step 3: energy levels, and dropping down
 // The levels of iron-56 as glowing shelves in a tall room facing you: height is energy (read it on the ruler at the left),

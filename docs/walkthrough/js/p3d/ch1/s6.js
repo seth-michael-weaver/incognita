@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, fresnelBall, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh } from '../engine.js';
-import { FAINT, FNB, FSWEEP, FT, INK, SOFT, _c, _m, _q, _s, _v, fCatch, fE, fNear, fingerLoad, fmtMag, put, sup } from './common.js';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, fresnelBall, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=56374e3b';
+import { FAINT, FNB, FSWEEP, FT, INK, SOFT, _c, _m, _q, _s, _v, fCatch, fE, fNear, fingerLoad, fmtMag, put, sup } from './common.js?v=56374e3b';
 
 // ================================================================ step 6: fingerprints just above the threshold
 // Left: the compound nucleus's levels as a tower (energy up), with the small box just above S_n.

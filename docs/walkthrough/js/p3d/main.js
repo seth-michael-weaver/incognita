@@ -5,8 +5,8 @@
  *                                         frame(S, dt), pickables?, pick?(hit, S), tip?(hit, S), spin? }, ... ] }
  * S is the chapter's state, as in the 2D kit: S.to / S.set / S.on, and inputs with data-bind / buttons with data-act in
  * the step text drive it exactly as they do in 2D. Steps are built the first time they are shown. */
-import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js';
-import structure from './ch-structure.js';
+import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=56374e3b';
+import structure from './ch-structure.js?v=56374e3b';
 
 // labels are drawn into canvases: wait (briefly) for the web fonts
 await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
