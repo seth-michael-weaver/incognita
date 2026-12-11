@@ -106,3 +106,5 @@ Object.assign(WT.L.ui, {
   fu_h: "Lette kerner smelter sammen",
   fu_p: "Fire kapitler, ét pr. niveau: barrieren, plasmaet, magneten, avlskappen.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3D-lektioner", "ask3d_h": "Gå til 3D-lektionerne?", "ask3d_p": "3D-lektionerne fortæller den samme historie med scener, der kan drejes og afprøves. Indtil videre er kapitel 1 i 3D; de andre kapitler fører tilbage til disse sider. Fungerer bedst på en computer med en nyere browser.", "ask3d_go": "Gå til 3D", "ask3d_stay": "Bliv her"});

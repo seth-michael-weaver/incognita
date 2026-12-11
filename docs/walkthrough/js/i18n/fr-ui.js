@@ -108,3 +108,5 @@ Object.assign(WT.L.ui, {
   fu_h: "Unir des noyaux légers",
   fu_p: "Quatre chapitres, un par niveau : la barrière, le plasma, l'aimant, la couverture.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "Leçons en 3D", "ask3d_h": "Ouvrir les leçons en 3D ?", "ask3d_p": "Les leçons en 3D racontent la même histoire avec des scènes à faire tourner et à manipuler. Pour l'instant, le chapitre 1 est en 3D ; les autres chapitres renvoient à ces pages. Fonctionne mieux sur un ordinateur avec un navigateur récent.", "ask3d_go": "Passer en 3D", "ask3d_stay": "Rester ici"});

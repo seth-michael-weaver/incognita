@@ -104,3 +104,5 @@ Object.assign(WT.L.ui, {
   fu_p: "4つの章、各レベルに1章ずつ：障壁、プラズマ、磁石、ブランケット。",
   step_link: "このステップへのリンクをコピー", link_copied: "リンクをコピーしました",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3Dレッスン", "ask3d_h": "3Dレッスンを開きますか？", "ask3d_p": "3Dレッスンでは、回転させたり操作したりできるシーンで同じ内容を紹介します。現在3Dになっているのは第1章だけで、ほかの章はこのページに戻ります。新しいブラウザーを使ったパソコンでの閲覧をおすすめします。", "ask3d_go": "3Dへ進む", "ask3d_stay": "このページに残る"});

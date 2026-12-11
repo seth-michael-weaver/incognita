@@ -22,6 +22,52 @@
     if (/\/about(\.html)?$/.test(location.pathname)) { a.className = "here"; a.setAttribute("aria-current", "page"); }
     sl.insertBefore(a, sl.querySelector(".gh"));
   }
+  // "3D lessons" button (every page): the 3D walk-through, after a short confirmation. Wide screens: at the end of the
+  // menu row, before the language picker; phones: beside the ☰ button, so it stays in sight.
+  const is3d = /\/3d(\.html)?$/.test(location.pathname);
+  if (!head.querySelector(".nav-3d")) {
+    if (!document.getElementById("nav3d-css")) { const st = document.createElement("style"); st.id = "nav3d-css"; st.textContent = `
+.site a.nav-3d, .site .site-links a.nav-3d { display: inline-flex; align-items: center; gap: 7px; font: 600 15px var(--sans); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; padding: 8px 14px; text-decoration: none; white-space: nowrap; margin-left: 6px; }
+.site a.nav-3d:hover, .site a.nav-3d:focus-visible, .site .site-links a.nav-3d:hover { color: var(--paper); background: var(--accent); }
+.site a.nav-3d.here, .site .site-links a.nav-3d.here { color: var(--paper); background: var(--accent); }
+.site a.nav-3d svg { flex: none; }
+.site > a.nav-3d { margin-left: auto; margin-right: 8px; padding: 6px 11px; font-size: 13.5px; flex: none; }
+.site > a.nav-3d .n3l { display: none; } .site > a.nav-3d::after { content: "3D"; }
+@media (min-width: 861px) and (max-width: 1140px) { .site .site-links a.nav-3d { padding-inline: 11px; } }
+@media (max-width: 1240px) and (min-width: 861px) { .site .site-links a.nav-3d .n3l { display: none; } .site .site-links a.nav-3d::after { content: "3D"; } }
+[dir="rtl"] .site .site-links a.nav-3d { margin-left: 0; margin-right: 6px; }
+dialog.ask3d { max-width: min(440px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 20px; background: var(--card); color: var(--ink); box-shadow: 0 24px 60px -12px rgba(0,0,0,.45); }
+dialog.ask3d::backdrop { background: rgba(8, 12, 22, .55); backdrop-filter: blur(3px); }
+dialog.ask3d h2 { font: 600 22px/1.25 var(--display, serif); margin: 0 0 10px; }
+dialog.ask3d p { font: 400 15.5px/1.55 var(--sans); color: var(--soft); margin: 0 0 18px; }
+dialog.ask3d .ask3d-btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+dialog.ask3d .ask3d-btns > * { font: 600 14.5px/1 var(--sans); border-radius: 10px; padding: 11px 16px; cursor: pointer; text-decoration: none; }
+dialog.ask3d .ask3d-stay { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border: 0; }`; document.head.appendChild(st); }
+    const a = document.createElement("a"); a.href = "3d.html"; a.className = "nav-3d"; a.dataset.keepLang = "";
+    a.setAttribute("aria-label", WT.ui("nav_3d", "3D lessons")); a.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9Z M3.5 7.5 12 12.2l8.5-4.7 M12 12.2v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="n3l" data-i18n="nav_3d">${WT.ui("nav_3d", "3D lessons")}</span>`;
+    if (is3d) { a.classList.add("here"); a.setAttribute("aria-current", "page"); }
+    const wide3 = window.matchMedia("(min-width: 861px)"), burger3 = head.querySelector(".site-burger");
+    const place3 = () => { if (wide3.matches || !burger3) { if (a.parentElement !== sl) sl.insertBefore(a, sl.querySelector(".gh")); } else if (a.parentElement !== head) head.insertBefore(a, burger3); };
+    place3(); wide3.addEventListener("change", place3);
+    a.addEventListener("click", (e) => {
+      if (is3d || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault(); e.stopPropagation(); ask3d(a.href);
+    });
+  }
+  function ask3d(href) {
+    let d = document.getElementById("ask3d");
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "ask3d"; d.className = "ask3d"; d.setAttribute("aria-labelledby", "ask3d-h");
+      d.innerHTML = `<h2 id="ask3d-h">${WT.ui("ask3d_h", "Enter the 3D lessons?")}</h2><p>${WT.ui("ask3d_p", "The 3D lessons tell the same story with scenes you can turn and play with. Chapter 1 is in 3D so far; the other chapters link back to these pages. Works best on a computer with a recent browser.")}</p>` +
+        `<div class="ask3d-btns"><button type="button" class="ask3d-stay">${WT.ui("ask3d_stay", "Stay here")}</button><a class="ask3d-go" href="3d.html">${WT.ui("ask3d_go", "Enter 3D")} →</a></div>`;
+      document.body.appendChild(d);
+      d.querySelector(".ask3d-stay").addEventListener("click", () => d.close());
+      d.addEventListener("click", (e) => { if (e.target === d) d.close(); });   // a click on the dimmed backdrop closes it
+    }
+    d.querySelector(".ask3d-go").href = href;
+    if (typeof d.showModal === "function") { d.showModal(); d.querySelector(".ask3d-go").focus(); } else location.href = href;
+  }
   // cross-page menus: "The Physics" and "More topics" open a chapter list on every page, like the
   // current page's own menu (filled by kit.js). Wide screens: a button and a list; phones keep the plain link in the ☰ menu.
   const MENUS = { "./": [["structure",0,"Structure"],["xsec",0,"Cross section"],["binding",0,"Binding"],["landscape",0,"Landscape"],["neutrons",0,"Why neutrons"],["omp",0,"Optical model"],["direct",0,"Direct reactions"],["preeq",1,"Pre-equilibrium"],["compound",1,"Compound nucleus"],["decay",1,"Decay"],["gamma",2,"Photons"],["cascade",1,"Cascade"],["fission",1,"Fission"],["fisout",1,"Fission neutrons"],["products",1,"Fission products"],["resonance",2,"Resonances"],["tof",1,"Measuring peaks"],["measure",1,"Observables"],["slowing",1,"Slowing down"],["layers",2,"Layers"],["#expert","xp_kicker","Part two · Expert","xp_h","Into the weeds"],["hauser",3,"Hauser–Feshbach"],["optical",3,"Optical model, solved"],["densities",3,"Level densities"],["strength",3,"Photon strength"],["exciton",3,"Exciton model"],["averages",3,"Resonances to averages"],["#reactor","pl_part_k","Part three · Reactor data","pl_h1","From measurement to reactor"],["pipeline",1,"Pipeline"],["workflow",2,"Standard workflow"],["light",2,"Light nuclei"],["resonances",2,"Resolved, unresolved"],["emulator",2,"Emulators"]],

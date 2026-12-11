@@ -167,3 +167,5 @@ Object.assign(WT.L.ui, {
   in_t_nwverify: "Proeven opsporen, materiaal bewaken", in_s_nwverify: "Verificatie", in_w_nwverify: "Het meetnet van de CTBTO (seismisch, infrageluid, hydroakoestisch, radionucliden), radioactief xenon als klok en de metingen van de IAEA-safeguards, alle gebaseerd op kerngegevens.",
   in_t_nwdata: "Reactoren, wapens en kerngegevens", in_s_nwdata: "Reactor of wapen", in_w_nwdata: "Splijting en fusie; waarom een vermogensreactor niet als een bom kan ontploffen; verrijkingsniveaus (natuurlijk, reactorbrandstof, de LEU-grens van 20 %); kerngegevens in kriticaliteitsveiligheid en verificatie.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3D-lessen", "ask3d_h": "Naar de 3D-lessen gaan?", "ask3d_p": "De 3D-lessen vertellen hetzelfde verhaal met scènes om te draaien en uit te proberen. Voorlopig is hoofdstuk 1 in 3D; de andere hoofdstukken verwijzen terug naar deze pagina's. Werkt het best op een computer met een recente browser.", "ask3d_go": "Naar 3D", "ask3d_stay": "Hier blijven"});

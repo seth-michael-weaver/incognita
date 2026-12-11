@@ -165,3 +165,5 @@ Object.assign(WT.es.ui, { in_min: "min",
   in_t_nwverify: "Vigilar las pruebas, custodiar el material", in_s_nwverify: "Verificación", in_w_nwverify: "La red de vigilancia de la OTPCE (sísmica, infrasonido, hidroacústica, radionúclidos), el xenón radiactivo como reloj y las medidas de salvaguardias del OIEA, todo basado en datos nucleares.",
   in_t_nwdata: "Reactores, armas y datos nucleares", in_s_nwdata: "Reactores frente a armas", in_w_nwdata: "Fisión y fusión; por qué un reactor de potencia no puede estallar como una bomba; niveles de enriquecimiento (natural, combustible de reactor, el límite del 20 % del LEU); los datos nucleares en la seguridad frente a la criticidad y en la verificación.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "Lecciones en 3D", "ask3d_h": "¿Entrar en las lecciones en 3D?", "ask3d_p": "Las lecciones en 3D cuentan la misma historia con escenas que se pueden girar y explorar. Por ahora el capítulo 1 está en 3D; los demás capítulos remiten a estas páginas. Funciona mejor en un ordenador con un navegador reciente.", "ask3d_go": "Entrar en 3D", "ask3d_stay": "Quedarse aquí"});

@@ -167,3 +167,5 @@ Object.assign(WT.L.ui, {
   in_t_nwverify: "Vigiar os testes, guardar o material", in_s_nwverify: "Verificação", in_w_nwverify: "A rede de monitoramento da CTBTO (sísmica, infrassom, hidroacústica, radionuclídeos), o xenônio radioativo como relógio e as medidas das salvaguardas da AIEA, tudo baseado em dados nucleares.",
   in_t_nwdata: "Reatores, armas e dados nucleares", in_s_nwdata: "Reatores e armas", in_w_nwdata: "Fissão e fusão; por que um reator de potência não pode explodir como uma bomba; níveis de enriquecimento (natural, combustível de reator, o limite de 20 % do LEU); dados nucleares na segurança de criticidade e na verificação.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "Lições em 3D", "ask3d_h": "Entrar nas lições em 3D?", "ask3d_p": "As lições em 3D contam a mesma história com cenas que se podem girar e explorar. Por enquanto, o capítulo 1 está em 3D; os outros capítulos voltam para estas páginas. Funciona melhor em um computador com um navegador recente.", "ask3d_go": "Entrar em 3D", "ask3d_stay": "Ficar aqui"});

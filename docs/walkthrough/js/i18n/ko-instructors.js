@@ -166,3 +166,5 @@ Object.assign(WT.L.ui, {
   in_t_nwverify: "핵실험 감시, 핵물질 보호", in_s_nwverify: "검증", in_w_nwverify: "CTBTO 감시망(지진, 초저주파, 수중음향, 방사성 핵종), 시계로서의 방사성 제논, IAEA 안전조치 측정. 모두 핵자료에 기반함.",
   in_t_nwdata: "원자로, 무기, 그리고 핵자료", in_s_nwdata: "원자로와 무기", in_w_nwdata: "핵분열과 핵융합, 발전용 원자로가 폭탄처럼 폭발할 수 없는 이유, 농축도 수준(천연, 원자로 연료, LEU의 20 % 경계), 임계 안전과 검증에서의 핵자료.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3D 강의", "ask3d_h": "3D 강의로 이동할까요?", "ask3d_p": "3D 강의는 돌려 보고 조작할 수 있는 장면으로 같은 내용을 보여 줍니다. 지금은 1장만 3D로 제공되며, 나머지 장은 이 페이지로 돌아옵니다. 최신 브라우저가 설치된 컴퓨터에서 가장 잘 작동합니다.", "ask3d_go": "3D로 이동", "ask3d_stay": "여기 머물기"});

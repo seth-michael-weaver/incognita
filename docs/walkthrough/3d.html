@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The reaction in 3D · Inside a Nuclear Reaction</title>
+<meta name="description" content="Inside a Nuclear Reaction in 3D: the same chapters, text and controls as the 2D page, each step drawn as an interactive 3D scene.">
+<link rel="canonical" href="https://www.incognitanuclear.org/3d">
+<meta name="theme-color" content="#070b17">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=162">
+<style>
+  body.p3d { margin: 0; overflow: hidden; background: #070b17; }
+  :root[data-theme="dark"] { --neutron: #5c9dff; --proton: #ff4f60; --alpha: #c07aff; --photon: #ffd23a; --fission: #2be38f; --warm: #ff8a2a; --cool: #3fb6ff; }
+  .p3d-stage { position: fixed; inset: 0; top: var(--p3d-top, 56px); }
+  .p3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .p3d-stage canvas:active { cursor: grabbing; }
+  .p3d-panel { position: absolute; left: 16px; top: 66px; bottom: 12px; width: min(440px, calc(100vw - 32px)); overflow: hidden; overscroll-behavior: contain;
+    background: rgba(17, 21, 29, .88); color: var(--ink); border: 1px solid #2a3242; border-radius: 12px; padding: 16px 20px 14px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-family: var(--serif); box-shadow: 0 12px 32px -8px rgba(0,0,0,.5); }
+  .p3d-panel.scroll { overflow: auto; }
+  .p3d-fit.cols { columns: 2; column-gap: 26px; column-rule: 1px solid #2a3242; } .p3d-fit.cols > .p3d-head, .p3d-fit.cols > h1 { column-span: all; }
+  .p3d-fit.cols .ctl, .p3d-fit.cols .btns, .p3d-fit.cols p, .p3d-fit.cols .p3d-flow { break-inside: avoid; }
+  .p3d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+  .p3d-head .num { font: 500 12.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .p3d-pips { display: flex; gap: 4px; }
+  .p3d-pips button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid #36405a; background: #181e29; color: #b3bccc; font: 500 11.5px/1 var(--mono); cursor: pointer; }
+  .p3d-pips button[aria-current="step"] { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+  .p3d-panel h1.small { font-size: 20px; margin-bottom: 4px; }
+  .p3d-right { display: flex; align-items: center; gap: 8px; }
+  .p3d-2d { font: 600 11px/1 var(--sans); letter-spacing: .06em; color: #b3bccc; border: 1px solid #36405a; border-radius: 6px; padding: 5px 6px; text-decoration: none; }
+  .p3d-2d:hover { color: #e8ecf3; border-color: var(--accent); }
+  .p3d-panel h1 { font: 600 28px/1.12 var(--display); margin: 0 0 10px; color: var(--ink); text-wrap: balance; }
+  .p3d-panel .lead { font-size: 17px; line-height: 1.5; color: var(--soft); margin: 0 0 14px; }
+  .p3d-panel .step { margin: 0; opacity: 1; font-size: 16.5px; line-height: 1.55; }
+  .p3d-panel .step p { margin: 0 0 12px; }
+  .p3d-panel .step h3 { margin: 4px 0 8px; }
+  .p3d-panel .ctl { margin: 10px 0 12px; padding: 8px 12px; font-size: 14px; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .p3d-panel .ctl label { grid-column: 1 / -1; white-space: normal; }
+  .p3d-panel .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .p3d-panel .btns { margin: 8px 0 12px; } .p3d-panel .btn { font-size: 14px; padding: 7px 12px; min-height: 0; }
+  .p3d-panel .aside { font-size: 13px; }
+  .p3d-code { margin: 4px 0 6px; } .p3d-code summary { cursor: pointer; font: 500 13px/1.4 var(--sans); color: #7d879a; list-style: none; } .p3d-code summary::before { content: '▸ '; } .p3d-code[open] summary::before { content: '▾ '; }
+  .p3d-code summary:hover { color: #b3bccc; } .p3d-code .aside { margin-top: 6px; }
+  .p3d-ctl { margin: 12px 0 4px; }
+  .p3d-ctl label { display: flex; justify-content: space-between; font: 500 13px/1.3 var(--sans); color: #e8ecf3; margin-bottom: 6px; }
+  .p3d-ctl label output { font: 500 13px/1.3 var(--mono); color: #b3bccc; }
+  .p3d-ctl input[type=range] { width: 100%; accent-color: #7c9cff; }
+  .p3d-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .p3d-btn { font: 500 13px/1 var(--sans); color: #e8ecf3; background: #232b3a; border: 1px solid #36405a; border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+  .p3d-btn:hover { background: #2c3649; } .p3d-btn.on { background: #7c9cff; color: #0b1020; border-color: #7c9cff; }
+  .p3d-see { font: 400 14px/1.45 var(--sans) !important; color: #b3bccc !important; margin: 0 0 8px !important; }
+  .p3d-see b { color: #e8ecf3; font-weight: 600; }
+  .p3d-try { font: 400 14px/1.45 var(--sans) !important; color: #e8ecf3 !important; background: rgba(124,156,255,.12); border-left: 3px solid #7c9cff; border-radius: 0 6px 6px 0; padding: 8px 10px; margin: 0 0 6px !important; }
+  .p3d-try b { color: #7c9cff; font-weight: 600; }
+  .p3d-tip { position: absolute; pointer-events: none; display: none; transform: translate(14px, -50%); background: rgba(17,21,29,.94); border: 1px solid #36405a; border-radius: 6px; padding: 5px 9px; font: 500 12.5px/1.35 var(--sans); color: #e8ecf3; white-space: nowrap; z-index: 3; }
+  .p3d-read { margin: 12px 0 0; font: 400 13px/1.5 var(--sans); color: #b3bccc; }
+  .p3d-read b { color: #e8ecf3; font-weight: 600; }
+  .p3d-bars { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin-top: 10px; font: 400 13px/1.2 var(--sans); color: #e8ecf3; }
+  .p3d-bars .bar { height: 10px; border-radius: 0 4px 4px 0; background: #2a3242; position: relative; overflow: hidden; }
+  .p3d-bars .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .p3d-bars .v { font: 500 12px/1 var(--mono); color: #b3bccc; min-width: 44px; text-align: right; }
+  .p3d-flow { display: flex; gap: 8px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #2a3242; }
+  .p3d-flow button, .p3d-flow a { font: 500 14px/1.3 var(--sans); border-radius: 10px; cursor: pointer; text-decoration: none; text-align: left; }
+  .p3d-back { color: #b3bccc; background: transparent; border: 1px solid #36405a; padding: 8px 12px; flex: 0 0 auto; }
+  .p3d-next { flex: 1; color: #0b1020; background: var(--accent); border: 0; padding: 8px 14px; font-weight: 500 !important; } .p3d-next b { font-weight: 650; }
+  .p3d-next small { display: block; font: 500 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .p3d-head .num span { color: #7d879a; letter-spacing: .06em; }
+  .p3d-steps .where { font: 500 13.5px/1 var(--sans); color: #e8ecf3; background: #181e29; border: 1px solid #36405a; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+  .p3d-steps .where:hover { border-color: var(--accent); } .p3d-steps .where b { color: var(--accent); font-weight: 600; } .p3d-steps .where .st { color: #b3bccc; } .p3d-steps .where .ic { color: var(--accent); }
+  .p3d-toc { position: absolute; z-index: 4; left: calc(50% + 230px); transform: translateX(-50%); bottom: 72px; width: min(520px, calc(100vw - 500px)); max-height: calc(100% - 150px); overflow: auto;
+    background: rgba(17, 21, 29, .97); border: 1px solid #36405a; border-radius: 14px; padding: 14px 16px 16px; box-shadow: 0 20px 50px -10px rgba(0,0,0,.7); font-family: var(--sans); }
+  .p3d-toc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; } .p3d-toc-head b { font: 600 20px/1.2 var(--display); color: #e8ecf3; } .p3d-toc-head span { color: #7d879a; font-size: 13px; flex: 1; }
+  .p3d-x { background: none; border: 0; color: #b3bccc; font-size: 24px; line-height: 1; cursor: pointer; }
+  .p3d-toc-list, .p3d-toc-list ol { list-style: none; margin: 0; padding: 0; }
+  .p3d-toc-list > li { padding: 10px 0; border-top: 1px solid #2a3242; }
+  .p3d-toc-ch { display: flex; gap: 10px; align-items: baseline; } .p3d-toc-ch .n { font: 500 11.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); min-width: 84px; }
+  .p3d-toc-ch .t { font: 600 16px/1.3 var(--display); color: #e8ecf3; } .p3d-toc-list > li.later .t { color: #7d879a; }
+  .p3d-toc-list ol { margin: 6px 0 0 94px; } .p3d-toc-list ol button { display: flex; gap: 10px; width: 100%; text-align: left; background: none; border: 0; color: #b3bccc; font: 400 14px/1.35 var(--sans); padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+  .p3d-toc-list ol button:hover { background: #232b3a; color: #e8ecf3; } .p3d-toc-list ol button[aria-current] { background: rgba(124,156,255,.16); color: #e8ecf3; }
+  .p3d-toc-list ol .k { font: 500 12px/1.6 var(--mono); color: #7d879a; min-width: 14px; }
+  .p3d-toc-2d { display: inline-block; margin: 4px 0 0 94px; font-size: 13px; color: #7d879a; }
+  .p3d-lesson { display: inline-block; margin-top: 6px; font: 500 13px/1 var(--sans); color: #7c9cff; text-decoration: none; }
+  .p3d-lesson:hover { text-decoration: underline; }
+  .p3d-note { margin-top: 10px; font: 400 11.5px/1.4 var(--sans); color: #7d879a; }
+  .p3d-steps { position: absolute; bottom: 16px; left: calc(50% + 230px); transform: translateX(-50%); display: flex; gap: 6px; align-items: center;
+    background: rgba(17, 21, 29, .8); border: 1px solid #2a3242; border-radius: 999px; padding: 6px 8px; }
+  .p3d-steps #dots { display: flex; gap: 4px; align-items: center; }
+  .p3d-steps .sep { width: 1px; height: 18px; background: #36405a; margin: 0 4px; }
+  .p3d-steps button.dot { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid #36405a; background: #181e29; color: #b3bccc; font: 500 12px/1 var(--mono); cursor: pointer; }
+  .p3d-steps button.dot[aria-current="step"] { background: #7c9cff; color: #0b1020; border-color: #7c9cff; }
+  .p3d-steps button.dot.later { opacity: .35; cursor: default; }
+  .p3d-steps button.nav { border: 0; background: none; color: #e8ecf3; font: 500 18px/1 var(--sans); padding: 0 8px; cursor: pointer; }
+  .p3d-hint { position: absolute; right: 20px; top: 14px; font: 400 12px/1.4 var(--sans); color: #7d879a; text-align: right; pointer-events: none; }
+  .p3d-fallback { position: absolute; inset: 0; display: none; place-items: center; color: #e8ecf3; font: 400 16px/1.5 var(--serif); text-align: center; padding: 24px; }
+  .p3d-fallback a { color: #7c9cff; }
+  @media (max-width: 720px) {
+    .p3d-panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto !important; max-height: 50%; overflow: auto; padding: 12px 14px 10px; }
+    .p3d-panel h1 { font-size: 21px; } .p3d-panel .step { font-size: 15.5px; } .p3d-hint { display: none; }
+    .p3d-steps { left: 50%; } .p3d-steps .where .st { display: none; }
+    .p3d-toc { left: 8px; right: 8px; transform: none; width: auto; top: 60px; bottom: auto; max-height: 70%; } .p3d-toc-list ol, .p3d-toc-2d { margin-left: 0; }
+    .p3d-steps { top: 8px; bottom: auto; padding: 5px 4px; } .p3d-steps #dots { gap: 3px; } .p3d-steps .sep { margin: 0 2px; }
+    .p3d-steps button.dot { width: 14px; height: 14px; font-size: 0; } .p3d-steps button.nav { padding: 0 6px; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three171/three.module.min.js" } }</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="p3d">
+
+<nav class="toc site" aria-label="Site" data-i18n-aria="site_nav">
+  <a class="brand" href="./" data-keep-lang><img src="favicon.svg" alt="" width="26" height="26"><span data-i18n="brand">Inside a Nuclear Reaction</span></a>
+  <div class="site-links">
+    <a href="./" data-keep-lang data-i18n="nav_physics">The Physics</a>
+    <a href="data.html" data-keep-lang data-i18n="nav_data">Every nuclide</a>
+    <a href="scoreboard.html" data-keep-lang data-i18n="nav_board">Comparisons</a>
+    <a class="gh" href="https://github.com/seth-michael-weaver/incognita"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
+  <button type="button" class="site-burger" aria-expanded="false" aria-label="Menu" data-i18n-aria="menu">☰</button>
+</nav>
+
+<main class="p3d-stage" id="stage" aria-label="Interactive 3D walk-through of a neutron reaction">
+  <div class="p3d-steps" role="navigation" aria-label="Steps">
+    <button type="button" class="nav" id="prev" aria-label="Previous step">‹</button>
+    <button type="button" class="where" id="where" aria-expanded="false" aria-controls="toc"></button>
+    <button type="button" class="nav" id="next" aria-label="Next step">›</button>
+  </div>
+  <section class="p3d-panel" id="panel" aria-live="polite"></section>
+  <nav class="p3d-toc" id="toc" aria-label="Contents" hidden></nav>
+  <div class="p3d-hint">Drag to rotate · scroll or pinch to zoom · double-click to reset the view · ← → for steps</div>
+  <div class="p3d-fallback" id="fallback"><p>This page needs WebGL, which this browser does not offer.<br><a href="./">Read the same story in 2D</a>.</p></div>
+</main>
+
+<script src="js/i18n.js?v=154"></script>
+<script>WT.load(["ui", "instructors", "glossary", "structure", "omp", "direct", "preeq", "compound", "decay", "gamma", "cascade", "fission", "resonance", "measure", "intro", "layers", "hauser", "optical", "densities", "strength", "exciton", "averages", "xsec", "binding", "landscape", "neutrons", "fisout", "products", "tof", "slowing", "pipeline"], 143);</script>
+<script src="js/glossary.js?v=146"></script>
+<script src="js/nav.js?v=155"></script>
+<script src="js/kit.js?v=151"></script>
+<script src="js/data/chart3d.js?v=2"></script>
+<script src="js/ch/structure.js?v=127"></script>
+<script src="js/ch/xsec.js?v=120"></script>
+<script src="js/ch/binding.js?v=147"></script>
+<script src="js/ch/landscape.js?v=127"></script>
+<script src="js/ch/neutrons.js?v=146"></script>
+<script src="js/ch/omp.js?v=129"></script>
+<script src="js/ch/direct.js?v=128"></script>
+<script src="js/ch/preeq.js?v=130"></script>
+<script src="js/ch/compound.js?v=129"></script>
+<script src="js/ch/decay.js?v=129"></script>
+<script src="js/ch/gamma.js?v=129"></script>
+<script src="js/ch/cascade.js?v=129"></script>
+<script src="js/ch/fission.js?v=129"></script>
+<script src="js/ch/fisout.js?v=129"></script>
+<script src="js/ch/products.js?v=129"></script>
+<script src="js/ch/resonance.js?v=129"></script>
+<script src="js/ch/tof.js?v=129"></script>
+<script src="js/ch/measure.js?v=129"></script>
+<script src="js/ch/slowing.js?v=129"></script>
+<script src="js/ch/layers.js?v=127"></script>
+<script src="js/ch/hauser.js?v=127"></script>
+<script src="js/ch/optical.js?v=120"></script>
+<script src="js/ch/densities.js?v=120"></script>
+<script src="js/ch/strength.js?v=120"></script>
+<script src="js/ch/exciton.js?v=127"></script>
+<script src="js/ch/averages.js?v=120"></script>
+<script type="module" src="js/p3d/main.js?v=8"></script>
+</body>
+</html>

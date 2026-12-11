@@ -167,3 +167,5 @@ Object.assign(WT.L.ui, {
   in_t_nwverify: "Overvåge prøver, vogte materiale", in_s_nwverify: "Verifikation", in_w_nwverify: "CTBTO's overvågningsnet (seismisk, infralyd, hydroakustik, radionuklider), radioaktivt xenon som ur og målingerne i IAEA's sikkerhedskontrol, alt sammen baseret på kernedata.",
   in_t_nwdata: "Reaktorer, våben og kernedata", in_s_nwdata: "Reaktor eller våben", in_w_nwdata: "Fission og fusion; hvorfor en kraftreaktor ikke kan eksplodere som en bombe; berigelsesniveauer (naturligt, reaktorbrændsel, LEU-grænsen på 20 %); kernedata i kritikalitetssikkerhed og verifikation.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3D-lektioner", "ask3d_h": "Gå til 3D-lektionerne?", "ask3d_p": "3D-lektionerne fortæller den samme historie med scener, der kan drejes og afprøves. Indtil videre er kapitel 1 i 3D; de andre kapitler fører tilbage til disse sider. Fungerer bedst på en computer med en nyere browser.", "ask3d_go": "Gå til 3D", "ask3d_stay": "Bliv her"});

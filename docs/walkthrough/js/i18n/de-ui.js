@@ -110,3 +110,5 @@ Object.assign(WT.L.ui, {
   fu_h: "Leichte Kerne verschmelzen",
   fu_p: "Vier Kapitel, eins pro Ebene: die Barriere, das Plasma, der Magnet, das Blanket.",
 });
+/* 3D lessons button and its confirmation (nav.js) */
+Object.assign(WT.L.ui, {"nav_3d": "3D-Lektionen", "ask3d_h": "Zu den 3D-Lektionen wechseln?", "ask3d_p": "Die 3D-Lektionen erzählen dieselbe Geschichte mit Szenen zum Drehen und Ausprobieren. Bisher ist Kapitel 1 in 3D; die anderen Kapitel führen zurück auf diese Seiten. Am besten auf einem Computer mit aktuellem Browser.", "ask3d_go": "Zu 3D wechseln", "ask3d_stay": "Hier bleiben"});
