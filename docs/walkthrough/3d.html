@@ -19,7 +19,7 @@
   .p3d-stage { position: fixed; inset: 0; top: var(--p3d-top, 56px); }
   .p3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .p3d-stage canvas:active { cursor: grabbing; }
-  .p3d-panel { position: absolute; left: 16px; top: 66px; bottom: 12px; width: min(440px, calc(100vw - 32px)); overflow: hidden; overscroll-behavior: contain;
+  .p3d-panel { position: absolute; left: 16px; top: 66px; max-height: calc(100% - 78px); box-sizing: border-box; width: min(440px, calc(100vw - 32px)); overflow: hidden; overscroll-behavior: contain; z-index: 2;
     background: rgba(17, 21, 29, .88); color: var(--ink); border: 1px solid #2a3242; border-radius: 12px; padding: 16px 20px 14px;
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-family: var(--serif); box-shadow: 0 12px 32px -8px rgba(0,0,0,.5); }
   .p3d-panel.scroll { overflow: auto; }
@@ -30,7 +30,10 @@
   .p3d-pips { display: flex; gap: 4px; }
   .p3d-pips button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid #36405a; background: #181e29; color: #b3bccc; font: 500 11.5px/1 var(--mono); cursor: pointer; }
   .p3d-pips button[aria-current="step"] { background: var(--accent); color: #0b1020; border-color: var(--accent); }
-  .p3d-panel h1.small { font-size: 20px; margin-bottom: 4px; }
+  .p3d-pips button.done { background: rgba(124,156,255,.16); border-color: #4a5c99; color: #c9d3ec; }
+  .p3d-pips button:hover { border-color: var(--accent); }
+  .p3d-panel h1.small { font: 500 15px/1.3 var(--display); color: #b3bccc; margin: 0 0 2px; }
+  .p3d-panel .step h3 { font: 600 24px/1.18 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
   .p3d-right { display: flex; align-items: center; gap: 8px; }
   .p3d-2d { font: 600 11px/1 var(--sans); letter-spacing: .06em; color: #b3bccc; border: 1px solid #36405a; border-radius: 6px; padding: 5px 6px; text-decoration: none; }
   .p3d-2d:hover { color: #e8ecf3; border-color: var(--accent); }
@@ -57,7 +60,7 @@
   .p3d-see b { color: #e8ecf3; font-weight: 600; }
   .p3d-try { font: 400 14px/1.45 var(--sans) !important; color: #e8ecf3 !important; background: rgba(124,156,255,.12); border-left: 3px solid #7c9cff; border-radius: 0 6px 6px 0; padding: 8px 10px; margin: 0 0 6px !important; }
   .p3d-try b { color: #7c9cff; font-weight: 600; }
-  .p3d-tip { position: absolute; pointer-events: none; display: none; transform: translate(14px, -50%); background: rgba(17,21,29,.94); border: 1px solid #36405a; border-radius: 6px; padding: 5px 9px; font: 500 12.5px/1.35 var(--sans); color: #e8ecf3; white-space: nowrap; z-index: 3; }
+  .p3d-tip { position: absolute; pointer-events: none; display: none; max-width: calc(100% - 16px); box-sizing: border-box; background: rgba(17,21,29,.94); border: 1px solid #36405a; border-radius: 6px; padding: 5px 9px; font: 500 12.5px/1.35 var(--sans); color: #e8ecf3; white-space: nowrap; z-index: 3; }
   .p3d-read { margin: 12px 0 0; font: 400 13px/1.5 var(--sans); color: #b3bccc; }
   .p3d-read b { color: #e8ecf3; font-weight: 600; }
   .p3d-bars { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin-top: 10px; font: 400 13px/1.2 var(--sans); color: #e8ecf3; }
@@ -67,8 +70,41 @@
   .p3d-flow { display: flex; gap: 8px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #2a3242; }
   .p3d-flow button, .p3d-flow a { font: 500 14px/1.3 var(--sans); border-radius: 10px; cursor: pointer; text-decoration: none; text-align: left; }
   .p3d-back { color: #b3bccc; background: transparent; border: 1px solid #36405a; padding: 8px 12px; flex: 0 0 auto; }
-  .p3d-next { flex: 1; color: #0b1020; background: var(--accent); border: 0; padding: 8px 14px; font-weight: 500 !important; } .p3d-next b { font-weight: 650; }
-  .p3d-next small { display: block; font: 500 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .p3d-next { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #0b1020; background: var(--accent); border: 0; padding: 8px 14px; font-weight: 500 !important;
+    box-shadow: 0 6px 18px -8px rgba(124,156,255,.7); transition: background .15s, transform .15s; } .p3d-next b { font-weight: 650; }
+  .p3d-next:hover { background: #95b0ff; } .p3d-next:active { transform: translateY(1px); }
+  .p3d-next .ar { font-size: 20px; line-height: 1; transition: transform .2s; } .p3d-next:hover .ar { transform: translateX(3px); }
+  .p3d-next small { display: block; font: 500 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .72; }
+  .p3d-back:hover { color: #e8ecf3; border-color: var(--accent); }
+  .p3d-flow :focus-visible, .p3d-steps :focus-visible, .p3d-pips :focus-visible { outline: 2px solid #ffd23a; outline-offset: 2px; }
+  /* a step opens: its text slides in, then its controls glow briefly so the eye finds them */
+  @keyframes p3dIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .p3d-fit.enter { animation: p3dIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes p3dCue { 0% { box-shadow: 0 0 0 0 rgba(124,156,255,0); } 30% { box-shadow: 0 0 0 2px rgba(124,156,255,.85), 0 0 24px 4px rgba(124,156,255,.35); } 100% { box-shadow: 0 0 0 0 rgba(124,156,255,0); } }
+  .p3d-panel .p3d-cue { animation: p3dCue 1.4s ease-out var(--cue-d, 0s) 2; }
+  /* first visit: how to use the page */
+  .p3d-ob { position: absolute; z-index: 5; left: calc(50% + 230px); bottom: 86px; transform: translate(-50%, 10px); width: min(400px, calc(100vw - 520px)); opacity: 0; transition: opacity .45s, transform .45s cubic-bezier(.2,.7,.2,1);
+    background: rgba(14, 18, 27, .97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid #3a4666; border-radius: 14px; padding: 16px 18px 14px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.8), 0 0 0 1px rgba(124,156,255,.08); font: 400 14px/1.45 var(--sans); color: #b3bccc; }
+  .p3d-ob.show { opacity: 1; transform: translate(-50%, 0); }
+  .p3d-ob-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .p3d-ob-h b { font: 600 19px/1.2 var(--display); color: #e8ecf3; }
+  .p3d-ob ol { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+  .p3d-ob li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; } .p3d-ob li b { color: #e8ecf3; font-weight: 600; }
+  .p3d-ob li svg { width: 30px; height: 30px; padding: 5px; box-sizing: border-box; border-radius: 8px; background: rgba(124,156,255,.14); color: #9db4ff; }
+  .p3d-ob kbd { font: 500 11.5px/1 var(--mono); color: #e8ecf3; border: 1px solid #4a5470; border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; }
+  .p3d-ob-go { width: 100%; font: 600 14px/1 var(--sans); color: #0b1020; background: var(--accent); border: 0; border-radius: 10px; padding: 11px 14px; cursor: pointer; } .p3d-ob-go:hover { background: #95b0ff; }
+  .p3d-steps button.help { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid #36405a; background: #181e29; color: #b3bccc; font: 600 13px/1 var(--sans); cursor: pointer; } .p3d-steps button.help:hover { border-color: var(--accent); color: #e8ecf3; }
+  /* loading */
+  .p3d-loading { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; align-content: center; gap: 18px; background: #070b17; color: #b3bccc; font: 400 14px/1.4 var(--sans); transition: opacity .6s; }
+  .p3d-loading.done { opacity: 0; pointer-events: none; }
+  .p3d-loading .atom { position: relative; width: 64px; height: 64px; }
+  .p3d-loading .atom i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; animation: p3dOrb 1.6s cubic-bezier(.45,0,.55,1) infinite; }
+  .p3d-loading .atom i:nth-child(1) { background: #ff3b4e; } .p3d-loading .atom i:nth-child(2) { background: #3d8bff; animation-delay: -.53s; } .p3d-loading .atom i:nth-child(3) { background: #ff8a2a; animation-delay: -1.06s; }
+  @keyframes p3dOrb { 0% { transform: rotate(0deg) translateX(20px) scale(1); } 50% { transform: rotate(180deg) translateX(8px) scale(.8); } 100% { transform: rotate(360deg) translateX(20px) scale(1); } }
+  .p3d-loading a { color: #7c9cff; }
+  /* a soft vignette keeps the eye on the scene (beside the panel on wide screens, above it on phones) */
+  .p3d-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(110% 100% at 64% 48%, rgba(7,11,23,0) 52%, rgba(2,4,10,.55) 100%); }
+  .p3d-grab { display: none; }
+  @media (prefers-reduced-motion: reduce) { .p3d-fit.enter, .p3d-panel .p3d-cue, .p3d-loading .atom i { animation: none; } .p3d-ob, .p3d-panel { transition: none; } }
   .p3d-head .num span { color: #7d879a; letter-spacing: .06em; }
   .p3d-steps .where { font: 500 13.5px/1 var(--sans); color: #e8ecf3; background: #181e29; border: 1px solid #36405a; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
   .p3d-steps .where:hover { border-color: var(--accent); } .p3d-steps .where b { color: var(--accent); font-weight: 600; } .p3d-steps .where .st { color: #b3bccc; } .p3d-steps .where .ic { color: var(--accent); }
@@ -95,11 +131,18 @@
   .p3d-steps button.dot[aria-current="step"] { background: #7c9cff; color: #0b1020; border-color: #7c9cff; }
   .p3d-steps button.dot.later { opacity: .35; cursor: default; }
   .p3d-steps button.nav { border: 0; background: none; color: #e8ecf3; font: 500 18px/1 var(--sans); padding: 0 8px; cursor: pointer; }
-  .p3d-hint { position: absolute; right: 20px; top: 14px; font: 400 12px/1.4 var(--sans); color: #7d879a; text-align: right; pointer-events: none; }
+  .p3d-hint { position: absolute; right: 20px; top: 14px; font: 400 12px/1.4 var(--sans); color: #7d879a; text-align: right; pointer-events: none; transition: opacity 1.2s; }
+  .p3d-hint.used { opacity: .45; }
   .p3d-fallback { position: absolute; inset: 0; display: none; place-items: center; color: #e8ecf3; font: 400 16px/1.5 var(--serif); text-align: center; padding: 24px; }
   .p3d-fallback a { color: #7c9cff; }
   @media (max-width: 720px) {
-    .p3d-panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto !important; max-height: 50%; overflow: auto; padding: 12px 14px 10px; }
+    .p3d-panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto !important; max-height: 50%; overflow: auto; padding: 4px 14px 10px; transition: max-height .35s cubic-bezier(.2,.7,.2,1); }
+    .p3d-panel.mini { max-height: 118px; overflow: hidden; }
+    .p3d-grab { display: block; width: calc(100% + 28px); height: 22px; margin: 0 -14px 2px; padding: 0; background: none; border: 0; cursor: pointer; }
+    .p3d-grab::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 3px; background: #4a5470; margin: 0 auto; }
+    .p3d-panel .step h3 { font-size: 20px; } .p3d-vig { background: radial-gradient(120% 70% at 50% 26%, rgba(7,11,23,0) 50%, rgba(2,4,10,.5) 100%); }
+    .p3d-ob { left: 12px; right: 12px; width: auto; top: 64px; bottom: auto; transform: translateY(-8px); } .p3d-ob.show { transform: none; }
+    .p3d-tip { white-space: normal; width: max-content; max-width: min(300px, calc(100% - 16px)); font-size: 13.5px; }
     .p3d-panel h1 { font-size: 21px; } .p3d-panel .step { font-size: 15.5px; } .p3d-hint { display: none; }
     .p3d-steps { left: 50%; } .p3d-steps .where .st { display: none; }
     .p3d-toc { left: 8px; right: 8px; transform: none; width: auto; top: 60px; bottom: auto; max-height: 70%; } .p3d-toc-list ol, .p3d-toc-2d { margin-left: 0; }
@@ -125,14 +168,18 @@
 </nav>
 
 <main class="p3d-stage" id="stage" aria-label="Interactive 3D walk-through of a neutron reaction">
+  <div class="p3d-vig" aria-hidden="true"></div>
   <div class="p3d-steps" role="navigation" aria-label="Steps">
     <button type="button" class="nav" id="prev" aria-label="Previous step">‹</button>
     <button type="button" class="where" id="where" aria-expanded="false" aria-controls="toc"></button>
     <button type="button" class="nav" id="next" aria-label="Next step">›</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" class="help" id="help" aria-label="How to explore" title="How to explore (?)">?</button>
   </div>
   <section class="p3d-panel" id="panel" aria-live="polite"></section>
   <nav class="p3d-toc" id="toc" aria-label="Contents" hidden></nav>
   <div class="p3d-hint">Drag to rotate · scroll or pinch to zoom · double-click to reset the view · ← → for steps</div>
+  <div class="p3d-loading" id="loading" role="status"><div class="atom" aria-hidden="true"><i></i><i></i><i></i></div><p id="loading-msg">Building the 3D scenes…</p></div>
   <div class="p3d-fallback" id="fallback"><p>This page needs WebGL, which this browser does not offer.<br><a href="./">Read the same story in 2D</a>.</p></div>
 </main>
 
@@ -168,6 +215,7 @@
 <script src="js/ch/strength.js?v=120"></script>
 <script src="js/ch/exciton.js?v=127"></script>
 <script src="js/ch/averages.js?v=120"></script>
-<script type="module" src="js/p3d/main.js?v=8"></script>
+<script type="module" src="js/p3d/main.js?v=108"></script>
+<script>setTimeout(function () { var m = document.getElementById('loading-msg'); if (m && document.getElementById('loading')) m.innerHTML = 'Still loading… a slow connection or an old browser can take a while. <a href="./">Read the same story in 2D</a>.'; }, 20000);</script>
 </body>
 </html>

@@ -24,7 +24,7 @@ export const TAU = Math.PI * 2;
 export function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
 export const gauss = (r) => Math.sqrt(-2 * Math.log(1 - r() * 0.999999)) * Math.cos(TAU * r());
 export const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const SMALL = window.innerWidth < 720;
+export const SMALL = window.innerWidth <= 720;   // the same cut as the page's phone layout (CSS max-width: 720px)
 export const EL = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
 export const tr = (s) => (window.WT && WT.tr ? WT.tr(s) : s);
 export const ui = (k, en) => (window.WT && WT.ui ? WT.ui(k, en) : en);
@@ -211,7 +211,7 @@ export function clear(g) {
 export const stage = document.getElementById('stage'), panelEl = document.getElementById('panel');
 const nav = document.querySelector('nav.toc'); const setTop = () => stage.style.setProperty('--p3d-top', `${nav ? nav.getBoundingClientRect().height : 56}px`); setTop();
 export let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.getElementById('fallback').style.display = 'grid'; throw e; }
+try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.getElementById('fallback').style.display = 'grid'; document.getElementById('loading')?.remove(); throw e; }
 export const Q = { PR: Math.min(window.devicePixelRatio || 1, SMALL ? 1.5 : 2), bloom: !SMALL };
 renderer.setPixelRatio(Q.PR); stage.prepend(renderer.domElement);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -225,16 +225,71 @@ const rim = new THREE.DirectionalLight(0x7c9cff, 0.9); rim.position.set(-40, 20,
 // bloom: bright things (glows, particles, hot nuclei) bleed light; off on phones and dropped if frames run slow
 export const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.88)); composer.addPass(new OutputPass());
+// the backdrop, kept dim so it never competes with a scene: a faint nebula baked once into a small texture on a huge
+// inside-out sphere, softly twinkling stars of a few sizes and colours, and sparse far dust that shows depth when you
+// orbit. `stars` is the group main.js slides along with the camera (3 draw calls in all).
 export let stars;
-{ const r = rng(7), n = SMALL ? 500 : 1200, pos = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const v = new THREE.Vector3(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize().multiplyScalar(500 + r() * 300); pos.set([v.x, v.y, v.z], i * 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8b93a5, size: 1.4, sizeAttenuation: false, fog: false })); scene.add(stars); }
+const BACK = { u: null };
+{ stars = new THREE.Group(); stars.name = 'backdrop'; scene.add(stars);
+  const r = rng(11), P = new Float32Array(4096); for (let i = 0; i < 4096; i++) P[i] = r();
+  const hsh = (x, y, z) => P[((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) & 4095], sm = (t) => t * t * (3 - 2 * t);
+  const vn = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = sm(x - xi), v = sm(y - yi), w = sm(z - zi);
+    const l = (a, b, t) => a + (b - a) * t, c = (dx, dy, dz) => hsh(xi + dx, yi + dy, zi + dz);
+    return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w); };
+  const fbm = (x, y, z) => { let s = 0, a = 0.5, f = 1; for (let o = 0; o < 4; o++) { s += a * vn(x * f + 17 * o, y * f, z * f); a *= 0.5; f *= 2.03; } return s / 0.9375; };
+  const W = SMALL ? 192 : 256, H = W / 2, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'), img = cx.createImageData(W, H), bn = new THREE.Vector3(0.25, 0.9, -0.35).normalize();
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    // the same direction three.js's SphereGeometry gives this texel, so the clouds have no seam
+    const th = ((j + 0.5) / H) * Math.PI, ph = ((i + 0.5) / W) * TAU, x = -Math.cos(ph) * Math.sin(th), y = Math.cos(th), z = Math.sin(ph) * Math.sin(th);
+    const n1 = fbm(x * 2.1 + 5, y * 2.1, z * 2.1), n2 = fbm(x * 3.3, y * 3.3 + 9, z * 3.3), d = x * bn.x + y * bn.y + z * bn.z;
+    const band = Math.exp(-(d * d) / 0.12), cl = smooth(0.38, 0.8, n1) * (0.25 + 0.75 * band) + 0.12 * band, m = smooth(0.3, 0.75, n2), k = 4 * (j * W + i);
+    img.data[k] = (14 + 30 * m) * cl; img.data[k + 1] = (22 + 2 * m) * cl; img.data[k + 2] = (58 + 14 * m) * cl; img.data[k + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const neb = new THREE.Mesh(new THREE.SphereGeometry(950, 48, 24), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  neb.renderOrder = -10; neb.frustumCulled = false; stars.add(neb);
+  // stars: a soft round point each, most faint and small, a few bright; they twinkle slowly (not with reduced motion)
+  const n = SMALL ? 800 : 2000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), siz = new Float32Array(n), pha = new Float32Array(n), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const v = new THREE.Vector3(gauss(r), gauss(r), gauss(r)).normalize();
+    // a third of the stars crowd towards the nebula's band, like a faint galaxy
+    if (r() < 0.35) { v.addScaledVector(bn, -v.dot(bn) * 0.85).normalize(); }
+    v.multiplyScalar(520 + r() * 320); pos.set([v.x, v.y, v.z], i * 3);
+    const big = Math.pow(r(), 7), hot = r();
+    c.setRGB(0.72, 0.8, 1).lerp(new THREE.Color(1, 0.86, 0.68), hot < 0.18 ? 0.8 : hot < 0.3 ? 0.35 : 0).multiplyScalar(0.32 + 0.5 * r() + 0.45 * big);
+    col.set([c.r, c.g, c.b], i * 3); siz[i] = 1.6 + 3.4 * big + r() * 0.8; pha[i] = r();
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('aSize', new THREE.BufferAttribute(siz, 1)); g.setAttribute('aPh', new THREE.BufferAttribute(pha, 1));
+  BACK.u = { uT: { value: 0 }, uPR: { value: 1 } };
+  const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: BACK.u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'uniform float uT; uniform float uPR; attribute vec3 aCol; attribute float aSize; attribute float aPh; varying vec3 vC; void main(){ float tw = 0.78 + 0.22 * sin(uT * (0.5 + aPh * 1.1) + aPh * 40.0); vC = aCol * tw; gl_PointSize = aSize * uPR; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.05, d); gl_FragColor = vec4(vC * a * a, 1.0);' + FRAG_END + '}' }));
+  pts.frustumCulled = false; pts.renderOrder = -9; stars.add(pts);
+  // far dust: fixed in the world (not in the sliding group), behind the scenes, faded by the fog; it drifts past as you orbit
+  const nd = SMALL ? 160 : 420, dp = new Float32Array(nd * 3);
+  for (let i = 0; i < nd; i++) dp.set([-260 + r() * 1500, -100 + r() * 220, -110 - r() * 260], i * 3);
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: glowTex(), color: 0x6f86c4, size: 1.1, sizeAttenuation: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+  dust.name = 'dust'; dust.renderOrder = -8; scene.add(dust); BACK.dust = dust;
+}
+/** advance the backdrop's slow twinkle and drift (main.js calls it once a frame with the running time in seconds) */
+export function tickBackdrop(t) {
+  if (!BACK.u) return; BACK.u.uPR.value = renderer.getPixelRatio(); if (!REDUCED) { BACK.u.uT.value = t; BACK.dust.position.y = Math.sin(t * 0.05) * 3; }
+}
 export function resize() {
   setTop(); const w = stage.clientWidth, h = stage.clientHeight; renderer.setPixelRatio(Q.PR); renderer.setSize(w, h, false); composer.setPixelRatio(Q.PR); composer.setSize(w, h); camera.aspect = w / Math.max(1, h);
   // keep the scene clear of the text panel: shift it right of the panel on wide screens, above it on phones
   const pw = panelEl.getBoundingClientRect().width;
-  if (w > 720) camera.setViewOffset(w, h, -Math.round(Math.min(pw + 20, w * 0.45) / 2), 0, w, h); else camera.setViewOffset(w, h, 0, Math.round(h * 0.22), w, h);
+  if (w > 720) camera.setViewOffset(w, h, -Math.round(Math.min(pw + 20, w * 0.45) / 2), 0, w, h);
+  else {
+    // phones: centre the scene in the strip between the step bar (top) and the text sheet (bottom), wherever the sheet is
+    const sr = stage.getBoundingClientRect(), pr = panelEl.getBoundingClientRect(), bar = stage.querySelector('.p3d-steps');
+    const top = bar ? bar.getBoundingClientRect().bottom - sr.top : 0, bot = pr.height > 0 ? pr.top - sr.top : h;
+    const off = bot - top > 120 ? h / 2 - (top + bot) / 2 : h * 0.22;
+    camera.setViewOffset(w, h, 0, Math.round(clamp(off, 0, h * 0.36)), w, h);
+  }
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
