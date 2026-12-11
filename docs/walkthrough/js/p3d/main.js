@@ -5,13 +5,19 @@
  *                                         frame(S, dt), pickables?, pick?(hit, S), tip?(hit, S), spin? }, ... ] }
  * S is the chapter's state, as in the 2D kit: S.to / S.set / S.on, and inputs with data-bind / buttons with data-act in
  * the step text drive it exactly as they do in 2D. Steps are built the first time they are shown. */
-import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=56374e3b';
-import structure from './ch-structure.js?v=56374e3b';
+import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=c1b389e9';
+import structure from './ch-structure.js?v=c1b389e9';
+import neutrons from './ch-neutrons.js?v=c1b389e9';
+import landscape from './ch-landscape.js?v=c1b389e9';
+import binding from './ch-binding.js?v=c1b389e9';
+import xsec from './ch-xsec.js?v=c1b389e9';
 
 // labels are drawn into canvases: wait (briefly) for the web fonts
 await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
 
-const CH3D = { structure };
+const CH3D = { structure, xsec, binding, landscape, neutrons };
+// chapters still being built: shown only with ?dev=1 (visitors see them as 'not in 3D yet' until they pass review)
+const DEV = /[?&]dev=1(&|$)/.test(location.search), WIP = new Set([]);
 const ORDER = ['structure', 'xsec', 'binding', 'landscape', 'neutrons', 'omp', 'direct', 'preeq', 'compound', 'decay', 'gamma', 'cascade', 'fission', 'fisout', 'products', 'resonance', 'tof', 'measure', 'slowing', 'layers', 'hauser', 'optical', 'densities', 'strength', 'exciton', 'averages'];
 const SPACING = 170;
 // screenshot / test runs (?warm, ?set, ?act, ?probe, #selftest) get no onboarding card, cue or loader fade
@@ -35,7 +41,7 @@ ORDER.forEach((id, ci) => {
   const txt = Object.assign({}, mod, (WT.tl && WT.L.ch[id]) || {});
   const tpl = document.createElement('template'); tpl.innerHTML = txt.html || '';
   const stepEls = [...tpl.content.querySelectorAll('.step')], htmls = stepEls.map((s) => s.innerHTML), titles = stepEls.map((s) => (s.querySelector('h3') ? s.querySelector('h3').textContent.trim() : ''));
-  const def = CH3D[id], ch = { id, ci, txt, def, titles, n: htmls.length, first: STEPS.length, S: def ? makeState(id) : null };
+  const def = CH3D[id] && (DEV || !WIP.has(id)) ? CH3D[id] : undefined, ch = { id, ci, txt, def, titles, n: htmls.length, first: STEPS.length, S: def ? makeState(id) : null };
   CHAPTERS.push(ch);
   if (!def) return;
   try { def.setup && def.setup(ch.S); } catch (e) { console.error(id, e); }
@@ -145,7 +151,7 @@ function go(i, instant = false) {
   for (let k = 0; k < ch.n; k++) { const b = EL('button', { type: 'button', title: `${k + 1}. ${stepTitle(ch, k)}`, 'aria-label': `${ui('p3d_step', 'Step')} ${k + 1}: ${stepTitle(ch, k)}` }, String(k + 1)); if (k === st.k) b.setAttribute('aria-current', 'step'); else if (k < st.k) b.classList.add('done'); b.addEventListener('click', () => go(ch.first + k)); pips.append(b); }
   const head = EL('div', { class: 'p3d-head' }), right = EL('div', { class: 'p3d-right' });
   right.append(pips, EL('a', { class: 'p3d-2d', href: `./${Q2D()}#${ch.id}-${st.k + 1}`, 'data-keep-lang': '', title: ui('p3d_read2d', 'Read this step in 2D') }, '2D'));
-  head.append(EL('div', { class: 'num' }, `${ch.txt.num || ''} <span>· ${ui('p3d_step', 'Step')} ${st.k + 1} ${ui('p3d_of', 'of')} ${ch.n}</span>`), right);
+  head.append(EL('div', { class: 'num' }, `${ch.txt.num || ''} <span>${ch.txt.num ? '· ' : ''}${ui('p3d_step', 'Step')} ${st.k + 1} ${ui('p3d_of', 'of')} ${ch.n}</span>`), right);
   if (innerWidth <= 720) {
     // phones: a handle on the text sheet folds it down to its heading, to give the scene the whole screen
     const mini = panelEl.classList.contains('mini'), grab = EL('button', { type: 'button', class: 'p3d-grab', 'aria-expanded': String(!mini), 'aria-label': mini ? ui('p3d_show_text', 'Show the text') : ui('p3d_hide_text', 'Fold the text away') });
@@ -170,7 +176,7 @@ function go(i, instant = false) {
     b.addEventListener('click', () => go(i + 1)); flow.append(b);
   } else { const nx = CHAPTERS[CHAPTERS.indexOf(ch) + 1]; if (nx) flow.append(EL('a', { class: 'p3d-next', href: `./${q}#${nx.id}`, 'data-keep-lang': '' }, nextHtml(`${ui('p3d_nextch', 'Next chapter')} (${ui('p3d_in2d', 'in 2D for now')})`, nx.txt.title))); }
   panelEl.append(flow);
-  whereEl.innerHTML = `<span class="ic" aria-hidden="true">☰</span> <b>${ch.txt.num || ''}</b> · ${ch.txt.short || ch.txt.title} <span class="st">· ${ui('p3d_step', 'Step')} ${st.k + 1}/${ch.n}</span>`;
+  whereEl.innerHTML = `<span class="ic" aria-hidden="true">☰</span> ${ch.txt.num ? `<b>${ch.txt.num}</b> · ` : ''}${ch.txt.short || ch.txt.title} <span class="st">· ${ui('p3d_step', 'Step')} ${st.k + 1}/${ch.n}</span>`;
   bindControls(st, stepEl);
   S.step = st.k;
   try { st.d.enter && st.d.enter(S); st.d.mount && st.d.mount(S, stepEl); } catch (e) { console.error(ch.id, st.k, e); }
