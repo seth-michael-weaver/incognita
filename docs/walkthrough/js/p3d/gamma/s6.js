@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, packNucleons, protonSet, nucleonMesh, Pool } from '../engine.js?v=414fe9c9';
-import { INK, SOFT, FAINT, PHOT_TXT, BLUE, fmtE, dec, put, ek, _m, _q, _s, _v, _c, Waves } from './common.js?v=414fe9c9';
+import { THREE, C, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, packNucleons, protonSet, nucleonMesh, Pool } from '../engine.js?v=3b095466';
+import { INK, SOFT, FAINT, PHOT_TXT, BLUE, fmtE, dec, put, ek, _m, _q, _s, _v, _c, Waves } from './common.js?v=3b095466';
 
 // ================================================================ step 6: radiative capture
 // A nucleus that has just swallowed a slow neutron, with two exit doors: a hatch in the ceiling for photons (yellow) and a

@@ -1,14 +1,14 @@
 /* Chapter 10 in 3D: gamma-ray emission. One scene per step of js/ch/gamma.js, which supplies the text and controls
  * (sliders E0, A, beta, J0, lgE; buttons emit, drop); setup(S) mirrors that chapter's state and handlers, and the physics
  * (gamma/common.js) is that chapter's, so the numbers match the 2D page. */
-import { rng } from './engine.js?v=414fe9c9';
-import { walk, ETOP } from './gamma/common.js?v=414fe9c9';
-import emit from './gamma/s1.js?v=414fe9c9';
-import gdr from './gamma/s2.js?v=414fe9c9';
-import m1 from './gamma/s3.js?v=414fe9c9';
-import cascade from './gamma/s4.js?v=414fe9c9';
-import isomer from './gamma/s5.js?v=414fe9c9';
-import capture from './gamma/s6.js?v=414fe9c9';
+import { rng } from './engine.js?v=3b095466';
+import { walk, ETOP } from './gamma/common.js?v=3b095466';
+import emit from './gamma/s1.js?v=3b095466';
+import gdr from './gamma/s2.js?v=3b095466';
+import m1 from './gamma/s3.js?v=3b095466';
+import cascade from './gamma/s4.js?v=3b095466';
+import isomer from './gamma/s5.js?v=3b095466';
+import capture from './gamma/s6.js?v=3b095466';
 
 export default {
   setup(S) {

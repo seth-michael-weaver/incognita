@@ -1,13 +1,13 @@
 /* Chapter 8 in 3D: the compound nucleus and its level density. One scene per step of js/ch/compound.js, which supplies
  * the text and controls (sliders E, Ex, U, U2, Emax; buttons hit, deform, rebin); setup(S) mirrors that chapter's state
  * and handlers, and the physics (compound/phys.js) is that chapter's, so the numbers match the 2D page. */
-import { TAU, rng } from './engine.js?v=414fe9c9';
-import bohr from './compound/s1.js?v=414fe9c9';
-import ladder from './compound/s2.js?v=414fe9c9';
-import join from './compound/s3.js?v=414fe9c9';
-import shell from './compound/s4.js?v=414fe9c9';
-import spin from './compound/s5.js?v=414fe9c9';
-import bins, { newCascade } from './compound/s6.js?v=414fe9c9';
+import { TAU, rng } from './engine.js?v=3b095466';
+import bohr from './compound/s1.js?v=3b095466';
+import ladder from './compound/s2.js?v=3b095466';
+import join from './compound/s3.js?v=3b095466';
+import shell from './compound/s4.js?v=3b095466';
+import spin from './compound/s5.js?v=3b095466';
+import bins, { newCascade } from './compound/s6.js?v=3b095466';
 
 export default {
   setup(S) {

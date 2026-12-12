@@ -1,5 +1,5 @@
-import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashedRing } from '../engine.js?v=414fe9c9';
-import { INK, SOFT, FAINT, WARM_TXT, COOL_TXT, ALPHA_TXT, put, P2, P3, ek, Nucleus, shelf, lightShelf, arcCurve } from './common.js?v=414fe9c9';
+import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashedRing } from '../engine.js?v=3b095466';
+import { INK, SOFT, FAINT, WARM_TXT, COOL_TXT, ALPHA_TXT, put, P2, P3, ek, Nucleus, shelf, lightShelf, arcCurve } from './common.js?v=3b095466';
 
 // ================================================================ step 3: surface vibrations (phonons)
 // Left: a round nucleus whose surface ripples as r = R (1 + 1.4 a P_lambda(cos theta)), a = 0.13 sqrt(n) sin(3.6 t), the

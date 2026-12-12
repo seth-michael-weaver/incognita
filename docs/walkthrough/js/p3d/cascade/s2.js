@@ -1,5 +1,5 @@
-import { THREE, C, clamp, smooth, rng, SMALL, REDUCED, dynLabel } from '../engine.js?v=414fe9c9';
-import { pill, NUC, KEYS, EXITS, model, samplePath, pct, keyOf, exitOf, ST, INK, SOFT, buildBoard, hopPt, hopTube, XN, ZZ, TOP, CARD, KIDX, dzdn, balls, flatRings, put, caption, _v, _w } from './common.js?v=414fe9c9';
+import { THREE, C, clamp, smooth, rng, SMALL, REDUCED, dynLabel } from '../engine.js?v=3b095466';
+import { pill, NUC, KEYS, EXITS, model, samplePath, pct, keyOf, exitOf, ST, INK, SOFT, buildBoard, hopPt, hopTube, XN, ZZ, TOP, CARD, KIDX, dzdn, balls, flatRings, put, caption, _v, _w } from './common.js?v=3b095466';
 
 // ================================================================ step 2: sequential emission across the chart
 // The corner of the chart lies on the floor. Each square is a block whose height, shade and % say how much of the

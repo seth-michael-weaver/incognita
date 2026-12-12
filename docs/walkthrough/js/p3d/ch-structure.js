@@ -1,14 +1,14 @@
 /* Chapter 1 in 3D: what a nucleus is made of. One scene per step of js/ch/structure.js, which supplies the text and
  * controls; the physics below is that chapter's (liquid-drop masses, iron-56 levels and branchings, Weisskopf rates,
  * resonance ladders with Wigner spacings and Porter-Thomas widths), so the numbers match the 2D page. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, gauss, SMALL, label, dynLabel, glowSprite, hazeColumn, fresnelBall, ball, hoop, dashedRing, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh, ui } from './engine.js?v=414fe9c9';
-import { BR, ECONT, FAINT, FNB, FSWEEP, FT, INK, LV, SN_SHOW, SOFT, Sa, Sn, Sp, Z0, _c, _m, _q, _s, _v, bind, buildFT, fCatch, fE, fNear, fingerLoad, fmtMag, fmtTime, put, ringStack, sup, weisskopf } from './ch1/common.js?v=414fe9c9';
-import build1 from './ch1/s1.js?v=414fe9c9';
-import pulling from './ch1/s2.js?v=414fe9c9';
-import levels from './ch1/s3.js?v=414fe9c9';
-import isomer from './ch1/s4.js?v=414fe9c9';
-import shape from './ch1/s5.js?v=414fe9c9';
-import finger from './ch1/s6.js?v=414fe9c9';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, gauss, SMALL, label, dynLabel, glowSprite, hazeColumn, fresnelBall, ball, hoop, dashedRing, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh, ui } from './engine.js?v=3b095466';
+import { BR, ECONT, FAINT, FNB, FSWEEP, FT, INK, LV, SN_SHOW, SOFT, Sa, Sn, Sp, Z0, _c, _m, _q, _s, _v, bind, buildFT, fCatch, fE, fNear, fingerLoad, fmtMag, fmtTime, put, ringStack, sup, weisskopf } from './ch1/common.js?v=3b095466';
+import build1 from './ch1/s1.js?v=3b095466';
+import pulling from './ch1/s2.js?v=3b095466';
+import levels from './ch1/s3.js?v=3b095466';
+import isomer from './ch1/s4.js?v=3b095466';
+import shape from './ch1/s5.js?v=3b095466';
+import finger from './ch1/s6.js?v=3b095466';
 
 export default {
   setup(S) {

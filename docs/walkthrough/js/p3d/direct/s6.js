@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop, dashedRing, dashed, arrow, Pool } from '../engine.js?v=414fe9c9';
-import { INK, SOFT, FAINT, PHOT_TXT, NEU_TXT, put, segs, Squiggle } from './common.js?v=414fe9c9';
+import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop, dashedRing, dashed, arrow, Pool } from '../engine.js?v=3b095466';
+import { INK, SOFT, FAINT, PHOT_TXT, NEU_TXT, put, segs, Squiggle } from './common.js?v=3b095466';
 
 // ================================================================ step 6: direct capture
 // The well of chapter 5 as a real bowl, cut in half so you can see inside: height is energy, the flat plain around it is

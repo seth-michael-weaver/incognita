@@ -1,6 +1,6 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, glowSprite, Pool } from '../engine.js?v=414fe9c9';
-import { INK, SOFT, FAINT, GREEN, WARM_TXT, B_IN, B_OUT, X_IN, X_OUT, X_W2, Vof, thill, fmtT, put, tag, stat, Terrain, Ribbon, energyAxis } from './common.js?v=414fe9c9';
-import { LAND } from './s2.js?v=414fe9c9';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, glowSprite, Pool } from '../engine.js?v=3b095466';
+import { INK, SOFT, FAINT, GREEN, WARM_TXT, B_IN, B_OUT, X_IN, X_OUT, X_W2, Vof, thill, fmtT, put, tag, stat, Terrain, Ribbon, energyAxis } from './common.js?v=3b095466';
+import { LAND } from './s2.js?v=3b095466';
 
 // ================================================================ step 5: double-humped barriers
 // Both hills, with a round gate standing on each at the nuclei's energy (5.8 MeV): its green disc fills the share of the

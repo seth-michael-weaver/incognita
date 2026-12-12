@@ -1,5 +1,5 @@
-import { THREE, C, lerp, smooth, SMALL, REDUCED, label, glowSprite, Photons } from '../engine.js?v=414fe9c9';
-import { pill, NUC, KEYS, CHANNELS, HIST, HOP, PRE, POST, HOLD, playDur, chanE, model, pct, keyOf, exitOf, INK, SOFT, FAINT, ACC, CARD, buildBoard, hopPt, hopTube, XN, ZZ, TOP, KIDX, CELL, balls, addParticle, put, caption, _v, _w } from './common.js?v=414fe9c9';
+import { THREE, C, lerp, smooth, SMALL, REDUCED, label, glowSprite, Photons } from '../engine.js?v=3b095466';
+import { pill, NUC, KEYS, CHANNELS, HIST, HOP, PRE, POST, HOLD, playDur, chanE, model, pct, keyOf, exitOf, INK, SOFT, FAINT, ACC, CARD, buildBoard, hopPt, hopTube, XN, ZZ, TOP, KIDX, CELL, balls, addParticle, put, caption, _v, _w } from './common.js?v=3b095466';
 
 // ================================================================ step 4: exclusive reaction channels
 // The board again, flat. One reaction plays at a time: the hot nucleus (orange, ringed) hops from the outlined compound

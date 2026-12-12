@@ -1,15 +1,15 @@
 /* Chapter 7 in 3D: pre-equilibrium emission. One scene per step of js/ch/preeq.js, which supplies the text and controls.
  * setup(S) mirrors that chapter's state and buttons (the particle-hole chain, the 300-reaction run, the cluster replays,
  * the arrangement counter); each scene's enter(S) does what the 2D step does on entry. Scenes are in js/p3d/preeq/. */
-import { rng } from './engine.js?v=414fe9c9';
-import { startRun } from './preeq/common.js?v=414fe9c9';
-import sea from './preeq/s1.js?v=414fe9c9';
-import pairs from './preeq/s2.js?v=414fe9c9';
-import fork from './preeq/s3.js?v=414fe9c9';
-import tail from './preeq/s4.js?v=414fe9c9';
-import pauli from './preeq/s5.js?v=414fe9c9';
-import cluster from './preeq/s6.js?v=414fe9c9';
-import second from './preeq/s7.js?v=414fe9c9';
+import { rng } from './engine.js?v=3b095466';
+import { startRun } from './preeq/common.js?v=3b095466';
+import sea from './preeq/s1.js?v=3b095466';
+import pairs from './preeq/s2.js?v=3b095466';
+import fork from './preeq/s3.js?v=3b095466';
+import tail from './preeq/s4.js?v=3b095466';
+import pauli from './preeq/s5.js?v=3b095466';
+import cluster from './preeq/s6.js?v=3b095466';
+import second from './preeq/s7.js?v=3b095466';
 
 function resetChain(S) { S.chain = [{ kind: 'n', y: 1, hole: false }]; S.set('n', 1); S.bumps = 0; S.collideT = -10; S.chainV = (S.chainV || 0) + 1; }
 

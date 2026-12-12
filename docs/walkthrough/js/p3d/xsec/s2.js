@@ -1,5 +1,5 @@
-import { SMALL, dynLabel } from '../engine.js?v=414fe9c9';
-import { Sheet, sigChart, chartE, camFrame, zoomCam, at, readout, coverLine, sheetTip, fmtE, fmtS, fmtV, sig, INK, SOFT, FAINT, WARM } from './common.js?v=414fe9c9';
+import { SMALL, dynLabel } from '../engine.js?v=3b095466';
+import { Sheet, sigChart, chartE, camFrame, zoomCam, at, readout, coverLine, sheetTip, fmtE, fmtS, fmtV, sig, INK, SOFT, FAINT, WARM } from './common.js?v=3b095466';
 
 // ================================================================ step 2: slower neutrons see bigger targets
 // The same sheet; under it, the curve of sigma across all energies (both scales logarithmic) on a flat chart that faces

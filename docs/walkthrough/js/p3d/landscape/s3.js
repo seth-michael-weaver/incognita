@@ -1,6 +1,6 @@
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line } from '../engine.js?v=414fe9c9';
-import { CELLS, Chart, INK, SOFT, FAINT, aReadout, bindCol, chainOf, face, floor, fmtT, hoverMark, name, paled, put, rollOf, tipOf, wx, wz , tagLabel } from './common.js?v=414fe9c9';
-import { BH } from './s2.js?v=414fe9c9';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line } from '../engine.js?v=3b095466';
+import { CELLS, Chart, INK, SOFT, FAINT, aReadout, bindCol, chainOf, face, floor, fmtT, hoverMark, name, paled, put, rollOf, tipOf, wx, wz , tagLabel } from './common.js?v=3b095466';
+import { BH } from './s2.js?v=3b095466';
 
 // ================================================================ step 3: beta decay toward stability
 // The binding landscape again, lower, so the walk along it is easy to follow. The nuclei of one mass number A (a

@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel, fresnelBall, line } from '../engine.js?v=414fe9c9';
-import { R_FM, kOf, Tl, sigmaR, shots, tally, resetTally, INK, SOFT, FAINT, WARM, KL, put, face, ringDisc, GlowPoints, Beads } from './common.js?v=414fe9c9';
+import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel, fresnelBall, line } from '../engine.js?v=3b095466';
+import { R_FM, kOf, Tl, sigmaR, shots, tally, resetTally, INK, SOFT, FAINT, WARM, KL, put, face, ringDisc, GlowPoints, Beads } from './common.js?v=3b095466';
 
 // ================================================================ step 4: partial waves as rings of impact parameter
 // The target stands facing the incoming neutrons, split into rings l = 0, 1, 2, ... (ring l: aimed l/k .. (l+1)/k fm from

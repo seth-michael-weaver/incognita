@@ -1,5 +1,5 @@
-import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=414fe9c9';
-import { INK, SOFT, FAINT, PHOT_TXT, RED, BLUE, gdr, fE1, ZofA, put, _m, _q, _s, _v, _c, Waves, hatchMat, fillMat } from './common.js?v=414fe9c9';
+import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=3b095466';
+import { INK, SOFT, FAINT, PHOT_TXT, RED, BLUE, gdr, fE1, ZofA, put, _m, _q, _s, _v, _c, Waves, hatchMat, fillMat } from './common.js?v=3b095466';
 
 // ================================================================ step 2: the giant dipole resonance
 // Left: the nucleus, A nucleons. All its protons (red, inside a hatched red cloud) slosh to and fro against all its
