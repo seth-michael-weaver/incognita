@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite } from '../engine.js?v=25825f42';
-import { R_FM, kOf, Tl, INK, SOFT, FAINT, WARM, KL, put, dashCircle, annulus, ringDisc } from './common.js?v=25825f42';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite } from '../engine.js?v=414fe9c9';
+import { R_FM, kOf, Tl, INK, SOFT, FAINT, WARM, KL, put, dashCircle, annulus, ringDisc } from './common.js?v=414fe9c9';
 
 // ================================================================ step 6: adding up the rings into the reaction cross section
 // Left: the rings of step 4 (shade = T_l), drawn out to the last ring that still matters (T_l > 0.01).

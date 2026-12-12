@@ -8,7 +8,7 @@
  * blinks orange); one that lands between the discs falls on through the glass and fades. The tally of the neutrons that
  * have landed since the energy last changed gives the share that reacted, next to the share of the sheet the discs
  * cover (measured on a fine grid of points): the two agree, which is the point of the step. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, label, dynLabel, glowSprite, line, dashed, setLine, Pool, packNucleons, nucleonMesh, FRAG_END } from '../engine.js?v=25825f42';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, label, dynLabel, glowSprite, line, dashed, setLine, Pool, packNucleons, nucleonMesh, FRAG_END } from '../engine.js?v=414fe9c9';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron), COOL = HEX(C.cool);
 export const log10 = (x) => Math.log(x) / Math.LN10;
