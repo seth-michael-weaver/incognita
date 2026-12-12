@@ -1,5 +1,5 @@
-import { THREE, C, clamp, SMALL, label } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, BLUE, SHEX, Chart, Stairs, tag, put, sci, sup, chainOf, escShare, tagOf } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, SMALL, label } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, BLUE, SHEX, Chart, Stairs, tag, put, sci, sup, chainOf, escShare, tagOf } from './common.js?v=1c56e83d';
 
 // ================================================================ step 2: transition and emission rates
 // Above: the two rates of each stage as bars on a log scale, read square on: orange lambda+ (the next collision) and

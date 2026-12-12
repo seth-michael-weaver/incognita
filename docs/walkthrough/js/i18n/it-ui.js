@@ -109,4 +109,4 @@ Object.assign(WT.L.ui, {
   step_link: "Copia un link a questo passo", link_copied: "Link copiato",
 });
 /* 3D lessons button and its confirmation (nav.js) */
-Object.assign(WT.L.ui, {"nav_3d": "Lezioni in 3D", "ask3d_h": "Aprire le lezioni in 3D?", "ask3d_p": "Le lezioni in 3D raccontano la stessa storia con scene da ruotare e provare. Per ora il capitolo 1 è in 3D; gli altri capitoli rimandano a queste pagine. Funziona meglio su un computer con un browser recente.", "ask3d_go": "Entrare in 3D", "ask3d_stay": "Restare qui"});
+Object.assign(WT.L.ui, {"nav_3d": "Lezioni in 3D", "ask3d_h": "Aprire le lezioni in 3D?", "ask3d_p": "Le lezioni in 3D raccontano la stessa storia con scene da ruotare e provare. Tutti i capitoli sono in 3D. Funziona meglio su un computer con un browser recente.", "ask3d_go": "Entrare in 3D", "ask3d_stay": "Restare qui"});

@@ -1,5 +1,5 @@
-import { THREE, C, clamp, SMALL, label } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, BLUE, Chart, Ribbon, Fill, Stairs, tag, marker, put, chain, chainOf, escShare } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, SMALL, label } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, BLUE, Chart, Ribbon, Fill, Stairs, tag, marker, put, chain, chainOf, escShare } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: the pre-equilibrium fraction
 // Left: the share of the emission that is pre-equilibrium against the incident energy, read square on: dashed for

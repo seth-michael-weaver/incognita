@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, COOL, LOG10E, MID, aU, lnRhoF, board, Ribbon, Columns, bar, tagLabel, decLab, put, supN, LS } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, COOL, LOG10E, MID, aU, lnRhoF, board, Ribbon, Columns, bar, tagLabel, decLab, put, supN, LS } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: the Fermi gas with damped shell effects
 // Two charts facing you, as in the 2D page. Top: a(U)/ã against U, a thin line for each of several shell corrections

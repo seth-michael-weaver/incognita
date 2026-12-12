@@ -2,8 +2,8 @@
  * facing the camera, so every curve is read straight on against its axes; the curves are glowing ribbons (a solid line,
  * or dashes) with a soft glowing fill under them. Curves are clipped to the plot box, never clamped to its edge (a curve
  * pressed flat along the bottom would look like a floor that is not there). */
-import { THREE, C, HEX, clamp, lerp, SMALL, label, dynLabel } from '../engine.js?v=ad7d4343';
-import { log10 } from './phys.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, SMALL, label, dynLabel } from '../engine.js?v=1c56e83d';
+import { log10 } from './phys.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), YEL = HEX(C.photon), PUR = HEX(C.alpha), COOL = HEX(C.cool), GRN = HEX(C.fission), BLUE = HEX(C.neutron), RED = HEX(C.proton);
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };

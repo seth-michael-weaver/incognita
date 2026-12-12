@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, arrow, nucleonMesh } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, ACC, ATILDE, SCHEME_DEFS, aOfU, waysAt, fmtRho, put, Slabs, Glows, segs, _m, _q, _s, _v, _c } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, arrow, nucleonMesh } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, ACC, ATILDE, SCHEME_DEFS, aOfU, waysAt, fmtRho, put, Slabs, Glows, segs, _m, _q, _s, _v, _c } from './common.js?v=1c56e83d';
 
 // ================================================================ step 4: shell effects and their damping
 // Two towers of single-nucleon levels (energy upward, two seats per level), the 2D chapter's two schemes: left a closed

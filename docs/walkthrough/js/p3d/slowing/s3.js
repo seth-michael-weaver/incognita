@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, label, dynLabel, line, dashed, setLine } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, KT, log10, press, put, pill, fitPill } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, label, dynLabel, line, dashed, setLine } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, KT, log10, press, put, pill, fitPill } from './common.js?v=1c56e83d';
 
 // ================================================================ step 3: the scattering law S(alpha, beta), the map
 // The 2D chapter's map, square on: across, alpha (how hard the knock); up and down, beta (the energy the neutron gains or

@@ -2,7 +2,7 @@
  * numbers match the 2D page) and the few pieces every scene of this chapter uses: a chart board that faces you, thick
  * curves (ribbons) that stay visible on every screen, and the level density drawn as a row of glowing columns standing
  * on the chart (one per energy bin, as tall as the density on the chart's log scale), so the density rises like a skyline. */
-import { THREE, C, HEX, FRAG_END, SMALL, label, tr } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, FRAG_END, SMALL, label, tr } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), GREEN = HEX(C.fission), COOL = HEX(C.cool), NEU = HEX(C.neutron);
 export const LOG10E = 1 / Math.LN10;

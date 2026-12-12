@@ -2,10 +2,10 @@
  * (Hydrogen / Oxygen / Fire again, Chemical binding, the energy slider lgE). The collisions (free gas at kT, bound
  * hydrogen trading quanta) and the scattering law are that chapter's (slowing/common.js, slowing/s3.js), so the numbers
  * match the 2D page. setup(S) mirrors its state and button handlers. */
-import { restart, press } from './slowing/common.js?v=ad7d4343';
-import walk from './slowing/s1.js?v=ad7d4343';
-import bonds from './slowing/s2.js?v=ad7d4343';
-import map from './slowing/s3.js?v=ad7d4343';
+import { restart, press } from './slowing/common.js?v=1c56e83d';
+import walk from './slowing/s1.js?v=1c56e83d';
+import bonds from './slowing/s2.js?v=1c56e83d';
+import map from './slowing/s3.js?v=1c56e83d';
 
 export default {
   setup(S) {

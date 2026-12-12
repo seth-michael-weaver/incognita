@@ -2,12 +2,12 @@
  * controls; the physics (particle-hole densities with the Pauli term, lambda+ and W, the never-come-back chain, the
  * spectrum by stage, the pre-equilibrium share, the toy second escape) is that chapter's, ported in exciton/common.js.
  * The recurring picture: the exciton ladder n = 3, 5, ... 11 as a staircase that nuclei step down, leaking neutrons. */
-import omega from './exciton/s1.js?v=ad7d4343';
-import rates from './exciton/s2.js?v=ad7d4343';
-import master from './exciton/s3.js?v=ad7d4343';
-import spec from './exciton/s4.js?v=ad7d4343';
-import frac from './exciton/s5.js?v=ad7d4343';
-import multi from './exciton/s6.js?v=ad7d4343';
+import omega from './exciton/s1.js?v=1c56e83d';
+import rates from './exciton/s2.js?v=1c56e83d';
+import master from './exciton/s3.js?v=1c56e83d';
+import spec from './exciton/s4.js?v=1c56e83d';
+import frac from './exciton/s5.js?v=1c56e83d';
+import multi from './exciton/s6.js?v=1c56e83d';
 
 // step 6 forces its own 30 MeV and gives the visitor's energy back on leaving (as the 2D chapter does)
 const einBack = (S) => { if (S.einKeep != null) { S.to('Ein', S.einKeep); S.einKeep = null; } };

@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, rng, TAU, SMALL, glowSprite, dashed, setLine } from '../engine.js?v=ad7d4343';
-import { calc, log10, sup, INK, SOFT, FAINT, WARM, lab, dlab, segs, tubeGeo } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, rng, TAU, SMALL, glowSprite, dashed, setLine } from '../engine.js?v=1c56e83d';
+import { calc, log10, sup, INK, SOFT, FAINT, WARM, lab, dlab, segs, tubeGeo } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: limits of the elastic enhancement
 // Top: the chart, straight on: the elastic enhancement W_aa against the total transmission sum T (= 2 pi Gamma / D, log

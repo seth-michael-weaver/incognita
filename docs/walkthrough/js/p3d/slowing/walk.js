@@ -1,6 +1,6 @@
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, line, dashed, setLine } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, line, dashed, setLine } from '../engine.js?v=1c56e83d';
 import { INK, SOFT, FAINT, KT, E0, ETH, LG0, LG1, log10, xiOf, collide, nMaxOf, extraOf, xiAcc, thAcc, qTxt, qVerb, fmtE, eCol,
-  TW, TH, TD, NMOL, RO, RH, RN, MOL, molAtoms, START, run, ghosts, G, restart, nextTarget, rnd, put, rod, pill, fitPill, _m, _q, _s, _v, _c } from './common.js?v=ad7d4343';
+  TW, TH, TD, NMOL, RO, RH, RN, MOL, molAtoms, START, run, ghosts, G, restart, nextTarget, rnd, put, rod, pill, fitPill, _m, _q, _s, _v, _c } from './common.js?v=1c56e83d';
 
 // ================================================================ steps 1 and 2: a neutron slowing down in water
 // Top: a glass tank of water molecules in 3D (red oxygen, pale hydrogen; their bonds as rods). A 2 MeV neutron enters

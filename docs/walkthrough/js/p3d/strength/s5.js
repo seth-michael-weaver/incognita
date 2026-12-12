@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop, dashedRing, Photons } from '../engine.js?v=ad7d4343';
-import { SN, EDISC, rho, log10, cascadeOnce } from './phys.js?v=ad7d4343';
-import { put, INK, SOFT, FAINT, WARM, YEL, BLUE } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop, dashedRing, Photons } from '../engine.js?v=1c56e83d';
+import { SN, EDISC, rho, log10, cascadeOnce } from './phys.js?v=1c56e83d';
+import { put, INK, SOFT, FAINT, WARM, YEL, BLUE } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: the cascade
 // Left: the nucleus's energy as a glass column, 0 to 8 MeV. Above 1.2 MeV it is the continuum, a stack of rings whose

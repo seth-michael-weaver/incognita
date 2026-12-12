@@ -1,6 +1,6 @@
-import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, dashed, setLine, arrow, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
-import { fE1, fSF, fSC, fUP, EM } from './phys.js?v=ad7d4343';
-import { chart, hitE, Curve, samples, sci, put, INK, SOFT, WARM, YEL, PUR, COOL } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, dashed, setLine, arrow, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=1c56e83d';
+import { fE1, fSF, fSC, fUP, EM } from './phys.js?v=1c56e83d';
+import { chart, hitE, Curve, samples, sci, put, INK, SOFT, WARM, YEL, PUR, COOL } from './common.js?v=1c56e83d';
 
 // ================================================================ step 2: M1, spin-flip, scissors, upbend
 // The same kind of chart (0 to 12 MeV, log strength). Purple: the total M1 strength, with its three parts dashed

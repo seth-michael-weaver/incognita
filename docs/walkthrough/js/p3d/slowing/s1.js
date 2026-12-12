@@ -1,5 +1,5 @@
-import { walkScene } from './walk.js?v=ad7d4343';
-import { run, restart, press } from './common.js?v=ad7d4343';
+import { walkScene } from './walk.js?v=1c56e83d';
+import { run, restart, press } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: each bounce off hydrogen costs about half the energy
 // (the scene is in walk.js; this step shows the free nuclei: no bonds, Hydrogen / Oxygen / Fire again)

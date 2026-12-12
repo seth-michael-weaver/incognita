@@ -59,7 +59,7 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
     let d = document.getElementById("ask3d");
     if (!d) {
       d = document.createElement("dialog"); d.id = "ask3d"; d.className = "ask3d"; d.setAttribute("aria-labelledby", "ask3d-h");
-      d.innerHTML = `<h2 id="ask3d-h">${WT.ui("ask3d_h", "Enter the 3D lessons?")}</h2><p>${WT.ui("ask3d_p", "The 3D lessons tell the same story with scenes you can turn and play with. Chapter 1 is in 3D so far; the other chapters link back to these pages. Works best on a computer with a recent browser.")}</p>` +
+      d.innerHTML = `<h2 id="ask3d-h">${WT.ui("ask3d_h", "Enter the 3D lessons?")}</h2><p>${WT.ui("ask3d_p", "The 3D lessons tell the same story with scenes you can turn and play with. Every chapter is in 3D. Works best on a computer with a recent browser.")}</p>` +
         `<div class="ask3d-btns"><button type="button" class="ask3d-stay">${WT.ui("ask3d_stay", "Stay here")}</button><a class="ask3d-go" href="3d.html">${WT.ui("ask3d_go", "Enter 3D")} →</a></div>`;
       document.body.appendChild(d);
       d.querySelector(".ask3d-stay").addEventListener("click", () => d.close());

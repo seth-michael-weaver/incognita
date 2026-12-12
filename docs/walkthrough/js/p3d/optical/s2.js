@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite } from '../engine.js?v=ad7d4343';
-import { lineXY, BLUE, FAINT, INK, ORANGE, SOFT, KD, HS, NR, RMAX, depths, potAt, solve, put, Ribbon, Fill, rod, card, segs } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite } from '../engine.js?v=1c56e83d';
+import { lineXY, BLUE, FAINT, INK, ORANGE, SOFT, KD, HS, NR, RMAX, depths, potAt, solve, put, Ribbon, Fill, rod, card, segs } from './common.js?v=1c56e83d';
 
 // ================================================================ step 2: integrating the radial equation
 // One partial wave u_lj(r) along a radial axis (0 to 15 fm, left to right). u is complex, so in 3D it is a corkscrew:

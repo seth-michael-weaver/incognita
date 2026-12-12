@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, glowSprite, fresnelBall, ball, dashed } from '../engine.js?v=ad7d4343';
-import { calc, fmtMb, eTxt, COL, COLH, EXIT, INK, SOFT, FAINT, WARM, lab, dlab, segs, Flow, pickW, pillTex, UP } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, glowSprite, fresnelBall, ball, dashed } from '../engine.js?v=1c56e83d';
+import { calc, fmtMb, eTxt, COL, COLH, EXIT, INK, SOFT, FAINT, WARM, lab, dlab, segs, Flow, pickW, pillTex, UP } from './common.js?v=1c56e83d';
 
 // ================================================================ step 3: width fluctuations
 // The compound nucleus (orange, bottom centre; neutrons arrive from the front) empties through four glass pipes, one per

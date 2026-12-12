@@ -5,37 +5,38 @@
  *                                         frame(S, dt), pickables?, pick?(hit, S), tip?(hit, S), spin? }, ... ] }
  * S is the chapter's state, as in the 2D kit: S.to / S.set / S.on, and inputs with data-bind / buttons with data-act in
  * the step text drive it exactly as they do in 2D. Steps are built the first time they are shown. */
-import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=ad7d4343';
-import structure from './ch-structure.js?v=ad7d4343';
-import neutrons from './ch-neutrons.js?v=ad7d4343';
-import landscape from './ch-landscape.js?v=ad7d4343';
-import binding from './ch-binding.js?v=ad7d4343';
-import xsec from './ch-xsec.js?v=ad7d4343';
-import exciton from './ch-exciton.js?v=ad7d4343';
-import strength from './ch-strength.js?v=ad7d4343';
-import densities from './ch-densities.js?v=ad7d4343';
-import optical from './ch-optical.js?v=ad7d4343';
-import hauser from './ch-hauser.js?v=ad7d4343';
-import layers from './ch-layers.js?v=ad7d4343';
-import slowing from './ch-slowing.js?v=ad7d4343';
-import measure from './ch-measure.js?v=ad7d4343';
-import tof from './ch-tof.js?v=ad7d4343';
-import resonance from './ch-resonance.js?v=ad7d4343';
-import products from './ch-products.js?v=ad7d4343';
-import fisout from './ch-fisout.js?v=ad7d4343';
-import fission from './ch-fission.js?v=ad7d4343';
-import cascade from './ch-cascade.js?v=ad7d4343';
-import gamma from './ch-gamma.js?v=ad7d4343';
-import decay from './ch-decay.js?v=ad7d4343';
-import compound from './ch-compound.js?v=ad7d4343';
-import preeq from './ch-preeq.js?v=ad7d4343';
-import direct from './ch-direct.js?v=ad7d4343';
-import omp from './ch-omp.js?v=ad7d4343';
+import { THREE, EL, clamp, smooth, REDUCED, SMALL, scene, camera, controls, renderer, stage, panelEl, stars, tickBackdrop, resize, render, Q, ui } from './engine.js?v=1c56e83d';
+import structure from './ch-structure.js?v=1c56e83d';
+import neutrons from './ch-neutrons.js?v=1c56e83d';
+import landscape from './ch-landscape.js?v=1c56e83d';
+import binding from './ch-binding.js?v=1c56e83d';
+import xsec from './ch-xsec.js?v=1c56e83d';
+import averages from './ch-averages.js?v=1c56e83d';
+import exciton from './ch-exciton.js?v=1c56e83d';
+import strength from './ch-strength.js?v=1c56e83d';
+import densities from './ch-densities.js?v=1c56e83d';
+import optical from './ch-optical.js?v=1c56e83d';
+import hauser from './ch-hauser.js?v=1c56e83d';
+import layers from './ch-layers.js?v=1c56e83d';
+import slowing from './ch-slowing.js?v=1c56e83d';
+import measure from './ch-measure.js?v=1c56e83d';
+import tof from './ch-tof.js?v=1c56e83d';
+import resonance from './ch-resonance.js?v=1c56e83d';
+import products from './ch-products.js?v=1c56e83d';
+import fisout from './ch-fisout.js?v=1c56e83d';
+import fission from './ch-fission.js?v=1c56e83d';
+import cascade from './ch-cascade.js?v=1c56e83d';
+import gamma from './ch-gamma.js?v=1c56e83d';
+import decay from './ch-decay.js?v=1c56e83d';
+import compound from './ch-compound.js?v=1c56e83d';
+import preeq from './ch-preeq.js?v=1c56e83d';
+import direct from './ch-direct.js?v=1c56e83d';
+import omp from './ch-omp.js?v=1c56e83d';
 
 // labels are drawn into canvases: wait (briefly) for the web fonts
 await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
 
-const CH3D = { structure, xsec, binding, landscape, neutrons, omp, direct, preeq, compound, decay, gamma, cascade, fission, fisout, products, resonance, tof, measure, slowing, layers, hauser, optical, densities, strength, exciton };
+const CH3D = { structure, xsec, binding, landscape, neutrons, omp, direct, preeq, compound, decay, gamma, cascade, fission, fisout, products, resonance, tof, measure, slowing, layers, hauser, optical, densities, strength, exciton, averages };
 // chapters still being built: shown only with ?dev=1 (visitors see them as 'not in 3D yet' until they pass review)
 const DEV = /[?&]dev=1(&|$)/.test(location.search), WIP = new Set([]);
 const ORDER = ['structure', 'xsec', 'binding', 'landscape', 'neutrons', 'omp', 'direct', 'preeq', 'compound', 'decay', 'gamma', 'cascade', 'fission', 'fisout', 'products', 'resonance', 'tof', 'measure', 'slowing', 'layers', 'hauser', 'optical', 'densities', 'strength', 'exciton', 'averages'];

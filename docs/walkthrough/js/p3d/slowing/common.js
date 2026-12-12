@@ -3,7 +3,7 @@
  * mass, off a free nucleus of mass A that has its own thermal motion (free gas at kT = 0.0253 eV); below 1 eV a bound
  * hydrogen recoils with its whole molecule (mass 18) or trades a quantum of the molecule's motion (0.06, 0.205, 0.45 eV,
  * illustrative weights, gains weighted by the Boltzmann factor). Units: E in eV, E = v^2. */
-import { THREE, C, HEX, smooth, TAU, rng, SMALL, panelEl } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, smooth, TAU, rng, SMALL, panelEl } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 export const KT = 0.0253, E0 = 2e6, ETH = 0.1, LG0 = -3, LG1 = 6.5;

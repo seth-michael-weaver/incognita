@@ -1,12 +1,12 @@
 /* Chapter 25 in 3D: photon strength, in detail. One scene per step of js/ch/strength.js, which supplies the text and
  * controls; the physics (strength/phys.js) is that chapter's closed forms for an iron-57-like nucleus, unchanged, so the
  * numbers match the 2D page. setup(S) mirrors the 2D chapter's state and button handlers. */
-import { panelEl } from './engine.js?v=ad7d4343';
-import e1 from './strength/s1.js?v=ad7d4343';
-import m1 from './strength/s2.js?v=ad7d4343';
-import ba from './strength/s3.js?v=ad7d4343';
-import gg from './strength/s4.js?v=ad7d4343';
-import casc from './strength/s5.js?v=ad7d4343';
+import { panelEl } from './engine.js?v=1c56e83d';
+import e1 from './strength/s1.js?v=1c56e83d';
+import m1 from './strength/s2.js?v=1c56e83d';
+import ba from './strength/s3.js?v=1c56e83d';
+import gg from './strength/s4.js?v=1c56e83d';
+import casc from './strength/s5.js?v=1c56e83d';
 
 export default {
   setup(S) {

@@ -7,7 +7,7 @@
  * exciton staircase (stage platforms, a stream of nuclei stepping down it, neutrons leaking out). Colour meanings, as in
  * chapter 1: orange = the nucleus on its way down the chain (and the compound nucleus it ends as), blue = an escaping
  * neutron; the five stages n = 3 ... 11 keep one colour each on every chart (a light-to-deep blue-grey ramp). */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, tr } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, tr } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron);
 export const log10 = (x) => Math.log(x) / Math.LN10;

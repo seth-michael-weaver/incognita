@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
-import { BLUE, FAINT, INK, ORANGE, PURPLE, RED, SOFT, KD, Z, SUMS, sumsStep, allWaves, kOf, log10, put, Ribbon, Fill, rod, card, segs, _m, _c } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=1c56e83d';
+import { BLUE, FAINT, INK, ORANGE, PURPLE, RED, SOFT, KD, Z, SUMS, sumsStep, allWaves, kOf, log10, put, Ribbon, Fill, rod, card, segs, _m, _c } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: the cross sections
 // Left: the 2D page's chart, straight on: total (blue, shaded), reaction (red), shape elastic (purple, dashed) against

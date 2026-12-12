@@ -2,7 +2,7 @@
  * The physics below is js/ch/optical.js's, line for line: KD03 global neutron parameters for A = 56, Z = 26, the complex
  * potential, Numerov integration on h = 0.04 fm to 15 fm, and S from matching to Riccati-Bessel functions (non-relativistic,
  * as the 2D page says), so every number in the 3D scenes is the 2D page's number. */
-import { THREE, C, HEX, clamp, panelEl } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, panelEl } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 export const BLUE = HEX(C.neutron), RED = HEX(C.proton), PURPLE = HEX(C.alpha), ORANGE = HEX(C.warm);

@@ -1,6 +1,6 @@
-import { THREE, C, clamp, SMALL, REDUCED, label, glowSprite, ball } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, WARM, COOL, LOG10E, MID, lnRhoF, ctAt, board, Ribbon, Columns, bar, tagLabel, decLab, put, LS, _m, _q, _s, _v } from './common.js?v=ad7d4343';
-import { fmtRho } from './s1.js?v=ad7d4343';
+import { THREE, C, clamp, SMALL, REDUCED, label, glowSprite, ball } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, WARM, COOL, LOG10E, MID, lnRhoF, ctAt, board, Ribbon, Columns, bar, tagLabel, decLab, put, LS, _m, _q, _s, _v } from './common.js?v=1c56e83d';
+import { fmtRho } from './s1.js?v=1c56e83d';
 
 // ================================================================ step 2: a tangent line below
 // One chart facing you: the level density of the A = 56 nucleus on a log scale, as a skyline of columns. Below the

@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, dashedRing, Pool } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, SCOL, SHEX, Chart, Ribbon, tag, put, sci, omega, pauli, tagOf, ringTex } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, dashedRing, Pool } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, SCOL, SHEX, Chart, Ribbon, tag, put, sci, omega, pauli, tagOf, ringTex } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: counting particle-hole states
 // Left: the chart of omega(p, h, E) for 2p1h ... 6p5h on a log scale, read square on; the chosen p is the thick curve,

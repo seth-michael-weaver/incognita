@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, TAU, SMALL, label, dynLabel, glowSprite, dashed, Pool, Photons } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, put, camFrame, nucleusCluster, sigStar, gam15, sampleCap, seedStar, macs, Pile, bar } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, TAU, SMALL, label, dynLabel, glowSprite, dashed, Pool, Photons } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, put, camFrame, nucleusCluster, sigStar, gam15, sampleCap, seedStar, macs, Pile, bar } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: Maxwellian-averaged cross sections
 // A box of a star's hot gas (a faint orange glow, brighter when hotter) with nine target nuclei floating in it and 64

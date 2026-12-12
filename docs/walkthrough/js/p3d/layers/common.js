@@ -4,7 +4,7 @@
  * edge of a blue landscape that runs back into the depth; the measurements are hollow rings with error bars standing in
  * front of it; TERRA's line, the measured window and the orange band are drawn on the same plane, so everything that is
  * compared reads straight on. A stack of four glass slabs (layer 1 at the bottom) shows which layers are on. */
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, label, dynLabel, FRAG_END, panelEl } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, label, dynLabel, FRAG_END, panelEl } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };

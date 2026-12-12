@@ -1,5 +1,5 @@
 /* Chapter 6 in 3D (direct reactions): helpers shared by the scenes in this folder. */
-import { THREE, C, HEX, clamp, TAU, SMALL, fresnelBall, packNucleons, protonSet, nucleonMesh, glowSprite } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, TAU, SMALL, fresnelBall, packNucleons, protonSet, nucleonMesh, glowSprite } from '../engine.js?v=1c56e83d';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM_TXT = '#ffb878', NEU_TXT = '#8ab8ff', COOL_TXT = '#7fd0ff', ALPHA_TXT = '#cf9bff', PHOT_TXT = HEX(C.photon);
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };

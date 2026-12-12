@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, REDUCED, SMALL, dynLabel, line, dashed, Pool } from '../engine.js?v=ad7d4343';
-import { INK, LAYERS, N, NP, XS, XW, YW, PTS, Ribbon, Terrain, Dots, Band, Window, engine, msDelta, terra, half, winOf, put, pill } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, REDUCED, SMALL, dynLabel, line, dashed, Pool } from '../engine.js?v=1c56e83d';
+import { INK, LAYERS, N, NP, XS, XW, YW, PTS, Ribbon, Terrain, Dots, Band, Window, engine, msDelta, terra, half, winOf, put, pill } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: current status
 // The picture of the previous steps, pulled apart into its layers and fanned out like a deck of glass sheets: the

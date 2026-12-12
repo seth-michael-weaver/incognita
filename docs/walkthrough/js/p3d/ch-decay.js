@@ -2,14 +2,14 @@
  * setup(S) mirrors that chapter's state, initial values and button handlers. The physics (Hauser-Feshbach shares
  * T x rho, evaporation, the Coulomb hill with WKB tunnelling, spin drawers, width fluctuations, the three fates of an
  * absorbed neutron) is the 2D chapter's, ported unchanged in decay/common.js. */
-import { wfNew } from './decay/common.js?v=ad7d4343';
-import s1 from './decay/s1.js?v=ad7d4343';
-import s2 from './decay/s2.js?v=ad7d4343';
-import s3 from './decay/s3.js?v=ad7d4343';
-import s4 from './decay/s4.js?v=ad7d4343';
-import s5 from './decay/s5.js?v=ad7d4343';
-import s6 from './decay/s6.js?v=ad7d4343';
-import s7 from './decay/s7.js?v=ad7d4343';
+import { wfNew } from './decay/common.js?v=1c56e83d';
+import s1 from './decay/s1.js?v=1c56e83d';
+import s2 from './decay/s2.js?v=1c56e83d';
+import s3 from './decay/s3.js?v=1c56e83d';
+import s4 from './decay/s4.js?v=1c56e83d';
+import s5 from './decay/s5.js?v=1c56e83d';
+import s6 from './decay/s6.js?v=1c56e83d';
+import s7 from './decay/s7.js?v=1c56e83d';
 
 export default {
   setup(S) {

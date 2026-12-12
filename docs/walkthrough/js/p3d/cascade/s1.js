@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, hoop, dashedRing, dashed, arrow } from '../engine.js?v=ad7d4343';
-import { CT, NUC, SC, firstEmission, pick, INK, SOFT, FAINT, WARM, BLUE, put, balls, ringStack, Segs, caption } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, hoop, dashedRing, dashed, arrow } from '../engine.js?v=1c56e83d';
+import { CT, NUC, SC, firstEmission, pick, INK, SOFT, FAINT, WARM, BLUE, put, balls, ringStack, Segs, caption } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: the residual is still hot
 // Two glass towers of levels on one energy scale (the ruler at the left, MeV above the compound's ground state): the

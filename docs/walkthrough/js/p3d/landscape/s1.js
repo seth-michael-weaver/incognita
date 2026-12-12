@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=ad7d4343';
-import { CELLS, Chart, DARK, FAINT, PALE, SOFT, U, floor, hoverMark, legend, lifeCol, lifeU, paled, put, sym, tipOf, wx, wz, zReadout } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=1c56e83d';
+import { CELLS, Chart, DARK, FAINT, PALE, SOFT, U, floor, hoverMark, legend, lifeCol, lifeU, paled, put, sym, tipOf, wx, wz, zReadout } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: the chart of nuclides
 // Every nucleus ever seen is a block on the floor: neutrons N to the right, protons Z away from you. Its colour is how

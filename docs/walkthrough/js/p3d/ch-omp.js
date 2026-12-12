@@ -2,14 +2,14 @@
  * physics (k = 0.2197 sqrt(E), the eikonal wave through a complex well, the schematic T_l and sigma_R) is that chapter's,
  * in omp/common.js. Steps 1-3 share one wave-sheet scene (omp/wave.js); 4 the rings and the volley; 5 the swing distance;
  * 6 the sum. */
-import { TAU, rng } from './engine.js?v=ad7d4343';
-import { shots, resetTally } from './omp/common.js?v=ad7d4343';
-import wave1 from './omp/s1.js?v=ad7d4343';
-import wave2 from './omp/s2.js?v=ad7d4343';
-import wave3 from './omp/s3.js?v=ad7d4343';
-import rings from './omp/s4.js?v=ad7d4343';
-import swing from './omp/s5.js?v=ad7d4343';
-import sum from './omp/s6.js?v=ad7d4343';
+import { TAU, rng } from './engine.js?v=1c56e83d';
+import { shots, resetTally } from './omp/common.js?v=1c56e83d';
+import wave1 from './omp/s1.js?v=1c56e83d';
+import wave2 from './omp/s2.js?v=1c56e83d';
+import wave3 from './omp/s3.js?v=1c56e83d';
+import rings from './omp/s4.js?v=1c56e83d';
+import swing from './omp/s5.js?v=1c56e83d';
+import sum from './omp/s6.js?v=1c56e83d';
 
 export default {
   setup(S) {

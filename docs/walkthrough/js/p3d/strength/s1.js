@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, dashed, setLine, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
-import { fE1, E0, G0, S0, log10 } from './phys.js?v=ad7d4343';
-import { chart, hitE, Curve, samples, sci, sup, put, INK, SOFT, FAINT, WARM, YEL, RED, BLUE } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, dashed, setLine, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=1c56e83d';
+import { fE1, E0, G0, S0, log10 } from './phys.js?v=1c56e83d';
+import { chart, hitE, Curve, samples, sci, sup, put, INK, SOFT, FAINT, WARM, YEL, RED, BLUE } from './common.js?v=1c56e83d';
 
 // ================================================================ step 1: E1, the tail of the giant dipole resonance
 // A chart of the E1 strength against photon energy (0 to 25 MeV, strength on a log scale), read straight on. The solid

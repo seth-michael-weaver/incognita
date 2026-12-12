@@ -103,4 +103,4 @@ Object.assign(WT.L.ui, {
   fu_p: "단계마다 한 장씩, 네 장입니다: 장벽, 플라스마, 자석, 블랑켓.",
 });
 /* 3D lessons button and its confirmation (nav.js) */
-Object.assign(WT.L.ui, {"nav_3d": "3D 강의", "ask3d_h": "3D 강의로 이동할까요?", "ask3d_p": "3D 강의는 돌려 보고 조작할 수 있는 장면으로 같은 내용을 보여 줍니다. 지금은 1장만 3D로 제공되며, 나머지 장은 이 페이지로 돌아옵니다. 최신 브라우저가 설치된 컴퓨터에서 가장 잘 작동합니다.", "ask3d_go": "3D로 이동", "ask3d_stay": "여기 머물기"});
+Object.assign(WT.L.ui, {"nav_3d": "3D 강의", "ask3d_h": "3D 강의로 이동할까요?", "ask3d_p": "3D 강의는 돌려 보고 조작할 수 있는 장면으로 같은 내용을 보여 줍니다. 모든 장을 3D로 볼 수 있습니다. 최신 브라우저가 설치된 컴퓨터에서 가장 잘 작동합니다.", "ask3d_go": "3D로 이동", "ask3d_stay": "여기 머물기"});

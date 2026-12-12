@@ -166,4 +166,4 @@ Object.assign(WT.L.ui, {
   in_t_nwdata: "反应堆、武器与核数据", in_s_nwdata: "反应堆与武器", in_w_nwdata: "裂变与聚变；为什么动力堆不会像炸弹那样爆炸；浓缩度等级（天然铀、反应堆燃料、低浓铀的20 %界限）；核临界安全与核查中的核数据。",
 });
 /* 3D lessons button and its confirmation (nav.js) */
-Object.assign(WT.L.ui, {"nav_3d": "3D 课程", "ask3d_h": "进入 3D 课程？", "ask3d_p": "3D 课程用可以旋转和操作的场景讲述同样的内容。目前只有第 1 章有 3D 版本，其他章节会链接回这些页面。建议在使用较新浏览器的电脑上浏览。", "ask3d_go": "进入 3D", "ask3d_stay": "留在这里"});
+Object.assign(WT.L.ui, {"nav_3d": "3D 课程", "ask3d_h": "进入 3D 课程？", "ask3d_p": "3D 课程用可以旋转和操作的场景讲述同样的内容。所有章节都有 3D 版本。建议在使用较新浏览器的电脑上浏览。", "ask3d_go": "进入 3D", "ask3d_stay": "留在这里"});

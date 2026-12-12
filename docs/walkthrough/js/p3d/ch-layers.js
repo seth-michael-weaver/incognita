@@ -2,12 +2,12 @@
  * controls; setup(S) mirrors that chapter's state and button handlers, and the picture uses its very formulas
  * (layers/common.js): one illustrative reaction, the engine's line, the own-measurement nudge, TERRA's anchoring inside
  * the measured window and the band whose width the slider scales. Scenes are in js/p3d/layers/. */
-import { press } from './layers/common.js?v=ad7d4343';
-import s1 from './layers/s1.js?v=ad7d4343';
-import s2 from './layers/s2.js?v=ad7d4343';
-import s3 from './layers/s3.js?v=ad7d4343';
-import s4 from './layers/s4.js?v=ad7d4343';
-import s5 from './layers/s5.js?v=ad7d4343';
+import { press } from './layers/common.js?v=1c56e83d';
+import s1 from './layers/s1.js?v=1c56e83d';
+import s2 from './layers/s2.js?v=1c56e83d';
+import s3 from './layers/s3.js?v=1c56e83d';
+import s4 from './layers/s4.js?v=1c56e83d';
+import s5 from './layers/s5.js?v=1c56e83d';
 
 export default {
   setup(S) {

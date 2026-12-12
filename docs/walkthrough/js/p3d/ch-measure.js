@@ -1,15 +1,15 @@
 /* Chapter 17 in 3D: Observables, what the engine finally reports. One scene per step of js/ch/measure.js, which supplies
  * the text and controls (E, Ein, Eout, kT sliders; the Total Monte Carlo buttons); setup(S) mirrors that chapter's state
  * and handlers, and the physics in measure/common.js is that chapter's, so the numbers match the 2D page. */
-import { rng } from './engine.js?v=ad7d4343';
-import { initState } from './measure/common.js?v=ad7d4343';
-import area from './measure/s1.js?v=ad7d4343';
-import doors from './measure/s2.js?v=ad7d4343';
-import detect from './measure/s3.js?v=ad7d4343';
-import angle from './measure/s4.js?v=ad7d4343';
-import star from './measure/s5.js?v=ad7d4343';
-import hot from './measure/s6.js?v=ad7d4343';
-import tmc from './measure/s7.js?v=ad7d4343';
+import { rng } from './engine.js?v=1c56e83d';
+import { initState } from './measure/common.js?v=1c56e83d';
+import area from './measure/s1.js?v=1c56e83d';
+import doors from './measure/s2.js?v=1c56e83d';
+import detect from './measure/s3.js?v=1c56e83d';
+import angle from './measure/s4.js?v=1c56e83d';
+import star from './measure/s5.js?v=1c56e83d';
+import hot from './measure/s6.js?v=1c56e83d';
+import tmc from './measure/s7.js?v=1c56e83d';
 
 export default {
   setup(S) {

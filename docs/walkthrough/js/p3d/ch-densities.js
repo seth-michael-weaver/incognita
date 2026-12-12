@@ -2,11 +2,11 @@
  * controls (δW, Eₓ, the scale on ã, the "tangent" button); the physics is that chapter's, ported in densities/common.js
  * (Ignatyuk's a(U), the Fermi gas, the constant-temperature tangent, the matching root and its fallback, D₀), so the
  * numbers match the 2D page. */
-import fg from './densities/s1.js?v=ad7d4343';
-import ct from './densities/s2.js?v=ad7d4343';
-import root from './densities/s3.js?v=ad7d4343';
-import fail from './densities/s4.js?v=ad7d4343';
-import d0 from './densities/s5.js?v=ad7d4343';
+import fg from './densities/s1.js?v=1c56e83d';
+import ct from './densities/s2.js?v=1c56e83d';
+import root from './densities/s3.js?v=1c56e83d';
+import fail from './densities/s4.js?v=1c56e83d';
+import d0 from './densities/s5.js?v=1c56e83d';
 
 export default {
   setup(S) {

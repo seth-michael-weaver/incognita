@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball } from '../engine.js?v=ad7d4343';
-import { lineXY, BLUE, FAINT, INK, ORANGE, PURPLE, SOFT, solve, log10, put, Ribbon, rod, card, segs, sup } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball } from '../engine.js?v=1c56e83d';
+import { lineXY, BLUE, FAINT, INK, ORANGE, PURPLE, SOFT, solve, log10, put, Ribbon, rod, card, segs, sup } from './common.js?v=1c56e83d';
 
 // ================================================================ step 6: the low-energy end
 // The 2D page's log-log chart, straight on: T0 (s-wave, blue) and T1 (p-wave, purple) from 1 eV to 300 keV. The dashed

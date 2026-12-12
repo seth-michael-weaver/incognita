@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, arrow } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM_TXT, COOL_TXT, ALPHA_TXT, put, P2, ek, Nucleus, shelf, lightShelf, arcCurve } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, arrow } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM_TXT, COOL_TXT, ALPHA_TXT, put, P2, ek, Nucleus, shelf, lightShelf, arcCurve } from './common.js?v=1c56e83d';
 
 // ================================================================ step 2: a rotor and its coupled channels
 // Left: a stretched nucleus (A = 150, 62 protons; the 2D chapter's) with the stretch beta2 of the slider. "Push it up a

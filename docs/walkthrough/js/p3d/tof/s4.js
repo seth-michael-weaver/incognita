@@ -1,6 +1,6 @@
-import { THREE, C, HEX, SMALL, label, dynLabel } from '../engine.js?v=ad7d4343';
-import { SOFT, INK, BLUE, WARM, PURP, E0, GT, DOP, ELO, EHI, NG, mc, meV, sync, count, put } from './common.js?v=ad7d4343';
-import { rig, CAM } from './rig.js?v=ad7d4343';
+import { THREE, C, HEX, SMALL, label, dynLabel } from '../engine.js?v=1c56e83d';
+import { SOFT, INK, BLUE, WARM, PURP, E0, GT, DOP, ELO, EHI, NG, mc, meV, sync, count, put } from './common.js?v=1c56e83d';
+import { rig, CAM } from './rig.js?v=1c56e83d';
 
 // ================================================================ step 4: longer pulses, shorter flights, and the dip blurs
 // The beamline and chart again. Under the chart, the three things that set the dip's width, each drawn as a bar on the

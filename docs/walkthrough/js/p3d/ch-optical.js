@@ -1,14 +1,14 @@
 /* Chapter 23 in 3D: the optical model, solved. One scene per step of js/ch/optical.js, which supplies the text and the
  * controls (E, L, "Switch off absorption", "Switch off spin-orbit"); setup and the per-step entries mirror that chapter's,
  * and the physics (KD03 for n + iron-56, Numerov, matching to S) is its own, in optical/common.js, so the numbers match. */
-import { clamp } from './engine.js?v=ad7d4343';
-import { press } from './optical/common.js?v=ad7d4343';
-import pot from './optical/s1.js?v=ad7d4343';
-import wave from './optical/s2.js?v=ad7d4343';
-import smat from './optical/s3.js?v=ad7d4343';
-import so from './optical/s4.js?v=ad7d4343';
-import sums from './optical/s5.js?v=ad7d4343';
-import s0 from './optical/s6.js?v=ad7d4343';
+import { clamp } from './engine.js?v=1c56e83d';
+import { press } from './optical/common.js?v=1c56e83d';
+import pot from './optical/s1.js?v=1c56e83d';
+import wave from './optical/s2.js?v=1c56e83d';
+import smat from './optical/s3.js?v=1c56e83d';
+import so from './optical/s4.js?v=1c56e83d';
+import sums from './optical/s5.js?v=1c56e83d';
+import s0 from './optical/s6.js?v=1c56e83d';
 
 // the 2D page's step entries, then the scene's own
 const on = (sc, f) => Object.assign({}, sc, { enter(S) { f(S); sc.enter && sc.enter.call(this, S); }, mount(S, el) { press('abs', S.target.absOn < 0.5); press('so', S.target.soOn < 0.5); sc.mount && sc.mount.call(this, S, el); } });

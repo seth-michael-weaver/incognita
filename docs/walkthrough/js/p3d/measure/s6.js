@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, SMALL, label, dynLabel, glowSprite, Pool } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM, LEVELS, put } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, smooth, SMALL, label, dynLabel, glowSprite, Pool } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM, LEVELS, put } from './common.js?v=1c56e83d';
 
 // ================================================================ step 6: thermally excited targets
 // The target's six lowest levels as glass shelves (height = energy, stretched near the bottom as on the 2D page, so the

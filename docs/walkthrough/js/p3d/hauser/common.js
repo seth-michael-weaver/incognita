@@ -3,7 +3,7 @@
  * WT.mods.hauser.calc = { hf, wfc, Tlj, limitW, blocks } (Moldauer's nu and 32-point Gauss-Laguerre, HRTW with 60
  * iterations, the illustrative iron-like target). The scenes call those very functions, so every number matches the 2D
  * page; the few constants below are copied from that file for the labels (levels, continuum start, kR). */
-import { THREE, C, HEX, SMALL, label, dynLabel } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, SMALL, label, dynLabel } from '../engine.js?v=1c56e83d';
 
 export const calc = () => window.WT.mods.hauser.calc;
 export const A = 56, MU = A / (A + 1), RF = 1.35 * Math.cbrt(A);

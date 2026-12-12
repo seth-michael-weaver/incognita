@@ -1,6 +1,6 @@
-import { C, SMALL, REDUCED } from '../engine.js?v=ad7d4343';
-import { GN, fit, fitTick, mc, sync, count } from './common.js?v=ad7d4343';
-import { rig, CAM, LEGEND } from './rig.js?v=ad7d4343';
+import { C, SMALL, REDUCED } from '../engine.js?v=1c56e83d';
+import { GN, fit, fitTick, mc, sync, count } from './common.js?v=1c56e83d';
+import { rig, CAM, LEGEND } from './rig.js?v=1c56e83d';
 
 // ================================================================ step 5: working backwards, the fit
 // The same experiment; now the fit's current guess is a blue curve on the chart. It starts from a neutron width nearly

@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, TAU, SMALL, label, dynLabel, glowSprite, dashed, Pool } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, BLUE, ACC, put, camFrame, nucleusCluster, sampleOut, seedDetect, preeqFrac, Pile, bar } from './common.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, TAU, SMALL, label, dynLabel, glowSprite, dashed, Pool } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, BLUE, ACC, put, camFrame, nucleusCluster, sampleOut, seedDetect, preeqFrac, Pile, bar } from './common.js?v=1c56e83d';
 
 // ================================================================ step 3: emission spectra, by time of flight
 // A pulsed beam comes in from the left to a target inside a ring of detector tiles (the forward half, facing along the

@@ -1,5 +1,5 @@
-import { THREE, C, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, Photons } from '../engine.js?v=ad7d4343';
-import { pill, NUC, KEYS, model, samplePath, keyOf, exitOf, ST, INK, SOFT, GREEN, buildBoard, hopPt, XN, ZZ, TOP, KIDX, dzdn, balls, put, caption, _v } from './common.js?v=ad7d4343';
+import { THREE, C, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, Photons } from '../engine.js?v=1c56e83d';
+import { pill, NUC, KEYS, model, samplePath, keyOf, exitOf, ST, INK, SOFT, GREEN, buildBoard, hopPt, XN, ZZ, TOP, KIDX, dzdn, balls, put, caption, _v } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: residual production
 // The board, flat, each square with shelves: a light pad for the ground state and, on the two squares that have one, a

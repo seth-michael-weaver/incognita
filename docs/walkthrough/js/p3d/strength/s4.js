@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, Pool } from '../engine.js?v=ad7d4343';
-import { SN, GGMEAS, TAU, gammaWidth, log10 } from './phys.js?v=ad7d4343';
-import { chart, hitE, put, INK, SOFT, FAINT, YEL, PUR, GRN } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, Pool } from '../engine.js?v=1c56e83d';
+import { SN, GGMEAS, TAU, gammaWidth, log10 } from './phys.js?v=1c56e83d';
+import { chart, hitE, put, INK, SOFT, FAINT, YEL, PUR, GRN } from './common.js?v=1c56e83d';
 
 // ================================================================ step 4: the average radiative width
 // Top: where the width comes from, photon by photon. The contribution to <Gamma_gamma> per MeV of photon energy, as two

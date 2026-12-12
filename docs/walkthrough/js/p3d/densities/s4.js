@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, label, glowSprite, ball, arrow } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, WARM, GREEN, COOL, LOG10E, PB, lnRhoF, TF, Fmatch, lowLim, rootOf, Tmemp, board, Ribbon, Columns, bar, tagLabel, decLab, put, LS } from './common.js?v=ad7d4343';
-import { fmtRho } from './s1.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, label, glowSprite, ball, arrow } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, WARM, GREEN, COOL, LOG10E, PB, lnRhoF, TF, Fmatch, lowLim, rootOf, Tmemp, board, Ribbon, Columns, bar, tagLabel, decLab, put, LS } from './common.js?v=1c56e83d';
+import { fmtRho } from './s1.js?v=1c56e83d';
 
 // ================================================================ step 4: when there is no joint
 // The lead-like nucleus (A = 208, δW = −8 MeV) on the same kind of chart. Its Fermi gas (blue columns and line) is held

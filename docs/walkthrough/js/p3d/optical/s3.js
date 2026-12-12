@@ -1,5 +1,5 @@
-import { THREE, camera, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop } from '../engine.js?v=ad7d4343';
-import { BLUE, FAINT, INK, ORANGE, RED, SOFT, log10, solve, put, segs } from './common.js?v=ad7d4343';
+import { THREE, camera, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, hoop } from '../engine.js?v=1c56e83d';
+import { BLUE, FAINT, INK, ORANGE, RED, SOFT, log10, solve, put, segs } from './common.js?v=1c56e83d';
 
 // ================================================================ step 3: from the wave to S and T
 // The floor is the complex plane of S (Re S to the right, Im S away from you) with the unit circle |S| = 1 drawn on it.

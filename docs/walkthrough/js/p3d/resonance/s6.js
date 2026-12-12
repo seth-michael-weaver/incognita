@@ -3,8 +3,8 @@
  * sets its capture; the blue disc on the right of the row has an area in proportion to that thermal cross section, and
  * then a dot flies into the pile on the far right (a log scale of barns, stacked four dots a layer). New ladders enter at
  * the top; the line at the bottom compares the spread of thermal capture with that of the resonance integral. */
-import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, Pool } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, NEU, ETH, log10, fmtB, ens, addRow, PeakSet, Segs, put } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, Pool } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, NEU, ETH, log10, fmtB, ens, addRow, PeakSet, Segs, put } from './common.js?v=1c56e83d';
 
 const NR = SMALL ? 11 : 18, TOP = 13.4, RH = SMALL ? 1.45 : 0.95, ELO = -25, EHI = 70, RX0 = -15.5, RX1 = 0.6, DX = 4.4;
 const PX0 = 7.4, PX1 = 15.8, PY = 1.2, LO = 0.1, HI = 1000, NB = 16, BW = (PX1 - PX0) / NB, DR = 0.15, PITCH = 0.32, PER = 2;

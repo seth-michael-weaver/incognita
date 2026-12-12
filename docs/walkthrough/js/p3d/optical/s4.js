@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, arrow, hoop } from '../engine.js?v=ad7d4343';
-import { lineXY, BLUE, FAINT, INK, ORANGE, PURPLE, SOFT, KD, allWaves, kOf, put, Ribbon, rod, segs, _v, _c } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, arrow, hoop } from '../engine.js?v=1c56e83d';
+import { lineXY, BLUE, FAINT, INK, ORANGE, PURPLE, SOFT, KD, allWaves, kOf, put, Ribbon, rod, segs, _v, _c } from './common.js?v=1c56e83d';
 
 // ================================================================ step 4: spin-orbit splits j
 // Every partial wave l gets two columns: solid blue for j = l + 1/2 (spin along the orbit), purple glass for j = l - 1/2

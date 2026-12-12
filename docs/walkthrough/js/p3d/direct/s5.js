@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, arrow, dashed, line } from '../engine.js?v=ad7d4343';
-import { INK, SOFT, FAINT, WARM_TXT, put, P2, P3, ek, Nucleus } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, arrow, dashed, line } from '../engine.js?v=1c56e83d';
+import { INK, SOFT, FAINT, WARM_TXT, put, P2, P3, ek, Nucleus } from './common.js?v=1c56e83d';
 
 // ================================================================ step 5: giant resonances
 // Top: three nuclei of the 2D chapter's medium mass (A = 100), each moving as a whole: breathing (r = R (1 + 0.13 s)),

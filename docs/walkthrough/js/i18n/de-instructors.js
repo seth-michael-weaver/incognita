@@ -168,4 +168,4 @@ Object.assign(WT.L.ui, {
   in_t_nwdata: "Reaktoren, Waffen und Kerndaten", in_s_nwdata: "Reaktor oder Waffe", in_w_nwdata: "Spaltung und Fusion; warum ein Leistungsreaktor nicht wie eine Bombe explodieren kann; Anreicherungsstufen (natürlich, Reaktorbrennstoff, die 20-%-Grenze für LEU); Kerndaten in der Kritikalitätssicherheit und der Verifikation.",
 });
 /* 3D lessons button and its confirmation (nav.js) */
-Object.assign(WT.L.ui, {"nav_3d": "3D-Lektionen", "ask3d_h": "Zu den 3D-Lektionen wechseln?", "ask3d_p": "Die 3D-Lektionen erzählen dieselbe Geschichte mit Szenen zum Drehen und Ausprobieren. Bisher ist Kapitel 1 in 3D; die anderen Kapitel führen zurück auf diese Seiten. Am besten auf einem Computer mit aktuellem Browser.", "ask3d_go": "Zu 3D wechseln", "ask3d_stay": "Hier bleiben"});
+Object.assign(WT.L.ui, {"nav_3d": "3D-Lektionen", "ask3d_h": "Zu den 3D-Lektionen wechseln?", "ask3d_p": "Die 3D-Lektionen erzählen dieselbe Geschichte mit Szenen zum Drehen und Ausprobieren. Alle Kapitel gibt es in 3D. Am besten auf einem Computer mit aktuellem Browser.", "ask3d_go": "Zu 3D wechseln", "ask3d_stay": "Hier bleiben"});

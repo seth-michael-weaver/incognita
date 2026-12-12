@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashed, setLine, Photons } from '../engine.js?v=ad7d4343';
-import { SN, spec } from './phys.js?v=ad7d4343';
-import { Curve, put, INK, SOFT, FAINT, WARM, YEL } from './common.js?v=ad7d4343';
+import { THREE, C, clamp, lerp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashed, setLine, Photons } from '../engine.js?v=1c56e83d';
+import { SN, spec } from './phys.js?v=1c56e83d';
+import { Curve, put, INK, SOFT, FAINT, WARM, YEL } from './common.js?v=1c56e83d';
 
 // ================================================================ step 3: Brink-Axel
 // A ridge of primary spectra standing on a glass floor. Across: photon energy (0 to 8 MeV, read on the floor's MeV lines,

@@ -1,6 +1,6 @@
 /* Chapter 9 in 3D (Compound-nucleus decay): the 2D chapter's physics (js/ch/decay.js, ported unchanged: the same
  * formulas, data and numbers) and the small 3D helpers the seven scenes share (doors, instanced balls, glows, a hot nucleus). */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, glowSprite, fresnelBall, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, glowSprite, fresnelBall, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=1c56e83d';
 
 // ================================================================ physics (as in js/ch/decay.js)
 export const SEP = { n: 8.0, p: 9.0, a: 7.0 }, BAR = { p: 4.0, a: 7.5 }, BW = { p: 0.6, a: 0.4 };
