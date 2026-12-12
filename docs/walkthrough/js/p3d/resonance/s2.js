@@ -2,8 +2,8 @@
  * (top, grey), repelling random-matrix levels (middle, blue), two repelling sequences mixed (bottom, violet). A white bar
  * on a strip's front edge marks each near-coincidence (two levels closer than a fifth of the average spacing), so the
  * clumps of the top row and their rarity in the middle row are seen at a glance. "Draw again" grows a fresh sample. */
-import { THREE, C, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, draws, meanRatio, R, PeakSet, floorStrip, put } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, SMALL, REDUCED, label, dynLabel } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, draws, meanRatio, R, PeakSet, floorStrip, put } from './common.js?v=ad7d4343';
 
 const X0 = -14, X1 = 14, L = X1 - X0, NSHOW = 26, PX = L / NSHOW, HT = 2.2, YS = [8.6, 3.1, -2.4], CLOSE = 0.2, ZE = 0.9;
 const ROWS = [

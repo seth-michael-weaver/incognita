@@ -1,5 +1,5 @@
-import { THREE, C, clamp, smooth, TAU, SMALL, rng, label, dynLabel, glowSprite, dashed, arrow, Pool } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, BLUE, kalbachA, kal, put, nucleusCluster } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, TAU, SMALL, rng, label, dynLabel, glowSprite, dashed, arrow, Pool } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, BLUE, kalbachA, kal, put, nucleusCluster } from './common.js?v=ad7d4343';
 
 // ================================================================ step 4: angular distributions
 // The petal is a solid of revolution round the beam (which comes from the left): its distance from the nucleus in each

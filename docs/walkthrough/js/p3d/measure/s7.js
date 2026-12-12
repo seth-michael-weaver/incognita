@@ -1,5 +1,5 @@
-import { THREE, C, clamp, smooth, SMALL, label, dynLabel, glowSprite, dashedRing } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, put, nucleusCluster, sigTmc, addVariant } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, SMALL, label, dynLabel, glowSprite, dashedRing } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, put, nucleusCluster, sigTmc, addVariant } from './common.js?v=ad7d4343';
 
 // ================================================================ step 7: Total Monte Carlo
 // Three dials at the top are the engine's inputs (optical well depth, level density, photon strength); each run nudges

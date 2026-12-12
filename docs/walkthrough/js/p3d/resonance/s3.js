@@ -3,8 +3,8 @@
  * drops a white ball onto it at x; a violet square of side |x| (area x squared) grows beside it, then reshapes into the
  * next peak at the right end of the row; a dot flies off into the pile on the right. The pile is stacked in depth (six
  * dots a layer), so its height counts the rolls; the dashed steps are the Porter-Thomas law for the same number. */
-import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, ball, line, dashed, setLine, Pool } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, PHOT, pt, seedPT, commitTree, startRoll, chi1cdf, PeakSet, floorStrip, put } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, ball, line, dashed, setLine, Pool } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, PHOT, pt, seedPT, commitTree, startRoll, chi1cdf, PeakSet, floorStrip, put } from './common.js?v=ad7d4343';
 
 const NT = SMALL ? 12 : 18, RX0 = -15.5, RX1 = 1.0, SLOT = (RX1 - RX0) / NT, YG = 3.2, HMEAN = 1.3, HCAP = 0.3, MAXH = 7.6;
 const PX0 = 4.8, PX1 = 14.6, NB = 13, BW = (PX1 - PX0) / NB, DR = 0.17, PITCH = 0.36;

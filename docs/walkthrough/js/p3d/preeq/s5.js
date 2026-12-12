@@ -1,5 +1,5 @@
-import { THREE, C, SMALL, REDUCED, smooth, glowSprite, label, dynLabel } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, WARM, put, tag, Balls, Rings, DEPTH, UP, configs, configAt, fmtN, plural } from './common.js?v=842dc8ba';
+import { THREE, C, SMALL, REDUCED, smooth, glowSprite, label, dynLabel } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, WARM, put, tag, Balls, Rings, DEPTH, UP, configs, configAt, fmtN, plural } from './common.js?v=ad7d4343';
 
 // ================================================================ step 5: counting the arrangements (Pauli blocking)
 // One neutron well as a tall glass ladder, rungs 1 MeV apart: empty rungs above the Fermi surface, full ones below, down

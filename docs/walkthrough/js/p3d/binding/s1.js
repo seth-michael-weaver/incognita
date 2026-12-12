@@ -1,5 +1,5 @@
-import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, nucleonMesh } from '../engine.js?v=842dc8ba';
-import { bOf, bF, nameOf, zOf, TOP, XA, X0, ZF, INK, SOFT, GREEN, WARM, put, fillNucleus, buildChart } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, nucleonMesh } from '../engine.js?v=ad7d4343';
+import { bOf, bF, nameOf, zOf, TOP, XA, X0, ZF, INK, SOFT, GREEN, WARM, put, fillNucleus, buildChart } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: the curve, and where a nucleus sits on it
 // The measured binding energy per nucleon as a lit green slab, read straight on: A along the bottom, MeV per nucleon up

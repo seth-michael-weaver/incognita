@@ -1,6 +1,6 @@
-import { THREE, C, clamp, smooth, rng, SMALL, label, dynLabel, glowSprite, line } from '../engine.js?v=842dc8ba';
-import { SOFT, PURP, YEL, E0, NAT, sigAny, sync, count, put } from './common.js?v=842dc8ba';
-import { rig, CAM, BY } from './rig.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, rng, SMALL, label, dynLabel, glowSprite, line } from '../engine.js?v=ad7d4343';
+import { SOFT, PURP, YEL, E0, NAT, sigAny, sync, count, put } from './common.js?v=ad7d4343';
+import { rig, CAM, BY } from './rig.js?v=ad7d4343';
 
 // ================================================================ step 3: a thick sample, and the dip saturates
 // The same beamline and chart (the chart moved right), plus, on the left, the sample magnified: a purple block, the beam

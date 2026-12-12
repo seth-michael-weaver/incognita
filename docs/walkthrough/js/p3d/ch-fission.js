@@ -1,14 +1,14 @@
 /* Chapter 12 in 3D: fission. One scene per step of js/ch/fission.js, which supplies the text and the controls; the
  * physics is that chapter's (the liquid-drop and shell-carved deformation landscape, WKB and Hill-Wheeler transmission,
  * transition-state gates and the continuum, humps in series, and the multi-chance chain), in js/p3d/fission/. */
-import { rng } from './engine.js?v=842dc8ba';
-import { B_OUT } from './fission/common.js?v=842dc8ba';
-import drop from './fission/s1.js?v=842dc8ba';
-import path from './fission/s2.js?v=842dc8ba';
-import tunnel from './fission/s3.js?v=842dc8ba';
-import gates from './fission/s4.js?v=842dc8ba';
-import series from './fission/s5.js?v=842dc8ba';
-import chance from './fission/s6.js?v=842dc8ba';
+import { rng } from './engine.js?v=ad7d4343';
+import { B_OUT } from './fission/common.js?v=ad7d4343';
+import drop from './fission/s1.js?v=ad7d4343';
+import path from './fission/s2.js?v=ad7d4343';
+import tunnel from './fission/s3.js?v=ad7d4343';
+import gates from './fission/s4.js?v=ad7d4343';
+import series from './fission/s5.js?v=ad7d4343';
+import chance from './fission/s6.js?v=ad7d4343';
 
 export default {
   // the 2D chapter's state and buttons, unchanged

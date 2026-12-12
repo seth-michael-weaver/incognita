@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, hoop, ball } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, PHOT, PHOT_TXT, WARM_TXT, A0, Z0, dropWeights, pick, put, ek, _m, _q, _s, _v, _c, Waves } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, hazeColumn, hoop, ball } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, PHOT, PHOT_TXT, WARM_TXT, A0, Z0, dropWeights, pick, put, ek, _m, _q, _s, _v, _c, Waves } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: a hot state sheds photons
 // A glass column of states, height = energy (ruler at the left). Below 2 MeV a few named levels (rings); above, a crowd of

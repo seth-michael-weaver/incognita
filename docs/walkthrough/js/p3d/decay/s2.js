@@ -1,5 +1,5 @@
-import { label, dynLabel } from '../engine.js?v=842dc8ba';
-import { THREE, C, HEX, clamp, smooth, SMALL, rhoRes, Tsum, pick, follow, INK, SOFT, FAINT, WARM, BLUE, put, K, Inst, balls, Glows, Doors, hotNucleus, heapPos, _v, _w } from './common.js?v=842dc8ba';
+import { label, dynLabel } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, SMALL, rhoRes, Tsum, pick, follow, INK, SOFT, FAINT, WARM, BLUE, put, K, Inst, balls, Glows, Doors, hotNucleus, heapPos, _v, _w } from './common.js?v=ad7d4343';
 
 // ================================================================ step 2: evaporation spectra
 // Three tiers, read top to bottom, as in the 2D picture. At the top the hot nucleus. Under it a row of 14 neutron doors,

@@ -2,7 +2,7 @@
  * ported line for line so every number matches the 2D page, the chapter's running state (the neutron walk, the rolled
  * widths, the slowing-down neutrons, the ensemble of ladders), and the drawing helpers the scenes share: PeakSet draws
  * many Breit-Wigner peaks as glowing translucent blades in a handful of draw calls. */
-import { THREE, C, HEX, clamp, lerp, TAU, rng, Pool } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, TAU, rng, Pool } from '../engine.js?v=ad7d4343';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), COOL = HEX(C.cool), PHOT = HEX(C.photon), NEU = HEX(C.neutron), WARM = HEX(C.warm), ACC = HEX(C.accent);
 

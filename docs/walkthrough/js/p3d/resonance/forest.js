@@ -6,8 +6,8 @@
  *   orange flash and photons (yellow wave packets) fly out. Click a peak, or the floor, to send the neutron there.
  * Step 4 ('params'): the ladder regrown live from the sliders; s-wave peaks (solid) stand in the front lane, p-wave
  *   peaks (outlined) in the lane behind, so the two families can be told apart and the p-waves' growth to the right shows. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, Photons } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, NEU, EMAX, S1, WX, log10, forestOf, sigVis, fmtB, walk, PeakSet, floorStrip, put } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, Photons } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, NEU, EMAX, S1, WX, log10, forestOf, sigVis, fmtB, walk, PeakSet, floorStrip, put } from './common.js?v=ad7d4343';
 
 const X0 = -14, X1 = 14, L = X1 - X0, HMAX = 10, ZF = 1.9, ZN = 1.05, HOP = 0.34;
 const X = (e) => X0 + (L * e) / EMAX, PPE = L / EMAX;

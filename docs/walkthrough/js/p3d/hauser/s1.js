@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, SMALL, REDUCED, glowSprite, fresnelBall, ball, dashed } from '../engine.js?v=842dc8ba';
-import { calc, MU, RF, eTxt, INK, SOFT, FAINT, WARM, lab, dlab, segs, boxEdges, Flow, arcAt, pickW } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, SMALL, REDUCED, glowSprite, fresnelBall, ball, dashed } from '../engine.js?v=ad7d4343';
+import { calc, MU, RF, eTxt, INK, SOFT, FAINT, WARM, lab, dlab, segs, boxEdges, Flow, arcAt, pickW } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: a transmission for every channel
 // A row of glass columns on a floor, one per (l, j) of the incident neutron (pairs for l = 1..6: hollow j = l - 1/2,

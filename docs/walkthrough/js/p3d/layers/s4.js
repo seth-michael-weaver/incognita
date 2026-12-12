@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, label, dynLabel } from '../engine.js?v=842dc8ba';
-import { CAM, CAPY, Chart, INK, SOFT, FAINT, put, chartTip } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, label, dynLabel } from '../engine.js?v=ad7d4343';
+import { CAM, CAPY, Chart, INK, SOFT, FAINT, put, chartTip } from './common.js?v=ad7d4343';
 
 // ================================================================ step 4: layer 4, honest error bars
 // An orange glassy band wraps TERRA's line: narrow where the measurements pin it down, wide elsewhere; the slider scales

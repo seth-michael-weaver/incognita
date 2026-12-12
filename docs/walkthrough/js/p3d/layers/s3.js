@@ -1,5 +1,5 @@
-import { HEX, C, dynLabel } from '../engine.js?v=842dc8ba';
-import { CAM, CAPY, Chart, INK, put, chartTip } from './common.js?v=842dc8ba';
+import { HEX, C, dynLabel } from '../engine.js?v=ad7d4343';
+import { CAM, CAPY, Chart, INK, put, chartTip } from './common.js?v=ad7d4343';
 
 // ================================================================ step 3: layer 3, following good data (TERRA)
 // A column of pale light stands over the measured part of the energy range (the slider widens it); only the

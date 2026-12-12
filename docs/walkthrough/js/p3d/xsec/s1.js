@@ -1,5 +1,5 @@
-import { SMALL, label, dynLabel } from '../engine.js?v=842dc8ba';
-import { Sheet, barnCard, camFrame, zoomCam, at, put, readout, coverLine, sheetTip, INK, SOFT, FAINT, COOL, SW, SD } from './common.js?v=842dc8ba';
+import { SMALL, label, dynLabel } from '../engine.js?v=ad7d4343';
+import { Sheet, barnCard, camFrame, zoomCam, at, put, readout, coverLine, sheetTip, INK, SOFT, FAINT, COOL, SW, SD } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: hit or miss
 // The sheet of nuclei lies flat; neutrons rain straight down onto it. Inside a disc: an orange flash (it reacted). Between

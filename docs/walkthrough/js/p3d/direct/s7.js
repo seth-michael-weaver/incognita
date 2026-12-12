@@ -1,5 +1,5 @@
-import { THREE, C, clamp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, WARM_TXT, NEU_TXT, put, Nucleus, GlowPts, segs } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, WARM_TXT, NEU_TXT, put, Nucleus, GlowPts, segs } from './common.js?v=ad7d4343';
 
 // ================================================================ step 7: direct versus compound flux
 // A beam of neutrons of energy E comes in from the left, spread over a disc of aim points (in 3D, all round the nucleus).

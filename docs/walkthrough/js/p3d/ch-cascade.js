@@ -2,13 +2,13 @@
  * the physics (the small flux-propagation model, first-emission spectrum, exclusive histories) is that chapter's, ported
  * in cascade/phys.js, so the numbers match the 2D page. setup(S) mirrors the 2D chapter's state and buttons; each
  * scene's enter(S) does what the 2D chapter's step function does (initial slider values, fresh starts). */
-import { rng } from './engine.js?v=842dc8ba';
-import { CHANNELS, model, samplePath, ST } from './cascade/common.js?v=842dc8ba';
-import second from './cascade/s1.js?v=842dc8ba';
-import chart from './cascade/s2.js?v=842dc8ba';
-import topdown from './cascade/s3.js?v=842dc8ba';
-import channels from './cascade/s4.js?v=842dc8ba';
-import ends, { fireBatch } from './cascade/s5.js?v=842dc8ba';
+import { rng } from './engine.js?v=ad7d4343';
+import { CHANNELS, model, samplePath, ST } from './cascade/common.js?v=ad7d4343';
+import second from './cascade/s1.js?v=ad7d4343';
+import chart from './cascade/s2.js?v=ad7d4343';
+import topdown from './cascade/s3.js?v=ad7d4343';
+import channels from './cascade/s4.js?v=ad7d4343';
+import ends, { fireBatch } from './cascade/s5.js?v=ad7d4343';
 
 export default {
   setup(S) {

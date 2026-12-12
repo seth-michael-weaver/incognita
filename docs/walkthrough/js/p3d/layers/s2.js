@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, REDUCED, SMALL, label, dynLabel, Pool } from '../engine.js?v=842dc8ba';
-import { CAM, CAPY, Chart, INK, SOFT, STACK, XW, YW, engine, put, press, pill, chartTip } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, smooth, REDUCED, SMALL, label, dynLabel, Pool } from '../engine.js?v=ad7d4343';
+import { CAM, CAPY, Chart, INK, SOFT, STACK, XW, YW, engine, put, press, pill, chartTip } from './common.js?v=ad7d4343';
 
 // ================================================================ step 2: layer 2, each nucleus's own measurements
 // Four purple cards hang beside the second slab of the stack: the nucleus's own measured values (D0, S0 and S1, <Gg>,

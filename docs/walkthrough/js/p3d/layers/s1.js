@@ -1,5 +1,5 @@
-import { C, HEX, smooth, REDUCED, dynLabel, glowSprite } from '../engine.js?v=842dc8ba';
-import { CAM, CAPY, Chart, INK, XW, YW, engine, put, press, chartTip } from './common.js?v=842dc8ba';
+import { C, HEX, smooth, REDUCED, dynLabel, glowSprite } from '../engine.js?v=ad7d4343';
+import { CAM, CAPY, Chart, INK, XW, YW, engine, put, press, chartTip } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: layer 1, one rule for every nucleus
 // The engine's prediction is the glowing front edge of a blue landscape over neutron energy (a soft light runs along it).

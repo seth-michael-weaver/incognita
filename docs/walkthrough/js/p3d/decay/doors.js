@@ -1,5 +1,5 @@
-import { label, dynLabel, Photons, REDUCED } from '../engine.js?v=842dc8ba';
-import { THREE, C, HEX, clamp, smooth, SMALL, SEP, shares, rooms, fmt, pct, INK, SOFT, FAINT, WARM, put, K, Inst, balls, Glows, Doors, hotNucleus, ALPHA4, _v } from './common.js?v=842dc8ba';
+import { label, dynLabel, Photons, REDUCED } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, SMALL, SEP, shares, rooms, fmt, pct, INK, SOFT, FAINT, WARM, put, K, Inst, balls, Glows, Doors, hotNucleus, ALPHA4, _v } from './common.js?v=ad7d4343';
 
 // ================================================================ steps 1 and 4: the hot nucleus in a room with five doors
 // We stand behind the hot nucleus and look out at a curved wall with one door per way out: photon, neutron, proton, alpha

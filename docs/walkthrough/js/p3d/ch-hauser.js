@@ -2,11 +2,11 @@
  * and controls (sliders lgE, jb, nch; buttons w0 / w1); setup(S) mirrors that chapter's state and handlers. The numbers
  * come from the 2D chapter's own functions (WT.mods.hauser.calc: transmissions, J^pi blocks, Moldauer, HRTW), so they
  * match the 2D page exactly. Scenes are in js/p3d/hauser/. */
-import tlj from './hauser/s1.js?v=842dc8ba';
-import group from './hauser/s2.js?v=842dc8ba';
-import wfc from './hauser/s3.js?v=842dc8ba';
-import curves from './hauser/s4.js?v=842dc8ba';
-import limit from './hauser/s5.js?v=842dc8ba';
+import tlj from './hauser/s1.js?v=ad7d4343';
+import group from './hauser/s2.js?v=ad7d4343';
+import wfc from './hauser/s3.js?v=ad7d4343';
+import curves from './hauser/s4.js?v=ad7d4343';
+import limit from './hauser/s5.js?v=ad7d4343';
 
 export default {
   setup(S) {

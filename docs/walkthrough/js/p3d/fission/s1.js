@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, glowSprite, arrow, Sparks } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, WARM_TXT, CP_LD, herm, put, tag, stat, Ribbon, Drop } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, smooth, SMALL, REDUCED, glowSprite, arrow, Sparks } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, WARM_TXT, CP_LD, herm, put, tag, stat, Ribbon, Drop } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: a charged liquid drop
 // A uranium-like drop (92 protons, 146 neutrons) inside its glowing surface. Grey arrows all round squeeze it (surface

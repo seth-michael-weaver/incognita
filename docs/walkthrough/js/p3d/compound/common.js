@@ -1,6 +1,6 @@
 /* Chapter 8 in 3D (The compound nucleus): helpers the six scenes share. The physics is in phys.js (the 2D chapter's). */
-import { THREE, C, HEX, FRAG_END, SMALL } from '../engine.js?v=842dc8ba';
-export * from './phys.js?v=842dc8ba';
+import { THREE, C, HEX, FRAG_END, SMALL } from '../engine.js?v=ad7d4343';
+export * from './phys.js?v=ad7d4343';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron), ACC = HEX(C.accent),
   GREEN = HEX(C.fission), COOL = HEX(C.cool), PHOT = HEX(C.photon);

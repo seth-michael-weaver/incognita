@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, gauss, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashed, setLine, Sparks } from '../engine.js?v=842dc8ba';
-import { TOP, P0, ww, sig3, fmtT, INK, SOFT, put, _m, _q, _s, _v, _c, segs, dashSegs } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, gauss, SMALL, REDUCED, label, dynLabel, glowSprite, ball, dashed, setLine, Sparks } from '../engine.js?v=ad7d4343';
+import { TOP, P0, ww, sig3, fmtT, INK, SOFT, put, _m, _q, _s, _v, _c, segs, dashSegs } from './common.js?v=ad7d4343';
 
 // ================================================================ step 2: decay heat after shutdown
 // Above: a fuel bundle just taken out of the core, glowing orange with the heat its fission products still release; the

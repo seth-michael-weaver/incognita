@@ -1,5 +1,5 @@
-import { label, dynLabel } from '../engine.js?v=842dc8ba';
-import { THREE, C, HEX, clamp, smooth, SMALL, wfNew, wfStats, pick, sum, pct, follow, INK, SOFT, FAINT, WARM, BLUE, YEL, put, K, Inst, balls, Glows, Doors, heapPos, _v, _w } from './common.js?v=842dc8ba';
+import { label, dynLabel } from '../engine.js?v=ad7d4343';
+import { THREE, C, HEX, clamp, smooth, SMALL, wfNew, wfStats, pick, sum, pct, follow, INK, SOFT, FAINT, WARM, BLUE, YEL, put, K, Inst, balls, Glows, Doors, heapPos, _v, _w } from './common.js?v=ad7d4343';
 
 // ================================================================ step 6: elastic enhancement (width fluctuations)
 // Eight resonances, one per row, each an orange glowing ball. On its left the entrance door (the neutron channel, width

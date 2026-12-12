@@ -1,7 +1,7 @@
 /* Chapter 14 in 3D, shared: the physics and data of js/ch/products.js, unchanged (the two-hump mass yield of thermal
  * U-235, the fragment names with Z ~ 92 A / 236, and the Way-Wigner decay heat after a year at full power), plus a few
  * small helpers the two scenes share. */
-import { THREE, C, HEX } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX } from '../engine.js?v=ad7d4343';
 
 export const EL = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd'];
 /** share of fissions (%) that make a fragment of mass number a: two Gaussian humps at 95 and 139, peak 6.5 %, width 6 */

@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, ball, dashedRing, dashed, setLine, Pool } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, WARM_TXT, NEU_TXT, put, P2, Nucleus, segs } from './common.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, fresnelBall, ball, dashedRing, dashed, setLine, Pool } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, WARM_TXT, NEU_TXT, put, P2, Nucleus, segs } from './common.js?v=ad7d4343';
 
 // ================================================================ step 1: aim (impact parameter b)
 // The nucleus (iron-56) with its dense core out to about 0.84 R and a glassy skin out to 1.18 R (the dotted ring). One

@@ -3,8 +3,8 @@
  * hanging under the left end). Neutrons (blue) hop leftwards down in energy, each hop the same length on this floor;
  * some are caught on a peak (orange flash, photons), the rest settle at 0.025 eV under the thermal disc, whose area is
  * the cross section there. The yellow bracket on top spans the resonance integral (above 0.5 eV, weighted by 1/E). */
-import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, Pool, Photons } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, FAINT, PHOT, NEU, EMAX, ETH, ECUT, log10, forestOf, thOf, riOf, sigVis, sigma, fmtB, sd, seedSlow, spawnSlow, PeakSet, floorStrip, put } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, lerp, smooth, TAU, SMALL, REDUCED, label, dynLabel, glowSprite, ball, line, dashed, setLine, Pool, Photons } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, FAINT, PHOT, NEU, EMAX, ETH, ECUT, log10, forestOf, thOf, riOf, sigVis, sigma, fmtB, sd, seedSlow, spawnSlow, PeakSet, floorStrip, put } from './common.js?v=ad7d4343';
 
 const LO = 0.003, X0 = -14, X1 = 14, L = X1 - X0, LN = Math.log(EMAX / LO), HM = 8.5, ZF = 1.7, ZN = 1.0, TZ = 0.9, NT = 90, HOP = 0.2;
 const X = (e) => X0 + (L * Math.log(e / LO)) / LN;

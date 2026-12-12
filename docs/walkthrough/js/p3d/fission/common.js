@@ -1,7 +1,7 @@
 /* Chapter 12 (fission) in 3D: the physics of js/ch/fission.js (same shapes, same numbers) and the pieces every scene
  * of the chapter shares: the deformation-energy landscape as a terrain, a charged liquid drop that stretches, necks
  * and splits, labels with a dark backing, and thick (optionally dashed) lines. */
-import { THREE, C, HEX, clamp, lerp, smooth, tr, SMALL, fresnelBall, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, tr, SMALL, fresnelBall, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), GREEN = HEX(C.fission), BLUE = HEX(C.accent);
 export const WARM_TXT = '#ffb878';

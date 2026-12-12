@@ -1,5 +1,5 @@
-import { THREE, C, clamp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, arrow } from '../engine.js?v=842dc8ba';
-import { INK, SOFT, RED, BLUE, PHOT_TXT, fM1, put, ek, _v, _w, Waves, hatchMat, fillMat } from './common.js?v=842dc8ba';
+import { THREE, C, clamp, smooth, rng, SMALL, REDUCED, label, dynLabel, glowSprite, ball, arrow } from '../engine.js?v=ad7d4343';
+import { INK, SOFT, RED, BLUE, PHOT_TXT, fM1, put, ek, _v, _w, Waves, hatchMat, fillMat } from './common.js?v=ad7d4343';
 
 // ================================================================ step 3: low-energy magnetic strength
 // A deformed nucleus (A = 160, as on the 2D page): its protons (hatched red football) and neutrons (filled blue football)

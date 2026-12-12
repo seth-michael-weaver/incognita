@@ -1,5 +1,5 @@
-import { THREE, C, SMALL, REDUCED, lerp, smooth, glowSprite, fresnelBall, dashedRing, dynLabel, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=842dc8ba';
-import { INK, ALPHA, WARM, put, tag, _m, _q, _s, _v, _c } from './common.js?v=842dc8ba';
+import { THREE, C, SMALL, REDUCED, lerp, smooth, glowSprite, fresnelBall, dashedRing, dynLabel, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
+import { INK, ALPHA, WARM, put, tag, _m, _q, _s, _v, _c } from './common.js?v=ad7d4343';
 
 // ================================================================ step 6: cluster emission
 // A nucleus (56 nucleons, as in 2D) seen as if by x-ray: its nucleons are faint glass, so the ones taking part stand out. Pickup: a fast proton rises from inside to

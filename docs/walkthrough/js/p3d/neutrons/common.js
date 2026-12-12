@@ -2,7 +2,7 @@
  * square nuclear well 50 MeV deep; for the proton the Coulomb push 1.44 Z / r MeV fm outside the touching radius
  * R = r0 (A^(1/3) + 1), r0 = 1.3 fm (9.0 fm), a uniformly charged sphere inside, so the hill top is 1.44 Z / R = 13.1 MeV;
  * the neutron's well ends at r0 A^(1/3) (7.7 fm) and it has no hill. Tunnelling: WKB, s-wave, as in the 2D chapter. */
-import { THREE, C, HEX } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX } from '../engine.js?v=ad7d4343';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 export const Z = 82, A = 208, R0 = 1.3, R = R0 * (Math.cbrt(A) + 1), RN = R0 * Math.cbrt(A), V0 = 50, MU = 938.27 * A / (A + 1), HC = 197.327;

@@ -2,7 +2,7 @@
  * formula for formula: the effective target area sigR(E), the channel shares and thresholds CH, the Kalbach slope and
  * angular shape, the pre-equilibrium share, the stellar capture curve sigStar(E), the target levels LEVELS, and the
  * Total Monte Carlo curve sigTmc(E, variant) with TASMAN-style factors. Numbers are illustrative, as on the 2D page. */
-import { THREE, C, HEX, clamp, smooth, TAU, rng, SMALL, Pool, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, smooth, TAU, rng, SMALL, Pool, packNucleons, protonSet, nucleonMesh } from '../engine.js?v=ad7d4343';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron), YEL = HEX(C.photon), ACC = HEX(C.accent);
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };
