@@ -1,7 +1,7 @@
 /* Chapter 1 in 3D: what a nucleus is made of. One scene per step of js/ch/structure.js, which supplies the text and
  * controls; the physics below is that chapter's (liquid-drop masses, iron-56 levels and branchings, Weisskopf rates,
  * resonance ladders with Wigner spacings and Porter-Thomas widths), so the numbers match the 2D page. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, gauss, SMALL, label, dynLabel, glowSprite, hazeColumn, fresnelBall, ball, hoop, dashedRing, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh, ui } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, gauss, SMALL, label, dynLabel, glowSprite, hazeColumn, fresnelBall, ball, hoop, dashedRing, line, dashed, setLine, arrow, Sparks, Pool, Photons, packNucleons, protonSet, nucleonMesh, ui } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 // ---------------------------------------------------------------- the 2D chapter's physics

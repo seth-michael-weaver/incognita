@@ -1,6 +1,6 @@
-import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, Pool, Sparks } from '../engine.js?v=3b095466';
-import { Show, tick, kick, put, INK, SOFT, FAINT, LBLUE, WARM, SPD, T_CNT, _m, _q, _s, _c } from './common.js?v=3b095466';
-import { nucleusTip } from './s1.js?v=3b095466';
+import { THREE, C, clamp, lerp, smooth, SMALL, REDUCED, label, dynLabel, glowSprite, ball, Pool, Sparks } from '../engine.js?v=842dc8ba';
+import { Show, tick, kick, put, INK, SOFT, FAINT, LBLUE, WARM, SPD, T_CNT, _m, _q, _s, _c } from './common.js?v=842dc8ba';
+import { nucleusTip } from './s1.js?v=842dc8ba';
 
 // ================================================================ step 3: a few come seconds later
 // The bottom line is a clock after the fission, from 0.01 s to 100 s, on a scale where each tick is ten times later than

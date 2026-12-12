@@ -1,5 +1,5 @@
-import { label, dynLabel } from '../engine.js?v=3b095466';
-import { THREE, C, HEX, clamp, lerp, smooth, SMALL, BAR, INK, SOFT, FAINT, RED, PURP, put, K, balls, Glows, ALPHA4, sup } from './common.js?v=3b095466';
+import { label, dynLabel } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, lerp, smooth, SMALL, BAR, INK, SOFT, FAINT, RED, PURP, put, K, balls, Glows, ALPHA4, sup } from './common.js?v=842dc8ba';
 
 // ================================================================ step 3: the Coulomb barrier in emission
 // The 2D chapter's energy-versus-distance curve, spun half way round its centre into a crater with a rim: a volcano cut

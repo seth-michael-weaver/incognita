@@ -1,6 +1,6 @@
-import { SMALL } from '../engine.js?v=3b095466';
-import { sync, count } from './common.js?v=3b095466';
-import { rig, CAM } from './rig.js?v=3b095466';
+import { SMALL } from '../engine.js?v=842dc8ba';
+import { sync, count } from './common.js?v=842dc8ba';
+import { rig, CAM } from './rig.js?v=842dc8ba';
 
 // ================================================================ step 2: a thin sample, and the dip traces the cross section
 // A purple sample now sits across the beam. Neutrons near 6.7 eV are caught in it (yellow flashes and two photons), so

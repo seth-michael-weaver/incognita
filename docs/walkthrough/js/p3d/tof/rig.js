@@ -1,7 +1,7 @@
 /* Steps 2-5 share one set-up: the beamline with a sample across the top, the transmission chart under it, a readout
  * under the chart. The scene files add what their step needs (the magnified sample, the widths, the fit). */
-import { THREE, C, SMALL, dynLabel, line } from '../engine.js?v=3b095466';
-import { INK, SOFT, Beam, Chart, E0, mc, tUs, fmtUs, put } from './common.js?v=3b095466';
+import { THREE, C, SMALL, dynLabel, line } from '../engine.js?v=842dc8ba';
+import { INK, SOFT, Beam, Chart, E0, mc, tUs, fmtUs, put } from './common.js?v=842dc8ba';
 
 export const BY = 10.8;
 export const CAM = SMALL ? [[1, 3.4, 35], [1, 2.2, 0]] : [[1.5, 5, 38.5], [1.2, 2.6, 0]];

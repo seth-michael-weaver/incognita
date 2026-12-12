@@ -10,7 +10,7 @@
  * a detector. Neutrons (blue, with a streak as long as their speed) cover the drawn tube in a time proportional to L and
  * to 1/speed: the real flight slowed about 1400 times. A neutron caught in the sample flashes yellow there.
  * The chart (Chart): transmission against energy, read square on, with the same lines and dots as the 2D chart. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, line, Pool, Photons, RIM_VS, FRAG_END } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, line, Pool, Photons, RIM_VS, FRAG_END } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron), COOL = HEX(C.cool), ACC = HEX(C.accent), PURP = HEX(C.alpha), YEL = HEX(C.photon);
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };

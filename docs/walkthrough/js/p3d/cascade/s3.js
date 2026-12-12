@@ -1,5 +1,5 @@
-import { THREE, C, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, Photons } from '../engine.js?v=3b095466';
-import { NUC, DE, binWidths, firstEmission, pick, INK, SOFT, FAINT, WARM, BLUE, ACC, put, balls, caption, _m, _q, _s, _v, _c } from './common.js?v=3b095466';
+import { THREE, C, clamp, lerp, smooth, rng, SMALL, REDUCED, label, dynLabel, Photons } from '../engine.js?v=842dc8ba';
+import { NUC, DE, binWidths, firstEmission, pick, INK, SOFT, FAINT, WARM, BLUE, ACC, put, balls, caption, _m, _q, _s, _v, _c } from './common.js?v=842dc8ba';
 
 // ================================================================ step 3: population bookkeeping, top down
 // Two bookcases of glass shelves, one shelf per 1 MeV bin, on one energy scale (ruler between them): right, the residual

@@ -2,7 +2,7 @@
  * away from you, so it reads like the 2D map from the usual camera), one little block per nucleus in a single instanced
  * mesh. Data and wording are the 2D chapter's (js/ch/landscape.js, data js/data/chart3d.js: AME2020 B/A, NUBASE2020
  * half-lives, INCOGNITA tier). Row: [Z, N, B/A (MeV), estimated mass (1), log10 half-life in s (99 = stable, null = unknown), tier]. */
-import { THREE, C, HEX, clamp, SMALL, label, dynLabel, line } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, SMALL, label, dynLabel, line } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint);
 export const D = () => (window.WT && WT.CHART3D) || [];

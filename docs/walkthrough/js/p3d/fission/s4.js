@@ -1,5 +1,5 @@
-import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, glowSprite, Pool } from '../engine.js?v=3b095466';
-import { INK, SOFT, GREEN, WARM_TXT, B_IN, B_OUT, X_IN, GATES, FECONT, Vof, thill, contOpen, put, tag, stat, Terrain, Ribbon, energyAxis } from './common.js?v=3b095466';
+import { THREE, C, HEX, clamp, lerp, smooth, rng, SMALL, REDUCED, glowSprite, Pool } from '../engine.js?v=842dc8ba';
+import { INK, SOFT, GREEN, WARM_TXT, B_IN, B_OUT, X_IN, GATES, FECONT, Vof, thill, contOpen, put, tag, stat, Terrain, Ribbon, energyAxis } from './common.js?v=842dc8ba';
 
 // ================================================================ step 4: transition states
 // The top of the inner hill, magnified (as in the 2D chapter). On the hilltop stands a row of doors facing you, one per

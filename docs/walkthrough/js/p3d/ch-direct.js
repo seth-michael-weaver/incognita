@@ -2,13 +2,13 @@
  * mirrors that chapter's state, initial values and button handlers, and the scenes (js/p3d/direct/) port its shapes and
  * numbers: the impact-parameter fates, the rotor band and its couplings, the phonon ladder, the beta^2 push at the rim,
  * the giant-resonance systematics, the direct-capture drop and the flux shares. */
-import graze from './direct/s1.js?v=3b095466';
-import rotor from './direct/s2.js?v=3b095466';
-import vib from './direct/s3.js?v=3b095466';
-import dwba from './direct/s4.js?v=3b095466';
-import giant from './direct/s5.js?v=3b095466';
-import capture from './direct/s6.js?v=3b095466';
-import ledger from './direct/s7.js?v=3b095466';
+import graze from './direct/s1.js?v=842dc8ba';
+import rotor from './direct/s2.js?v=842dc8ba';
+import vib from './direct/s3.js?v=842dc8ba';
+import dwba from './direct/s4.js?v=842dc8ba';
+import giant from './direct/s5.js?v=842dc8ba';
+import capture from './direct/s6.js?v=842dc8ba';
+import ledger from './direct/s7.js?v=842dc8ba';
 
 export default {
   setup(S) {

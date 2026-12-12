@@ -12,7 +12,7 @@
  * "prompt" ball at the start of the clock (step 3). A fission's numbers join the charts when the picture shows them
  * arrive, so the bars never move ahead of the story. The buttons add 100 or 1000 fissions at once (exactly as in 2D);
  * a stream of tokens from the nucleus carries them into the bars, which rise as the tokens land. */
-import { THREE, C, HEX, clamp, lerp, smooth, ease, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, Sparks, nucleonMesh } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, lerp, smooth, ease, TAU, rng, SMALL, REDUCED, label, dynLabel, glowSprite, Pool, Sparks, nucleonMesh } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), BLUE = HEX(C.neutron), WARM = HEX(C.warm), LBLUE = '#8cbcff';
 export const put = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };

@@ -1,6 +1,6 @@
-import { THREE, SMALL, dynLabel } from '../engine.js?v=3b095466';
-import { Show, MultChart, EnergyChart, Rain, tick, kick, binNeutron, put, INK } from './common.js?v=3b095466';
-import { nucleusTip } from './s1.js?v=3b095466';
+import { THREE, SMALL, dynLabel } from '../engine.js?v=842dc8ba';
+import { Show, MultChart, EnergyChart, Rain, tick, kick, binNeutron, put, INK } from './common.js?v=842dc8ba';
+import { nucleusTip } from './s1.js?v=842dc8ba';
 
 // ================================================================ step 2: how fast they are born
 // The same fission at the top; now each prompt neutron, tagged with its energy, flies straight into the bin of that

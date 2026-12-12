@@ -1,5 +1,5 @@
-import { label, dynLabel, arrow } from '../engine.js?v=3b095466';
-import { THREE, C, HEX, clamp, smooth, SMALL, NJ, spinLit, pick, follow, INK, SOFT, FAINT, WARM, BLUE, put, K, Inst, balls, Glows, Doors, hotNucleus, _v, _w } from './common.js?v=3b095466';
+import { label, dynLabel, arrow } from '../engine.js?v=842dc8ba';
+import { THREE, C, HEX, clamp, smooth, SMALL, NJ, spinLit, pick, follow, INK, SOFT, FAINT, WARM, BLUE, put, K, Inst, balls, Glows, Doors, hotNucleus, _v, _w } from './common.js?v=842dc8ba';
 
 // ================================================================ step 5: angular-momentum and parity conservation
 // The compound nucleus (top left) spins about its orange axis, faster for larger J. Below, one drawer per spin J' of the

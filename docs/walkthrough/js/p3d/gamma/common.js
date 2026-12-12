@@ -3,7 +3,7 @@
  * random cascade walk and the isomer counts) plus the helpers the six scenes share: photon wave packets drawn as ribbons
  * (so a "thick" or "bright" photon really is thicker and brighter), the hatched proton cloud and filled neutron cloud,
  * and the stretched level ladder of steps 4 and 5. */
-import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, camera, label, dynLabel, Pool } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, lerp, smooth, TAU, rng, SMALL, camera, label, dynLabel, Pool } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), PHOT = HEX(C.photon), BLUE = HEX(C.neutron), RED = HEX(C.proton), ACC = HEX(C.accent);
 export const WARM_TXT = '#ffb878', PHOT_TXT = '#ffe07a', ACC_TXT = '#a9bcff';

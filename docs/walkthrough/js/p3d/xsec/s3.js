@@ -1,5 +1,5 @@
-import { SMALL, dynLabel } from '../engine.js?v=3b095466';
-import { Sheet, sigChart, chartE, camFrame, zoomCam, at, readout, coverLine, sheetTip, fmtE, fmtS, sig, sigBg, INK, SOFT } from './common.js?v=3b095466';
+import { SMALL, dynLabel } from '../engine.js?v=842dc8ba';
+import { Sheet, sigChart, chartE, camFrame, zoomCam, at, readout, coverLine, sheetTip, fmtE, fmtS, sig, sigBg, INK, SOFT } from './common.js?v=842dc8ba';
 
 // ================================================================ step 3: the resonance
 // At 7 eV the discs swell to about 400 b; a dashed ring inside each disc keeps the size it would have without the

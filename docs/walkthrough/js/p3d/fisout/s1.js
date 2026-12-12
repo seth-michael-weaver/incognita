@@ -1,5 +1,5 @@
-import { THREE, C, SMALL, REDUCED, smooth, dynLabel, ball, glowSprite } from '../engine.js?v=3b095466';
-import { Show, MultChart, EnergyChart, Rain, tick, kick, put, INK, T_IN, T_SC, T_CNT, T_TOK, nuc } from './common.js?v=3b095466';
+import { THREE, C, SMALL, REDUCED, smooth, dynLabel, ball, glowSprite } from '../engine.js?v=842dc8ba';
+import { Show, MultChart, EnergyChart, Rain, tick, kick, put, INK, T_IN, T_SC, T_CNT, T_TOK, nuc } from './common.js?v=842dc8ba';
 
 // ================================================================ step 1: how many neutrons one fission frees
 // At the top, one fission at a time: a neutron flies in, the uranium nucleus (236 nucleons) stretches and tears into two

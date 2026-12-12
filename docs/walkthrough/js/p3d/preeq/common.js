@@ -1,7 +1,7 @@
 /* Chapter 7 (pre-equilibrium) in 3D: shared pieces. The physics and numbers are those of the 2D chapter js/ch/preeq.js
  * (separation energy drawn at 8 MeV, the exciton-chain spectrum sampler, the arrangement counter on a 1 MeV ladder),
  * ported unchanged so the 3D pictures and the 2D page agree. */
-import { THREE, C, HEX, clamp, rng, SMALL, label, glowSprite, tr } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, rng, SMALL, label, glowSprite, tr } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), PRO = HEX(C.proton), NEU = HEX(C.neutron), ALPHA = HEX(C.alpha);
 export const SEP = 8;   // MeV: separation energy, drawn as the "free" line above the Fermi surface

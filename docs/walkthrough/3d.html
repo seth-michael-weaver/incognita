@@ -28,7 +28,8 @@
   .p3d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
   .p3d-head .num { white-space: nowrap; flex: none; font: 500 12.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .p3d-pips { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-  .p3d-pips:has(> :nth-child(8)) { gap: 3px; } .p3d-pips:has(> :nth-child(8)) button { width: 22px; height: 22px; }
+  .p3d-pips:has(> :nth-child(7)) { gap: 2px; } .p3d-pips:has(> :nth-child(7)) button { width: 21px; height: 21px; font-size: 11px; }
+  .p3d-head:has(.p3d-pips > :nth-child(7)) .num { letter-spacing: .06em; }
   .p3d-pips button { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid #36405a; background: #181e29; color: #b3bccc; font: 500 11.5px/1 var(--mono); cursor: pointer; }
   .p3d-pips button[aria-current="step"] { background: var(--accent); color: #0b1020; border-color: var(--accent); }
   .p3d-pips button.done { background: rgba(124,156,255,.16); border-color: #4a5c99; color: #c9d3ec; }
@@ -217,7 +218,7 @@
 <script src="js/ch/strength.js?v=120"></script>
 <script src="js/ch/exciton.js?v=127"></script>
 <script src="js/ch/averages.js?v=120"></script>
-<script type="module" src="js/p3d/main.js?v=3b095466"></script>
+<script type="module" src="js/p3d/main.js?v=842dc8ba"></script>
 <script>setTimeout(function () { var m = document.getElementById('loading-msg'); if (m && document.getElementById('loading')) m.innerHTML = 'Still loading… a slow connection or an old browser can take a while. <a href="./">Read the same story in 2D</a>.'; }, 20000);</script>
 </body>
 </html>

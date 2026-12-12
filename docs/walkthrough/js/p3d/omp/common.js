@@ -3,7 +3,7 @@
  * k = 0.2197 sqrt(E) fm^-1; the schematic transmission coefficient T_l(E, W) and sigma_R = (pi/k^2) sum (2l+1) T_l.
  * The well's Woods-Saxon edge uses the diffuseness of the engine's global neutron potential for A = 56
  * (physics/hf/omp/omprotor.py: a_V = 0.6778 - 1.487e-4 A = 0.67 fm). */
-import { THREE, C, HEX, clamp, SMALL, FRAG_END, renderer, camera, fresnelBall, packNucleons, protonSet, nucleonMesh, tr } from '../engine.js?v=3b095466';
+import { THREE, C, HEX, clamp, SMALL, FRAG_END, renderer, camera, fresnelBall, packNucleons, protonSet, nucleonMesh, tr } from '../engine.js?v=842dc8ba';
 
 export const INK = HEX(C.ink), SOFT = HEX(C.soft), FAINT = HEX(C.faint), WARM = HEX(C.warm), BLUE = HEX(C.neutron), COOL = HEX(C.cool);
 export const TAU = Math.PI * 2;
