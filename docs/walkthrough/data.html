@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Every nuclide · Inside a Nuclear Reaction</title>
-<meta name="description" content="Explore the INCOGNITA engine's predicted neutron cross sections for 6,168 nuclides beside every curated EXFOR measurement behind them.">
+<meta name="description" content="Explore the INCOGNITA engine's predicted neutron cross sections for 8,000 nuclides (6,168 evaluated + 1,832 drip-line astrophysics) beside every curated EXFOR measurement behind them.">
 <link rel="canonical" href="https://www.incognitanuclear.org/data">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://www.incognitanuclear.org/data">
@@ -23,6 +23,19 @@
 <link rel="preload" href="data/lib/92.json" as="fetch" crossorigin>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+.dx-mode-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 18px; padding:8px 12px; background:rgba(17,24,39,0.72); border:1px solid rgba(148,163,184,0.22); border-radius:10px; }
+.dx-mode-tabs { display:flex; flex-wrap:wrap; gap:6px; }
+.dx-mode-btn { appearance:none; border:1px solid rgba(148,163,184,0.28); background:transparent; color:#cbd5e1; font:600 13px/1.2 'IBM Plex Sans',system-ui,sans-serif; padding:8px 14px; border-radius:7px; cursor:pointer; transition:all .15s; }
+.dx-mode-btn:hover { border-color:#38bdf8; color:#f8fafc; }
+.dx-mode-btn.active { background:#38bdf8; color:#090d16; border-color:#38bdf8; }
+.dx-mode-badge { display:inline-block; margin-left:6px; padding:1px 6px; font-size:10px; font-weight:700; border-radius:999px; background:rgba(9,13,22,0.18); }
+.dx-mode-btn:not(.active) .dx-mode-badge { background:rgba(56,189,248,0.16); color:#38bdf8; }
+.dx-mode-pop { color:#38bdf8; font:500 12px/1 'IBM Plex Sans',system-ui,sans-serif; text-decoration:none; }
+.dx-mode-pop:hover { text-decoration:underline; }
+#dx-8k-panel { width:100%; margin:0 0 24px; border:1px solid rgba(148,163,184,0.22); border-radius:12px; overflow:hidden; background:#090d16; }
+#dx-8k-frame { width:100%; height:82vh; min-height:660px; border:0; display:block; }
+</style>
 </head>
 <body class="sb-page dx-page">
 
@@ -46,7 +59,19 @@
     <p class="site-credit" data-i18n="credit_sub">The INCOGNITA engine is a port of <a href="https://doi.org/10.1140/epja/s10050-023-01034-3">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) and uses the TALYS nuclear-structure database. What INCOGNITA adds is <a href="./#code" data-keep-lang>listed, switch by switch, at the end of the teaching page</a>.</p>
   </header>
 
-  <div class="dx-controls" role="group" aria-label="Chart controls" data-i18n-aria="dx_controls">
+  <div class="dx-mode-bar" role="region" aria-label="Explorer mode">
+    <div class="dx-mode-tabs" role="tablist">
+      <button type="button" class="dx-mode-btn active" id="tab-8k" role="tab" aria-selected="true">8,000-Nuclide Live Emulator <span class="dx-mode-badge">NEW · Z=8..118</span></button>
+      <button type="button" class="dx-mode-btn" id="tab-exfor" role="tab" aria-selected="false">6,168 Nuclides + EXFOR Overlay</button>
+    </div>
+    <a class="dx-mode-pop" href="explorer.html" target="_blank" rel="noopener">Open 8k Explorer full screen ↗</a>
+  </div>
+
+  <section id="dx-8k-panel" aria-label="INCOGNITA 8,000-Nuclide Interactive Chart Explorer">
+    <iframe id="dx-8k-frame" src="explorer.html?embed=1" title="INCOGNITA 8,000-Nuclide Interactive Chart Explorer" loading="eager"></iframe>
+  </section>
+
+  <div class="dx-controls" id="dx-exfor-controls" hidden role="group" aria-label="Chart controls" data-i18n-aria="dx_controls">
     <label class="dx-search"><span class="sr" data-i18n="dx_search_label">Find a nuclide</span>
       <input id="dx-q" type="search" placeholder="Search: U-235, Fe56, Au…" data-i18n-ph="dx_search_ph" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dx-sugg"></label>
     <ul id="dx-sugg" class="dx-sugg" role="listbox" hidden></ul>
@@ -57,7 +82,7 @@
     </div>
   </div>
 
-  <section class="dx-chart" aria-labelledby="dx-chart-h">
+  <section class="dx-chart" id="dx-exfor-chart" aria-labelledby="dx-chart-h" hidden>
     <h2 id="dx-chart-h" class="sr" data-i18n="dx_chart_h">Chart of nuclides</h2>
     <div class="dx-chartwrap">
       <canvas id="dx-chart" role="img" aria-label="Chart of nuclides: protons up, neutrons across. Use the search box to pick a nuclide." data-i18n-aria="dx_chart_aria"></canvas>
@@ -148,5 +173,28 @@ uv run python -m incognita.library show Au-197 --version v0.2.3    # one capture
 <script>WT.load(["instructors", "data", "pipeline"], 161);</script>
 <script src="js/nav.js?v=156"></script>
 <script src="js/data.js?v=97"></script>
+<script>
+(function(){
+  const b8 = document.getElementById('tab-8k');
+  const bx = document.getElementById('tab-exfor');
+  const p8 = document.getElementById('dx-8k-panel');
+  const cx = document.getElementById('dx-exfor-controls');
+  const gx = document.getElementById('dx-exfor-chart');
+  const nx = document.getElementById('dx-nuc');
+  function setMode(mode) {
+    const is8 = mode === '8k';
+    b8.classList.toggle('active', is8); b8.setAttribute('aria-selected', String(is8));
+    bx.classList.toggle('active', !is8); bx.setAttribute('aria-selected', String(!is8));
+    p8.hidden = !is8;
+    cx.hidden = is8;
+    gx.hidden = is8;
+    if (is8 && nx) nx.hidden = true;
+    if (!is8) window.dispatchEvent(new Event('resize'));
+  }
+  b8.addEventListener('click', () => setMode('8k'));
+  bx.addEventListener('click', () => setMode('exfor'));
+  if (location.hash && location.hash.length > 1) setMode('exfor');
+})();
+</script>
 </body>
 </html>

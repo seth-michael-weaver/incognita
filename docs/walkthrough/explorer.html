@@ -249,6 +249,12 @@ input[type="range"] {
 .site-nav-links a:hover { color:var(--accent); }
 .brand-link { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
 </style>
+<script>
+if (new URLSearchParams(location.search).get("embed") === "1") {
+  document.documentElement.classList.add("is-embed");
+}
+</script>
+<style>.is-embed .site-nav-links { display: none !important; }</style>
 </head>
 <body>
 <div id="loading-overlay">
