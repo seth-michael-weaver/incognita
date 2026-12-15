@@ -24,17 +24,11 @@
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-.dx-mode-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 18px; padding:8px 12px; background:rgba(17,24,39,0.72); border:1px solid rgba(148,163,184,0.22); border-radius:10px; }
-.dx-mode-tabs { display:flex; flex-wrap:wrap; gap:6px; }
-.dx-mode-btn { appearance:none; border:1px solid rgba(148,163,184,0.28); background:transparent; color:#cbd5e1; font:600 13px/1.2 'IBM Plex Sans',system-ui,sans-serif; padding:8px 14px; border-radius:7px; cursor:pointer; transition:all .15s; }
-.dx-mode-btn:hover { border-color:#38bdf8; color:#f8fafc; }
-.dx-mode-btn.active { background:#38bdf8; color:#090d16; border-color:#38bdf8; }
-.dx-mode-badge { display:inline-block; margin-left:6px; padding:1px 6px; font-size:10px; font-weight:700; border-radius:999px; background:rgba(9,13,22,0.18); }
-.dx-mode-btn:not(.active) .dx-mode-badge { background:rgba(56,189,248,0.16); color:#38bdf8; }
-.dx-mode-pop { color:#38bdf8; font:500 12px/1 'IBM Plex Sans',system-ui,sans-serif; text-decoration:none; }
-.dx-mode-pop:hover { text-decoration:underline; }
-#dx-8k-panel { width:100%; margin:0 0 24px; border:1px solid rgba(148,163,184,0.22); border-radius:12px; overflow:hidden; background:#090d16; }
-#dx-8k-frame { width:100%; height:82vh; min-height:660px; border:0; display:block; }
+.dx-mode-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 18px; }
+.dx-mode-pop { display:inline-flex; align-items:center; gap:5px; font:500 13px/1 var(--sans); color:var(--soft); text-decoration:none; padding:7px 12px; border-radius:999px; background:var(--card); box-shadow:0 0 0 1px var(--line); transition:color .15s, box-shadow .15s; }
+.dx-mode-pop:hover { color:var(--ink); box-shadow:0 0 0 1px var(--accent); }
+#dx-8k-panel { width:100%; margin:0 0 28px; border-radius:14px; overflow:hidden; background:var(--card); box-shadow:0 0 0 1px var(--line), 0 20px 50px rgba(0,0,0,.36); }
+#dx-8k-frame { width:100%; height:clamp(700px, 84vh, 940px); border:0; display:block; background:#11151d; }
 </style>
 </head>
 <body class="sb-page dx-page">
@@ -59,27 +53,12 @@
     <p class="site-credit" data-i18n="credit_sub">The INCOGNITA engine is a port of <a href="https://doi.org/10.1140/epja/s10050-023-01034-3">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) and uses the TALYS nuclear-structure database. What INCOGNITA adds is <a href="./#code" data-keep-lang>listed, switch by switch, at the end of the teaching page</a>.</p>
   </header>
 
-  <div class="dx-mode-bar" role="region" aria-label="Explorer mode">
-    <div class="dx-mode-tabs" role="tablist">
-      <button type="button" class="dx-mode-btn active" id="tab-8k" role="tab" aria-selected="true">8,000-Nuclide Live Emulator <span class="dx-mode-badge">NEW · Z=8..118</span></button>
-      <button type="button" class="dx-mode-btn" id="tab-exfor" role="tab" aria-selected="false">6,168 Nuclides + EXFOR Overlay</button>
+  <div class="dx-mode-row" role="region" aria-label="Explorer mode">
+    <div class="dx-seg" role="tablist" aria-label="Dataset view">
+      <button type="button" id="tab-8k" role="tab" aria-pressed="true" aria-selected="true">8,000-Nuclide Live Emulator</button>
+      <button type="button" id="tab-exfor" role="tab" aria-pressed="false" aria-selected="false">6,168 Nuclides + EXFOR</button>
     </div>
-    <a class="dx-mode-pop" href="explorer.html" target="_blank" rel="noopener">Open 8k Explorer full screen ↗</a>
-  </div>
-
-  <section id="dx-8k-panel" aria-label="INCOGNITA 8,000-Nuclide Interactive Chart Explorer">
-    <iframe id="dx-8k-frame" src="explorer.html?embed=1" title="INCOGNITA 8,000-Nuclide Interactive Chart Explorer" loading="eager"></iframe>
-  </section>
-
-  <div class="dx-controls" id="dx-exfor-controls" hidden role="group" aria-label="Chart controls" data-i18n-aria="dx_controls">
-    <label class="dx-search"><span class="sr" data-i18n="dx_search_label">Find a nuclide</span>
-      <input id="dx-q" type="search" placeholder="Search: U-235, Fe56, Au…" data-i18n-ph="dx_search_ph" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dx-sugg"></label>
-    <ul id="dx-sugg" class="dx-sugg" role="listbox" hidden></ul>
-    <div class="dx-seg" role="radiogroup" aria-label="Colour the chart by" data-i18n-aria="dx_colour">
-      <button type="button" data-mode="tier" aria-pressed="true" data-i18n="dx_m_tier">How it's known</button>
-      <button type="button" data-mode="macs" aria-pressed="false" data-i18n="dx_m_macs">Capture at 30 keV</button>
-      <button type="button" data-mode="meas" aria-pressed="false" data-i18n="dx_m_meas">Measured data</button>
-    </div>
+    <a class="dx-mode-pop" href="explorer.html" target="_blank" rel="noopener">Full screen ↗</a>
   </div>
 
   <section class="dx-chart" id="dx-exfor-chart" aria-labelledby="dx-chart-h" hidden>
@@ -183,8 +162,8 @@ uv run python -m incognita.library show Au-197 --version v0.2.3    # one capture
   const nx = document.getElementById('dx-nuc');
   function setMode(mode) {
     const is8 = mode === '8k';
-    b8.classList.toggle('active', is8); b8.setAttribute('aria-selected', String(is8));
-    bx.classList.toggle('active', !is8); bx.setAttribute('aria-selected', String(!is8));
+    b8.setAttribute('aria-pressed', String(is8)); b8.setAttribute('aria-selected', String(is8));
+    bx.setAttribute('aria-pressed', String(!is8)); bx.setAttribute('aria-selected', String(!is8));
     p8.hidden = !is8;
     cx.hidden = is8;
     gx.hidden = is8;
