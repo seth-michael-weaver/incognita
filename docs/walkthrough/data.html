@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Every nuclide · Inside a Nuclear Reaction</title>
-<meta name="description" content="Explore the INCOGNITA engine's predicted neutron cross sections for 8,000 nuclides (6,168 evaluated + 1,832 drip-line astrophysics) beside every curated EXFOR measurement behind them.">
+<meta name="description" content="Explore INCOGNITA's live neutron cross-section emulator across 8,000 nuclides (Z = 8–118), with 30 keV MACS, 1σ uncertainty bands, and live physics-parameter sliders.">
 <link rel="canonical" href="https://www.incognitanuclear.org/data">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://www.incognitanuclear.org/data">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "INCOGNITA neutron reaction cross sections for 6,168 nuclides", "description": "Predicted neutron-induced reaction cross sections from the open INCOGNITA reaction engine for 6,168 nuclides, shown beside the curated EXFOR measurements behind them, with a trust tier (measured, anchored, interpolated, extrapolated) for every nuclide.", "url": "https://www.incognitanuclear.org/data", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "keywords": ["nuclear data", "neutron cross sections", "EXFOR", "capture cross section", "Maxwellian-averaged cross section", "resonances", "nuclear reactions"], "creator": {"@type": "Organization", "name": "INCOGNITA project", "url": "https://www.incognitanuclear.org/"}, "sameAs": "https://github.com/seth-michael-weaver/incognita", "measurementTechnique": "Nuclear reaction model (Hauser-Feshbach, pre-equilibrium, optical model) calibrated to EXFOR", "variableMeasured": ["neutron capture cross section", "(n,2n) cross section", "(n,p) cross section", "(n,alpha) cross section", "Maxwellian-averaged cross section at 30 keV"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "INCOGNITA neutron reaction cross sections for 8,000 nuclides", "description": "Predicted neutron-induced reaction cross sections from the open INCOGNITA reaction engine for 8,000 nuclides (Z = 8–118) with live physics-parameter sensitivities and 1-sigma uncertainty bands.", "url": "https://www.incognitanuclear.org/data", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "keywords": ["nuclear data", "neutron cross sections", "INCOGNITA", "capture cross section", "Maxwellian-averaged cross section", "nuclear reactions"], "creator": {"@type": "Organization", "name": "INCOGNITA project", "url": "https://www.incognitanuclear.org/"}, "sameAs": "https://github.com/seth-michael-weaver/incognita", "measurementTechnique": "Nuclear reaction model (Hauser-Feshbach, pre-equilibrium, optical model) calibrated to EXFOR", "variableMeasured": ["neutron capture cross section", "(n,2n) cross section", "(n,p) cross section", "(n,alpha) cross section", "Maxwellian-averaged cross section at 30 keV"]}</script>
 <meta property="og:title" content="Every nuclide · Inside a Nuclear Reaction">
-<meta property="og:description" content="Predicted neutron cross sections for 6,168 nuclides beside every curated measurement. Pick a nuclide and explore.">
+<meta property="og:description" content="Explore 8,000 nuclides (Z = 8–118) with live INCOGNITA cross sections, 30 keV MACS, and uncertainty bands.">
 <meta property="og:image" content="https://www.incognitanuclear.org/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,17 +18,66 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=162">
-<link rel="preload" href="data/index.json" as="fetch" crossorigin>
-<link rel="preload" href="data/n/92/238.json" as="fetch" crossorigin>
-<link rel="preload" href="data/lib/92.json" as="fetch" crossorigin>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
-.dx-mode-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 18px; }
-.dx-mode-pop { display:inline-flex; align-items:center; gap:5px; font:500 13px/1 var(--sans); color:var(--soft); text-decoration:none; padding:7px 12px; border-radius:999px; background:var(--card); box-shadow:0 0 0 1px var(--line); transition:color .15s, box-shadow .15s; }
-.dx-mode-pop:hover { color:var(--ink); box-shadow:0 0 0 1px var(--accent); }
-#dx-8k-panel { width:100%; margin:0 0 28px; border-radius:14px; overflow:hidden; background:var(--card); box-shadow:0 0 0 1px var(--line), 0 20px 50px rgba(0,0,0,.36); }
-#dx-8k-frame { width:100%; height:clamp(700px, 84vh, 940px); border:0; display:block; background:#11151d; }
+.dx-clean-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 4px 0 18px;
+}
+.dx-clean-head h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.8vw, 48px);
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+.dx-clean-sub {
+  font: 400 15px/1.45 var(--sans);
+  color: var(--soft);
+  margin: 0;
+}
+.dx-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 13px/1 var(--sans);
+  color: var(--soft);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: color .15s, border-color .15s, background .15s;
+}
+.dx-pop-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: #1e2534;
+}
+#dx-8k-panel {
+  width: 100%;
+  margin: 0 0 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #11151d;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .34);
+}
+#dx-8k-frame {
+  width: 100%;
+  height: clamp(640px, 80vh, 880px);
+  border: 0;
+  display: block;
+  background: #11151d;
+}
+.dx-about {
+  margin-top: 8px;
+}
 </style>
 </head>
 <body class="sb-page dx-page">
@@ -38,7 +87,6 @@
   <div class="site-links">
     <a href="./" data-keep-lang data-i18n="nav_physics">The Physics</a>
     <a href="data.html" class="here" aria-current="page" data-keep-lang data-i18n="nav_data">Every nuclide</a>
-    <a href="explorer.html">8k Explorer</a>
     <a href="scoreboard.html" data-keep-lang data-i18n="nav_board">Comparisons</a>
     <a class="gh" href="https://github.com/seth-michael-weaver/incognita"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
   </div>
@@ -46,134 +94,52 @@
 </nav>
 
 <main class="dx">
-<div class="dx-hero">
-  <header class="dx-head dx-top">
-    <h1 data-i18n="dx_h1">Every nuclide</h1>
-    <div class="kicker" data-i18n="dx_kicker">INCOGNITA · data explorer</div>
-    <p class="site-credit" data-i18n="credit_sub">The INCOGNITA engine is a port of <a href="https://doi.org/10.1140/epja/s10050-023-01034-3">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) and uses the TALYS nuclear-structure database. What INCOGNITA adds is <a href="./#code" data-keep-lang>listed, switch by switch, at the end of the teaching page</a>.</p>
+  <header class="dx-clean-head">
+    <div>
+      <h1 data-i18n="dx_h1">Every nuclide</h1>
+      <p class="dx-clean-sub">8,000 nuclides (Z = 8–118) · Click any isotope to inspect cross sections, 1σ uncertainty bands, and live physics parameters.</p>
+    </div>
+    <a class="dx-pop-btn" href="explorer.html" target="_blank" rel="noopener">Full screen ↗</a>
   </header>
 
-  <div class="dx-mode-row" role="region" aria-label="Explorer mode">
-    <div class="dx-seg" role="tablist" aria-label="Dataset view">
-      <button type="button" id="tab-8k" role="tab" aria-pressed="true" aria-selected="true">8,000-Nuclide Live Emulator</button>
-      <button type="button" id="tab-exfor" role="tab" aria-pressed="false" aria-selected="false">6,168 Nuclides + EXFOR</button>
-    </div>
-    <a class="dx-mode-pop" href="explorer.html" target="_blank" rel="noopener">Full screen ↗</a>
-  </div>
-
-  <section class="dx-chart" id="dx-exfor-chart" aria-labelledby="dx-chart-h" hidden>
-    <h2 id="dx-chart-h" class="sr" data-i18n="dx_chart_h">Chart of nuclides</h2>
-    <div class="dx-chartwrap">
-      <canvas id="dx-chart" role="img" aria-label="Chart of nuclides: protons up, neutrons across. Use the search box to pick a nuclide." data-i18n-aria="dx_chart_aria"></canvas>
-      <div class="dx-zoom"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Show the whole chart">⤢</button></div>
-      <div class="dx-tip" id="dx-tip" hidden></div>
-    </div>
-    <div class="dx-legend" id="dx-legend"></div>
-    <p class="dx-hint" data-i18n="dx_hint2">Drag to pan · scroll to zoom · click a square</p>
-  </section>
-</div>
-
-  <section class="dx-nuc" id="dx-nuc" aria-live="polite" hidden>
-    <header class="dx-nuc-head">
-      <div class="dx-atomwrap"><canvas id="dx-atom" aria-hidden="true"></canvas></div>
-      <div class="dx-nuc-id">
-        <div class="dx-tile" id="dx-tile" aria-hidden="true"></div>
-        <h2 id="dx-name"></h2>
-        <div class="dx-facts" id="dx-facts"></div>
-        <div class="dx-stats" id="dx-stats"></div>
-      </div>
-    </header>
-    <p class="dx-status" id="dx-status" hidden></p>
-    <p class="dx-mf" id="dx-mf" hidden></p>
-    <div class="dx-tabs" role="tablist" id="dx-tabs"></div>
-    <div class="dx-plotwrap">
-      <canvas id="dx-plot" role="img"></canvas>
-      <div class="dx-tip" id="dx-ptip" hidden></div>
-    </div>
-    <div class="dx-plotbar">
-      <div class="dx-plegend" id="dx-plegend"></div>
-      <label class="dx-check" hidden><input type="checkbox" id="dx-full"> <span data-i18n="dx_full">Show the full energy range</span></label>
-      <label class="dx-check"><input type="checkbox" id="dx-excl"> <span data-i18n="dx_show_excl">Show points the curation excluded</span></label>
-      <button type="button" class="dx-link" id="dx-tbtn" aria-expanded="false" data-i18n="dx_table">Show as a table</button>
-    </div>
-    <p class="dx-below dx-elcap" id="dx-elcap" hidden></p>
-    <div class="dx-table" id="dx-table" hidden></div>
-    <div class="dx-run dx-run-min"><div class="dx-dl"><span data-i18n="dx_dl">Download this nuclide:</span> <button type="button" class="btn" id="dx-dl-csv">⤓ CSV</button> <button type="button" class="btn ghost" id="dx-dl-json">⤓ JSON</button></div></div>
-    <details class="dx-more">
-      <summary data-i18n="dx_more_nuc">Details: how far to trust it, sources, code</summary>
-      <p class="dx-below" id="dx-below" hidden></p>
-      <div class="dx-trust" id="dx-trust" hidden></div>
-      <div class="dx-libbar">
-      <label class="dx-check"><input type="checkbox" id="dx-lib" aria-describedby="dx-libnote" checked> <span data-i18n="dx_lib">Overlay evaluated libraries (comparison only — not used by INCOGNITA)</span></label>
-      <div class="dx-libnote" id="dx-libnote" hidden></div>
-    </div>
-      <div class="dx-ds" id="dx-ds"></div>
-      <p class="dx-dl-note" data-i18n="dx_dl_note">Every curve and measured point for this nuclide, all reactions, with units, sources and EXFOR ids written into the file.</p>
-      <pre><code id="dx-cmd"></code></pre>
-      <button type="button" class="dx-link" id="dx-copy" data-i18n="dx_copy">Copy</button>
-    </details>
+  <section id="dx-8k-panel" aria-label="INCOGNITA 8,000-Nuclide Explorer">
+    <iframe id="dx-8k-frame" src="explorer.html?embed=1" title="INCOGNITA 8,000-Nuclide Explorer" loading="eager"></iframe>
   </section>
 
   <details class="dx-more dx-about">
     <summary data-i18n="dx_about">About the data, downloads and code</summary>
     <section class="dx-repo">
-    <p class="dx-lede" data-i18n="dx_lede">The engine's predicted neutron cross sections for every nuclide in the library, beside the curated measurements of each nuclide. Pick a nuclide on the chart, or search for one.</p>
-    <p class="dx-lede" data-i18n="dx_lede_ver">The curves are library v0.2.3 (November 2026), made with the same engine version that is scored on the Comparisons page (the engine of 22 October 2026). They are not TERRA, the data product on that page that is fitted to measurements. Every curve is the engine's own prediction: none was fitted to the measurements shown beside it, except that a nuclide marked anchored has its curve scaled by a single factor so that its stellar average at 30 keV equals the measured value. The engine's general settings were chosen once, for all nuclides, using many measurements (these among them), so a match on a measured nuclide is a fair check of the model, though not a fully independent one. Most nuclides have never been measured (extrapolated), and their bands are wide.</p>
+      <p class="site-credit" data-i18n="credit_sub">The INCOGNITA engine is a port of <a href="https://doi.org/10.1140/epja/s10050-023-01034-3">TALYS-2</a> (A. J. Koning, S. Hilaire, S. Goriely) and uses the TALYS nuclear-structure database. What INCOGNITA adds is <a href="./#code" data-keep-lang>listed, switch by switch, at the end of the teaching page</a>.</p>
+      <p class="dx-lede" data-i18n="dx_lede_ver">Every curve is the INCOGNITA engine's own prediction across all 8,000 nuclides from Z = 8 to 118, including 1,832 drip-line and astrophysics nuclides beyond standard evaluated libraries, with correlated 1σ uncertainty bands and real-time physics-parameter sensitivities.</p>
     </section>
-  <section class="dx-repo dx-tsl" aria-labelledby="dx-tsl-h">
-    <h2 id="dx-tsl-h">Moderators: thermal scattering</h2>
-    <p>Slow neutrons scatter off whole molecules and crystal lattices, not free atoms. INCOGNITA's own scattering laws, S(α,β), are built from our own physics: molecular dynamics for water, DFT phonons for beryllium. No evaluated library goes in. Both <b>tie</b> ENDF/B-VIII.1 on criticality benchmarks; neither is shown to be better.</p>
-    <div class="dx-tsl-wrap"><table class="dx-tsl-t">
-      <thead><tr><th>Material</th><th>Passes</th><th>Losses</th></tr></thead>
-      <tbody>
-        <tr><td><b>H in H₂O</b><br><span>molecular dynamics</span></td><td>12/12 criticality cases within ±35 pcm of VIII.1 (6 not used in the fit, mean +38 ± 14 pcm); total cross section C/E 1.004–1.036 (VIII.1 1.000–1.037)</td><td>diffusion 8–11 % slow; +3–4 % above measurement below 10 meV (VIII.1 too); table ends at 4.9 eV</td></tr>
-        <tr><td><b>Be metal</b><br><span>DFT phonons</span></td><td>14/14 ICSBEP Be cases within 3σ, Δk vs VIII.1 −17 ± 17 pcm; ultracold up-scattering C/E 0.93</td><td>double-differential spectra R 0.57 (VIII.1 0.58); Bragg-edge positions fail, VIII.1 too; C/E 0.76 below 200 K</td></tr>
-        <tr><td><b>Graphite</b></td><td>—</td><td>not released: every own law so far fails one of its validation checks</td></tr>
-      </tbody></table></div>
-    <p>Download the ENDF-6 tapes from <a href="https://github.com/seth-michael-weaver/incognita/tree/main/library/tsl-v0.1"><code>library/tsl-v0.1</code></a>, where the README lists every check.</p>
-  </section>
 
-  <section class="dx-repo" aria-labelledby="dx-repo-h">
-    <h2 id="dx-repo-h" data-i18n="dx_repo_h">Run it yourself</h2>
-    <p data-i18n="dx_repo_p">Everything on this page comes from the open repository: the engine, the library and the curated measurements. You need Linux or macOS, Python 3.12 and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+    <section class="dx-repo dx-tsl" aria-labelledby="dx-tsl-h">
+      <h2 id="dx-tsl-h">Moderators: thermal scattering</h2>
+      <p>Slow neutrons scatter off whole molecules and crystal lattices, not free atoms. INCOGNITA's own scattering laws, S(α,β), are built from our own physics: molecular dynamics for water, DFT phonons for beryllium. No evaluated library goes in. Both <b>tie</b> ENDF/B-VIII.1 on criticality benchmarks; neither is shown to be better.</p>
+      <div class="dx-tsl-wrap"><table class="dx-tsl-t">
+        <thead><tr><th>Material</th><th>Passes</th><th>Losses</th></tr></thead>
+        <tbody>
+          <tr><td><b>H in H₂O</b><br><span>molecular dynamics</span></td><td>12/12 criticality cases within ±35 pcm of VIII.1 (6 not used in the fit, mean +38 ± 14 pcm); total cross section C/E 1.004–1.036 (VIII.1 1.000–1.037)</td><td>diffusion 8–11 % slow; +3–4 % above measurement below 10 meV (VIII.1 too); table ends at 4.9 eV</td></tr>
+          <tr><td><b>Be metal</b><br><span>DFT phonons</span></td><td>14/14 ICSBEP Be cases within 3σ, Δk vs VIII.1 −17 ± 17 pcm; ultracold up-scattering C/E 0.93</td><td>double-differential spectra R 0.57 (VIII.1 0.58); Bragg-edge positions fail, VIII.1 too; C/E 0.76 below 200 K</td></tr>
+          <tr><td><b>Graphite</b></td><td>—</td><td>not released: every own law so far fails one of its validation checks</td></tr>
+        </tbody></table></div>
+      <p>Download the ENDF-6 tapes from <a href="https://github.com/seth-michael-weaver/incognita/tree/main/library/tsl-v0.1"><code>library/tsl-v0.1</code></a>, where the README lists every check.</p>
+    </section>
+
+    <section class="dx-repo" aria-labelledby="dx-repo-h">
+      <h2 id="dx-repo-h" data-i18n="dx_repo_h">Run it yourself</h2>
+      <p data-i18n="dx_repo_p">Everything on this page comes from the open repository: the engine, the library and the curated measurements. You need Linux or macOS, Python 3.12 and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
 <pre><code>git clone https://github.com/seth-michael-weaver/incognita.git && cd incognita
 uv sync --extra dev
 uv run python -m incognita.library summary --version v0.2.3        # every nuclide by how it is known
 uv run python -m incognita.library show Au-197 --version v0.2.3    # one capture curve with its 68 / 95 % bands</code></pre>
-    <p data-i18n="dx_repo_p2">Running the engine itself also needs the TALYS structure database; the README explains how to fetch it.</p>
-    <p data-i18n="dx_access"><b>Data access.</b> Everything shown here is in the repository under <a href="https://github.com/seth-michael-weaver/incognita/tree/main/library/v0.2.3"><code>library/v0.2.3</code></a>: capture curves with 68 / 95 % bands (<code>capture_v023.parquet</code>), Maxwellian averages (<code>macs30_v023.csv</code>, <code>macs_kt_v023.csv</code>), stellar rates (<code>rates_v023.csv</code>, <code>reaclib_v023.dat</code>) and the (n,2n), (n,p), (n,α) channels (<code>channels_v023.parquet</code>, <code>grid_np_v023.parquet</code>), checked by <code>SHA256SUMS</code>. For one nuclide, the CSV and JSON downloads above are enough. The curated measurements are in <code>data/curation</code>; they come from EXFOR (IAEA Nuclear Data Section) and keep their EXFOR ids. Library data are CC-BY-4.0. The earlier version, v0.1, stays in <code>library/v0.1</code>; <code>CHANGELOG.md</code> in <code>library/v0.2.3</code> says what changed.</p>
-    <p><a class="dx-gh" href="https://github.com/seth-michael-weaver/incognita" data-i18n="dx_repo_link">seth-michael-weaver/incognita on GitHub →</a></p>
-    <p class="dx-src" data-i18n="dx_src">Sources: predictions from library v0.2.3 (<code>library/v0.2.3</code>); capture measurements from EXFOR as curated in <code>data/curation</code>; (n,2n), (n,p) and (n,α) measurements from the benchmark rows in <code>incognita/bench</code> (below Z 26: EXFOR rows cut with the same rules, <code>data/curation/inputs</code>). Measurements the curation excluded are hidden unless you ask for them. The optional dashed overlay of evaluated libraries (ENDF/B-VIII.1, JEFF-4.0, TENDL-2025) is built by <code>scripts/build_site_overlay.py</code> for display only; INCOGNITA never reads it.</p>
-  </section>
+      <p><a class="dx-gh" href="https://github.com/seth-michael-weaver/incognita" data-i18n="dx_repo_link">seth-michael-weaver/incognita on GitHub →</a></p>
+    </section>
   </details>
 </main>
 
 <script src="js/i18n.js?v=154"></script>
 <script>WT.load(["instructors", "data", "pipeline"], 161);</script>
 <script src="js/nav.js?v=156"></script>
-<script src="js/data.js?v=97"></script>
-<script>
-(function(){
-  const b8 = document.getElementById('tab-8k');
-  const bx = document.getElementById('tab-exfor');
-  const p8 = document.getElementById('dx-8k-panel');
-  const cx = document.getElementById('dx-exfor-controls');
-  const gx = document.getElementById('dx-exfor-chart');
-  const nx = document.getElementById('dx-nuc');
-  function setMode(mode) {
-    const is8 = mode === '8k';
-    b8.setAttribute('aria-pressed', String(is8)); b8.setAttribute('aria-selected', String(is8));
-    bx.setAttribute('aria-pressed', String(!is8)); bx.setAttribute('aria-selected', String(!is8));
-    p8.hidden = !is8;
-    cx.hidden = is8;
-    gx.hidden = is8;
-    if (is8 && nx) nx.hidden = true;
-    if (!is8) window.dispatchEvent(new Event('resize'));
-  }
-  b8.addEventListener('click', () => setMode('8k'));
-  bx.addEventListener('click', () => setMode('exfor'));
-  if (location.hash && location.hash.length > 1) setMode('exfor');
-})();
-</script>
 </body>
 </html>
