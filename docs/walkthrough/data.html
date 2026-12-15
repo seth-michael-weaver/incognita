@@ -275,10 +275,12 @@ canvas { display: block; width: 100%; height: 100%; }
   border-radius: 8px; padding: 7px 10px;
 }
 .slider-card.disabled { opacity: 0.35; }
-.slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-.slider-name { font-family: var(--mono); font-weight: 600; font-size: 11.5px; color: var(--accent); }
-.slider-desc { font-size: 10px; color: var(--muted); margin-left: 4px; }
-.slider-val { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text); }
+.slider-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 5px; }
+.slider-plain { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.25; }
+.slider-tech { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+.slider-tech b { color: var(--accent); font-weight: 600; }
+.slider-card.act-knob .slider-tech b { color: var(--accent2); }
+.slider-val { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text); flex-shrink: 0; }
 input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 .slider-card.act-knob .slider-name { color: var(--accent2); }
 .slider-card.act-knob input[type="range"] { accent-color: var(--accent2); }
@@ -414,7 +416,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
       </div>
 
       <div class="section" style="border-bottom:none;">
-        <details class="knobs-drawer">
+        <details class="knobs-drawer" open>
           <summary>Physics Parameters (Live Sliders)</summary>
           <div class="sliders-head">
             <button id="btn-rand-knobs" style="padding:3px 9px;font-size:11px;">Sample ±1σ</button>
@@ -469,12 +471,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
   ];
 
   const SLIDERS = [
-    { idx: 0, key: "rv", name: "rv", desc: "Real OMP radius", sigma: 0.50, actOnly: false },
-    { idx: 1, key: "av", name: "av", desc: "Real OMP diff.", sigma: 0.50, actOnly: false },
-    { idx: 2, key: "sA", name: "sA", desc: "Level density a", sigma: 0.60, actOnly: false },
-    { idx: 3, key: "dPs", name: "dPs", desc: "Pairing shift ΔP", sigma: 0.60, actOnly: false },
-    { idx: 4, key: "fE1", name: "fE1", desc: "E1 γ-strength", sigma: 0.55, actOnly: false },
-    { idx: 5, key: "vfis", name: "vfis", desc: "Fission barrier", sigma: 0.50, actOnly: true }
+    { idx: 0, key: "rv", plain: "Nuclear radius", name: "rv", desc: "Real OMP radius", sigma: 0.50, actOnly: false },
+    { idx: 1, key: "av", plain: "Surface fuzziness", name: "av", desc: "Real OMP diffuseness", sigma: 0.50, actOnly: false },
+    { idx: 2, key: "sA", plain: "Nuclear state density", name: "sA", desc: "Level density a", sigma: 0.60, actOnly: false },
+    { idx: 3, key: "dPs", plain: "Nucleon pairing", name: "dPs", desc: "Pairing shift ΔP", sigma: 0.60, actOnly: false },
+    { idx: 4, key: "fE1", plain: "Gamma-ray emission", name: "fE1", desc: "E1 γ-strength", sigma: 0.55, actOnly: false },
+    { idx: 5, key: "vfis", plain: "Fission barrier", name: "vfis", desc: "Actinide barrier height", sigma: 0.50, actOnly: true }
   ];
 
   // App state
@@ -1386,7 +1388,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
       card.id = "slider-card-" + sl.idx;
       card.innerHTML = `
         <div class="slider-top">
-          <div><span class="slider-name">${sl.name}</span><span class="slider-desc">${sl.desc}</span></div>
+          <div>
+            <div class="slider-plain">${sl.plain}</div>
+            <div class="slider-tech"><b>${sl.name}</b> · ${sl.desc}</div>
+          </div>
           <span class="slider-val" id="slider-val-${sl.idx}">0.00</span>
         </div>
         <input type="range" id="slider-${sl.idx}" min="-1.0" max="1.0" step="0.02" value="0.0">
