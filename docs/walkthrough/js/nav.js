@@ -112,12 +112,22 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const t = WT.L.ui[el.dataset.i18nAria]; if (t != null) el.setAttribute("aria-label", t); });
     WT.keepLang();
   }
-  // topics.html: its own menu sits where "More Nuclear Topics" sits on every other page (after Comparisons), so the
-  // button doesn't jump when you arrive. Phones keep it beside the ☰ button.
+  // index.html & topics.html: place the page's own chapter menu inside .site-links at the exact same slot
+  // it occupies on every other page, so the top bar never shifts horizontally between pages.
   { const own = head.querySelector(".chap:not(.chap-x)"), wide = window.matchMedia("(min-width: 861px)");
-    if (own && sl && own.querySelector('[data-i18n="nav_topics"]')) {
-      const place = () => { if (wide.matches) { const b = sl.querySelector('a[href^="scoreboard.html"]'); sl.insertBefore(own, b ? b.nextSibling : sl.querySelector(".gh")); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
-      place(); wide.addEventListener("change", place);
+    if (own && sl) {
+      const btn = own.querySelector(".toc-menu");
+      if (btn && !btn.querySelector(".caret")) {
+        const sp = btn.querySelector("[data-i18n]");
+        if (sp) btn.innerHTML = `${sp.outerHTML}<span class="caret" aria-hidden="true">▾</span>`;
+      }
+      if (own.querySelector('[data-i18n="nav_physics"]')) {
+        const place = () => { if (wide.matches) { sl.insertBefore(own, sl.firstChild); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
+        place(); wide.addEventListener("change", place);
+      } else if (own.querySelector('[data-i18n="nav_topics"]')) {
+        const place = () => { if (wide.matches) { const b = sl.querySelector('a[href^="scoreboard.html"]'); sl.insertBefore(own, b ? b.nextSibling : sl.querySelector(".gh")); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
+        place(); wide.addEventListener("change", place);
+      }
     } }
   // icons beside the top menu entries (not GitHub, which has its logo): drawn in the text colour, 16 px.
   // The label moves into its own span (keeping data-i18n), so a later translation pass does not wipe the icon.
