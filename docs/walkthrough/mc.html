@@ -649,6 +649,8 @@
       padding: 5px 10px;
       border-radius: 8px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .speed-badge.emerald {
@@ -1585,7 +1587,7 @@
           state.liveBackend = true;
           state.wasmReady = true;
           els.modeBadge.className = "mode-badge live";
-          els.modeText.textContent = "Live Browser WASM CE-MC";
+          els.modeText.textContent = "Live WASM CE-MC";
         } else if (mode === true || mode === "server") {
           state.liveBackend = true;
           els.modeBadge.className = "mode-badge live";
@@ -1845,7 +1847,7 @@
           els.speedBadge.textContent = `Surrogate Preview (${res.wall_ms.toFixed(1)} ms) \u2014 Static Mode`;
           els.kpiTime.textContent = `${res.wall_ms.toFixed(1)} ms`;
         } else if (res.isWasm) {
-          els.speedBadge.textContent = `Live Browser WASM CE-MC (~${Math.round(res.wall_ms)} ms) \u2014 Zero Server / Zero HDF5`;
+          els.speedBadge.textContent = `WASM CE-MC \u00b7 ${Math.round(res.wall_ms)} ms`;
           els.kpiTime.textContent = `${Math.round(res.wall_ms)} ms (WASM)`;
         } else {
           const patchStr = res.patch_ms !== undefined ? `${res.patch_ms.toFixed(1)} ms patch + ` : "";
