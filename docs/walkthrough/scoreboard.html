@@ -76,21 +76,21 @@
   <!-- 3. Cross sections (v3 data and renderer) -->
   <section class="sb4-sec" aria-labelledby="sb3-h1">
     <p class="sb4-kicker" data-i18n="sb4_xs_k">Cross sections</p>
-    <h2 id="sb3-h1">Against measured data, TERRA is closer than each of the four major libraries more often than it is further away.</h2>
-    <p class="sb4-sub" data-i18n="sb4_xs_sub">TERRA is this project’s set of neutron cross sections. Each bar sorts millions of measured points by who comes closer.</p>
-    <div class="sb3-legend" aria-hidden="true"><span class="k-a" data-i18n="sb3_lg_closer">TERRA closer</span><span class="k-b" data-i18n="sb3_lg_equal">about equal (within 5 %)</span><span class="k-c" data-i18n="sb3_lg_further">library closer</span><span class="k-h" data-i18n="sb3_half">half the points</span></div>
+    <h2 id="sb3-h1">Against measured data, INCOGNITA is closer than each of the four major libraries more often than it is further away.</h2>
+    <p class="sb4-sub" data-i18n="sb4_xs_sub">INCOGNITA is this project’s set of neutron cross sections. Each bar sorts millions of measured points by who comes closer.</p>
+    <div class="sb3-legend" aria-hidden="true"><span class="k-a" data-i18n="sb3_lg_closer">INCOGNITA closer</span><span class="k-b" data-i18n="sb3_lg_equal">about equal (within 5 %)</span><span class="k-c" data-i18n="sb3_lg_further">library closer</span><span class="k-h" data-i18n="sb3_half">half the points</span></div>
     <div class="sb3-bars sb3-half sb4-card" id="sb3-terra" dir="ltr"></div>
     <p class="sb3-foot" id="sb3-terra-foot"></p>
     <details class="sb-more sb3-all">
-      <summary data-i18n="sb3_terra_all">All TERRA numbers</summary>
-      <p class="sb4-small" data-i18n="sb3_lede">TERRA is this project’s set of neutron cross sections: calculations from its own reaction engine, adjusted to measurements. Here it is checked against measured points from experiments around the world, side by side with the four evaluated libraries most used in reactor and research work.</p>
+      <summary data-i18n="sb3_terra_all">All INCOGNITA numbers</summary>
+      <p class="sb4-small" data-i18n="sb3_lede">INCOGNITA is this project’s set of neutron cross sections: calculations from its own reaction engine, adjusted to measurements. Here it is checked against measured points from experiments around the world, side by side with the four evaluated libraries most used in reactor and research work.</p>
       <p id="sb3-terra-extra"></p>
       <div class="sb-scroll" tabindex="0" role="region" aria-labelledby="sb-t2rival-cap">
-        <table class="sb-table" id="sb-t2rival"><caption id="sb-t2rival-cap" data-i18n="sb_t2rival_cap">TERRA against each library, weighted by measured points.</caption></table>
+        <table class="sb-table" id="sb-t2rival"><caption id="sb-t2rival-cap" data-i18n="sb_t2rival_cap">INCOGNITA against each library, weighted by measured points.</caption></table>
       </div>
       <h3 data-i18n="sb_terra2_h2f">By kind of reaction</h3>
-      <p class="sb-note" data-i18n="sb_terra2_pf">Share of measured points where TERRA is closer than ENDF/B-VIII.1. The thin mark is 50 %.</p>
-      <div class="sb-fam" id="sb-terra2-fam" role="img" data-i18n-aria="sb3_fam_aria" aria-label="Share of measured points where TERRA is closer than ENDF/B-VIII.1, by kind of reaction"></div>
+      <p class="sb-note" data-i18n="sb_terra2_pf">Share of measured points where INCOGNITA is closer than ENDF/B-VIII.1. The thin mark is 50 %.</p>
+      <div class="sb-fam" id="sb-terra2-fam" role="img" data-i18n-aria="sb3_fam_aria" aria-label="Share of measured points where INCOGNITA is closer than ENDF/B-VIII.1, by kind of reaction"></div>
       <p class="sb-note" id="sb-terra2-tension"></p>
     </details>
   </section>
@@ -107,7 +107,7 @@
     <div class="sb3-bars sb4-card" id="sb3-eng" dir="ltr"></div>
     <details class="sb-more sb3-all">
       <summary data-i18n="sb3_eng_all">All comparisons</summary>
-      <p class="sb4-small" data-i18n="sb3_eng_p">The engine is the calculation underneath TERRA: a port of the TALYS-2 code with added physics, run with one set of rules for every nucleus. Each comparison takes one kind of measurement, such as capture between 10 and 100 keV, and asks which of two codes comes closer to it.</p>
+      <p class="sb4-small" data-i18n="sb3_eng_p">The engine is the calculation underneath INCOGNITA: a port of the TALYS-2 code with added physics, run with one set of rules for every nucleus. Each comparison takes one kind of measurement, such as capture between 10 and 100 keV, and asks which of two codes comes closer to it.</p>
       <h3 class="sb3-h3" id="sb3-weak-h" data-i18n="sb3_weak_h">Where it does not win</h3>
       <p id="sb3-weak-p"></p>
       <ul class="sb3-weak" id="sb3-weak"></ul>
@@ -160,7 +160,7 @@
     <h2 id="sb3-keep-h" data-i18n="sb_keep_h">What to keep in mind</h2>
     <ul>
       <li data-i18n="sb4_keep_blind">None of this is a blind test: every result here was seen while the data were being built. A library is released only after it passes a blind test on benchmarks kept out of development.</li>
-      <li data-i18n="sb4_keep_fit">TERRA and the candidate were adjusted using many of the measurements they are scored on; the other libraries were built with other, often older, data.</li>
+      <li data-i18n="sb4_keep_fit">INCOGNITA and the candidate were adjusted using many of the measurements they are scored on; the other libraries were built with other, often older, data.</li>
       <li id="sb3-keep-chi"></li>
     </ul>
   </section>
@@ -195,11 +195,11 @@
       <dt data-i18n="sb_how_fw_t">Correction for multiple comparisons</dt>
       <dd id="sb-how-fw"></dd>
       <dt data-i18n="sb_how_na_t">Not scored (N/A)</dt>
-      <dd data-i18n="sb_how_na_d">A comparison is N/A when the rival gives no value, when 5 or fewer nuclei can be scored, or when the rival's error exceeds 1 dex (a factor of 10: its run failed). The rule is the same whatever the verdict would have been; the data package still lists these gaps. The TERRA board keeps its own rule: N/A with 3 or fewer nuclei for plain accuracy, fewer than 5 otherwise.</dd>
+      <dd data-i18n="sb_how_na_d">A comparison is N/A when the rival gives no value, when 5 or fewer nuclei can be scored, or when the rival's error exceeds 1 dex (a factor of 10: its run failed). The rule is the same whatever the verdict would have been; the data package still lists these gaps. The INCOGNITA board keeps its own rule: N/A with 3 or fewer nuclei for plain accuracy, fewer than 5 otherwise.</dd>
       <dt data-i18n="sb_how_cls_t">Kinds of tie</dt>
       <dd data-i18n="sb_how_cls_d"><i>Engine behind</i>: the gap is zero or positive. <i>Engine ahead, not resolved</i>: the gap is negative but the interval contains zero; this label is given when a power estimate finds that at most four times as many nuclei would put the interval below zero. <i>About level</i>: the other ties.</dd>
       <dt data-i18n="sb_how_cls2_t">Which rivals count</dt>
-      <dd data-i18n="sb_how_cls2_d">Only model calculations. Evaluated libraries are fitted to the same measurements, so the engine is not scored against them; TERRA is (section 2).</dd>
+      <dd data-i18n="sb_how_cls2_d">Only model calculations. Evaluated libraries are fitted to the same measurements, so the engine is not scored against them; INCOGNITA is (section 2).</dd>
       <dt data-i18n="sb_how_riv_t">The rivals</dt>
       <dd data-i18n="sb_how_riv_d"><b>TALYS-2.24</b>: the TALYS program at default input, from runs we made and stored earlier. This project's own port of TALYS-2, the TALYS rival before 23 October 2026, matches the program to within 0.002 dex rms for capture, stellar capture and fission, and 0.013–0.023 dex for (n,p) and (n,α). The program's results are stored on its 64-point energy grid; for (n,2n), which rises steeply above threshold, the engine is read on the same grid (read on its own finer grid, it would win those four comparisons, mostly because of the grid). <b>TENDL-style recipe</b>: this project's reproduction, in its own engine, of the recipe TENDL uses for nuclei without fitted inputs; not the TENDL library. <b>CoH3</b> 3.6.1 and <b>YAHFC</b> 3.67: independent Hauser–Feshbach codes; by default YAHFC emits no alpha particles, so it has no (n,α) comparisons.</dd>
       <dt data-i18n="sb_how_k_t">Stellar capture</dt>
@@ -222,7 +222,7 @@
       <dd id="sb-src"></dd>
     </dl>
     <h3 data-i18n="sb_t2how_h">How this comparison is made</h3>
-    <p data-i18n="sb_t2how_1">Each comparison is one nuclide, one reaction and one energy band. On it, TERRA and each library are scored by chi-squared against the same measured points. Only measured values are used: evaluations and derived values stored in EXFOR are left out, data with documented defects are excluded, and entries that quote only statistical uncertainties get a systematic floor.</p>
+    <p data-i18n="sb_t2how_1">Each comparison is one nuclide, one reaction and one energy band. On it, INCOGNITA and each library are scored by chi-squared against the same measured points. Only measured values are used: evaluations and derived values stored in EXFOR are left out, data with documented defects are excluded, and entries that quote only statistical uncertainties get a systematic floor.</p>
     <p data-i18n="sb_t2how_2">Some comparisons cannot be won by any single curve, because the laboratories disagree with each other by more than their stated uncertainties. They are counted, and their share is shown above.</p>
     <p data-i18n="sb_t2how_3">The comparisons cannot be recomputed from the data package: that would need values derived from the evaluated libraries, which this project does not redistribute.</p>
     <p class="sb-data"><a href="https://github.com/seth-michael-weaver/incognita/tree/main/docs/walkthrough/data/board" data-i18n="sb4_data_link">The numbers behind every chart on this page</a></p>
@@ -256,8 +256,8 @@ WT.boardFW = {"m_views":19,"m_cells":66,"wins":46,"small_n":10,"near_zero":0.005
  {"cell":"na_SELECT","rival":"CoH3","n":8,"ours":0.2105,"theirs":0.299,"gap":-0.0885,"lo":-0.1934,"hi":-0.0489,"small":true,"boot":"WIN","normal":"TIE"},
  {"cell":"thrA1_n2n","rival":"YAHFC","n":34,"ours":0.0856,"theirs":0.1243,"gap":-0.0387,"lo":-0.0679,"hi":-0.0035,"small":false,"boot":"TIE","normal":"TIE"}]};
 </script>
-<script src="js/scoreboard.js?v=96"></script>
+<script src="js/scoreboard.js?v=inc96"></script>
 <script src="js/terra2-data.js?v=2"></script>
-<script src="js/terra2.js?v=3"></script>
+<script src="js/terra2.js?v=inc3"></script>
 </body>
 </html>

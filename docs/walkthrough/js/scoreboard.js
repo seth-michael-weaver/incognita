@@ -118,7 +118,7 @@
   $("#sb-src").innerHTML = fill(T("sb_n_src", "Production engine <code>{engine}</code> (<code>{commit}</code>), {date}."),
     { engine: esc(I.engine), commit: esc(I.commit), date: date(I.date) });
 
-  // ---- 2. TERRA against evaluated libraries (old board; the new section is drawn by terra2.js)
+  // ---- 2. INCOGNITA against evaluated libraries (old board; the new section is drawn by terra2.js)
   if ($("#sb-terra-tiles")) {
   $("#sb-terra-asof").innerHTML = fill(T("sb_terra_asof", "Board of {date}, on an older engine than section 1."), { date: date(R.date) });
   tiles($("#sb-terra-tiles"), R); strip($("#sb-terra-strip"), R);
@@ -128,12 +128,12 @@
   $("#sb-terra-loss-h").textContent = lossHead(R.LOSS);
   const L = R.losses[0];
   $("#sb-terra-loss").innerHTML = L
-    ? fill(T("sb_n_loss", "Uncertainty coverage in (n,p) against {rival}: gap {gap} [{lo}, {hi}]. TERRA's (n,p) uncertainty bands are wider than needed: they contain the measurements more often than the stated 68 % and 95 %."),
+    ? fill(T("sb_n_loss", "Uncertainty coverage in (n,p) against {rival}: gap {gap} [{lo}, {hi}]. INCOGNITA's (n,p) uncertainty bands are wider than needed: they contain the measurements more often than the stated 68 % and 95 %."),
       { rival: esc(L.rival), gap: num(L.gap, 3), lo: num(L.lo, 3), hi: num(L.hi, 3) })
     : "";
   $("#sb-trival").insertAdjacentHTML("beforeend", rivalTable(R.by_rival.map((r) => Object.assign({ name: r.rival }, r)), R, R.by_rival.every((r) => "NA" in r)));
   const O = R.loso;
-  $("#sb-terra-note").innerHTML = fill(T("sb_n_terra", "{n} comparisons are scored leave-one-series-out: TERRA is refitted without the measurement series being judged, while the libraries, which cannot be refitted, stay in-sample. {ncov} of them score uncertainty coverage and {nacc} score capture resonance integrals ({win} {W}, {tie} {T}, {loss} {L}). {same} of the coverage ones equal their in-sample versions, because TERRA does not fit (n,2n) or fission. All other comparisons, thermal cross sections included, are in-sample. A rebuild on the current engine is in progress."),
+  $("#sb-terra-note").innerHTML = fill(T("sb_n_terra", "{n} comparisons are scored leave-one-series-out: INCOGNITA is refitted without the measurement series being judged, while the libraries, which cannot be refitted, stay in-sample. {ncov} of them score uncertainty coverage and {nacc} score capture resonance integrals ({win} {W}, {tie} {T}, {loss} {L}). {same} of the coverage ones equal their in-sample versions, because INCOGNITA does not fit (n,2n) or fission. All other comparisons, thermal cross sections included, are in-sample. A rebuild on the current engine is in progress."),
     { n: O.WIN + O.TIE + O.LOSS, ncov: O.cov, nacc: O.acc, same: O.same, win: O.WIN, tie: O.TIE, loss: O.LOSS, W: V.WIN, T: V.TIE, L: V.LOSS });
   }
 
