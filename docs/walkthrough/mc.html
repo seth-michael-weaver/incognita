@@ -1536,6 +1536,9 @@
       const state = {
         config: EMBEDDED_CONFIG,
         liveBackend: false,
+        wasmReady: false,
+        wasmExports: null,
+        wasmNomCache: {},
         benchmark: "godiva",
         nHistories: 100000,
         knobs: { vfis: 0, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 },
@@ -1577,10 +1580,25 @@
         engineLabel: document.getElementById("engine-label")
       };
 
-      function setModeIndicator(isLive) {
-        state.liveBackend = isLive;
-        els.modeBadge.className = "mode-badge " + (isLive ? "live" : "static");
-        els.modeText.textContent = isLive ? "Live C99 CE-MC" : "Static Surrogate Preview";
+      function setModeIndicator(mode) {
+        if (mode === "wasm") {
+          state.liveBackend = true;
+          state.wasmReady = true;
+          els.modeBadge.className = "mode-badge live";
+          els.modeText.textContent = "Live Browser WASM CE-MC";
+        } else if (mode === true || mode === "server") {
+          state.liveBackend = true;
+          els.modeBadge.className = "mode-badge live";
+          els.modeText.textContent = "Live C99 CE-MC";
+        } else if (mode === "loading") {
+          state.liveBackend = false;
+          els.modeBadge.className = "mode-badge static";
+          els.modeText.textContent = "Loading WASM CE-MC\u2026";
+        } else {
+          state.liveBackend = false;
+          els.modeBadge.className = "mode-badge static";
+          els.modeText.textContent = "Static Surrogate Preview";
+        }
       }
 
       function computeSurrogate(benchmark, knobs) {
@@ -1826,6 +1844,9 @@
         if (res.isSurrogate) {
           els.speedBadge.textContent = `Surrogate Preview (${res.wall_ms.toFixed(1)} ms) \u2014 Static Mode`;
           els.kpiTime.textContent = `${res.wall_ms.toFixed(1)} ms`;
+        } else if (res.isWasm) {
+          els.speedBadge.textContent = `Live Browser WASM CE-MC (~${Math.round(res.wall_ms)} ms) \u2014 Zero Server / Zero HDF5`;
+          els.kpiTime.textContent = `${Math.round(res.wall_ms)} ms (WASM)`;
         } else {
           const patchStr = res.patch_ms !== undefined ? `${res.patch_ms.toFixed(1)} ms patch + ` : "";
           els.speedBadge.textContent = `${Math.round(res.wall_ms)} ms \u2014 Zero HDF5 / Zero NJOY`;
@@ -1861,8 +1882,122 @@
         els.pctLeak.textContent = pL.toFixed(1) + "%";
       }
 
+      const WASM_FIXED_SEED = 20261216;
+
+      async function gunzipBytesIfNeeded(rawBuf) {
+        const u8 = new Uint8Array(rawBuf);
+        if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
+          if (typeof DecompressionStream !== "function") {
+            throw new Error("DecompressionStream unavailable");
+          }
+          const ds = new DecompressionStream("gzip");
+          const stream = new Blob([u8]).stream().pipeThrough(ds);
+          const outBuf = await new Response(stream).arrayBuffer();
+          return new Uint8Array(outBuf);
+        }
+        return u8;
+      }
+
+      async function initWasmEngine() {
+        if (typeof WebAssembly !== "object") return false;
+        setModeIndicator("loading");
+        try {
+          const [wasmResp, packResp] = await Promise.all([
+            fetch("data/mc/direct_mc.wasm"),
+            fetch("data/mc/direct_mc_ce.bin.gz")
+          ]);
+          if (!wasmResp.ok || !packResp.ok) throw new Error("WASM fetch failed");
+          const [wasmBuf, rawPackBuf] = await Promise.all([
+            wasmResp.arrayBuffer(),
+            packResp.arrayBuffer()
+          ]);
+          const packBytes = await gunzipBytesIfNeeded(rawPackBuf);
+          const { instance } = await WebAssembly.instantiate(wasmBuf, {});
+          const ex = instance.exports;
+          const ptr = ex.mc_alloc(packBytes.byteLength);
+          new Uint8Array(ex.memory.buffer, ptr, packBytes.byteLength).set(packBytes);
+          const rc = ex.mc_init_pack(ptr, packBytes.byteLength);
+          if (rc !== 0) throw new Error("mc_init_pack rc=" + rc);
+          state.wasmExports = ex;
+          setModeIndicator("wasm");
+          return true;
+        } catch (_err) {
+          state.wasmReady = false;
+          state.wasmExports = null;
+          return false;
+        }
+      }
+
+      function runWasmSolve(benchmark, knobs, nHistories) {
+        const ex = state.wasmExports;
+        const bIdx = benchmark === "jezebel" ? 1 : 0;
+        const b = state.config.benchmarks[benchmark];
+        const vfis = Number(knobs.vfis || 0);
+        const mifis = Number(knobs.mifis || 0);
+        const rv = Number(knobs.rv || 0);
+        const av = Number(knobs.av || 0);
+        const aLD = Number(knobs.aLD || 0);
+        const sA = Number(knobs.sA || 0);
+        const isZero = Math.abs(vfis) < 1e-7 && Math.abs(mifis) < 1e-7 &&
+                       Math.abs(rv) < 1e-7 && Math.abs(av) < 1e-7 &&
+                       Math.abs(aLD) < 1e-7 && Math.abs(sA) < 1e-7;
+
+        const cacheKey = benchmark + ":" + nHistories;
+        if (!state.wasmNomCache[cacheKey] && !isZero) {
+          ex.mc_run_benchmark(bIdx, nHistories, 0, 0, 0, 0, 0, 0, WASM_FIXED_SEED);
+          state.wasmNomCache[cacheKey] = ex.mc_get_keff();
+        }
+
+        const t0 = performance.now();
+        const rc = ex.mc_run_benchmark(bIdx, nHistories, vfis, mifis, rv, av, aLD, sA, WASM_FIXED_SEED);
+        const wallMs = performance.now() - t0;
+        if (rc !== 0) throw new Error("WASM solve rc=" + rc);
+
+        const keff = ex.mc_get_keff();
+        const sigmaPcm = ex.mc_get_sigma_pcm();
+        if (isZero) state.wasmNomCache[cacheKey] = keff;
+        const nomK = state.wasmNomCache[cacheKey] !== undefined ? state.wasmNomCache[cacheKey] : keff;
+        const dkPcm = isZero ? 0.0 : (keff - nomK) * 1e5;
+
+        const fluxPtr = ex.mc_get_flux_ptr();
+        const binsPtr = ex.mc_get_flux_bins_ptr();
+        const fluxVals = Array.from(new Float64Array(ex.memory.buffer, fluxPtr, 32), (v) => +v.toFixed(5));
+        const fluxBins = Array.from(new Float64Array(ex.memory.buffer, binsPtr, 32), (v) => +v.toFixed(5));
+        const fS = ex.mc_get_fission_share();
+        const cS = ex.mc_get_capture_share();
+        const lS = ex.mc_get_leakage_share();
+
+        return {
+          keff: +keff.toFixed(5),
+          sigma_pcm: +sigmaPcm.toFixed(1),
+          delta_k_pcm: +dkPcm.toFixed(1),
+          nominal_keff: b.nominal.keff,
+          wall_ms: +wallMs.toFixed(1),
+          n_histories: ex.mc_get_histories(),
+          benchmark: benchmark,
+          flux_bins_mev: fluxBins,
+          flux_vals: fluxVals,
+          reaction_shares: { fission: +fS.toFixed(4), capture: +cS.toFixed(4), leakage: +lS.toFixed(4) },
+          engine: "INCOGNITA Direct-MC v2 (Browser WASM32 CE)",
+          isWasm: true,
+          isSurrogate: false
+        };
+      }
+
       async function runLiveSolve() {
         const seq = ++state.reqSeq;
+        if (state.wasmReady && state.wasmExports) {
+          try {
+            const data = runWasmSolve(state.benchmark, state.knobs, state.nHistories);
+            if (seq === state.reqSeq) {
+              setModeIndicator("wasm");
+              renderResult(data);
+            }
+            return;
+          } catch (_wasmErr) {
+            state.wasmReady = false;
+          }
+        }
         if (state.abortCtrl) state.abortCtrl.abort();
         state.abortCtrl = new AbortController();
         try {
@@ -1879,7 +2014,7 @@
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const data = await resp.json();
           if (seq === state.reqSeq) {
-            setModeIndicator(true);
+            setModeIndicator("server");
             renderResult(data);
           }
         } catch (err) {
@@ -2849,6 +2984,11 @@
           setModeIndicator(false);
           return;
         }
+        const wasmOk = await initWasmEngine();
+        if (wasmOk) {
+          runLiveSolve();
+          return;
+        }
         try {
           const resp = await fetch("/api/presets", { cache: "no-store" });
           if (!resp.ok) throw new Error("No backend");
@@ -2861,7 +3001,7 @@
             }
             if (Array.isArray(data.knobs)) state.config.knobs = data.knobs;
             if (Array.isArray(data.presets)) state.config.presets = data.presets;
-            setModeIndicator(true);
+            setModeIndicator("server");
             renderKnobs();
             renderPresets();
             runLiveSolve();
