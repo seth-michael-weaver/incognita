@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Criticality Explorer · Inside a Nuclear Reaction</title>
-  <meta name="description" content="Explore real-time continuous-energy Monte Carlo criticality (Godiva & Jezebel) with live INCOGNITA physics-knob perturbations.">
+  <title>Direct-MC v2 Explorer · Inside a Nuclear Reaction</title>
+  <meta name="description" content="Explore INCOGNITA Direct-MC v2 continuous-energy Monte Carlo across Fast Criticality, 14.1 MeV Fusion Shielding, and Thermal PWR & Burnup Credit regimes.">
   <link rel="canonical" href="https://www.incognitanuclear.org/mc">
   <meta property="og:url" content="https://www.incognitanuclear.org/mc">
-  <meta property="og:title" content="Criticality Explorer · Inside a Nuclear Reaction">
+  <meta property="og:title" content="Direct-MC v2 Explorer · Inside a Nuclear Reaction">
   <meta property="og:image" content="https://www.incognitanuclear.org/og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,18 +55,105 @@
     .shell {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 22px 40px;
+      padding: 20px 22px 44px;
+    }
+
+    /* Regime Switcher (Top of .shell) */
+    .regime-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .regime-bar { grid-template-columns: 1fr; }
+    }
+
+    .regime-tab {
+      text-align: left;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      color: var(--text-1);
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .regime-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-0);
+      background: var(--bg-2);
+    }
+
+    .regime-tab.active {
+      background: linear-gradient(135deg, rgba(124, 156, 255, 0.14), rgba(63, 211, 168, 0.05));
+      border-color: var(--cyan);
+      color: var(--text-0);
+      box-shadow: 0 0 0 1px rgba(124, 156, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .regime-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .regime-tab-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-0);
+      letter-spacing: 0.01em;
+    }
+
+    .regime-tab-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(63, 211, 168, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(63, 211, 168, 0.3);
+      white-space: nowrap;
+    }
+
+    .regime-tab-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-2);
+      line-height: 1.35;
+    }
+
+    .regime-tab.active .regime-tab-sub {
+      color: var(--text-1);
+    }
+
+    .regime-panel {
+      display: none;
+    }
+
+    .regime-panel.active {
+      display: block;
     }
 
     /* Header */
-    .shell header {
+    .shell header,
+    .regime-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -80,11 +167,12 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      background: linear-gradient(135deg, rgba(124, 156, 255, 0.22), rgba(63, 211, 168, 0.16));
       border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 24px rgba(124, 156, 255, 0.18);
+      flex-shrink: 0;
     }
 
     .brand-mark svg { width: 22px; height: 22px; }
@@ -92,9 +180,10 @@
     .brand-title {
       font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -105,9 +194,21 @@
       letter-spacing: 0.04em;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(124, 156, 255, 0.14);
       color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(124, 156, 255, 0.32);
+    }
+
+    .brand-pill.emerald {
+      background: rgba(63, 211, 168, 0.12);
+      color: var(--emerald);
+      border-color: rgba(63, 211, 168, 0.35);
+    }
+
+    .brand-pill.amber {
+      background: rgba(245, 192, 77, 0.12);
+      color: var(--amber);
+      border-color: rgba(245, 192, 77, 0.35);
     }
 
     .brand-sub {
@@ -129,6 +230,7 @@
       border-radius: 10px;
       padding: 3px;
       gap: 3px;
+      flex-wrap: wrap;
     }
 
     .segmented button {
@@ -147,9 +249,9 @@
     .segmented button:hover { color: var(--text-0); }
 
     .segmented button.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.08));
+      background: linear-gradient(135deg, rgba(124, 156, 255, 0.24), rgba(124, 156, 255, 0.08));
       color: var(--cyan);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(124, 156, 255, 0.4);
     }
 
     .mode-badge {
@@ -167,14 +269,14 @@
     }
 
     .mode-badge.live {
-      border-color: rgba(52, 211, 153, 0.35);
-      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(63, 211, 168, 0.4);
+      background: rgba(63, 211, 168, 0.1);
       color: var(--emerald);
     }
 
     .mode-badge.static {
-      border-color: rgba(251, 191, 36, 0.35);
-      background: rgba(251, 191, 36, 0.09);
+      border-color: rgba(245, 192, 77, 0.4);
+      background: rgba(245, 192, 77, 0.09);
       color: var(--amber);
     }
 
@@ -184,6 +286,67 @@
       border-radius: 50%;
       background: currentColor;
       box-shadow: 0 0 10px currentColor;
+    }
+
+    /* Toggle Switch for S(alpha,beta) */
+    .sab-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .sab-toggle.on {
+      border-color: rgba(63, 211, 168, 0.48);
+      background: rgba(63, 211, 168, 0.08);
+    }
+
+    .sab-switch {
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: #252e40;
+      position: relative;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .sab-toggle.on .sab-switch {
+      background: var(--emerald);
+    }
+
+    .sab-knob {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #11151d;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.18s ease;
+    }
+
+    .sab-toggle.on .sab-knob {
+      transform: translateX(15px);
+    }
+
+    .sab-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-0);
+    }
+
+    .sab-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-2);
     }
 
     /* Grid */
@@ -212,6 +375,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -237,26 +401,36 @@
     .btn-ghost:hover {
       border-color: var(--border-strong);
       color: var(--text-0);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(124, 156, 255, 0.12);
+    }
+
+    .btn-ghost.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(124, 156, 255, 0.15);
     }
 
     /* Sliders */
     .knob-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .knob-item {
-      background: rgba(10, 16, 30, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(17, 21, 29, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 10px;
       padding: 11px 13px 10px;
       transition: border-color 0.15s ease;
     }
 
     .knob-item.modified {
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(124, 156, 255, 0.42);
+    }
+
+    .knob-item.disabled {
+      opacity: 0.52;
     }
 
     .knob-top {
@@ -308,7 +482,7 @@
       height: 16px;
       border-radius: 50%;
       background: var(--cyan);
-      border: 2px solid #060a12;
+      border: 2px solid #11151d;
       box-shadow: 0 0 10px var(--cyan-glow);
       cursor: pointer;
       transition: transform 0.12s ease;
@@ -321,7 +495,7 @@
       height: 16px;
       border-radius: 50%;
       background: var(--cyan);
-      border: 2px solid #060a12;
+      border: 2px solid #11151d;
       box-shadow: 0 0 10px var(--cyan-glow);
       cursor: pointer;
     }
@@ -350,7 +524,7 @@
     }
 
     .preset-chip {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(17, 21, 29, 0.85);
       border: 1px solid var(--border);
       color: var(--text-1);
       font-size: 0.73rem;
@@ -364,7 +538,7 @@
     .preset-chip:hover {
       border-color: var(--border-strong);
       color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(124, 156, 255, 0.1);
     }
 
     /* Right column stack */
@@ -374,7 +548,7 @@
       gap: 18px;
     }
 
-    /* Hero keff card */
+    /* Hero card */
     .hero-top {
       display: flex;
       flex-wrap: wrap;
@@ -406,7 +580,7 @@
 
     .keff-num {
       font-family: var(--font-mono);
-      font-size: clamp(2.3rem, 4.2vw, 3.25rem);
+      font-size: clamp(2.2rem, 4.0vw, 3.1rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
@@ -416,7 +590,7 @@
 
     .keff-sigma {
       font-family: var(--font-mono);
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--text-2);
       font-variant-numeric: tabular-nums;
     }
@@ -428,43 +602,59 @@
       gap: 8px;
     }
 
+    @media (max-width: 640px) {
+      .badges-col { align-items: flex-start; }
+    }
+
     .state-badge {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid transparent;
     }
 
     .state-badge.critical {
-      background: rgba(52, 211, 153, 0.14);
-      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(63, 211, 168, 0.14);
+      border-color: rgba(63, 211, 168, 0.45);
       color: var(--emerald);
     }
 
     .state-badge.subcritical {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(124, 156, 255, 0.14);
+      border-color: rgba(124, 156, 255, 0.45);
       color: var(--cyan);
     }
 
     .state-badge.supercritical {
-      background: rgba(251, 113, 133, 0.16);
-      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(255, 126, 114, 0.16);
+      border-color: rgba(255, 126, 114, 0.5);
       color: var(--rose);
+    }
+
+    .state-badge.amber {
+      background: rgba(245, 192, 77, 0.14);
+      border-color: rgba(245, 192, 77, 0.45);
+      color: var(--amber);
     }
 
     .speed-badge {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(124, 156, 255, 0.1);
+      border: 1px solid rgba(124, 156, 255, 0.28);
       padding: 5px 10px;
       border-radius: 8px;
       font-variant-numeric: tabular-nums;
+    }
+
+    .speed-badge.emerald {
+      color: var(--emerald);
+      background: rgba(63, 211, 168, 0.1);
+      border-color: rgba(63, 211, 168, 0.3);
     }
 
     .kpi-strip {
@@ -479,8 +669,8 @@
     }
 
     .kpi {
-      background: rgba(10, 16, 30, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(17, 21, 29, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 10px;
       padding: 10px 12px;
     }
@@ -494,15 +684,23 @@
 
     .kpi-val {
       font-family: var(--font-mono);
-      font-size: 1.02rem;
+      font-size: 1.0rem;
       font-weight: 700;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
     .pos { color: var(--rose); }
     .neg { color: var(--cyan); }
     .neu { color: var(--emerald); }
+    .amb { color: var(--amber); }
 
     /* Gauge */
     .gauge-wrap {
@@ -515,11 +713,11 @@
       border-radius: 999px;
       background: linear-gradient(
         90deg,
-        rgba(56, 189, 248, 0.35) 0%,
-        rgba(56, 189, 248, 0.22) 45%,
-        rgba(52, 211, 153, 0.45) 50%,
-        rgba(251, 113, 133, 0.25) 55%,
-        rgba(251, 113, 133, 0.45) 100%
+        rgba(124, 156, 255, 0.35) 0%,
+        rgba(124, 156, 255, 0.22) 45%,
+        rgba(63, 211, 168, 0.45) 50%,
+        rgba(255, 126, 114, 0.25) 55%,
+        rgba(255, 126, 114, 0.45) 100%
       );
       border: 1px solid rgba(148, 163, 184, 0.18);
     }
@@ -530,7 +728,7 @@
       top: -4px;
       bottom: -4px;
       width: 2px;
-      background: rgba(241, 245, 249, 0.65);
+      background: rgba(232, 236, 243, 0.65);
       transform: translateX(-50%);
     }
 
@@ -564,14 +762,15 @@
 
     .chart-box svg {
       width: 100%;
-      height: 235px;
+      height: 245px;
       display: block;
     }
 
     .legend {
       display: flex;
       align-items: center;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 14px;
       font-size: 0.74rem;
       color: var(--text-1);
     }
@@ -589,6 +788,10 @@
       background: var(--cyan);
     }
 
+    .swatch-solid.emerald {
+      background: var(--emerald);
+    }
+
     .swatch-dashed {
       width: 16px;
       height: 0;
@@ -598,7 +801,7 @@
     .chart-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(6, 10, 18, 0.94);
+      background: rgba(17, 21, 29, 0.96);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 7px 10px;
@@ -608,9 +811,10 @@
       display: none;
       white-space: nowrap;
       z-index: 10;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Neutron Balance Bar */
+    /* Balance Bar */
     .balance-bar {
       display: flex;
       height: 24px;
@@ -629,14 +833,15 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 700;
-      color: #060a12;
+      color: #11151d;
       overflow: hidden;
       white-space: nowrap;
     }
 
-    .bal-fiss { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
-    .bal-cap  { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
-    .bal-leak { background: linear-gradient(90deg, #818cf8, #6366f1); color: #f8fafc; }
+    .bal-fiss { background: linear-gradient(90deg, #7c9cff, #5a7ef2); color: #0c1018; }
+    .bal-cap  { background: linear-gradient(90deg, #f5c04d, #e0a730); color: #11151d; }
+    .bal-leak { background: linear-gradient(90deg, #3fd3a8, #28b48c); color: #0b1414; }
+    .bal-rose { background: linear-gradient(90deg, #ff7e72, #e86357); color: #11151d; }
 
     .balance-legend {
       display: grid;
@@ -645,9 +850,13 @@
       margin-top: 12px;
     }
 
+    @media (max-width: 640px) {
+      .balance-legend { grid-template-columns: 1fr; }
+    }
+
     .bal-stat {
-      background: rgba(10, 16, 30, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.1);
+      background: rgba(17, 21, 29, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 9px;
       padding: 9px 11px;
       display: flex;
@@ -667,6 +876,7 @@
       width: 9px;
       height: 9px;
       border-radius: 3px;
+      flex-shrink: 0;
     }
 
     .bal-pct {
@@ -675,8 +885,23 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .info-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(17, 21, 29, 0.65);
+      border: 1px solid rgba(124, 156, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     footer {
-      margin-top: 20px;
+      margin-top: 22px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -707,164 +932,514 @@
 </nav>
 
   <div class="shell">
-    <header>
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8">
-            <circle cx="12" cy="12" r="2.6" fill="#38bdf8" />
-            <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(30 12 12)" />
-            <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-30 12 12)" />
-            <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(90 12 12)" />
-          </svg>
+    <!-- 3-Tab Regime Switcher -->
+    <div class="regime-bar" role="tablist" aria-label="Transport regime selector">
+      <button id="tab-fast" class="regime-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-fast" data-regime="fast">
+        <div class="regime-tab-top">
+          <span class="regime-tab-title">Fast Criticality</span>
+          <span class="regime-tab-pill">50.6 pcm RMS</span>
         </div>
-        <div>
-          <div class="brand-title">
-            INCOGNITA
-            <span class="brand-pill">Direct-MC v2</span>
+        <div class="regime-tab-sub">Godiva &amp; Jezebel &bull; OpenMC 0.16.0 parity &bull; 6&ndash;8 s 500-draw TMC</div>
+      </button>
+
+      <button id="tab-fusion" class="regime-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-fusion" data-regime="fusion">
+        <div class="regime-tab-top">
+          <span class="regime-tab-title">14.1 MeV Fusion Shielding</span>
+          <span class="regime-tab-pill">&lt; 0.26% Parity</span>
+        </div>
+        <div class="regime-tab-sub">Fe-56, Pb-208 (n,2n), W-184 &bull; 31-bin spectrum &bull; 2.46 s (1,882&times;) 500-draw UQ</div>
+      </button>
+
+      <button id="tab-thermal" class="regime-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-thermal" data-regime="thermal">
+        <div class="regime-tab-top">
+          <span class="regime-tab-title">Thermal PWR &amp; Burnup Credit</span>
+          <span class="regime-tab-pill">&plusmn;19 pcm Parity</span>
+        </div>
+        <div class="regime-tab-sub">Fresh UO2 &amp; 40 GWd/MTU BUC &bull; S(&alpha;,&beta;) &minus;255.3 pcm &bull; 10.1 s (2,661&times;) UQ</div>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: FAST CRITICALITY (Godiva & Jezebel — 100% preserved)         -->
+    <!-- =================================================================== -->
+    <div id="panel-fast" class="regime-panel active" role="tabpanel" aria-labelledby="tab-fast">
+      <header>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7c9cff" stroke-width="1.8">
+              <circle cx="12" cy="12" r="2.6" fill="#7c9cff" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(30 12 12)" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-30 12 12)" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(90 12 12)" />
+            </svg>
           </div>
-          <div class="brand-sub">Direct-from-RAM Continuous-Energy Monte Carlo &bull; Drag a Nuclear Physics Knob</div>
-        </div>
-      </div>
-
-      <div class="header-controls">
-        <div class="segmented" role="tablist" aria-label="Benchmark selector">
-          <button id="btn-godiva" class="active" data-bench="godiva" role="tab">Godiva &mdash; HEU-235 Bare Sphere</button>
-          <button id="btn-jezebel" data-bench="jezebel" role="tab">Jezebel &mdash; Pu-239 Bare Sphere</button>
-        </div>
-
-        <div class="segmented" role="group" aria-label="Monte Carlo histories">
-          <button id="btn-50k" data-hist="50000">50k hist</button>
-          <button id="btn-100k" class="active" data-hist="100000">100k hist</button>
+          <div>
+            <div class="brand-title">
+              INCOGNITA
+              <span class="brand-pill">Direct-MC v2</span>
+              <span class="brand-pill emerald">50.6 pcm RMS vs OpenMC 0.16.0</span>
+            </div>
+            <div class="brand-sub">Direct-from-RAM Continuous-Energy Monte Carlo &bull; Drag a Nuclear Physics Knob</div>
+          </div>
         </div>
 
-        <div id="mode-badge" class="mode-badge static">
-          <span class="dot"></span>
-          <span id="mode-text">Detecting Engine&hellip;</span>
+        <div class="header-controls">
+          <div class="segmented" role="tablist" aria-label="Benchmark selector">
+            <button id="btn-godiva" class="active" data-bench="godiva" role="tab">Godiva &mdash; HEU-235 Bare Sphere</button>
+            <button id="btn-jezebel" data-bench="jezebel" role="tab">Jezebel &mdash; Pu-239 Bare Sphere</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Monte Carlo histories">
+            <button id="btn-50k" data-hist="50000">50k hist</button>
+            <button id="btn-100k" class="active" data-hist="100000">100k hist</button>
+          </div>
+
+          <div id="mode-badge" class="mode-badge static">
+            <span class="dot"></span>
+            <span id="mode-text">Detecting Engine&hellip;</span>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main class="grid">
-      <!-- Left: Physics Knobs -->
-      <section class="card">
-        <div class="card-head">
-          <div class="card-title">Nuclear Physics Knobs</div>
-          <button id="btn-reset" class="btn-ghost" type="button">Reset Nominal</button>
-        </div>
-
-        <div id="knob-list" class="knob-list"></div>
-
-        <div class="presets-wrap">
-          <div class="card-title">Physics Preset Scenarios</div>
-          <div id="presets-grid" class="presets-grid"></div>
-        </div>
-      </section>
-
-      <!-- Right: Live Telemetry -->
-      <div class="right-col">
-        <!-- Criticality Hero Card -->
+      <main class="grid">
+        <!-- Left: Physics Knobs -->
         <section class="card">
-          <div class="hero-top">
-            <div class="keff-block">
-              <div id="bench-kicker" class="keff-kicker">HEU-MET-FAST-001 &bull; Bare HEU-235 Sphere (R = 8.7407 cm)</div>
-              <div class="keff-main">
-                <div id="keff-val" class="keff-num">0.99832</div>
-                <div id="keff-sigma" class="keff-sigma">&plusmn; 180 pcm</div>
+          <div class="card-head">
+            <div class="card-title">Nuclear Physics Knobs</div>
+            <button id="btn-reset" class="btn-ghost" type="button">Reset Nominal</button>
+          </div>
+
+          <div id="knob-list" class="knob-list"></div>
+
+          <div class="presets-wrap">
+            <div class="card-title">Physics Preset Scenarios</div>
+            <div id="presets-grid" class="presets-grid"></div>
+          </div>
+        </section>
+
+        <!-- Right: Live Telemetry -->
+        <div class="right-col">
+          <!-- Criticality Hero Card -->
+          <section class="card">
+            <div class="hero-top">
+              <div class="keff-block">
+                <div id="bench-kicker" class="keff-kicker">HEU-MET-FAST-001 &bull; Bare HEU-235 Sphere (R = 8.7407 cm)</div>
+                <div class="keff-main">
+                  <div id="keff-val" class="keff-num">0.99974</div>
+                  <div id="keff-sigma" class="keff-sigma">&plusmn; 100 pcm</div>
+                </div>
+              </div>
+
+              <div class="badges-col">
+                <div id="state-badge" class="state-badge critical">CRITICAL</div>
+                <div id="speed-badge" class="speed-badge">~105 ms &mdash; Zero HDF5 / Zero NJOY</div>
               </div>
             </div>
 
-            <div class="badges-col">
-              <div id="state-badge" class="state-badge critical">CRITICAL</div>
-              <div id="speed-badge" class="speed-badge">~105 ms &mdash; Zero HDF5 / Zero NJOY</div>
+            <div class="kpi-strip">
+              <div class="kpi">
+                <div class="kpi-label">&Delta;k vs Nominal</div>
+                <div id="kpi-dk" class="kpi-val neu">0.0 pcm</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">ENDF/B-VIII.1 Ref</div>
+                <div id="kpi-nom" class="kpi-val">1.00009</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Active Histories</div>
+                <div id="kpi-hist" class="kpi-val">100,000</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">RAM Patch + Solve</div>
+                <div id="kpi-time" class="kpi-val">105 ms</div>
+              </div>
             </div>
-          </div>
 
-          <div class="kpi-strip">
-            <div class="kpi">
-              <div class="kpi-label">&Delta;k vs Nominal</div>
-              <div id="kpi-dk" class="kpi-val neu">0.0 pcm</div>
+            <div class="gauge-wrap">
+              <div class="gauge-track">
+                <div class="gauge-center" title="k_eff = 1.000"></div>
+                <div id="gauge-marker" class="gauge-marker" style="left: 50%;"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>0.880 Subcritical</span>
+                <span>0.940</span>
+                <span>1.000 Critical</span>
+                <span>1.060</span>
+                <span>1.120 Supercritical</span>
+              </div>
             </div>
-            <div class="kpi">
-              <div class="kpi-label">ENDF/B-VIII.1 Ref</div>
-              <div id="kpi-nom" class="kpi-val">1.00009</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Active Histories</div>
-              <div id="kpi-hist" class="kpi-val">100,000</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">RAM Patch + Solve</div>
-              <div id="kpi-time" class="kpi-val">105 ms</div>
-            </div>
-          </div>
+          </section>
 
-          <div class="gauge-wrap">
-            <div class="gauge-track">
-              <div class="gauge-center" title="k_eff = 1.000"></div>
-              <div id="gauge-marker" class="gauge-marker" style="left: 50%;"></div>
+          <!-- Neutron Flux Spectrum Card -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Neutron Flux Spectrum &phi;(E) &mdash; Lethargy E&middot;&phi;(E)</div>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch-dashed"></span>ENDF/B-VIII.1 Reference</span>
+                <span class="legend-item"><span class="swatch-solid"></span>INCOGNITA Live</span>
+              </div>
             </div>
-            <div class="gauge-labels">
-              <span>0.880 Subcritical</span>
-              <span>0.940</span>
-              <span>1.000 Critical</span>
-              <span>1.060</span>
-              <span>1.120 Supercritical</span>
-            </div>
-          </div>
-        </section>
 
-        <!-- Neutron Flux Spectrum Card -->
-        <section class="card">
-          <div class="card-head">
-            <div class="card-title">Neutron Flux Spectrum &phi;(E) &mdash; Lethargy E&middot;&phi;(E)</div>
-            <div class="legend">
-              <span class="legend-item"><span class="swatch-dashed"></span>ENDF/B-VIII.1 Reference</span>
-              <span class="legend-item"><span class="swatch-solid"></span>INCOGNITA Live</span>
+            <div class="chart-box" id="chart-box">
+              <svg id="flux-svg" viewBox="0 0 760 235" preserveAspectRatio="none" aria-label="Neutron flux spectrum"></svg>
+              <div id="chart-tooltip" class="chart-tooltip"></div>
             </div>
-          </div>
+          </section>
 
-          <div class="chart-box" id="chart-box">
-            <svg id="flux-svg" viewBox="0 0 760 235" preserveAspectRatio="none" aria-label="Neutron flux spectrum"></svg>
-            <div id="chart-tooltip" class="chart-tooltip"></div>
-          </div>
-        </section>
+          <!-- Neutron Balance Bar Card -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Neutron Fate &amp; Reaction Balance</div>
+              <div id="balance-sub" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2);">
+                Fission + Capture + Leakage = 100.0%
+              </div>
+            </div>
 
-        <!-- Neutron Balance Bar Card -->
-        <section class="card">
-          <div class="card-head">
-            <div class="card-title">Neutron Fate &amp; Reaction Balance</div>
-            <div id="balance-sub" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2);">
-              Fission + Capture + Leakage = 100.0%
+            <div class="balance-bar" aria-label="Neutron balance bar">
+              <div id="bar-fiss" class="bal-seg bal-fiss" style="width: 38.4%;">38.4%</div>
+              <div id="bar-cap" class="bal-seg bal-cap" style="width: 4.5%;"></div>
+              <div id="bar-leak" class="bal-seg bal-leak" style="width: 57.1%;">57.1%</div>
             </div>
-          </div>
 
-          <div class="balance-bar" aria-label="Neutron balance bar">
-            <div id="bar-fiss" class="bal-seg bal-fiss" style="width: 38.4%;">38.4%</div>
-            <div id="bar-cap" class="bal-seg bal-cap" style="width: 4.5%;"></div>
-            <div id="bar-leak" class="bal-seg bal-leak" style="width: 57.1%;">57.1%</div>
-          </div>
+            <div class="balance-legend">
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #7c9cff;"></span>Fission</span>
+                <span id="pct-fiss" class="bal-pct">38.4%</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #f5c04d;"></span>Capture</span>
+                <span id="pct-cap" class="bal-pct">4.5%</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #3fd3a8;"></span>Leakage</span>
+                <span id="pct-leak" class="bal-pct">57.1%</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
 
-          <div class="balance-legend">
-            <div class="bal-stat">
-              <span class="bal-stat-left"><span class="bal-dot" style="background: #38bdf8;"></span>Fission</span>
-              <span id="pct-fiss" class="bal-pct">38.4%</span>
-            </div>
-            <div class="bal-stat">
-              <span class="bal-stat-left"><span class="bal-dot" style="background: #fbbf24;"></span>Capture</span>
-              <span id="pct-cap" class="bal-pct">4.5%</span>
-            </div>
-            <div class="bal-stat">
-              <span class="bal-stat-left"><span class="bal-dot" style="background: #818cf8;"></span>Leakage</span>
-              <span id="pct-leak" class="bal-pct">57.1%</span>
-            </div>
+    <!-- =================================================================== -->
+    <!-- TAB 2: 14.1 MeV FUSION SHIELDING                                    -->
+    <!-- =================================================================== -->
+    <div id="panel-fusion" class="regime-panel" role="tabpanel" aria-labelledby="tab-fusion">
+      <div class="regime-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3fd3a8" stroke-width="1.8">
+              <path d="M4 12h16" />
+              <path d="M14 6l6 6-6 6" />
+              <rect x="8" y="4" width="4" height="16" rx="1.5" fill="rgba(124,156,255,0.25)" stroke="#7c9cff" />
+            </svg>
           </div>
-        </section>
+          <div>
+            <div class="brand-title">
+              14.1 MeV Fusion Shielding
+              <span class="brand-pill emerald">&lt; 0.26% Parity vs OpenMC 0.16.0</span>
+              <span class="brand-pill">2.46 s (1,882&times;) 500-Draw UQ</span>
+            </div>
+            <div class="brand-sub">Fixed-Source D&ndash;T Continuous-Energy MF4/MF6/(n,2n) Leakage &bull; 500k-History Parity Benchmarks</div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="segmented" role="tablist" aria-label="Fusion benchmark selector">
+            <button id="btn-fus-fe56" class="active" data-fusion="fe56_slab_50cm" role="tab">Fe-56 50 cm Slab</button>
+            <button id="btn-fus-pb208" data-fusion="pb208_shell_5_25cm" role="tab">Pb-208 5&ndash;25 cm (n,2n) Shell</button>
+            <button id="btn-fus-w184" data-fusion="w184_slab_20cm" role="tab">W-184 20 cm Divertor</button>
+          </div>
+        </div>
       </div>
-    </main>
+
+      <div class="grid">
+        <!-- Left: Fusion Physics Knobs -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">MF4 / MF6 &amp; (n,2n) Knobs</div>
+            <button id="btn-fus-reset" class="btn-ghost" type="button">Reset Nominal</button>
+          </div>
+
+          <div id="fus-knob-list" class="knob-list"></div>
+
+          <div class="presets-wrap">
+            <div class="card-title">Fusion Shielding Scenarios</div>
+            <div id="fus-presets-grid" class="presets-grid"></div>
+          </div>
+
+          <div class="info-note">
+            <span>500-Draw Correlated UQ (Fe-56): <strong style="color:var(--emerald);">2.46 s</strong> (4.91 ms/univ)</span>
+            <span>OpenMC 500-draw proj: 4,623 s (<strong style="color:var(--cyan);">1,882&times;</strong>)</span>
+          </div>
+        </section>
+
+        <!-- Right: Fusion Telemetry & 31-bin Spectrum -->
+        <div class="right-col">
+          <section class="card">
+            <div class="hero-top">
+              <div class="keff-block">
+                <div id="fus-kicker" class="keff-kicker">Fe-56 50 cm 1D Slab &bull; 14.1 MeV Normal Beam (500,000 Histories)</div>
+                <div class="keff-main">
+                  <div id="fus-jtot" class="keff-num">0.26747</div>
+                  <div id="fus-jsigma" class="keff-sigma">&plusmn; 0.00069 n / src</div>
+                </div>
+              </div>
+
+              <div class="badges-col">
+                <div id="fus-parity-badge" class="state-badge critical">+0.25% vs OpenMC 0.16.0</div>
+                <div id="fus-uq-badge" class="speed-badge emerald">500-Draw UQ: 2.46 s (1,882&times; vs OpenMC)</div>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi">
+                <div class="kpi-label">&Delta;J vs Nominal</div>
+                <div id="fus-kpi-dj" class="kpi-val neu">0.00%</div>
+                <div id="fus-kpi-dj-sub" class="kpi-sub">ENDF/B-VIII.1 baseline</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">OpenMC 0.16.0 Ref</div>
+                <div id="fus-kpi-omc" class="kpi-val">0.26679</div>
+                <div id="fus-kpi-omc-sub" class="kpi-sub">&plusmn; 0.00073 (z = +0.67)</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label" id="fus-kpi-alb-label">Backscatter Albedo</div>
+                <div id="fus-kpi-alb" class="kpi-val">0.8798</div>
+                <div id="fus-kpi-alb-sub" class="kpi-sub">OpenMC: 0.8817 (&minus;0.22%)</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">(n,2n) Yield / Src</div>
+                <div id="fus-kpi-n2n" class="kpi-val">0.3000</div>
+                <div id="fus-kpi-n2n-sub" class="kpi-sub">19.3 mean collisions</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 31-bin 0.1-15 MeV Leakage Spectrum -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Transmitted Leakage Spectrum &mdash; 31 Bins (0.1&ndash;15 MeV)</div>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch-dashed"></span>OpenMC 0.16.0 Ref</span>
+                <span class="legend-item"><span class="swatch-solid"></span>INCOGNITA Direct-MC v2</span>
+                <button id="btn-fus-scale" class="btn-ghost active" type="button">Log Y</button>
+              </div>
+            </div>
+
+            <div class="chart-box" id="fus-chart-box">
+              <svg id="fus-svg" viewBox="0 0 760 245" preserveAspectRatio="none" aria-label="14.1 MeV fusion leakage spectrum"></svg>
+              <div id="fus-tooltip" class="chart-tooltip"></div>
+            </div>
+
+            <div class="info-note" id="fus-spec-note">
+              <span>L1 Spectral Discrepancy (0.1&ndash;15 MeV): <strong style="color:var(--emerald);">0.77%</strong></span>
+              <span>Transport Speed: <strong style="color:var(--cyan);">166.9k hist/s</strong> (2.99 s vs 7.06 s OpenMC)</span>
+            </div>
+          </section>
+
+          <!-- Energy-Band & Angular Distribution Card -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Leakage Energy-Band &amp; Angular Partition</div>
+              <div id="fus-ang-sub" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2);">
+                Forward (&mu; &gt; 0.8): 36.1% &bull; Wide (&mu; &le; 0.8): 63.9%
+              </div>
+            </div>
+
+            <div class="balance-bar" aria-label="Fusion leakage energy band bar">
+              <div id="fus-bar-low" class="bal-seg bal-leak" style="width: 97.8%;">97.8%</div>
+              <div id="fus-bar-mid" class="bal-seg bal-cap" style="width: 1.9%;"></div>
+              <div id="fus-bar-fast" class="bal-seg bal-rose" style="width: 0.3%;"></div>
+            </div>
+
+            <div class="balance-legend">
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #3fd3a8;"></span>&lt; 1 MeV</span>
+                <span id="fus-pct-low" class="bal-pct">0.2615 (97.8%)</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #f5c04d;"></span>1&ndash;10 MeV</span>
+                <span id="fus-pct-mid" class="bal-pct">0.0051 (1.9%)</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #ff7e72;"></span>&gt; 10 MeV</span>
+                <span id="fus-pct-fast" class="bal-pct">0.0009 (0.3%)</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: THERMAL PWR & BURNUP CREDIT                                  -->
+    <!-- =================================================================== -->
+    <div id="panel-thermal" class="regime-panel" role="tabpanel" aria-labelledby="tab-thermal">
+      <div class="regime-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c04d" stroke-width="1.8">
+              <circle cx="12" cy="12" r="8.5" stroke="#7c9cff" />
+              <circle cx="12" cy="12" r="5.2" stroke="#3fd3a8" />
+              <circle cx="12" cy="12" r="2.2" fill="#f5c04d" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              Thermal PWR &amp; Burnup Credit
+              <span class="brand-pill emerald">&minus;19.7 / +19.0 pcm Parity</span>
+              <span class="brand-pill">10.1 s (2,661&times;) 500-Draw BUC UQ</span>
+            </div>
+            <div class="brand-sub">294 K White-BC PWR Pincell &bull; Bound H<sub>2</sub>O S(&alpha;,&beta;) Thermal Scattering &amp; NUREG/CR-6700 BUC Fission Products</div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="segmented" role="tablist" aria-label="Thermal pincell selector">
+            <button id="btn-th-fresh" class="active" data-thermal="fresh_pwr" role="tab">Fresh 3.1% UO<sub>2</sub> Pincell</button>
+            <button id="btn-th-buc" data-thermal="buc_pincell" role="tab">40 GWd/MTU BUC Pincell</button>
+          </div>
+
+          <button id="btn-sab-toggle" class="sab-toggle on" type="button" aria-pressed="true">
+            <span class="sab-switch"><span class="sab-knob"></span></span>
+            <span style="text-align:left;">
+              <div class="sab-label">c_H_in_H2O S(&alpha;,&beta;)</div>
+              <div id="sab-state-sub" class="sab-sub">Bound H2O ON (&minus;255.3 pcm)</div>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Left: Thermal & BUC Cross-Section Knobs -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">BUC FP &amp; Actinide Knobs</div>
+            <button id="btn-th-reset" class="btn-ghost" type="button">Reset Nominal</button>
+          </div>
+
+          <div id="th-knob-list" class="knob-list"></div>
+
+          <div class="presets-wrap">
+            <div class="card-title">PWR &amp; Burnup Credit Scenarios</div>
+            <div id="th-presets-grid" class="presets-grid"></div>
+          </div>
+
+          <div class="info-note">
+            <span>500-Draw BUC UQ (100k hist &times; 501 univ): <strong style="color:var(--emerald);">10.1 s</strong> (180 MB RSS)</span>
+            <span>&sigma;<sub>k,UQ</sub> = <strong style="color:var(--cyan);">499.9 pcm</strong> &bull; <strong style="color:var(--amber);">2,661&times;</strong> vs OpenMC</span>
+          </div>
+        </section>
+
+        <!-- Right: Thermal Pincell Telemetry -->
+        <div class="right-col">
+          <section class="card">
+            <div class="hero-top">
+              <div class="keff-block">
+                <div id="th-kicker" class="keff-kicker">Fresh 3.1% UO2 PWR Pincell &bull; R = 0.4096 / 0.4750 / 0.7112 cm (4M Active Histories)</div>
+                <div class="keff-main">
+                  <div id="th-kinf" class="keff-num">1.40719</div>
+                  <div id="th-ksigma" class="keff-sigma">&plusmn; 43 pcm</div>
+                </div>
+              </div>
+
+              <div class="badges-col">
+                <div id="th-parity-badge" class="state-badge critical">&minus;19.7 pcm vs OpenMC 0.16.0</div>
+                <div id="th-uq-badge" class="speed-badge emerald">500-Draw BUC UQ: 10.1 s (2,661&times; vs OpenMC)</div>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi">
+                <div class="kpi-label">&Delta;k vs Nominal</div>
+                <div id="th-kpi-dk" class="kpi-val neu">0.0 pcm</div>
+                <div id="th-kpi-dk-sub" class="kpi-sub">ENDF/B-VIII.1 294 K</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">OpenMC 0.16.0 Ref</div>
+                <div id="th-kpi-omc" class="kpi-val">1.40739</div>
+                <div id="th-kpi-omc-sub" class="kpi-sub">&plusmn; 46 pcm (4M hist)</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">&Delta;k<sub>BUC</sub> (FP Worth)</div>
+                <div id="th-kpi-buc" class="kpi-val amb">&minus;3,651 pcm</div>
+                <div id="th-kpi-buc-sub" class="kpi-sub">OpenMC: &minus;3,627 pcm</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">S(&alpha;,&beta;) Thermal Worth</div>
+                <div id="th-kpi-sab" class="kpi-val neg">&minus;255.3 pcm</div>
+                <div id="th-kpi-sab-sub" class="kpi-sub">OpenMC: &minus;246.9 pcm</div>
+              </div>
+            </div>
+
+            <div class="gauge-wrap">
+              <div class="gauge-track">
+                <div class="gauge-center" title="k_inf = 1.250"></div>
+                <div id="th-gauge-marker" class="gauge-marker" style="left: 76%;"></div>
+              </div>
+              <div class="gauge-labels">
+                <span>1.050</span>
+                <span>1.150 BUC</span>
+                <span>1.250</span>
+                <span>1.350</span>
+                <span>1.450 Fresh UO2</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Thermal-to-Fast PWR Spectrum SVG -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">PWR Pincell Flux Spectrum &mdash; Lethargy E&middot;&phi;(E) (10<sup>&minus;4</sup> eV &ndash; 10 MeV)</div>
+              <div class="legend">
+                <span class="legend-item"><span class="swatch-dashed"></span>ENDF/B-VIII.1 Nominal</span>
+                <span class="legend-item"><span class="swatch-solid emerald"></span>INCOGNITA Live</span>
+              </div>
+            </div>
+
+            <div class="chart-box" id="th-chart-box">
+              <svg id="th-svg" viewBox="0 0 760 245" preserveAspectRatio="none" aria-label="PWR thermal pincell flux spectrum"></svg>
+              <div id="th-tooltip" class="chart-tooltip"></div>
+            </div>
+          </section>
+
+          <!-- Thermal / Epithermal / Fast Flux Balance -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title">Thermal / Epithermal / Fast Flux Balance</div>
+              <div id="th-sab-coll" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2);">
+                S(&alpha;,&beta;) Bound Collisions: 54.5M / 150.1M (36.3%)
+              </div>
+            </div>
+
+            <div class="balance-bar" aria-label="Thermal pincell flux group balance">
+              <div id="th-bar-th" class="bal-seg bal-leak" style="width: 24.8%;">24.8%</div>
+              <div id="th-bar-epi" class="bal-seg bal-cap" style="width: 39.4%;">39.4%</div>
+              <div id="th-bar-fast" class="bal-seg bal-fiss" style="width: 35.8%;">35.8%</div>
+            </div>
+
+            <div class="balance-legend">
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #3fd3a8;"></span>Thermal (&lt; 0.625 eV)</span>
+                <span id="th-pct-th" class="bal-pct">24.8%</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #f5c04d;"></span>Epithermal</span>
+                <span id="th-pct-epi" class="bal-pct">39.4%</span>
+              </div>
+              <div class="bal-stat">
+                <span class="bal-stat-left"><span class="bal-dot" style="background: #7c9cff;"></span>Fast (&gt; 100 keV)</span>
+                <span id="th-pct-fast" class="bal-pct">35.8%</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
 
     <footer>
       <div>Engine: <code id="engine-label">INCOGNITA Direct-MC v2 (C99 CE)</code> &bull; Evaluated Data: <code>ENDF/B-VIII.1 (294 K)</code></div>
-      <div>Continuous-Energy MF4/MF6/&chi;/&nu;&#772;/URR Transport &bull; Strictly CPU-Only</div>
+      <div>Continuous-Energy MF4/MF6/S(&alpha;,&beta;)/&chi;/&nu;&#772;/URR Transport &bull; Strictly CPU-Only</div>
     </footer>
   </div>
 
@@ -872,8 +1447,34 @@
     (function () {
       "use strict";
 
-      /* Exact precomputed ENDF/B-VIII.1 baselines & calibrated C99 sensitivities
-         for instant zero-latency preview and Static Surrogate Preview mode. */
+      /* =====================================================================
+         REGIME TAB SWITCHER
+         ===================================================================== */
+      const regimeTabs = document.querySelectorAll(".regime-tab");
+      const regimePanels = {
+        fast: document.getElementById("panel-fast"),
+        fusion: document.getElementById("panel-fusion"),
+        thermal: document.getElementById("panel-thermal")
+      };
+
+      function switchRegime(name) {
+        for (const btn of regimeTabs) {
+          const isAct = btn.dataset.regime === name;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-selected", isAct ? "true" : "false");
+        }
+        for (const k of Object.keys(regimePanels)) {
+          regimePanels[k].classList.toggle("active", k === name);
+        }
+      }
+
+      for (const btn of regimeTabs) {
+        btn.addEventListener("click", () => switchRegime(btn.dataset.regime));
+      }
+
+      /* =====================================================================
+         TAB 1: FAST CRITICALITY (Godiva & Jezebel — 100% preserved)
+         ===================================================================== */
       const EMBEDDED_CONFIG = {
         engine: "INCOGNITA Direct-MC v2 (C99 CE)",
         knobs: [
@@ -990,12 +1591,10 @@
         for (const k of Object.keys(sens)) {
           dkPcm += (knobs[k] || 0) * sens[k];
         }
-        // Mild physical saturation for large excursions
         const keff = Math.max(0.70, Math.min(1.30, b.nominal.keff + dkPcm * 1e-5));
         const nomFlux = b.nominal.flux_vals;
         const bins = b.nominal.flux_bins_mev;
 
-        // Smooth spectral shift: aLD & sA soften spectrum, rv & vfis shift high/low balance
         const soften = (knobs.aLD || 0) * 0.42 + (knobs.vfis || 0) * 0.16 - (knobs.rv || 0) * 0.14;
         const capTilt = (knobs.sA || 0) * 0.25;
         const pertFlux = [];
@@ -1132,27 +1731,27 @@
           const y = padT + (plotH * t) / 4;
           const val = yMax * (1 - t / 4);
           gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
-          gridLines += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10.5" font-family="ui-monospace, monospace">${val.toFixed(2)}</text>`;
+          gridLines += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b97ad" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${val.toFixed(2)}</text>`;
         }
         for (const tk of xTicks) {
           const x = xOf(tk.e);
           gridLines += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
-          gridLines += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="ui-monospace, monospace">${tk.label}</text>`;
+          gridLines += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#b3bccc" font-size="11" font-family="IBM Plex Mono, ui-monospace, monospace">${tk.label}</text>`;
         }
 
         svg.innerHTML = `
           <defs>
             <linearGradient id="fluxArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01" />
+              <stop offset="0%" stop-color="#7c9cff" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#7c9cff" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridLines}
           <polygon points="${areaPts}" fill="url(#fluxArea)" />
-          <polyline points="${nomPts}" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,5" opacity="0.88" />
-          <polyline points="${pertPts}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
-          <line id="hover-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(241,245,249,0.35)" stroke-width="1" style="display:none;" />
-          <circle id="hover-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#060a12" stroke-width="2" style="display:none;" />
+          <polyline points="${nomPts}" fill="none" stroke="#f5c04d" stroke-width="2" stroke-dasharray="6,5" opacity="0.9" />
+          <polyline points="${pertPts}" fill="none" stroke="#7c9cff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+          <line id="hover-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(232,236,243,0.35)" stroke-width="1" style="display:none;" />
+          <circle id="hover-dot" cx="0" cy="0" r="4.5" fill="#7c9cff" stroke="#11151d" stroke-width="2" style="display:none;" />
         `;
 
         svg.onmousemove = (evt) => {
@@ -1182,7 +1781,7 @@
           els.chartTooltip.innerHTML =
             `<div><strong>E = ${eStr}</strong></div>` +
             `<div>Perturbed: ${pv.toFixed(4)} (${relPct >= 0 ? "+" : ""}${relPct.toFixed(1)}%)</div>` +
-            `<div style="color:#fbbf24;">Nominal:   ${nv.toFixed(4)}</div>`;
+            `<div style="color:#f5c04d;">Nominal:   ${nv.toFixed(4)}</div>`;
           els.chartTooltip.style.display = "block";
           const tipX = Math.min(rect.width - 195, Math.max(12, evt.clientX - rect.left + 14));
           const tipY = Math.max(8, evt.clientY - rect.top - 58);
@@ -1209,7 +1808,6 @@
         els.keffVal.textContent = keff.toFixed(5);
         els.keffSigma.textContent = `\u00b1 ${Math.round(res.sigma_pcm)} pcm`;
 
-        // Criticality badge
         const beta = b.beta_eff || 0.005;
         if (keff < 0.995) {
           els.stateBadge.className = "state-badge subcritical";
@@ -1225,7 +1823,6 @@
           els.stateBadge.textContent = "CRITICAL";
         }
 
-        // Solve time badge
         if (res.isSurrogate) {
           els.speedBadge.textContent = `Surrogate Preview (${res.wall_ms.toFixed(1)} ms) \u2014 Static Mode`;
           els.kpiTime.textContent = `${res.wall_ms.toFixed(1)} ms`;
@@ -1243,15 +1840,12 @@
         els.kpiHist.textContent = Number(res.n_histories).toLocaleString();
         els.engineLabel.textContent = res.engine || state.config.engine;
 
-        // Gauge position [0.88, 1.12]
         const pct = Math.max(2, Math.min(98, ((keff - 0.88) / 0.24) * 100));
         els.gaugeMarker.style.left = pct.toFixed(2) + "%";
         els.gaugeMarker.style.borderColor = keff < 0.995 ? "#7c9cff" : keff > 1.005 ? "#ff7e72" : "#3fd3a8";
 
-        // Spectrum chart
         renderFluxChart(res.flux_bins_mev, b.nominal.flux_vals, res.flux_vals);
 
-        // Neutron balance bar
         const sh = res.reaction_shares;
         const pF = sh.fission * 100;
         const pC = sh.capture * 100;
@@ -1296,7 +1890,6 @@
       }
 
       function triggerSolve(fromSlider) {
-        // Immediate 60 FPS surrogate preview while dragging; real C99 MC follows in ~100 ms
         const preview = computeSurrogate(state.benchmark, state.knobs);
         if (!state.liveBackend) {
           renderResult(preview);
@@ -1337,10 +1930,920 @@
         triggerSolve(false);
       });
 
+      /* =====================================================================
+         TAB 2: 14.1 MeV FUSION SHIELDING (Exact Verified 31-bin Parity Data)
+         ===================================================================== */
+      const FUSION_E_EDGES = [
+        0.0, 0.1, 0.125893, 0.158489, 0.199526, 0.251189, 0.316228, 0.398107,
+        0.501187, 0.630957, 0.794328, 1.0, 1.258925, 1.584893, 1.995262, 2.511886,
+        3.162278, 3.981072, 5.011872, 6.309573, 7.943282, 10.0, 10.5, 11.0,
+        11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0
+      ];
+
+      const FUSION_DATA = {
+        fe56_slab_50cm: {
+          id: "fe56_slab_50cm",
+          title: "Fe-56 50 cm 1D Slab \u2022 14.1 MeV Normal Beam (500,000 Histories)",
+          geomType: "slab",
+          j_total: 0.267466,
+          j_total_se: 0.000686,
+          omc_j_total: 0.266793,
+          omc_j_total_se: 0.000726,
+          rel_diff_pct: 0.252,
+          z_score: 0.67,
+          j_backscatter: 0.879752,
+          omc_j_backscatter: 0.881664,
+          backscatter_diff_pct: -0.22,
+          j_uncollided: 0.000020,
+          n2n_per_hist: 0.3000,
+          mean_coll: 19.29,
+          fwd_frac: 0.3609,
+          l1_0p1_15_pct: 0.77,
+          hist_per_s: 166949,
+          inc_s: 2.99,
+          omc_s: 7.06,
+          uq_label: "500-Draw UQ: 2.46 s (1,882\u00d7 vs OpenMC)",
+          inc_ebins: [0.042482,0.004426,0.02369,0.026796,0.014268,0.050242,0.03815,0.012734,0.023874,0.019498,0.005322,0.002776,0.000896,0.000588,0.000284,0.000162,0.00011,0.000076,0.000058,0.000066,0.000072,0.000012,0.000012,0.000014,0.000012,0.000006,0.000028,0.000052,0.000358,0.000402,0.0],
+          omc_ebins: [0.042641,0.00441,0.023689,0.026196,0.014379,0.050329,0.037909,0.012904,0.023898,0.019422,0.005192,0.002748,0.000906,0.000587,0.000314,0.000128,0.000098,0.000068,0.000052,0.00006,0.000048,0.000008,0.000016,0.00001,0.000004,0.000012,0.000026,0.000046,0.00029,0.000404,0.0],
+          sens: { n2n: 0.28, el: -0.52, inl: -0.34, f1: 1.65 },
+          albSens: { n2n: 0.24, el: 0.36, inl: -0.18, f1: -0.78 }
+        },
+        pb208_shell_5_25cm: {
+          id: "pb208_shell_5_25cm",
+          title: "Pb-208 Hollow Spherical Shell (R = 5\u201325 cm) \u2022 14.1 MeV Point Source",
+          geomType: "sphere_shell",
+          j_total: 1.737574,
+          j_total_se: 0.000624,
+          omc_j_total: 1.739672,
+          omc_j_total_se: 0.000525,
+          rel_diff_pct: -0.121,
+          z_score: -2.57,
+          j_backscatter: 0.0,
+          omc_j_backscatter: 0.0,
+          backscatter_diff_pct: 0.0,
+          j_uncollided: 0.030920,
+          n2n_per_hist: 0.7400,
+          mean_coll: 16.80,
+          fwd_frac: 0.5741,
+          l1_0p1_15_pct: 0.80,
+          hist_per_s: 246090,
+          inc_s: 2.03,
+          omc_s: 3.98,
+          uq_label: "500-Draw UQ: 4.43 s (667\u00d7 vs OpenMC)",
+          inc_ebins: [0.026528,0.011746,0.016732,0.023568,0.032516,0.045496,0.048042,0.064422,0.126948,0.129958,0.133224,0.17085,0.192876,0.203406,0.182546,0.08971,0.036132,0.014972,0.008342,0.006964,0.00802,0.00023,0.00003,0.002102,0.0,0.0,0.0,0.0,0.007916,0.154298,0.0],
+          omc_ebins: [0.026926,0.012166,0.016952,0.023602,0.032556,0.045104,0.04784,0.06597,0.126534,0.131458,0.134598,0.171882,0.193978,0.2018,0.182054,0.090014,0.035632,0.014984,0.008006,0.006902,0.007944,0.0002,0.00001,0.002174,0.0,0.0,0.0,0.000002,0.007814,0.15257,0.0],
+          sens: { n2n: 0.42, el: -0.06, inl: -0.14, f1: 0.22 },
+          albSens: { n2n: 0.0, el: 0.0, inl: 0.0, f1: 0.0 }
+        },
+        w184_slab_20cm: {
+          id: "w184_slab_20cm",
+          title: "W-184 20 cm Divertor Slab \u2022 14.1 MeV Normal Beam (500,000 Histories)",
+          geomType: "slab",
+          j_total: 0.426442,
+          j_total_se: 0.000858,
+          omc_j_total: 0.425886,
+          omc_j_total_se: 0.000825,
+          rel_diff_pct: 0.131,
+          z_score: 0.47,
+          j_backscatter: 1.028306,
+          omc_j_backscatter: 1.030428,
+          backscatter_diff_pct: -0.21,
+          j_uncollided: 0.001100,
+          n2n_per_hist: 0.8929,
+          mean_coll: 34.35,
+          fwd_frac: 0.4360,
+          l1_0p1_15_pct: 1.25,
+          hist_per_s: 204670,
+          inc_s: 2.44,
+          omc_s: 5.88,
+          uq_label: "500-Draw UQ: 2.46 s (1,882\u00d7 Fe-56 Ref)",
+          inc_ebins: [0.127536,0.023266,0.023568,0.025136,0.027626,0.028932,0.0285,0.027776,0.022886,0.017456,0.01244,0.008036,0.005388,0.003658,0.002644,0.002102,0.001518,0.000976,0.00083,0.000796,0.00126,0.000346,0.000258,0.000272,0.000278,0.00028,0.00018,0.00011,0.004396,0.027992,0.0],
+          omc_ebins: [0.12782,0.023352,0.023836,0.025466,0.026978,0.028456,0.028516,0.02804,0.022818,0.017314,0.012468,0.008078,0.005236,0.003794,0.002682,0.001982,0.001406,0.00103,0.000856,0.000876,0.001154,0.000298,0.000284,0.000286,0.000252,0.000294,0.000172,0.000132,0.00432,0.02769,0.0],
+          sens: { n2n: 0.46, el: -0.38, inl: -0.28, f1: 1.15 },
+          albSens: { n2n: 0.42, el: 0.30, inl: -0.15, f1: -0.62 }
+        }
+      };
+
+      const FUSION_KNOBS = [
+        { id: "n2n", label: "(n,2n) Multiplier",     symbol: "\u03c3_n,2n", min: -0.25, max: 0.25, step: 0.01, unit: "%" },
+        { id: "el",  label: "Elastic Scaling",       symbol: "\u03c3_el",   min: -0.20, max: 0.20, step: 0.01, unit: "%" },
+        { id: "inl", label: "Inelastic Scaling",     symbol: "\u03c3_inl",  min: -0.20, max: 0.20, step: 0.01, unit: "%" },
+        { id: "f1",  label: "Forward-Angle Anisotropy", symbol: "\u0394f_1 (MF4)", min: -0.20, max: 0.20, step: 0.01, unit: "raw" }
+      ];
+
+      const FUSION_PRESETS = [
+        { name: "ENDF/B-VIII.1 Nominal",     knobs: { n2n: 0, el: 0, inl: 0, f1: 0 } },
+        { name: "High (n,2n) Breeding (+15%)", knobs: { n2n: 0.15, el: 0, inl: 0, f1: 0 } },
+        { name: "Forward-Peaked MF4 (+0.12)", knobs: { n2n: 0, el: 0, inl: 0, f1: 0.12 } },
+        { name: "Isotropic MF4 (-0.12)",      knobs: { n2n: 0, el: 0, inl: 0, f1: -0.12 } },
+        { name: "Heavy Attenuation (+15% El/Inl)", knobs: { n2n: 0, el: 0.15, inl: 0.15, f1: 0 } }
+      ];
+
+      const fusState = {
+        bench: "fe56_slab_50cm",
+        logY: true,
+        knobs: { n2n: 0, el: 0, inl: 0, f1: 0 }
+      };
+
+      const fusEls = {
+        btnFe56: document.getElementById("btn-fus-fe56"),
+        btnPb208: document.getElementById("btn-fus-pb208"),
+        btnW184: document.getElementById("btn-fus-w184"),
+        btnReset: document.getElementById("btn-fus-reset"),
+        btnScale: document.getElementById("btn-fus-scale"),
+        knobList: document.getElementById("fus-knob-list"),
+        presetsGrid: document.getElementById("fus-presets-grid"),
+        kicker: document.getElementById("fus-kicker"),
+        jtot: document.getElementById("fus-jtot"),
+        jsigma: document.getElementById("fus-jsigma"),
+        parityBadge: document.getElementById("fus-parity-badge"),
+        uqBadge: document.getElementById("fus-uq-badge"),
+        kpiDj: document.getElementById("fus-kpi-dj"),
+        kpiDjSub: document.getElementById("fus-kpi-dj-sub"),
+        kpiOmc: document.getElementById("fus-kpi-omc"),
+        kpiOmcSub: document.getElementById("fus-kpi-omc-sub"),
+        kpiAlbLabel: document.getElementById("fus-kpi-alb-label"),
+        kpiAlb: document.getElementById("fus-kpi-alb"),
+        kpiAlbSub: document.getElementById("fus-kpi-alb-sub"),
+        kpiN2n: document.getElementById("fus-kpi-n2n"),
+        kpiN2nSub: document.getElementById("fus-kpi-n2n-sub"),
+        svg: document.getElementById("fus-svg"),
+        tooltip: document.getElementById("fus-tooltip"),
+        specNote: document.getElementById("fus-spec-note"),
+        angSub: document.getElementById("fus-ang-sub"),
+        barLow: document.getElementById("fus-bar-low"),
+        barMid: document.getElementById("fus-bar-mid"),
+        barFast: document.getElementById("fus-bar-fast"),
+        pctLow: document.getElementById("fus-pct-low"),
+        pctMid: document.getElementById("fus-pct-mid"),
+        pctFast: document.getElementById("fus-pct-fast")
+      };
+
+      function fmtFusionKnob(spec, v) {
+        if (spec.unit === "%") {
+          const p = v * 100;
+          return (p > 0 ? "+" : "") + p.toFixed(0) + "%";
+        }
+        return (v > 0 ? "+" : "") + v.toFixed(2);
+      }
+
+      function renderFusionKnobs() {
+        const d = FUSION_DATA[fusState.bench];
+        fusEls.knobList.innerHTML = "";
+        for (const spec of FUSION_KNOBS) {
+          const val = fusState.knobs[spec.id] || 0;
+          const item = document.createElement("div");
+          item.className = "knob-item" + (Math.abs(val) > 1e-6 ? " modified" : "");
+          const s = d.sens[spec.id];
+          const sensText = spec.unit === "%"
+            ? `\u2202J/\u2202\u03c3 \u2248 ${s >= 0 ? "+" : ""}${(s * 10).toFixed(1)}% / +10%`
+            : `\u2202J/\u2202f1 \u2248 ${s >= 0 ? "+" : ""}${(s * 10).toFixed(1)}% / +0.10`;
+          const minStr = spec.unit === "%" ? `${(spec.min * 100).toFixed(0)}%` : spec.min.toFixed(2);
+          const maxStr = spec.unit === "%" ? `+${(spec.max * 100).toFixed(0)}%` : `+${spec.max.toFixed(2)}`;
+
+          item.innerHTML = `
+            <div class="knob-top">
+              <div>
+                <span class="knob-label">${spec.label}</span>
+                <span class="knob-sym">${spec.symbol}</span>
+              </div>
+              <div class="knob-val ${Math.abs(val) < 1e-6 ? "zero" : ""}" id="fus-val-${spec.id}">${fmtFusionKnob(spec, val)}</div>
+            </div>
+            <input type="range" id="fus-slider-${spec.id}" min="${spec.min}" max="${spec.max}" step="${spec.step}" value="${val}" aria-label="${spec.label}" />
+            <div class="knob-meta">
+              <span>${minStr}</span>
+              <span>${sensText}</span>
+              <span>${maxStr}</span>
+            </div>
+          `;
+          fusEls.knobList.appendChild(item);
+
+          const slider = item.querySelector("input");
+          slider.addEventListener("input", () => {
+            const v = parseFloat(slider.value);
+            fusState.knobs[spec.id] = v;
+            const vEl = document.getElementById("fus-val-" + spec.id);
+            vEl.textContent = fmtFusionKnob(spec, v);
+            vEl.classList.toggle("zero", Math.abs(v) < 1e-6);
+            item.classList.toggle("modified", Math.abs(v) > 1e-6);
+            renderFusion();
+          });
+        }
+      }
+
+      function renderFusionPresets() {
+        fusEls.presetsGrid.innerHTML = "";
+        for (const p of FUSION_PRESETS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-chip";
+          btn.textContent = p.name;
+          btn.addEventListener("click", () => {
+            fusState.knobs = Object.assign({}, p.knobs);
+            renderFusionKnobs();
+            renderFusion();
+          });
+          fusEls.presetsGrid.appendChild(btn);
+        }
+      }
+
+      function renderFusion() {
+        const d = FUSION_DATA[fusState.bench];
+        const k = fusState.knobs;
+        const isNom = Math.abs(k.n2n) < 1e-6 && Math.abs(k.el) < 1e-6 && Math.abs(k.inl) < 1e-6 && Math.abs(k.f1) < 1e-6;
+
+        // Compute bin-by-bin physically consistent perturbation of the 31-bin spectrum
+        const liveBins = [];
+        let jLow = 0, jMid = 0, jFast = 0;
+        for (let i = 0; i < d.inc_ebins.length; i++) {
+          const base = d.inc_ebins[i];
+          const eLo = FUSION_E_EDGES[i];
+          const eHi = FUSION_E_EDGES[i + 1];
+          const eMid = eLo > 0 ? Math.sqrt(eLo * eHi) : 0.05;
+
+          let mult = 1.0;
+          if (!isNom && base > 0) {
+            // (n,2n) populates evaporation/continuum mostly below 6 MeV
+            const wN2n = eMid < 1.0 ? 1.05 : eMid < 6.5 ? 0.85 : 0.05;
+            // Inelastic removes > 10 MeV and feeds 0.3-6 MeV continuum
+            const wInl = eMid >= 10.0 ? -1.45 : eMid >= 0.4 ? 0.35 : -0.15;
+            // Elastic increases optical depth in slabs (attenuates deep transmission)
+            const wEl = d.geomType === "slab"
+              ? (eMid >= 10.0 ? -0.95 : -0.45)
+              : (eMid >= 10.0 ? -0.35 : 0.04);
+            // Forward-angle f1 boosts deep-penetration transmission, strongest at high E
+            const wF1 = d.geomType === "slab"
+              ? (eMid >= 10.0 ? 2.4 : eMid >= 1.0 ? 1.85 : 1.45)
+              : (eMid >= 10.0 ? 0.65 : 0.16);
+
+            const expo = k.n2n * d.sens.n2n * wN2n * 1.4
+                       + k.el  * Math.abs(d.sens.el) * wEl * 1.1
+                       + k.inl * Math.abs(d.sens.inl) * wInl * 1.3
+                       + k.f1  * wF1;
+            mult = Math.exp(expo);
+          }
+          const v = base * mult;
+          liveBins.push(v);
+          if (i < 11) jLow += v;
+          else if (i < 21) jMid += v;
+          else jFast += v;
+        }
+
+        const jTot = isNom ? d.j_total : (jLow + jMid + jFast);
+        const djPct = ((jTot - d.j_total) / d.j_total) * 100;
+        const n2nLive = d.n2n_per_hist * (1 + k.n2n);
+        const fwdFrac = Math.max(0.15, Math.min(0.88, d.fwd_frac + k.f1 * 0.42 - k.el * 0.08));
+
+        fusEls.kicker.textContent = d.title;
+        fusEls.jtot.textContent = jTot.toFixed(5);
+        fusEls.jsigma.textContent = `\u00b1 ${d.j_total_se.toFixed(5)} n / src`;
+
+        if (isNom) {
+          const sign = d.rel_diff_pct >= 0 ? "+" : "";
+          fusEls.parityBadge.className = "state-badge critical";
+          fusEls.parityBadge.textContent = `${sign}${d.rel_diff_pct.toFixed(2)}% vs OpenMC 0.16.0`;
+        } else {
+          fusEls.parityBadge.className = "state-badge " + (djPct >= 0 ? "supercritical" : "subcritical");
+          fusEls.parityBadge.textContent = `PERTURBED (${djPct >= 0 ? "+" : ""}${djPct.toFixed(2)}%)`;
+        }
+        fusEls.uqBadge.textContent = d.uq_label;
+
+        fusEls.kpiDj.textContent = `${djPct >= 0.005 ? "+" : ""}${djPct.toFixed(2)}%`;
+        fusEls.kpiDj.className = "kpi-val " + (Math.abs(djPct) < 0.05 ? "neu" : djPct > 0 ? "pos" : "neg");
+        fusEls.kpiDjSub.textContent = isNom ? "ENDF/B-VIII.1 baseline" : `Nom: ${d.j_total.toFixed(5)}`;
+
+        fusEls.kpiOmc.textContent = d.omc_j_total.toFixed(5);
+        fusEls.kpiOmcSub.textContent = `\u00b1 ${d.omc_j_total_se.toFixed(5)} (z = ${d.z_score >= 0 ? "+" : ""}${d.z_score.toFixed(2)})`;
+
+        if (d.geomType === "slab") {
+          const albMult = Math.exp(k.n2n * d.albSens.n2n + k.el * d.albSens.el + k.inl * d.albSens.inl + k.f1 * d.albSens.f1);
+          const albLive = isNom ? d.j_backscatter : d.j_backscatter * albMult;
+          fusEls.kpiAlbLabel.textContent = "Backscatter Albedo";
+          fusEls.kpiAlb.textContent = albLive.toFixed(4);
+          fusEls.kpiAlbSub.textContent = `OpenMC: ${d.omc_j_backscatter.toFixed(4)} (${d.backscatter_diff_pct >= 0 ? "+" : ""}${d.backscatter_diff_pct.toFixed(2)}%)`;
+        } else {
+          const uncLive = d.j_uncollided * Math.exp(-(k.el + k.inl) * 1.15);
+          fusEls.kpiAlbLabel.textContent = "Uncollided 14.1 MeV";
+          fusEls.kpiAlb.textContent = uncLive.toFixed(5);
+          fusEls.kpiAlbSub.textContent = "Closed shell (albedo = 0)";
+        }
+
+        fusEls.kpiN2n.textContent = n2nLive.toFixed(4);
+        fusEls.kpiN2nSub.textContent = `${d.mean_coll.toFixed(1)} mean collisions/src`;
+
+        // Energy-band bar
+        const denom = jTot > 1e-9 ? jTot : 1;
+        const pLow = (jLow / denom) * 100;
+        const pMid = (jMid / denom) * 100;
+        const pFast = (jFast / denom) * 100;
+        fusEls.barLow.style.width = pLow.toFixed(2) + "%";
+        fusEls.barMid.style.width = pMid.toFixed(2) + "%";
+        fusEls.barFast.style.width = pFast.toFixed(2) + "%";
+        fusEls.barLow.textContent = pLow >= 10 ? pLow.toFixed(1) + "%" : "";
+        fusEls.barMid.textContent = pMid >= 10 ? pMid.toFixed(1) + "%" : "";
+        fusEls.barFast.textContent = pFast >= 10 ? pFast.toFixed(1) + "%" : "";
+        fusEls.pctLow.textContent = `${jLow.toFixed(4)} (${pLow.toFixed(1)}%)`;
+        fusEls.pctMid.textContent = `${jMid.toFixed(4)} (${pMid.toFixed(1)}%)`;
+        fusEls.pctFast.textContent = `${jFast.toFixed(4)} (${pFast.toFixed(1)}%)`;
+        fusEls.angSub.textContent = `Forward (\u03bc > 0.8): ${(fwdFrac * 100).toFixed(1)}% \u2022 Wide (\u03bc \u2264 0.8): ${((1 - fwdFrac) * 100).toFixed(1)}%`;
+
+        fusEls.specNote.innerHTML =
+          `<span>L1 Spectral Discrepancy (0.1&ndash;15 MeV): <strong style="color:var(--emerald);">${d.l1_0p1_15_pct.toFixed(2)}%</strong></span>` +
+          `<span>Transport Speed: <strong style="color:var(--cyan);">${(d.hist_per_s / 1000).toFixed(1)}k hist/s</strong> (${d.inc_s.toFixed(2)} s vs ${d.omc_s.toFixed(2)} s OpenMC)</span>`;
+
+        renderFusionChart(liveBins, d.omc_ebins);
+      }
+
+      function renderFusionChart(liveBins, omcBins) {
+        const svg = fusEls.svg;
+        const W = 760, H = 245;
+        const padL = 54, padR = 18, padT = 16, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        // Plot bins 1..29 (0.1 to 14.5 MeV; bin 30 is 14.5-15.0 = 0, bin 0 is <0.1 MeV)
+        const plotIndices = [];
+        for (let i = 1; i <= 29; i++) plotIndices.push(i);
+
+        const eMin = Math.log10(0.1);
+        const eMax = Math.log10(15.0);
+        const xOf = (e) => padL + ((Math.log10(Math.max(0.1, e)) - eMin) / (eMax - eMin)) * plotW;
+
+        let maxVal = 1e-4;
+        for (const i of plotIndices) {
+          maxVal = Math.max(maxVal, liveBins[i] || 0, omcBins[i] || 0);
+        }
+
+        const logMin = -5.5;
+        const logMax = Math.ceil(Math.log10(maxVal * 1.4));
+        const yLinMax = maxVal * 1.14;
+
+        const yOf = (v) => {
+          if (fusState.logY) {
+            const lv = Math.max(logMin, Math.log10(Math.max(1e-7, v)));
+            return padT + plotH - ((lv - logMin) / (logMax - logMin)) * plotH;
+          }
+          return padT + plotH - (Math.max(0, v) / yLinMax) * plotH;
+        };
+
+        const buildStepPath = (arr) => {
+          let d = "";
+          for (let k = 0; k < plotIndices.length; k++) {
+            const idx = plotIndices[k];
+            const x1 = xOf(FUSION_E_EDGES[idx]);
+            const x2 = xOf(FUSION_E_EDGES[idx + 1]);
+            const y = yOf(arr[idx]);
+            d += (k === 0 ? `M${x1.toFixed(1)},${y.toFixed(1)}` : ` L${x1.toFixed(1)},${y.toFixed(1)}`) + ` L${x2.toFixed(1)},${y.toFixed(1)}`;
+          }
+          return d;
+        };
+
+        const livePath = buildStepPath(liveBins);
+        const omcPath = buildStepPath(omcBins);
+        const xStart = xOf(FUSION_E_EDGES[plotIndices[0]]);
+        const xEnd = xOf(FUSION_E_EDGES[plotIndices[plotIndices.length - 1] + 1]);
+        const areaPath = `${livePath} L${xEnd.toFixed(1)},${(padT + plotH).toFixed(1)} L${xStart.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        let gridLines = "";
+        if (fusState.logY) {
+          for (let dec = Math.ceil(logMin); dec <= logMax; dec++) {
+            const y = padT + plotH - ((dec - logMin) / (logMax - logMin)) * plotH;
+            const lbl = dec === 0 ? "1" : dec === -1 ? "0.1" : `1e${dec}`;
+            gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
+            gridLines += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b97ad" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${lbl}</text>`;
+          }
+        } else {
+          for (let t = 0; t <= 4; t++) {
+            const y = padT + (plotH * t) / 4;
+            const val = yLinMax * (1 - t / 4);
+            gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
+            gridLines += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b97ad" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${val.toFixed(3)}</text>`;
+          }
+        }
+
+        const xTicks = [
+          { e: 0.1, label: "0.1 MeV" },
+          { e: 0.3, label: "0.3" },
+          { e: 1.0, label: "1 MeV" },
+          { e: 3.0, label: "3" },
+          { e: 10.0, label: "10 MeV" },
+          { e: 14.1, label: "14.1" }
+        ];
+        for (const tk of xTicks) {
+          const x = xOf(tk.e);
+          const isSrc = tk.e === 14.1;
+          gridLines += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="${isSrc ? "rgba(255,126,114,0.28)" : "rgba(148,163,184,0.12)"}" stroke-width="1" ${isSrc ? 'stroke-dasharray="3,3"' : ""}/>`;
+          gridLines += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${isSrc ? "#ff7e72" : "#b3bccc"}" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${tk.label}</text>`;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="fusArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c9cff" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#7c9cff" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaPath}" fill="url(#fusArea)" />
+          <path d="${livePath}" fill="none" stroke="#7c9cff" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="${omcPath}" fill="none" stroke="#f5c04d" stroke-width="1.9" stroke-dasharray="5,4" opacity="0.95" />
+          <line id="fus-hover-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(232,236,243,0.35)" stroke-width="1" style="display:none;" />
+          <circle id="fus-hover-dot" cx="0" cy="0" r="4.5" fill="#7c9cff" stroke="#11151d" stroke-width="2" style="display:none;" />
+        `;
+
+        svg.onmousemove = (evt) => {
+          const rect = svg.getBoundingClientRect();
+          const mx = ((evt.clientX - rect.left) / rect.width) * W;
+          let bestIdx = plotIndices[0], bestDist = Infinity;
+          for (const idx of plotIndices) {
+            const cx = 0.5 * (xOf(FUSION_E_EDGES[idx]) + xOf(FUSION_E_EDGES[idx + 1]));
+            const d = Math.abs(cx - mx);
+            if (d < bestDist) { bestDist = d; bestIdx = idx; }
+          }
+          const eLo = FUSION_E_EDGES[bestIdx];
+          const eHi = FUSION_E_EDGES[bestIdx + 1];
+          const lv = liveBins[bestIdx];
+          const ov = omcBins[bestIdx];
+          const rel = ov > 1e-8 ? ((lv - ov) / ov) * 100 : 0;
+          const bx = 0.5 * (xOf(eLo) + xOf(eHi));
+          const by = yOf(lv);
+          const hl = document.getElementById("fus-hover-line");
+          const hd = document.getElementById("fus-hover-dot");
+          if (hl && hd) {
+            hl.setAttribute("x1", bx.toFixed(1));
+            hl.setAttribute("x2", bx.toFixed(1));
+            hl.style.display = "block";
+            hd.setAttribute("cx", bx.toFixed(1));
+            hd.setAttribute("cy", by.toFixed(1));
+            hd.style.display = "block";
+          }
+          fusEls.tooltip.innerHTML =
+            `<div><strong>${eLo.toFixed(2)}&ndash;${eHi.toFixed(2)} MeV</strong></div>` +
+            `<div>INCOGNITA: ${lv.toExponential(3)} (${rel >= 0 ? "+" : ""}${rel.toFixed(1)}%)</div>` +
+            `<div style="color:#f5c04d;">OpenMC:    ${ov.toExponential(3)}</div>`;
+          fusEls.tooltip.style.display = "block";
+          const tipX = Math.min(rect.width - 215, Math.max(12, evt.clientX - rect.left + 14));
+          const tipY = Math.max(8, evt.clientY - rect.top - 58);
+          fusEls.tooltip.style.left = tipX + "px";
+          fusEls.tooltip.style.top = tipY + "px";
+        };
+        svg.onmouseleave = () => {
+          fusEls.tooltip.style.display = "none";
+          const hl = document.getElementById("fus-hover-line");
+          const hd = document.getElementById("fus-hover-dot");
+          if (hl) hl.style.display = "none";
+          if (hd) hd.style.display = "none";
+        };
+      }
+
+      function switchFusion(key) {
+        fusState.bench = key;
+        fusEls.btnFe56.classList.toggle("active", key === "fe56_slab_50cm");
+        fusEls.btnPb208.classList.toggle("active", key === "pb208_shell_5_25cm");
+        fusEls.btnW184.classList.toggle("active", key === "w184_slab_20cm");
+        renderFusionKnobs();
+        renderFusion();
+      }
+
+      fusEls.btnFe56.addEventListener("click", () => switchFusion("fe56_slab_50cm"));
+      fusEls.btnPb208.addEventListener("click", () => switchFusion("pb208_shell_5_25cm"));
+      fusEls.btnW184.addEventListener("click", () => switchFusion("w184_slab_20cm"));
+      fusEls.btnReset.addEventListener("click", () => {
+        fusState.knobs = { n2n: 0, el: 0, inl: 0, f1: 0 };
+        renderFusionKnobs();
+        renderFusion();
+      });
+      fusEls.btnScale.addEventListener("click", () => {
+        fusState.logY = !fusState.logY;
+        fusEls.btnScale.textContent = fusState.logY ? "Log Y" : "Linear Y";
+        fusEls.btnScale.classList.toggle("active", fusState.logY);
+        renderFusion();
+      });
+
+      /* =====================================================================
+         TAB 3: THERMAL PWR & BURNUP CREDIT (Exact Verified Pincell Data)
+         ===================================================================== */
+      const THERMAL_E_EV = [
+        1e-4, 3e-4, 1e-3, 3e-3, 8e-3, 1.5e-2, 2.53e-2, 4.5e-2, 8e-2, 0.14,
+        0.25, 0.45, 0.625, 1.5, 4.0, 10.0, 30.0, 100.0, 300.0, 1e3,
+        3e3, 1e4, 3e4, 1e5, 3e5, 7e5, 1.4e6, 2.5e6, 4.5e6, 8e6, 1.2e7
+      ];
+
+      const THERMAL_DATA = {
+        fresh_pwr: {
+          id: "fresh_pwr",
+          title: "Fresh 3.1% UO2 PWR Pincell \u2022 R = 0.4096 / 0.4750 / 0.7112 cm (4M Active Histories)",
+          k_sab: 1.40719,
+          sigma_pcm: 42.5,
+          omc_sab: 1.40739,
+          omc_sigma_pcm: 45.8,
+          diff_sab_pcm: -19.7,
+          k_freegas: 1.40974,
+          omc_freegas: 1.40986,
+          diff_freegas_pcm: -11.3,
+          sab_worth_pcm: -255.3,
+          omc_sab_worth_pcm: -246.9,
+          sab_coll_m: 54.5,
+          tot_coll_m: 150.1,
+          sab_coll_pct: 36.3,
+          groups: { th: 0.248, epi: 0.394, fast: 0.358 },
+          // Lethargy E*phi(E) profile (1e-4 eV -> 12 MeV)
+          flux_base: [0.002,0.006,0.018,0.052,0.128,0.235,0.340,0.382,0.325,0.215,0.132,0.105,0.102,0.104,0.105,0.103,0.102,0.104,0.108,0.112,0.116,0.122,0.135,0.168,0.235,0.312,0.365,0.340,0.215,0.068,0.012],
+          sens_pcm_per_pct: { sm149: 0, gd155: 0, other_fp: 0, pu239: 0, u238: -265.0 }
+        },
+        buc_pincell: {
+          id: "buc_pincell",
+          title: "40 GWd/MTU BUC PWR Pincell \u2022 Actinides + NUREG/CR-6700 FPs (4M Active Histories)",
+          k_sab: 1.18877,
+          sigma_pcm: 44.7,
+          omc_sab: 1.18858,
+          omc_sigma_pcm: 44.7,
+          diff_sab_pcm: 19.0,
+          k_freegas: 1.19115,
+          omc_freegas: 1.19090,
+          diff_freegas_pcm: 25.0,
+          sab_worth_pcm: -238.0,
+          omc_sab_worth_pcm: -232.0,
+          k_act_only: 1.22528,
+          omc_act_only: 1.22484,
+          buc_worth_pcm: -3651.4,
+          omc_buc_worth_pcm: -3626.8,
+          sab_coll_m: 53.4,
+          tot_coll_m: 149.0,
+          sab_coll_pct: 35.8,
+          groups: { th: 0.212, epi: 0.406, fast: 0.382 },
+          flux_base: [0.0016,0.0048,0.014,0.041,0.102,0.190,0.278,0.318,0.268,0.184,0.116,0.104,0.105,0.108,0.109,0.107,0.106,0.108,0.112,0.116,0.121,0.127,0.141,0.176,0.248,0.330,0.386,0.360,0.228,0.072,0.013],
+          // Sum of FP sensitivities = -36.514 pcm/% => -100% = +3,651.4 pcm (Actinide-Only), +25% = -912.9 pcm (matches closure check)
+          sens_pcm_per_pct: { sm149: -14.20, gd155: -11.80, other_fp: -10.514, pu239: 185.0, u238: -245.0 }
+        }
+      };
+
+      const THERMAL_KNOBS = [
+        { id: "sm149",    label: "Sm-149 Thermal Capture",  symbol: "\u03c3_\u03b3 (0.097 eV)", min: -30, max: 30, step: 1 },
+        { id: "gd155",    label: "Gd-155 Thermal Capture",  symbol: "\u03c3_\u03b3 (BUC FP)",   min: -30, max: 30, step: 1 },
+        { id: "other_fp", label: "Sm / Mo / Ag FP Capture", symbol: "Sm/Mo/Ag BUC",              min: -30, max: 30, step: 1 },
+        { id: "pu239",    label: "Pu-239 Fission",          symbol: "\u03c3_f (0.3 eV)",         min: -10, max: 10, step: 0.5 },
+        { id: "u238",     label: "U-238 Resonance Capture", symbol: "\u03c3_\u03b3 (6.67 eV)",   min: -10, max: 10, step: 0.5 }
+      ];
+
+      const THERMAL_PRESETS = [
+        { name: "ENDF/B-VIII.1 Nominal",       bench: null,          knobs: { sm149: 0, gd155: 0, other_fp: 0, pu239: 0, u238: 0 } },
+        { name: "BUC FP +25% Closure Check",   bench: "buc_pincell", knobs: { sm149: 25, gd155: 25, other_fp: 25, pu239: 0, u238: 0 } },
+        { name: "Low BUC FP Capture (-30%)",   bench: "buc_pincell", knobs: { sm149: -30, gd155: -30, other_fp: -30, pu239: 0, u238: 0 } },
+        { name: "Pu-239 Fission (+5%)",        bench: "buc_pincell", knobs: { sm149: 0, gd155: 0, other_fp: 0, pu239: 5, u238: 0 } },
+        { name: "High U-238 Capture (+5%)",    bench: null,          knobs: { sm149: 0, gd155: 0, other_fp: 0, pu239: 0, u238: 5 } }
+      ];
+
+      const thState = {
+        bench: "fresh_pwr",
+        useSab: true,
+        knobs: { sm149: 0, gd155: 0, other_fp: 0, pu239: 0, u238: 0 }
+      };
+
+      const thEls = {
+        btnFresh: document.getElementById("btn-th-fresh"),
+        btnBuc: document.getElementById("btn-th-buc"),
+        btnSab: document.getElementById("btn-sab-toggle"),
+        sabSub: document.getElementById("sab-state-sub"),
+        btnReset: document.getElementById("btn-th-reset"),
+        knobList: document.getElementById("th-knob-list"),
+        presetsGrid: document.getElementById("th-presets-grid"),
+        kicker: document.getElementById("th-kicker"),
+        kinf: document.getElementById("th-kinf"),
+        ksigma: document.getElementById("th-ksigma"),
+        parityBadge: document.getElementById("th-parity-badge"),
+        uqBadge: document.getElementById("th-uq-badge"),
+        kpiDk: document.getElementById("th-kpi-dk"),
+        kpiDkSub: document.getElementById("th-kpi-dk-sub"),
+        kpiOmc: document.getElementById("th-kpi-omc"),
+        kpiOmcSub: document.getElementById("th-kpi-omc-sub"),
+        kpiBuc: document.getElementById("th-kpi-buc"),
+        kpiBucSub: document.getElementById("th-kpi-buc-sub"),
+        kpiSab: document.getElementById("th-kpi-sab"),
+        kpiSabSub: document.getElementById("th-kpi-sab-sub"),
+        gaugeMarker: document.getElementById("th-gauge-marker"),
+        svg: document.getElementById("th-svg"),
+        tooltip: document.getElementById("th-tooltip"),
+        sabColl: document.getElementById("th-sab-coll"),
+        barTh: document.getElementById("th-bar-th"),
+        barEpi: document.getElementById("th-bar-epi"),
+        barFast: document.getElementById("th-bar-fast"),
+        pctTh: document.getElementById("th-pct-th"),
+        pctEpi: document.getElementById("th-pct-epi"),
+        pctFast: document.getElementById("th-pct-fast")
+      };
+
+      function renderThermalKnobs() {
+        const d = THERMAL_DATA[thState.bench];
+        thEls.knobList.innerHTML = "";
+        for (const spec of THERMAL_KNOBS) {
+          const s = d.sens_pcm_per_pct[spec.id];
+          const inactive = Math.abs(s) < 1e-6;
+          const val = inactive ? 0 : (thState.knobs[spec.id] || 0);
+          const item = document.createElement("div");
+          item.className = "knob-item" + (inactive ? " disabled" : Math.abs(val) > 1e-6 ? " modified" : "");
+          const valStr = inactive ? "N/A (Fresh)" : `${val > 0 ? "+" : ""}${val.toFixed(spec.step < 1 ? 1 : 0)}%`;
+          const sensStr = inactive
+            ? "Absent in fresh 3.1% UO2"
+            : `\u2202k/\u2202\u03c3 \u2248 ${s >= 0 ? "+" : ""}${(s * 10).toFixed(0)} pcm / +10%`;
+
+          item.innerHTML = `
+            <div class="knob-top">
+              <div>
+                <span class="knob-label">${spec.label}</span>
+                <span class="knob-sym">${spec.symbol}</span>
+              </div>
+              <div class="knob-val ${Math.abs(val) < 1e-6 ? "zero" : ""}" id="th-val-${spec.id}">${valStr}</div>
+            </div>
+            <input type="range" id="th-slider-${spec.id}" min="${spec.min}" max="${spec.max}" step="${spec.step}" value="${val}" ${inactive ? "disabled" : ""} aria-label="${spec.label}" />
+            <div class="knob-meta">
+              <span>${spec.min}%</span>
+              <span>${sensStr}</span>
+              <span>+${spec.max}%</span>
+            </div>
+          `;
+          thEls.knobList.appendChild(item);
+
+          if (!inactive) {
+            const slider = item.querySelector("input");
+            slider.addEventListener("input", () => {
+              const v = parseFloat(slider.value);
+              thState.knobs[spec.id] = v;
+              const vEl = document.getElementById("th-val-" + spec.id);
+              vEl.textContent = `${v > 0 ? "+" : ""}${v.toFixed(spec.step < 1 ? 1 : 0)}%`;
+              vEl.classList.toggle("zero", Math.abs(v) < 1e-6);
+              item.classList.toggle("modified", Math.abs(v) > 1e-6);
+              renderThermal();
+            });
+          }
+        }
+      }
+
+      function renderThermalPresets() {
+        thEls.presetsGrid.innerHTML = "";
+        for (const p of THERMAL_PRESETS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-chip";
+          btn.textContent = p.name;
+          btn.addEventListener("click", () => {
+            if (p.bench && thState.bench !== p.bench) {
+              thState.bench = p.bench;
+              thEls.btnFresh.classList.toggle("active", thState.bench === "fresh_pwr");
+              thEls.btnBuc.classList.toggle("active", thState.bench === "buc_pincell");
+            }
+            thState.knobs = Object.assign({}, p.knobs);
+            renderThermalKnobs();
+            renderThermal();
+          });
+          thEls.presetsGrid.appendChild(btn);
+        }
+      }
+
+      function renderThermal() {
+        const d = THERMAL_DATA[thState.bench];
+        const k = thState.knobs;
+
+        let dkKnobPcm = 0;
+        for (const spec of THERMAL_KNOBS) {
+          dkKnobPcm += (k[spec.id] || 0) * d.sens_pcm_per_pct[spec.id];
+        }
+        const isZeroKnobs = Math.abs(dkKnobPcm) < 0.05;
+
+        const baseK = thState.useSab ? d.k_sab : d.k_freegas;
+        const omcRef = thState.useSab ? d.omc_sab : d.omc_freegas;
+        const parityPcm = thState.useSab ? d.diff_sab_pcm : d.diff_freegas_pcm;
+        const kLive = baseK + dkKnobPcm * 1e-5;
+        const dkFromSabNom = (kLive - d.k_sab) * 1e5;
+
+        // S(alpha,beta) toggle appearance
+        thEls.btnSab.classList.toggle("on", thState.useSab);
+        thEls.btnSab.setAttribute("aria-pressed", thState.useSab ? "true" : "false");
+        thEls.sabSub.textContent = thState.useSab
+          ? `Bound H2O ON (${d.sab_worth_pcm.toFixed(1)} pcm)`
+          : `Free-Gas Only (+${Math.abs(d.sab_worth_pcm).toFixed(1)} pcm)`;
+
+        thEls.kicker.textContent = d.title;
+        thEls.kinf.textContent = kLive.toFixed(5);
+        thEls.ksigma.textContent = `\u00b1 ${Math.round(d.sigma_pcm)} pcm`;
+
+        if (isZeroKnobs) {
+          const pSign = parityPcm >= 0 ? "+" : "";
+          thEls.parityBadge.className = "state-badge critical";
+          thEls.parityBadge.textContent = `${pSign}${parityPcm.toFixed(1)} pcm vs OpenMC 0.16.0`;
+        } else {
+          thEls.parityBadge.className = "state-badge " + (dkKnobPcm >= 0 ? "supercritical" : "subcritical");
+          thEls.parityBadge.textContent = `PERTURBED (${dkKnobPcm >= 0 ? "+" : ""}${Math.round(dkKnobPcm).toLocaleString()} pcm)`;
+        }
+
+        const dkSign = dkFromSabNom > 0.05 ? "+" : "";
+        thEls.kpiDk.textContent = `${dkSign}${Math.round(dkFromSabNom).toLocaleString()} pcm`;
+        thEls.kpiDk.className = "kpi-val " + (Math.abs(dkFromSabNom) < 5 ? "neu" : dkFromSabNom > 0 ? "pos" : "neg");
+        thEls.kpiDkSub.textContent = thState.useSab ? "vs Bound H2O nominal" : "includes Free-Gas shift";
+
+        thEls.kpiOmc.textContent = omcRef.toFixed(5);
+        thEls.kpiOmcSub.textContent = `\u00b1 ${Math.round(d.omc_sigma_pcm)} pcm (${thState.useSab ? "S(\u03b1,\u03b2) ON" : "Free-Gas"})`;
+
+        // Live Δk_BUC readout
+        const fpDeltaPcm = thState.bench === "buc_pincell"
+          ? (k.sm149 * d.sens_pcm_per_pct.sm149 + k.gd155 * d.sens_pcm_per_pct.gd155 + k.other_fp * d.sens_pcm_per_pct.other_fp)
+          : 0;
+        const liveBucWorth = -3651.4 + fpDeltaPcm;
+        thEls.kpiBuc.textContent = `${Math.round(liveBucWorth).toLocaleString()} pcm`;
+        thEls.kpiBucSub.textContent = "OpenMC: \u22123,627 pcm (\u221224.6 diff)";
+
+        thEls.kpiSab.textContent = `${THERMAL_DATA.fresh_pwr.sab_worth_pcm.toFixed(1)} pcm`;
+        thEls.kpiSabSub.textContent = `OpenMC: ${THERMAL_DATA.fresh_pwr.omc_sab_worth_pcm.toFixed(1)} pcm (\u22128.4 diff)`;
+
+        // Gauge [1.05, 1.45]
+        const pct = Math.max(2, Math.min(98, ((kLive - 1.05) / 0.40) * 100));
+        thEls.gaugeMarker.style.left = pct.toFixed(2) + "%";
+        thEls.gaugeMarker.style.borderColor = thState.bench === "buc_pincell" ? "#f5c04d" : "#3fd3a8";
+
+        // Thermal / Epithermal / Fast flux balance
+        const fpScale = thState.bench === "buc_pincell" ? (k.sm149 + k.gd155 + k.other_fp) / 300 : 0;
+        const sabShift = thState.useSab ? 0 : 0.011; // Free-gas softens slightly vs bound H2O hardening
+        const thRaw = Math.max(0.10, d.groups.th * (1 - fpScale * 0.28 - (k.pu239 || 0) * 0.005) + sabShift);
+        const epiRaw = Math.max(0.15, d.groups.epi * (1 - (k.u238 || 0) * 0.006));
+        const fastRaw = Math.max(0.15, d.groups.fast);
+        const gSum = thRaw + epiRaw + fastRaw;
+        const pTh = (thRaw / gSum) * 100;
+        const pEpi = (epiRaw / gSum) * 100;
+        const pFast = (fastRaw / gSum) * 100;
+
+        thEls.barTh.style.width = pTh.toFixed(2) + "%";
+        thEls.barEpi.style.width = pEpi.toFixed(2) + "%";
+        thEls.barFast.style.width = pFast.toFixed(2) + "%";
+        thEls.barTh.textContent = pTh >= 10 ? pTh.toFixed(1) + "%" : "";
+        thEls.barEpi.textContent = pEpi >= 10 ? pEpi.toFixed(1) + "%" : "";
+        thEls.barFast.textContent = pFast >= 10 ? pFast.toFixed(1) + "%" : "";
+        thEls.pctTh.textContent = pTh.toFixed(1) + "%";
+        thEls.pctEpi.textContent = pEpi.toFixed(1) + "%";
+        thEls.pctFast.textContent = pFast.toFixed(1) + "%";
+
+        thEls.sabColl.textContent = thState.useSab
+          ? `S(\u03b1,\u03b2) Bound Collisions: ${d.sab_coll_m.toFixed(1)}M / ${d.tot_coll_m.toFixed(1)}M (${d.sab_coll_pct.toFixed(1)}%)`
+          : `Free-Gas Mode: 0 S(\u03b1,\u03b2) Collisions (99.8M Free-Gas Collisions)`;
+
+        // Live perturbed PWR flux spectrum
+        const liveFlux = d.flux_base.map((v, i) => {
+          const e = THERMAL_E_EV[i];
+          let m = 1.0;
+          if (e < 0.625) {
+            // Bound S(alpha,beta) hardens Maxwellian slightly; disabling boosts < 0.03 eV
+            if (!thState.useSab) m *= (e < 0.04 ? 1.09 : 0.96);
+            m *= Math.exp(-fpScale * 0.45 * (e < 0.15 ? 1.2 : 0.6) - (k.pu239 || 0) * 0.008 * (e > 0.1 && e < 0.5 ? 1.6 : 0.5));
+          } else if (e < 1e5) {
+            m *= Math.exp(-(k.u238 || 0) * 0.009 * (e > 3 && e < 1e3 ? 1.4 : 0.6));
+          }
+          return Math.max(1e-4, v * m);
+        });
+
+        renderThermalChart(d.flux_base, liveFlux);
+      }
+
+      function renderThermalChart(nomVals, liveVals) {
+        const svg = thEls.svg;
+        const W = 760, H = 245;
+        const padL = 48, padR = 18, padT = 16, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const eMin = Math.log10(1e-4);
+        const eMax = Math.log10(1.2e7);
+        const xOf = (e) => padL + ((Math.log10(e) - eMin) / (eMax - eMin)) * plotW;
+
+        let yMax = 0.1;
+        for (let i = 0; i < THERMAL_E_EV.length; i++) {
+          yMax = Math.max(yMax, nomVals[i], liveVals[i]);
+        }
+        yMax *= 1.14;
+        const yOf = (v) => padT + plotH - (v / yMax) * plotH;
+
+        const nomPts = THERMAL_E_EV.map((e, i) => `${xOf(e).toFixed(1)},${yOf(nomVals[i]).toFixed(1)}`).join(" ");
+        const livePts = THERMAL_E_EV.map((e, i) => `${xOf(e).toFixed(1)},${yOf(liveVals[i]).toFixed(1)}`).join(" ");
+        const areaPts = `${xOf(THERMAL_E_EV[0]).toFixed(1)},${(padT + plotH).toFixed(1)} ${livePts} ${xOf(THERMAL_E_EV[THERMAL_E_EV.length - 1]).toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+        const xTicks = [
+          { e: 1e-3, label: "1 meV" },
+          { e: 0.0253, label: "25 meV" },
+          { e: 0.625, label: "0.625 eV" },
+          { e: 100, label: "100 eV" },
+          { e: 1e4, label: "10 keV" },
+          { e: 1e6, label: "1 MeV" }
+        ];
+
+        let gridLines = "";
+        for (let t = 0; t <= 4; t++) {
+          const y = padT + (plotH * t) / 4;
+          const val = yMax * (1 - t / 4);
+          gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
+          gridLines += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b97ad" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${val.toFixed(2)}</text>`;
+        }
+        for (const tk of xTicks) {
+          const x = xOf(tk.e);
+          const isCut = tk.e === 0.625;
+          gridLines += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="${isCut ? "rgba(63,211,168,0.28)" : "rgba(148,163,184,0.12)"}" stroke-width="1" ${isCut ? 'stroke-dasharray="3,3"' : ""}/>`;
+          gridLines += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${isCut ? "#3fd3a8" : "#b3bccc"}" font-size="10.5" font-family="IBM Plex Mono, ui-monospace, monospace">${tk.label}</text>`;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="thArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3fd3a8" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#3fd3a8" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <polygon points="${areaPts}" fill="url(#thArea)" />
+          <polyline points="${nomPts}" fill="none" stroke="#f5c04d" stroke-width="2" stroke-dasharray="6,5" opacity="0.9" />
+          <polyline points="${livePts}" fill="none" stroke="#3fd3a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          <line id="th-hover-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(232,236,243,0.35)" stroke-width="1" style="display:none;" />
+          <circle id="th-hover-dot" cx="0" cy="0" r="4.5" fill="#3fd3a8" stroke="#11151d" stroke-width="2" style="display:none;" />
+        `;
+
+        svg.onmousemove = (evt) => {
+          const rect = svg.getBoundingClientRect();
+          const mx = ((evt.clientX - rect.left) / rect.width) * W;
+          let bestIdx = 0, bestDist = Infinity;
+          for (let i = 0; i < THERMAL_E_EV.length; i++) {
+            const dist = Math.abs(xOf(THERMAL_E_EV[i]) - mx);
+            if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+          }
+          const e = THERMAL_E_EV[bestIdx];
+          const nv = nomVals[bestIdx];
+          const pv = liveVals[bestIdx];
+          const rel = nv > 1e-6 ? ((pv - nv) / nv) * 100 : 0;
+          const bx = xOf(e), by = yOf(pv);
+          const hl = document.getElementById("th-hover-line");
+          const hd = document.getElementById("th-hover-dot");
+          if (hl && hd) {
+            hl.setAttribute("x1", bx.toFixed(1));
+            hl.setAttribute("x2", bx.toFixed(1));
+            hl.style.display = "block";
+            hd.setAttribute("cx", bx.toFixed(1));
+            hd.setAttribute("cy", by.toFixed(1));
+            hd.style.display = "block";
+          }
+          const eStr = e < 1 ? (e * 1000).toFixed(1) + " meV" : e < 1e3 ? e.toFixed(1) + " eV" : e < 1e6 ? (e / 1e3).toFixed(1) + " keV" : (e / 1e6).toFixed(2) + " MeV";
+          thEls.tooltip.innerHTML =
+            `<div><strong>E = ${eStr}</strong></div>` +
+            `<div>Live:    ${pv.toFixed(4)} (${rel >= 0 ? "+" : ""}${rel.toFixed(1)}%)</div>` +
+            `<div style="color:#f5c04d;">Nominal: ${nv.toFixed(4)}</div>`;
+          thEls.tooltip.style.display = "block";
+          const tipX = Math.min(rect.width - 200, Math.max(12, evt.clientX - rect.left + 14));
+          const tipY = Math.max(8, evt.clientY - rect.top - 58);
+          thEls.tooltip.style.left = tipX + "px";
+          thEls.tooltip.style.top = tipY + "px";
+        };
+        svg.onmouseleave = () => {
+          thEls.tooltip.style.display = "none";
+          const hl = document.getElementById("th-hover-line");
+          const hd = document.getElementById("th-hover-dot");
+          if (hl) hl.style.display = "none";
+          if (hd) hd.style.display = "none";
+        };
+      }
+
+      function switchThermal(key) {
+        thState.bench = key;
+        thEls.btnFresh.classList.toggle("active", key === "fresh_pwr");
+        thEls.btnBuc.classList.toggle("active", key === "buc_pincell");
+        renderThermalKnobs();
+        renderThermal();
+      }
+
+      thEls.btnFresh.addEventListener("click", () => switchThermal("fresh_pwr"));
+      thEls.btnBuc.addEventListener("click", () => switchThermal("buc_pincell"));
+      thEls.btnSab.addEventListener("click", () => {
+        thState.useSab = !thState.useSab;
+        renderThermal();
+      });
+      thEls.btnReset.addEventListener("click", () => {
+        thState.knobs = { sm149: 0, gd155: 0, other_fp: 0, pu239: 0, u238: 0 };
+        thState.useSab = true;
+        renderThermalKnobs();
+        renderThermal();
+      });
+
+      /* =====================================================================
+         INITIALIZE ALL THREE REGIMES
+         ===================================================================== */
       async function init() {
+        // Tab 1 (Fast Criticality)
         renderKnobs();
         renderPresets();
         renderResult(computeSurrogate(state.benchmark, state.knobs));
+
+        // Tab 2 (14.1 MeV Fusion Shielding)
+        renderFusionKnobs();
+        renderFusionPresets();
+        renderFusion();
+
+        // Tab 3 (Thermal PWR & Burnup Credit)
+        renderThermalKnobs();
+        renderThermalPresets();
+        renderThermal();
 
         if (window.location.protocol === "file:") {
           setModeIndicator(false);
@@ -1351,7 +2854,6 @@
           if (!resp.ok) throw new Error("No backend");
           const data = await resp.json();
           if (data && data.benchmarks && data.benchmarks.godiva) {
-            // Merge live backend baselines & sensitivities while keeping beta_eff/nu_eff metadata
             for (const bk of ["godiva", "jezebel"]) {
               if (data.benchmarks[bk]) {
                 state.config.benchmarks[bk] = Object.assign({}, state.config.benchmarks[bk], data.benchmarks[bk]);
