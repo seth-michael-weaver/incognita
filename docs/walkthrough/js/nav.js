@@ -87,21 +87,25 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
     a.classList.add("toc-menu"); a.innerHTML = `<span data-i18n="${a.dataset.i18n}">${a.innerHTML}</span><span class="caret" aria-hidden="true">▾</span>`; delete a.dataset.i18n;
     w.insertAdjacentHTML("beforeend", `<ol>${lis}</ol>`);
   });
-  // "Data" dropdown menu (every page): groups 8k Explorer (data.html) and Criticality Explorer (mc.html) under Data
+  // "Data" dropdown menu (every page): groups 8k Explorer (data.html), Criticality Explorer (mc.html), and Comparisons (scoreboard.html) under Data
   if (sl) {
     const dataLink = sl.querySelector('a[href^="data.html"]');
+    const boardLink = sl.querySelector('a[href^="scoreboard.html"]');
     if (dataLink) {
       const onData = /\/data(\.html)?$/.test(location.pathname);
       const onMc = /\/mc(\.html)?$/.test(location.pathname);
+      const onBoard = /\/scoreboard(\.html)?$/.test(location.pathname);
       const w = document.createElement("div"); w.className = "chap chap-x chap-data";
       dataLink.replaceWith(w); w.appendChild(dataLink);
+      if (boardLink) boardLink.remove();
       dataLink.classList.add("toc-menu");
-      if (onData || onMc) { dataLink.classList.add("here"); dataLink.setAttribute("aria-current", "page"); }
+      if (onData || onMc || onBoard) { dataLink.classList.add("here"); dataLink.setAttribute("aria-current", "page"); }
       delete dataLink.dataset.i18n;
       dataLink.innerHTML = `<span>Data</span><span class="caret" aria-hidden="true">▾</span>`;
       w.insertAdjacentHTML("beforeend", `<ol>` +
         `<li><a href="data.html" data-keep-lang${onData ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_data">${WT.ui("nav_data", "8k Explorer")}</span></a></li>` +
         `<li><a href="mc.html" data-keep-lang${onMc ? ' class="here" aria-current="page"' : ''}><span class="t">Criticality Explorer</span></a></li>` +
+        `<li><a href="scoreboard.html" data-keep-lang${onBoard ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_board">${WT.ui("nav_board", "Comparisons")}</span></a></li>` +
         `</ol>`);
     }
   }
@@ -125,7 +129,7 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
         const place = () => { if (wide.matches) { sl.insertBefore(own, sl.firstChild); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
         place(); wide.addEventListener("change", place);
       } else if (own.querySelector('[data-i18n="nav_topics"]')) {
-        const place = () => { if (wide.matches) { const b = sl.querySelector('a[href^="scoreboard.html"]'); sl.insertBefore(own, b ? b.nextSibling : sl.querySelector(".gh")); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
+        const place = () => { if (wide.matches) { const b = sl.querySelector(".chap-data") || sl.querySelector('a[href^="data.html"]'); sl.insertBefore(own, b ? b.nextSibling : sl.querySelector(".gh")); } else if (own.parentElement !== head) head.insertBefore(own, sl); };
         place(); wide.addEventListener("change", place);
       }
     } }
