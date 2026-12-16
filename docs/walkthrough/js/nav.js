@@ -87,6 +87,24 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
     a.classList.add("toc-menu"); a.innerHTML = `<span data-i18n="${a.dataset.i18n}">${a.innerHTML}</span><span class="caret" aria-hidden="true">▾</span>`; delete a.dataset.i18n;
     w.insertAdjacentHTML("beforeend", `<ol>${lis}</ol>`);
   });
+  // "Data" dropdown menu (every page): groups 8k Explorer (data.html) and Criticality Explorer (mc.html) under Data
+  if (sl) {
+    const dataLink = sl.querySelector('a[href^="data.html"]');
+    if (dataLink) {
+      const onData = /\/data(\.html)?$/.test(location.pathname);
+      const onMc = /\/mc(\.html)?$/.test(location.pathname);
+      const w = document.createElement("div"); w.className = "chap chap-x chap-data";
+      dataLink.replaceWith(w); w.appendChild(dataLink);
+      dataLink.classList.add("toc-menu");
+      if (onData || onMc) { dataLink.classList.add("here"); dataLink.setAttribute("aria-current", "page"); }
+      delete dataLink.dataset.i18n;
+      dataLink.innerHTML = `<span>Data</span><span class="caret" aria-hidden="true">▾</span>`;
+      w.insertAdjacentHTML("beforeend", `<ol>` +
+        `<li><a href="data.html" data-keep-lang${onData ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_data">${WT.ui("nav_data", "8k Explorer")}</span></a></li>` +
+        `<li><a href="mc.html" data-keep-lang${onMc ? ' class="here" aria-current="page"' : ''}><span class="t">Criticality Explorer</span></a></li>` +
+        `</ol>`);
+    }
+  }
   // opening one menu closes the others (capture phase, before each button's own handler)
   head.addEventListener("click", (e) => { const b = e.target.closest(".toc-menu"); if (b) head.querySelectorAll(".chap.open").forEach((c) => { if (!c.contains(b)) { c.classList.remove("open"); const m = c.querySelector(".toc-menu"); m && m.setAttribute("aria-expanded", "false"); } }); }, true);
   if (WT.tl) {

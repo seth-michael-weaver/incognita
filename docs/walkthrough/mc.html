@@ -678,9 +678,117 @@
       font-family: var(--font-mono);
       color: var(--text-1);
     }
+
+    /* Site navigation bar (matches incognitanuclear.org) */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px max(16px, 3vw);
+      min-height: 56px;
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-nav .sn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      font: 600 16px/1.1 var(--font-sans);
+      color: var(--text-0);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav .sn-brand img { display: block; border-radius: 7px; }
+    .site-nav .sn-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .site-nav .sn-links > a,
+    .site-nav .sn-drop > a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 600 14.5px var(--font-sans);
+      color: var(--text-1);
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .site-nav .sn-links > a:hover,
+    .site-nav .sn-drop > a:hover,
+    .site-nav .sn-drop:focus-within > a {
+      color: var(--text-0);
+      background: rgba(241, 245, 249, 0.08);
+    }
+    .site-nav .sn-drop > a.here {
+      color: var(--text-0);
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 0 0 1px var(--border-strong);
+    }
+    .site-nav .sn-drop { position: relative; }
+    .site-nav .sn-drop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
+    .site-nav .sn-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 13.5rem;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px;
+      list-style: none;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .site-nav .sn-drop:hover .sn-menu,
+    .site-nav .sn-drop:focus-within .sn-menu { display: flex; }
+    .site-nav .sn-menu a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font: 500 14.5px var(--font-sans);
+      color: var(--text-1);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav .sn-menu a:hover { background: rgba(56, 189, 248, 0.12); color: var(--text-0); }
+    .site-nav .sn-menu a.here { background: rgba(56, 189, 248, 0.16); color: var(--cyan); font-weight: 600; }
+    .site-nav .sn-links > a.gh {
+      color: #060a12;
+      background: var(--text-0);
+      margin-left: 6px;
+    }
+    .site-nav .sn-links > a.gh:hover { background: #cbd5e1; color: #060a12; }
+    @media (max-width: 720px) {
+      .site-nav .sn-brand span { display: none; }
+      .site-nav .sn-links > a, .site-nav .sn-drop > a { padding: 6px 10px; font-size: 13.5px; }
+    }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Site">
+    <a class="sn-brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span>Inside a Nuclear Reaction</span></a>
+    <div class="sn-links">
+      <a href="./">The Physics</a>
+      <div class="sn-drop">
+        <a href="data.html" class="here" aria-current="page">Data <span aria-hidden="true">▾</span></a>
+        <ol class="sn-menu">
+          <li><a href="data.html">8k Explorer</a></li>
+          <li><a href="mc.html" class="here" aria-current="page">Criticality Explorer</a></li>
+        </ol>
+      </div>
+      <a href="scoreboard.html">Comparisons</a>
+      <a href="topics.html">More Nuclear Topics</a>
+      <a href="about.html">About</a>
+      <a class="gh" href="https://github.com/seth-michael-weaver/incognita">GitHub</a>
+    </div>
+  </nav>
   <div class="shell">
     <header>
       <div class="brand">

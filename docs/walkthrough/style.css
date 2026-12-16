@@ -906,7 +906,7 @@ body.shot .part-head, body.shot .tp-index { display: none; }
 /* the label span inside a cross-page link is ordinary text, not a chapter number (.toc a span sets mono 11px) */
 .site .chap-x > a.toc-menu span { font: inherit; margin: 0; opacity: 1; }
 .site .chap-x > a.toc-menu .caret { font-size: inherit; opacity: 1; }
-@media (max-width: 860px) { .site .chap-x { margin: 0; display: flex; flex-direction: column; } .site .chap-x > a.toc-menu { display: flex; } }
+@media (max-width: 860px) { .site .chap-x { margin: 0; display: flex; flex-direction: column; } .site .chap-x > a.toc-menu { display: flex; } .site .chap-data > ol { display: flex; position: static; margin: 0 0 4px 18px; padding: 0; background: none; border: 0; box-shadow: none; max-height: none; } .site .chap-data > ol a { padding: 10px 14px; font-size: 16px; } }
 /* topics.html lesson index as a plain list, like a glossary (no boxes) */
 .tp-index { max-width: 54rem; }
 .tp-part { margin: 0 0 40px; }
