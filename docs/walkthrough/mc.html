@@ -1,48 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INCOGNITA Direct-MC v2 — Real-Time 0.1 s Continuous-Energy Criticality Explorer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Criticality Explorer · Inside a Nuclear Reaction</title>
+  <meta name="description" content="Explore real-time continuous-energy Monte Carlo criticality (Godiva & Jezebel) with live INCOGNITA physics-knob perturbations.">
+  <link rel="canonical" href="https://www.incognitanuclear.org/mc">
+  <meta property="og:url" content="https://www.incognitanuclear.org/mc">
+  <meta property="og:title" content="Criticality Explorer · Inside a Nuclear Reaction">
+  <meta property="og:image" content="https://www.incognitanuclear.org/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=163">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <style>
     :root {
-      --bg-0: #060a12;
-      --bg-1: #0c1322;
-      --bg-2: #111b2e;
-      --bg-card: rgba(15, 23, 42, 0.82);
-      --border: rgba(148, 163, 184, 0.15);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text-0: #f1f5f9;
-      --text-1: #cbd5e1;
-      --text-2: #64748b;
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.28);
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --indigo: #818cf8;
-      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --bg-0: #11151d;
+      --bg-1: #151a24;
+      --bg-2: #181e29;
+      --bg-card: #151a24;
+      --border: #252e40;
+      --border-strong: rgba(124, 156, 255, 0.45);
+      --text-0: #e8ecf3;
+      --text-1: #b3bccc;
+      --text-2: #8b97ad;
+      --cyan: #7c9cff;
+      --cyan-glow: rgba(124, 156, 255, 0.25);
+      --emerald: #3fd3a8;
+      --amber: #f5c04d;
+      --rose: #ff7e72;
+      --indigo: #7c9cff;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
+    body.mc-page {
       font-family: var(--font-sans);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.13), transparent 70%),
-        radial-gradient(ellipse 60% 40% at 95% 100%, rgba(129, 140, 248, 0.10), transparent 70%),
-        var(--bg-0);
+      background: var(--bg-0);
       color: var(--text-0);
       min-height: 100vh;
       line-height: 1.45;
+      font-size: 14px;
+      margin: 0;
       -webkit-font-smoothing: antialiased;
     }
+
+    .mc-page * { box-sizing: border-box; }
+    .mc-page h1, .mc-page .brand-title, .mc-page .keff-value { font-family: var(--font-display); }
 
     .shell {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 22px 32px;
+      padding: 20px 22px 40px;
     }
 
     /* Header */
@@ -678,117 +691,21 @@
       font-family: var(--font-mono);
       color: var(--text-1);
     }
-
-    /* Site navigation bar (matches incognitanuclear.org) */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px max(16px, 3vw);
-      min-height: 56px;
-      background: rgba(6, 10, 18, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .site-nav .sn-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: auto;
-      font: 600 16px/1.1 var(--font-sans);
-      color: var(--text-0);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .site-nav .sn-brand img { display: block; border-radius: 7px; }
-    .site-nav .sn-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .site-nav .sn-links > a,
-    .site-nav .sn-drop > a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font: 600 14.5px var(--font-sans);
-      color: var(--text-1);
-      text-decoration: none;
-      padding: 8px 13px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-    .site-nav .sn-links > a:hover,
-    .site-nav .sn-drop > a:hover,
-    .site-nav .sn-drop:focus-within > a {
-      color: var(--text-0);
-      background: rgba(241, 245, 249, 0.08);
-    }
-    .site-nav .sn-drop > a.here {
-      color: var(--text-0);
-      background: rgba(15, 23, 42, 0.92);
-      box-shadow: 0 0 0 1px var(--border-strong);
-    }
-    .site-nav .sn-drop { position: relative; }
-    .site-nav .sn-drop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; }
-    .site-nav .sn-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 13.5rem;
-      flex-direction: column;
-      gap: 2px;
-      padding: 8px;
-      list-style: none;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    }
-    .site-nav .sn-drop:hover .sn-menu,
-    .site-nav .sn-drop:focus-within .sn-menu { display: flex; }
-    .site-nav .sn-menu a {
-      display: block;
-      padding: 9px 12px;
-      border-radius: 9px;
-      font: 500 14.5px var(--font-sans);
-      color: var(--text-1);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .site-nav .sn-menu a:hover { background: rgba(56, 189, 248, 0.12); color: var(--text-0); }
-    .site-nav .sn-menu a.here { background: rgba(56, 189, 248, 0.16); color: var(--cyan); font-weight: 600; }
-    .site-nav .sn-links > a.gh {
-      color: #060a12;
-      background: var(--text-0);
-      margin-left: 6px;
-    }
-    .site-nav .sn-links > a.gh:hover { background: #cbd5e1; color: #060a12; }
-    @media (max-width: 720px) {
-      .site-nav .sn-brand span { display: none; }
-      .site-nav .sn-links > a, .site-nav .sn-drop > a { padding: 6px 10px; font-size: 13.5px; }
-    }
   </style>
 </head>
-<body>
-  <nav class="site-nav" aria-label="Site">
-    <a class="sn-brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span>Inside a Nuclear Reaction</span></a>
-    <div class="sn-links">
-      <a href="./">The Physics</a>
-      <div class="sn-drop">
-        <a href="data.html" class="here" aria-current="page">Data <span aria-hidden="true">▾</span></a>
-        <ol class="sn-menu">
-          <li><a href="data.html">8k Explorer</a></li>
-          <li><a href="mc.html" class="here" aria-current="page">Criticality Explorer</a></li>
-        </ol>
-      </div>
-      <a href="scoreboard.html">Comparisons</a>
-      <a href="topics.html">More Nuclear Topics</a>
-      <a href="about.html">About</a>
-      <a class="gh" href="https://github.com/seth-michael-weaver/incognita">GitHub</a>
-    </div>
-  </nav>
+<body class="mc-page">
+
+<nav class="toc site" aria-label="Site" data-i18n-aria="site_nav">
+  <a class="brand" href="./" data-keep-lang><img src="favicon.svg" alt="" width="26" height="26"><span data-i18n="brand">Inside a Nuclear Reaction</span></a>
+  <div class="site-links">
+    <a href="./" data-keep-lang data-i18n="nav_physics">The Physics</a>
+    <a href="data.html" data-keep-lang data-i18n="nav_data">8k Explorer</a>
+    <a href="scoreboard.html" data-keep-lang data-i18n="nav_board">Comparisons</a>
+    <a class="gh" href="https://github.com/seth-michael-weaver/incognita"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
+  <button type="button" class="site-burger" aria-expanded="false" aria-label="Menu" data-i18n-aria="menu">☰</button>
+</nav>
+
   <div class="shell">
     <header>
       <div class="brand">
@@ -1454,5 +1371,8 @@
       init();
     })();
   </script>
+  <script src="js/i18n.js?v=154"></script>
+  <script>WT.load(["ui"], 160);</script>
+  <script src="js/nav.js?v=157"></script>
 </body>
 </html>
