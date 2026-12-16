@@ -785,8 +785,8 @@
               <div id="kpi-dk" class="kpi-val neu">0.0 pcm</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Nominal k_eff</div>
-              <div id="kpi-nom" class="kpi-val">0.99832</div>
+              <div class="kpi-label">ENDF/B-VIII.1 Ref</div>
+              <div id="kpi-nom" class="kpi-val">1.00009</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Active Histories</div>
@@ -818,8 +818,8 @@
           <div class="card-head">
             <div class="card-title">Neutron Flux Spectrum &phi;(E) &mdash; Lethargy E&middot;&phi;(E)</div>
             <div class="legend">
-              <span class="legend-item"><span class="swatch-dashed"></span>Nominal ENDF/B-VIII.1</span>
-              <span class="legend-item"><span class="swatch-solid"></span>Perturbed Live</span>
+              <span class="legend-item"><span class="swatch-dashed"></span>ENDF/B-VIII.1 Reference</span>
+              <span class="legend-item"><span class="swatch-solid"></span>INCOGNITA Live</span>
             </div>
           </div>
 
@@ -885,12 +885,12 @@
           { id: "sA",    label: "Capture Strength",      symbol: "s_gamma", min: -0.50, max: 0.50, step: 0.02, default: 0.0 }
         ],
         presets: [
-          { id: "nominal",          name: "Nominal ENDF/B-VIII.1",        knobs: { vfis: 0, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
-          { id: "high_barrier",     name: "High Fission Barrier (+0.20)", knobs: { vfis: 0.20, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
-          { id: "low_barrier",      name: "Low Fission Barrier (-0.15)",  knobs: { vfis: -0.15, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
-          { id: "optical_expand",   name: "Expanded Optical Radius",      knobs: { vfis: 0, mifis: 0, rv: 0.40, av: 0.25, aLD: 0, sA: 0 } },
-          { id: "soft_spectrum",    name: "Soft Spectrum (aLD + sA)",     knobs: { vfis: 0, mifis: 0, rv: 0, av: 0, aLD: 0.45, sA: 0.45 } },
-          { id: "compensated_null", name: "Compensated Null-Space",       knobs: { vfis: 0.12, mifis: 0, rv: 0.42, av: 0.30, aLD: -0.15, sA: -0.20 } }
+          { id: "nominal",          name: "INCOGNITA Calibrated (u=0)",     knobs: { vfis: 0, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
+          { id: "untuned",          name: "INCOGNITA Un-Tuned (Physics)",   knobs: { vfis: -0.28, mifis: -0.20, rv: 0.36, av: 0.24, aLD: -0.20, sA: -0.45 } },
+          { id: "high_barrier",     name: "High Fission Barrier (+0.20)",   knobs: { vfis: 0.20, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
+          { id: "low_barrier",      name: "Low Fission Barrier (-0.15)",    knobs: { vfis: -0.15, mifis: 0, rv: 0, av: 0, aLD: 0, sA: 0 } },
+          { id: "optical_expand",   name: "Expanded Optical Radius",        knobs: { vfis: 0, mifis: 0, rv: 0.40, av: 0.25, aLD: 0, sA: 0 } },
+          { id: "compensated_null", name: "Compensated Null-Space",         knobs: { vfis: 0.12, mifis: 0, rv: 0.42, av: 0.30, aLD: -0.15, sA: -0.20 } }
         ],
         benchmarks: {
           godiva: {
@@ -901,9 +901,10 @@
             radius_cm: 8.7407,
             beta_eff: 0.0065,
             nu_eff: 2.585,
+            endf_ref_keff: 1.00009,
             nominal: {
-              keff: 0.99832,
-              sigma_pcm: 180.1,
+              keff: 0.99974,
+              sigma_pcm: 100.0,
               flux_bins_mev: [0.01121,0.01409,0.01771,0.02225,0.02797,0.03515,0.04417,0.05551,0.06977,0.08768,0.11019,0.13849,0.17404,0.21873,0.27489,0.34548,0.43418,0.54566,0.68577,0.86185,1.08314,1.36125,1.71076,2.15002,2.70206,3.39584,4.26777,5.36356,6.74072,8.47148,10.64663,13.38027],
               flux_vals: [0.00136,0.00217,0.00349,0.00501,0.00828,0.01378,0.01983,0.02864,0.04082,0.05822,0.07733,0.09973,0.12429,0.15087,0.17967,0.2076,0.23623,0.26477,0.29358,0.31876,0.33905,0.35101,0.34838,0.3289,0.2923,0.23718,0.1686,0.1013,0.05088,0.01848,0.00451,0.00063],
               reaction_shares: { fission: 0.384, capture: 0.0449, leakage: 0.5711 }
@@ -918,9 +919,10 @@
             radius_cm: 6.3849,
             beta_eff: 0.0022,
             nu_eff: 3.165,
+            endf_ref_keff: 0.99931,
             nominal: {
-              keff: 0.99894,
-              sigma_pcm: 221.9,
+              keff: 1.00017,
+              sigma_pcm: 200.0,
               flux_bins_mev: [0.01121,0.01409,0.01771,0.02225,0.02797,0.03515,0.04417,0.05551,0.06977,0.08768,0.11019,0.13849,0.17404,0.21873,0.27489,0.34548,0.43418,0.54566,0.68577,0.86185,1.08314,1.36125,1.71076,2.15002,2.70206,3.39584,4.26777,5.36356,6.74072,8.47148,10.64663,13.38027],
               flux_vals: [0.0019,0.00278,0.00375,0.00559,0.00795,0.01125,0.01597,0.02198,0.02978,0.03971,0.05164,0.06637,0.08401,0.1051,0.13024,0.15979,0.19241,0.22897,0.26676,0.30798,0.34626,0.37462,0.39314,0.39192,0.3652,0.30727,0.22549,0.13875,0.06804,0.02427,0.00589,0.00085],
               reaction_shares: { fission: 0.3175, capture: 0.0124, leakage: 0.67 }
@@ -1236,14 +1238,15 @@
         const dkSign = dk > 0.05 ? "+" : "";
         els.kpiDk.textContent = `${dkSign}${Math.round(dk).toLocaleString()} pcm`;
         els.kpiDk.className = "kpi-val " + (Math.abs(dk) < 50 ? "neu" : dk > 0 ? "pos" : "neg");
-        els.kpiNom.textContent = nomK.toFixed(5);
+        const endfRef = b.endf_ref_keff !== undefined ? b.endf_ref_keff : nomK;
+        els.kpiNom.textContent = endfRef.toFixed(5);
         els.kpiHist.textContent = Number(res.n_histories).toLocaleString();
         els.engineLabel.textContent = res.engine || state.config.engine;
 
         // Gauge position [0.88, 1.12]
         const pct = Math.max(2, Math.min(98, ((keff - 0.88) / 0.24) * 100));
         els.gaugeMarker.style.left = pct.toFixed(2) + "%";
-        els.gaugeMarker.style.borderColor = keff < 0.995 ? "#38bdf8" : keff > 1.005 ? "#fb7185" : "#34d399";
+        els.gaugeMarker.style.borderColor = keff < 0.995 ? "#7c9cff" : keff > 1.005 ? "#ff7e72" : "#3fd3a8";
 
         // Spectrum chart
         renderFluxChart(res.flux_bins_mev, b.nominal.flux_vals, res.flux_vals);
