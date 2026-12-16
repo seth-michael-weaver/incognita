@@ -87,7 +87,7 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
     a.classList.add("toc-menu"); a.innerHTML = `<span data-i18n="${a.dataset.i18n}">${a.innerHTML}</span><span class="caret" aria-hidden="true">▾</span>`; delete a.dataset.i18n;
     w.insertAdjacentHTML("beforeend", `<ol>${lis}</ol>`);
   });
-  // "Data" dropdown menu (every page): groups 8k Explorer (data.html), Criticality Explorer (mc.html), and Comparisons (scoreboard.html) under Data
+  // "Data" dropdown menu (every page): groups 8k Explorer (data.html), Monte Carlo Explorer (mc.html), and Comparisons (scoreboard.html) under Data
   if (sl) {
     const dataLink = sl.querySelector('a[href^="data.html"]');
     const boardLink = sl.querySelector('a[href^="scoreboard.html"]');
@@ -104,7 +104,7 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
       dataLink.innerHTML = `<span>Data</span><span class="caret" aria-hidden="true">▾</span>`;
       w.insertAdjacentHTML("beforeend", `<ol>` +
         `<li><a href="data.html" data-keep-lang${onData ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_data">${WT.ui("nav_data", "8k Explorer")}</span></a></li>` +
-        `<li><a href="mc.html" data-keep-lang${onMc ? ' class="here" aria-current="page"' : ''}><span class="t">Criticality Explorer</span></a></li>` +
+        `<li><a href="mc.html" data-keep-lang${onMc ? ' class="here" aria-current="page"' : ''}><span class="t">Monte Carlo Explorer</span></a></li>` +
         `<li><a href="scoreboard.html" data-keep-lang${onBoard ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_board">${WT.ui("nav_board", "Comparisons")}</span></a></li>` +
         `</ol>`);
     }
