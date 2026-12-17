@@ -27,9 +27,11 @@
   const is3d = /\/3d(\.html)?$/.test(location.pathname);
   if (!head.querySelector(".nav-3d")) {
     if (!document.getElementById("nav3d-css")) { const st = document.createElement("style"); st.id = "nav3d-css"; st.textContent = `
-.site a.nav-3d, .site .site-links a.nav-3d { display: inline-flex; align-items: center; gap: 7px; font: 600 15px var(--sans); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; padding: 8px 14px; text-decoration: none; white-space: nowrap; margin-left: 6px; }
-.site a.nav-3d:hover, .site a.nav-3d:focus-visible, .site .site-links a.nav-3d:hover { color: var(--paper); background: var(--accent); }
-.site a.nav-3d.here, .site .site-links a.nav-3d.here { color: var(--paper); background: var(--accent); }
+.site a.nav-3d, .site .site-links a.nav-3d { display: inline-flex; align-items: center; gap: 7px; font: 600 13.5px/1 var(--sans); color: #93c5fd; background: rgba(96, 165, 250, 0.16); box-shadow: inset 0 0 0 1.5px rgba(147, 197, 253, 0.55); border-radius: 999px; padding: 8px 13px; text-decoration: none; white-space: nowrap; margin-left: 6px; }
+.site a.nav-3d:hover, .site a.nav-3d:focus-visible, .site .site-links a.nav-3d:hover { color: #0b0f18; background: #93c5fd; box-shadow: none; }
+.site a.nav-3d.here, .site .site-links a.nav-3d.here { color: #0b0f18; background: #93c5fd; box-shadow: none; }
+:root[data-theme="light"] .site a.nav-3d, :root[data-theme="light"] .site .site-links a.nav-3d { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+:root[data-theme="light"] .site a.nav-3d:hover, :root[data-theme="light"] .site .site-links a.nav-3d:hover, :root[data-theme="light"] .site a.nav-3d.here, :root[data-theme="light"] .site .site-links a.nav-3d.here { color: var(--paper); background: var(--accent); }
 .site a.nav-3d svg { flex: none; }
 .site > a.nav-3d { margin-left: auto; margin-right: 8px; padding: 6px 11px; font-size: 13.5px; flex: none; }
 .site > a.nav-3d .n3l { display: none; } .site > a.nav-3d::after { content: "3D"; }
