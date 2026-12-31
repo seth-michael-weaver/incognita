@@ -97,16 +97,18 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
       const onData = /\/data(\.html)?$/.test(location.pathname);
       const onMc = /\/mc(\.html)?$/.test(location.pathname);
       const onBoard = /\/scoreboard(\.html)?$/.test(location.pathname);
+      const onStudio = /\/studio(\.html)?$/.test(location.pathname);
       const w = document.createElement("div"); w.className = "chap chap-x chap-data";
       dataLink.replaceWith(w); w.appendChild(dataLink);
       if (boardLink) boardLink.remove();
       dataLink.classList.add("toc-menu");
-      if (onData || onMc || onBoard) { dataLink.classList.add("here"); dataLink.setAttribute("aria-current", "page"); }
+      if (onData || onMc || onBoard || onStudio) { dataLink.classList.add("here"); dataLink.setAttribute("aria-current", "page"); }
       delete dataLink.dataset.i18n;
       dataLink.innerHTML = `<span>Data</span><span class="caret" aria-hidden="true">▾</span>`;
       w.insertAdjacentHTML("beforeend", `<ol>` +
         `<li><a href="data.html" data-keep-lang${onData ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_data">${WT.ui("nav_data", "8k Explorer")}</span></a></li>` +
         `<li><a href="mc.html" data-keep-lang${onMc ? ' class="here" aria-current="page"' : ''}><span class="t">Monte Carlo Explorer</span></a></li>` +
+        `<li><a href="studio.html"${onStudio ? ' class="here" aria-current="page"' : ''}><span class="t">Reactor Studio</span></a></li>` +
         `<li><a href="scoreboard.html" data-keep-lang${onBoard ? ' class="here" aria-current="page"' : ''}><span class="t" data-i18n="nav_board">${WT.ui("nav_board", "Comparisons")}</span></a></li>` +
         `</ol>`);
     }
