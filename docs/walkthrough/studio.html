@@ -990,8 +990,8 @@ const REACTORS = [
     cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1850,1550,1200,750], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false } },
   { id:"candu", name:"CANDU (37-Pin Heavy Water)", group:"Commercial",
     cfg:{ power:2064, boron:0, enrich:0.71, burnup:7.5, bp:0.0, pd:1.45, tin:266, press:10.0, flow:100, banks:[228,228,215,155], coolant:"D₂O (10.0 MPa)", fuel:"Natural UO₂", alphaD:-1.4, alphaM:-4.5, beta:580, kBase:1.055, borWorth:0.0, rodWorth:[850,900,1100,1200], meltC:2800, cladLimitC:350, hActive:5.94, isBWR:false } },
-  { id:"sfr",  name:"Sodium Fast Reactor (SFR)", group:"Commercial",
-    cfg:{ power:1000, boron:0, enrich:15.50, burnup:25.0, bp:0.0, pd:1.18, tin:395, press:0.15, flow:100, banks:[228,228,200,158], coolant:"Liquid Na (0.15 MPa)", fuel:"U-10Zr (HALEU)", alphaD:-0.85, alphaM:-0.4, beta:490, kBase:1.115, borWorth:0.0, rodWorth:[1600,1650,1750,1900], meltC:1180, cladLimitC:650, hActive:1.05, isBWR:false } },
+  { id:"sfr",  name:"Sodium Fast Reactor (EBR-II Hex, U-10Zr)", group:"Commercial",
+    cfg:{ power:840, boron:0, enrich:19.50, burnup:28.0, bp:0.0, pd:1.16, tin:371, press:0.15, flow:100, banks:[228,228,202,160], coolant:"Liquid Na Pool (0.15 MPa)", fuel:"HALEU U-10Zr Metallic", alphaD:-0.95, alphaM:-1.45, beta:650, kBase:1.120, borWorth:0.0, rodWorth:[1600,1500,1150,850], meltC:1160, cladLimitC:650, hActive:0.85, isBWR:false, isFast:true, xeWorth:-45, dTNom:132 } },
   { id:"htgr", name:"HTGR (Prismatic TRISO)", group:"Commercial",
     cfg:{ power:600, boron:0, enrich:14.00, burnup:30.0, bp:2.0, pd:1.42, tin:322, press:6.4, flow:100, banks:[228,228,198,162], coolant:"Helium (6.4 MPa)", fuel:"TRISO UCO", alphaD:-4.6, alphaM:-2.2, beta:615, kBase:1.125, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1800, cladLimitC:1250, hActive:7.93, isBWR:false } },
   { id:"msr",  name:"Molten Salt Reactor (MSR)", group:"Commercial",
@@ -1133,7 +1133,7 @@ function latticeSpec() {
   if (id === "bwr") return { kind:"sq", N:10, label:"10×10 BWR Lattice" };
   if (id === "smr") return { kind:"sq", N:15, label:"15×15 SMR Lattice" };
   if (id === "candu") return { kind:"candu", N:37, label:"37-Pin CANDU Bundle" };
-  if (id === "sfr") return { kind:"hex", rings:5, label:"Hex SFR Bundle" };
+  if (id === "sfr") return { kind:"hex", rings:5, label:"Hex 91-Pin U-10Zr Bundle (EBR-II)" };
   if (id === "htgr") return { kind:"hex", rings:4, label:"Hex HTGR Block" };
   if (id === "msr") return { kind:"hex", rings:3, label:"Hex MSR Channel" };
   if (id === "kilopower") return { kind:"hex", rings:3, label:"0g Heat-Pipe Core" };
@@ -1172,10 +1172,11 @@ function staticReactivityPcm() {
 
 function resetDynamics() {
   const ref = curReactor.cfg;
-  const dT0 = 34 * (st.power / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
-  dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tMod: st.tin + dT0 * 0.5, tFuel: st.tin + dT0 * 0.5 + 240 * (st.power / Math.max(10, ref.power)), I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
+  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  const dT0 = dTNom * (st.power / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
+  dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tMod: st.tin + dT0 * 0.5, tFuel: st.tin + dT0 * 0.5 + (ref.isFast ? 185 : 240) * (st.power / Math.max(10, ref.power)), I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
   simTimeS = 0; cycleNum = 1; batchBurn = [Math.max(0, st.burnup * 1.4), st.burnup, 0.0]; totalDischarged = 0; activeScenario = null;
-  hist = Array.from({length: 90}, () => ({ p: 100, rho: 0, tf: dyn.tFuel, xe: -2600 }));
+  hist = Array.from({length: 90}, () => ({ p: 100, rho: 0, tf: dyn.tFuel, xe: xeRef }));
   snapshots = [];
   pushSnapshot();
 }
@@ -1192,7 +1193,8 @@ function stepPhysics(dtReal) {
   if (activeScenario === "lofa" && st.flow > 16) {
     st.flow = Math.max(16, st.flow - dtReal * 18); $("flow").value = Math.round(st.flow);
   }
-  const tMod0 = ref.tin + 17, tFuel0 = tMod0 + 240;
+  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  const tMod0 = ref.tin + dTNom * 0.5, tFuel0 = tMod0 + (ref.isFast ? 185 : 240);
 
   if (simSpeed >= 86400) {
     const dtDays = dtTot / 86400;
@@ -1217,10 +1219,10 @@ function stepPhysics(dtReal) {
     const lamX = 2.09e-5, sigPhi = 8.5e-5;
     const rhoAtP = p => {
       const pN = p * (st.power / Math.max(10, ref.power));
-      const dTp = 34 * pN * (100 / Math.max(10, st.flow));
-      const tm = st.tin + dTp * 0.5, tf = tm + 240 * pN;
+      const dTp = dTNom * pN * (100 / Math.max(10, st.flow));
+      const tm = st.tin + dTp * 0.5, tf = tm + (ref.isFast ? 185 : 240) * pN;
       const xe = Math.max(0.05, ((lamX + sigPhi) * pN) / (lamX + sigPhi * pN));
-      return srEq.ext + ref.alphaD * (tf - tFuel0) + ref.alphaM * (tm - tMod0) - 2650 * (xe - 1);
+      return srEq.ext + ref.alphaD * (tf - tFuel0) + ref.alphaM * (tm - tMod0) + xeRef * (xe - 1);
     };
     let targetPRel;
     if (isADS) {
@@ -1241,11 +1243,11 @@ function stepPhysics(dtReal) {
     if (dyn.pRel < 0.004) dyn.pRel = 0;
     for (let i = 0; i < 6; i++) dyn.C[i] = dyn.pRel;
     const pNorm = dyn.pRel * (st.power / Math.max(10, ref.power));
-    const dT = 34 * pNorm * (100 / Math.max(10, st.flow));
-    dyn.tMod = st.tin + dT * 0.5; dyn.tFuel = dyn.tMod + 240 * pNorm;
+    const dT = dTNom * pNorm * (100 / Math.max(10, st.flow));
+    dyn.tMod = st.tin + dT * 0.5; dyn.tFuel = dyn.tMod + (ref.isFast ? 185 : 240) * pNorm;
     dyn.I135 = pNorm; dyn.Xe135 = Math.max(0.05, ((lamX + sigPhi) * pNorm) / (lamX + sigPhi * pNorm));
     const rhoT = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
-    hist.push({ p: dyn.pRel * 100, rho: (isADS ? -5000 : 0) + srEq.ext + rhoT - 2650 * (dyn.Xe135 - 1), tf: dyn.tFuel, xe: -2650 * dyn.Xe135 });
+    hist.push({ p: dyn.pRel * 100, rho: (isADS ? -5000 : 0) + srEq.ext + rhoT + xeRef * (dyn.Xe135 - 1), tf: dyn.tFuel, xe: xeRef * dyn.Xe135 });
     if (hist.length > 160) hist.shift();
     pushSnapshot();
     return;
@@ -1255,7 +1257,7 @@ function stepPhysics(dtReal) {
   const betaTot = Math.max(1e-4, ref.beta * 1e-5);
   for (let k = 0; k < subSteps; k++) {
     const sr = staticReactivityPcm();
-    const rhoNetPcm = (isADS ? -5000 : 0) + sr.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) - 2650 * (dyn.Xe135 - 1);
+    const rhoNetPcm = (isADS ? -5000 : 0) + sr.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + xeRef * (dyn.Xe135 - 1);
     const rho = rhoNetPcm * 1e-5;
     if (isADS) {
       dyn.pRel += (Math.max(0.01, (st.power / Math.max(10, ref.power)) * (0.05 / Math.max(0.01, -rho))) - dyn.pRel) * Math.min(1, dt * 2.5);
@@ -1266,16 +1268,16 @@ function stepPhysics(dtReal) {
       for (let i = 0; i < 6; i++) dyn.C[i] += LAMBDA_G[i] * (dyn.pRel - dyn.C[i]) * dt;
     }
     const pNorm = dyn.pRel * (st.power / Math.max(10, ref.power));
-    const dT = 34 * pNorm * (100 / Math.max(10, st.flow));
+    const dT = dTNom * pNorm * (100 / Math.max(10, st.flow));
     dyn.tMod += (st.tin + dT * 0.5 - dyn.tMod) * Math.min(1, dt / 3.5);
-    dyn.tFuel += (dyn.tMod + 240 * pNorm - dyn.tFuel) * Math.min(1, dt / 2.2);
+    dyn.tFuel += (dyn.tMod + (ref.isFast ? 185 : 240) * pNorm - dyn.tFuel) * Math.min(1, dt / 2.2);
     const lamI = 2.87e-5, lamX = 2.09e-5, sigPhi = 8.5e-5;
     dyn.I135 += lamI * (pNorm - dyn.I135) * dtXe;
     dyn.Xe135 = Math.max(0.05, Math.min(3.5, dyn.Xe135 + ((lamX + sigPhi) * (0.92 * dyn.I135 + 0.08 * pNorm) - (lamX + sigPhi * pNorm) * dyn.Xe135) * dtXe));
   }
   const srF = staticReactivityPcm();
-  const rhoF = (isADS ? -5000 : 0) + srF.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) - 2650 * (dyn.Xe135 - 1);
-  hist.push({ p: dyn.pRel * 100, rho: rhoF, tf: dyn.tFuel, xe: -2650 * dyn.Xe135 });
+  const rhoF = (isADS ? -5000 : 0) + srF.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + xeRef * (dyn.Xe135 - 1);
+  hist.push({ p: dyn.pRel * 100, rho: rhoF, tf: dyn.tFuel, xe: xeRef * dyn.Xe135 });
   if (hist.length > 160) hist.shift();
   pushSnapshot();
 }
@@ -1402,13 +1404,14 @@ function drawFusionPlasma(ctx, w, h, fus, isDark) {
 
 function evaluateCore() {
   const ref = curReactor.cfg, isFusion = isFusionCore(), isADS = curReactor.id === "ads";
-  const sr = staticReactivityPcm(), tMod0 = ref.tin + 17, tFuel0 = tMod0 + 240;
+  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  const sr = staticReactivityPcm(), tMod0 = ref.tin + dTNom * 0.5, tFuel0 = tMod0 + (ref.isFast ? 185 : 240);
   const rhoTemp = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
-  const rhoXe = isFusion ? 0 : -2650 * (dyn.Xe135 - 1);
+  const rhoXe = isFusion ? 0 : xeRef * (dyn.Xe135 - 1);
   const rhoNetPcm = isFusion ? 0 : ((isADS ? -5000 : 0) + sr.ext + rhoTemp + rhoXe);
   const keff = isFusion ? 0 : Math.max(0.70, Math.min(1.18, 1 / (1 - rhoNetPcm / 1e5)));
   const liveMW = isFusion ? st.power : (st.power * dyn.pRel);
-  const dT = 34 * (liveMW / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
+  const dT = dTNom * (liveMW / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
   const tOut = st.tin + dT;
   const axialOffset = ((228 - st.banks[3]) / 228) * -18.5 + (st.isBWR ? -8.0 : 0) + (st.tin - ref.tin) * 0.04;
 
@@ -1455,7 +1458,7 @@ function evaluateCore() {
   cellsCache = cells;
 
   const fQ = maxPow * (1.24 + Math.abs(axialOffset) / 65);
-  const fScale = curReactor.id === "msr" ? 35 : (curReactor.id === "sfr" ? 110 : (curReactor.id === "htgr" ? 180 : 250));
+  const fScale = curReactor.id === "msr" ? 35 : (curReactor.id === "sfr" ? 95 : (curReactor.id === "htgr" ? 180 : 250));
   const peakFuelC = dyn.tFuel + fScale * fQ * (liveMW / Math.max(10, ref.power));
   const peakCladC = tOut + (curReactor.id === "msr" ? 16 : 18) * maxPow * (100 / Math.max(10, st.flow)) * (liveMW / Math.max(10, ref.power));
   const dnbr = (ref.coolant.includes("H₂O") || ref.coolant.includes("D₂O"))
@@ -1465,7 +1468,7 @@ function evaluateCore() {
   const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 3.85 * (liveMW / Math.max(10, ref.power));
   const mtcPcmC = ref.alphaM + (ref.borWorth < 0 ? (st.boron - 950) * 0.016 : 0);
 
-  return { keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm, rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoXe: -2650 * dyn.Xe135, periodS, rpvFluence60, mtcPcmC, isFusion, isADS, cells };
+  return { keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm, rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoXe: xeRef * dyn.Xe135, periodS, rpvFluence60, mtcPcmC, isFusion, isADS, cells };
 }
 
 function enrichColor(enr) {
@@ -1932,7 +1935,7 @@ function renderAll() {
   if ($("opsKpiBatch")) $("opsKpiBatch").textContent = `Batches: ${batchBurn.map(b=>b.toFixed(1)).join(" / ")} GWd/t`;
   if ($("opsKpiEfpd")) $("opsKpiEfpd").textContent = `${estEfpd} EFPD`;
   if ($("opsKpiEcon")) $("opsKpiEcon").textContent = `${(estEfpd/30.4).toFixed(1)} mo · ~${fuelCentsKwh} ¢/kWh · ${swuPerKg.toFixed(1)} SWU/kg`;
-  if ($("opsKpiXe")) $("opsKpiXe").textContent = `${Math.round(-2650 * dyn.Xe135)} pcm`;
+  if ($("opsKpiXe")) $("opsKpiXe").textContent = `${Math.round(res.rhoXe)} pcm`;
   if ($("opsKpiXeSub")) $("opsKpiXeSub").textContent = `I-135 ${dyn.I135.toFixed(2)}× · Xe ${dyn.Xe135.toFixed(2)}× eq`;
   const kList = [
     ["Reactor / Coolant / Fuel", `${curReactor.name} | ${ref.coolant} | ${ref.fuel}`],
@@ -2442,11 +2445,23 @@ function renderExoticCard(res) {
   const card = $("exoticCard");
   if (!card) return;
   const id = curReactor.id;
-  const isEx = ["ntr_mars", "lightbulb", "kilopower", "ads", "twr_fast"].includes(id);
+  const isSfrStyle = id === "sfr" || (curReactor.cfg && curReactor.cfg.coolant && curReactor.cfg.coolant.includes("Na") && curReactor.cfg.fuel && curReactor.cfg.fuel.includes("U-10Zr"));
+  const isEx = isSfrStyle || ["ntr_mars", "lightbulb", "kilopower", "ads", "twr_fast"].includes(id);
   card.style.display = isEx ? "block" : "none";
   if (!isEx) return;
   const title = $("exoticTitle"), tag = $("exoticTag"), rd = $("exoticReadout"), act = $("exoticActions");
-  if (id === "ntr_mars" || id === "lightbulb") {
+  if (isSfrStyle) {
+    const naBoil = 883, naMargin = Math.round(naBoil - res.tOut);
+    const fastFlux = (3.4 * (res.liveMW / Math.max(10, curReactor.cfg.power))).toFixed(2);
+    const expPcm = Math.round(res.rhoTemp);
+    title.textContent = "EBR-II Sodium Pool & Fast Core";
+    tag.className = "tag " + (naMargin > 220 ? "PASS" : (naMargin > 80 ? "WARN" : "FAIL"));
+    tag.textContent = `Na Margin +${naMargin} °C`;
+    rd.innerHTML = `Pool Tank: <b>${Math.round(st.tin)} → ${Math.round(res.tOut)} °C</b> (0.15 MPa, boils 883 °C)<br/>Fast Flux (~220 keV): <b>${fastFlux}×10¹⁵ n/cm²·s</b> · Xe: <b>${Math.round(res.rhoXe)} pcm</b><br/>U-10Zr Expansion Feedback: <b>${expPcm>=0?"+":""}${expPcm} pcm</b> · CR: <b>0.72</b> (Burner)`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">SHRT-45R (ULOF)</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Restore Pumps</button>`;
+    $("exBtn1").onclick = () => { activeScenario = "lofa"; autoControl = false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent = "Auto Trim: OFF"; simSpeed = 10; if ($("simSpeed")) $("simSpeed").value = "10"; setRunning(true); renderAll(); showToast("EBR-II SHRT-45R: Pumps tripped with NO SCRAM (passive U-10Zr shutdown)"); };
+    $("exBtn2").onclick = () => { activeScenario = null; st.flow = 100; if ($("flow")) $("flow").value = 100; renderAll(); showToast("Primary sodium pumps restored to 100% flow"); };
+  } else if (id === "ntr_mars" || id === "lightbulb") {
     const isGas = id === "lightbulb";
     const tChamberK = Math.round((isGas ? 14000 : 2750) * Math.max(0.25, dyn.pRel));
     const isp = Math.round((isGas ? 1950 : 905) * Math.sqrt(Math.max(0.2, dyn.pRel)));
