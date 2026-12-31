@@ -177,6 +177,35 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
   // language picker
   const links = head.querySelector(".site-links");
   links.appendChild(WT.langSwitch());
+  // global Light (default) / Dark mode toggle across every page
+  { const TKEY = "incognita_theme_v1";
+    const getTheme = () => { try { return localStorage.getItem(TKEY) === "dark" ? "dark" : "light"; } catch { return "light"; } };
+    const applyTheme = (t, persist) => {
+      const th = t === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", th);
+      if (persist) { try { localStorage.setItem(TKEY, th); } catch {} }
+      const tb = head.querySelector(".nav-theme");
+      if (tb) {
+        tb.innerHTML = th === "dark" ? "&#9728;" : "&#9790;";
+        tb.title = th === "dark" ? "Switch to Light mode" : "Switch to Dark mode";
+        tb.setAttribute("aria-label", tb.title);
+      }
+      window.dispatchEvent(new CustomEvent("incognita-theme-change", { detail: { theme: th } }));
+    };
+    if (!document.getElementById("navtheme-css")) {
+      const st = document.createElement("style"); st.id = "navtheme-css";
+      st.textContent = `
+.site .site-links button.nav-theme { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #e2e8f0; font-size: 14px; line-height: 1; cursor: pointer; margin-left: 6px; padding: 0; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.site .site-links button.nav-theme:hover { background: rgba(255,255,255,0.15); color: #ffffff; }
+:root[data-theme="light"] .site .site-links button.nav-theme { border-color: var(--line, #cbd5e1); background: rgba(15,23,42,0.05); color: #334155; }
+:root[data-theme="light"] .site .site-links button.nav-theme:hover { background: rgba(15,23,42,0.11); color: #0f172a; }`;
+      document.head.appendChild(st);
+    }
+    const tb = document.createElement("button"); tb.type = "button"; tb.className = "nav-theme";
+    tb.addEventListener("click", (e) => { e.stopPropagation(); applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
+    links.appendChild(tb);
+    applyTheme(getTheme(), false);
+  }
   // phones: the page links open from a menu button; any open menu closes on Escape or a click elsewhere
   const burger = head.querySelector(".site-burger");
   const close = () => { head.classList.remove("menu-open"); burger && burger.setAttribute("aria-expanded", "false"); head.querySelectorAll(".chap").forEach((c) => { c.classList.remove("open"); const m = c.querySelector(".toc-menu"); m && m.setAttribute("aria-expanded", "false"); }); };
