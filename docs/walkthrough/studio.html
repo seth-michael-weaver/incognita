@@ -45,8 +45,28 @@
   .header {
     background: var(--panel); border-bottom: 1px solid var(--border);
     padding: 10px 22px; display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; flex-wrap: wrap; position: sticky; top: 58px; z-index: 30;
+    gap: 14px; flex-wrap: wrap; position: sticky; top: 36px; z-index: 30;
   }
+  /* Compact distraction-free site nav on /studio, expandable on click */
+  nav.toc.site.studio-nav-compact {
+    height: 36px !important; min-height: 36px !important; padding: 0 18px !important;
+  }
+  nav.toc.site.studio-nav-compact .brand { height: 28px !important; font-size: 14px !important; }
+  nav.toc.site.studio-nav-compact .brand img { width: 19px; height: 19px; }
+  nav.toc.site.studio-nav-compact .site-links,
+  nav.toc.site.studio-nav-compact > a.nav-3d,
+  nav.toc.site.studio-nav-compact .site-burger { display: none !important; }
+  nav.toc.site.studio-nav-expanded { height: 58px !important; }
+  .studio-nav-toggle {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+    height: 24px; padding: 0 10px; border-radius: 999px; cursor: pointer;
+    font: 600 12px/1 "IBM Plex Sans", system-ui, sans-serif;
+    color: #cbd5e1; background: rgba(248, 250, 252, 0.08);
+    border: 1px solid rgba(248, 250, 252, 0.16);
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .studio-nav-toggle:hover { color: #ffffff; background: rgba(248, 250, 252, 0.16); border-color: rgba(248, 250, 252, 0.32); }
+  nav.toc.site.studio-nav-expanded .studio-nav-toggle { margin-left: 8px; height: 30px; }
   .h-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.3px; }
   .logo-sq {
@@ -292,7 +312,7 @@
 </head>
 <body>
 
-<nav class="toc site" aria-label="Site" data-i18n-aria="site_nav">
+<nav class="toc site studio-nav-compact" id="studioSiteNav" aria-label="Site" data-i18n-aria="site_nav">
   <a class="brand" href="./" data-keep-lang><img src="favicon.svg" alt="" width="26" height="26"><span data-i18n="brand">Inside a Nuclear Reaction</span></a>
   <div class="site-links">
     <a href="./" data-keep-lang data-i18n="nav_physics">The Physics</a>
@@ -301,6 +321,7 @@
     <a class="gh" href="https://github.com/seth-michael-weaver/incognita"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
   </div>
   <button type="button" class="site-burger" aria-expanded="false" aria-label="Menu" data-i18n-aria="menu">☰</button>
+  <button type="button" class="studio-nav-toggle" id="studioNavToggle" aria-expanded="false">Site Menu &#9662;</button>
 </nav>
 
 <div class="intro-backdrop" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
@@ -2091,5 +2112,23 @@ setInterval(() => { if (simRunning) { stepPhysics(0.12); renderAll(); } }, 120);
 <script src="js/i18n.js?v=154"></script>
 <script>WT.load(["ui"], 160);</script>
 <script src="js/nav.js?v=163"></script>
+<script>
+(() => {
+  const nav = document.getElementById("studioSiteNav");
+  const btn = document.getElementById("studioNavToggle");
+  const hdr = document.querySelector(".header");
+  if (!nav || !btn) return;
+  function setExpanded(open) {
+    nav.classList.toggle("studio-nav-compact", !open);
+    nav.classList.toggle("studio-nav-expanded", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Hide Menu \u25B4" : "Site Menu \u25BE";
+    if (hdr) hdr.style.top = open ? "58px" : "36px";
+  }
+  btn.addEventListener("click", e => { e.stopPropagation(); setExpanded(nav.classList.contains("studio-nav-compact")); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("studio-nav-expanded")) setExpanded(false); });
+  document.addEventListener("click", e => { if (nav.classList.contains("studio-nav-expanded") && !nav.contains(e.target)) setExpanded(false); });
+})();
+</script>
 </body>
 </html>
