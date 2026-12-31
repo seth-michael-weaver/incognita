@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,7 +24,6 @@
   --bg: #11151d;
   --panel: #151a24;
   --panel2: #181e29;
-  --canvas-bg: #0d1118;
   --border: #252e40;
   --text: #e8ecf3;
   --soft: #b3bccc;
@@ -37,22 +36,6 @@
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
 }
-:root[data-theme="light"] {
-  --bg: #f6f8fb;
-  --panel: #ffffff;
-  --panel2: #f1f5f9;
-  --canvas-bg: #ffffff;
-  --border: #d8e0ec;
-  --text: #0f172a;
-  --soft: #334155;
-  --muted: #64748b;
-  --accent: #1d4ed8;
-  --accent2: #b45309;
-  --good: #047857;
-  --danger: #dc2626;
-}
-:root[data-theme="light"] .exp-bar button.primary,
-:root[data-theme="light"] .main-split button.primary { color: #ffffff; }
 html, body {
   height: 100%; width: 100%; margin: 0; padding: 0;
   background: var(--bg); color: var(--text);
@@ -79,7 +62,7 @@ nav.toc.site { flex-shrink: 0; position: relative; z-index: 50; }
 }
 .search-wrap { display: flex; align-items: center; gap: 6px; }
 #app input[type="text"], #app select {
-  background: var(--canvas-bg); color: var(--text);
+  background: #0d1118; color: var(--text);
   border: 1px solid var(--border); border-radius: 8px;
   padding: 6px 10px; font-family: var(--sans); font-size: 12.5px;
   outline: none; transition: border-color .15s, box-shadow .15s;
@@ -133,7 +116,7 @@ nav.toc.site { flex-shrink: 0; position: relative; z-index: 50; }
 }
 
 .canvas-wrap {
-  flex: 1; position: relative; min-height: 0; background: var(--canvas-bg);
+  flex: 1; position: relative; min-height: 0; background: #0d1118;
   overflow: hidden;
 }
 canvas { display: block; width: 100%; height: 100%; }
@@ -214,7 +197,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 .xs-plot-wrap {
   position: relative; height: 280px; width: 100%;
-  background: var(--canvas-bg); border: 1px solid var(--border); border-radius: 10px;
+  background: #0d1118; border: 1px solid var(--border); border-radius: 10px;
   overflow: hidden;
 }
 .ch-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
@@ -1621,6 +1604,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
 </script>
 <script src="js/i18n.js?v=154"></script>
 <script>WT.load(["instructors", "data", "pipeline"], 161);</script>
-<script src="js/nav.js?v=164"></script>
+<script src="js/nav.js?v=163"></script>
 </body>
 </html>
