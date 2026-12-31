@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>INCOGNITA Core — Nuclear Reactor Engineering Studio</title>
+<title>INCOGNITA Core | Nuclear Reactor Engineering Studio</title>
 <style>
   :root {
     --bg: #f6f8fb;
@@ -301,12 +301,12 @@
 </div>
 
 <div class="gold-bar">
-  RESEARCH &amp; EDUCATIONAL USE ONLY &mdash; Not NRC-qualified or for safety-basis / licensed reactor design. Strictly peaceful bounds (&lt;20% U-235 LEU/HALEU); 21/21 proliferation safety bans enforced.
+  RESEARCH &amp; EDUCATIONAL USE ONLY: Not NRC-qualified or for safety-basis / licensed reactor design. Strictly peaceful bounds (&lt;20% U-235 LEU/HALEU).
 </div>
 
 <header class="header">
   <div class="h-left">
-    <div class="logo"><div class="logo-sq">IN</div>INCOGNITA Core</div>
+    <a class="logo" href="./" style="text-decoration:none;color:inherit;" title="Back to incognitanuclear.org"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" style="display:block;border-radius:6px;flex:none;"><defs><radialGradient id="lp" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ff6a5c"/><stop offset="1" stop-color="#7a2a24"/></radialGradient><radialGradient id="ln" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#6f8cff"/><stop offset="1" stop-color="#26357a"/></radialGradient></defs><rect width="64" height="64" rx="14" fill="#070b17"/><circle cx="24" cy="25" r="10" fill="url(#ln)"/><circle cx="40" cy="24" r="10" fill="url(#lp)"/><circle cx="32" cy="38" r="10" fill="url(#lp)"/><circle cx="20" cy="40" r="9" fill="url(#ln)"/><circle cx="44" cy="40" r="9" fill="url(#ln)"/></svg>INCOGNITA Core</a>
     <select id="reactorSelect" title="Choose reactor type"></select>
     <div class="nav-tabs" id="wsTabs">
       <button data-ws="ws_core" class="active">Core &amp; Pins</button>
@@ -558,26 +558,44 @@
   <section id="ws_files" class="ws-pane">
     <div class="ops-grid">
       <div class="card">
-        <div class="card-hd"><span>Import Existing Reactor Deck</span></div>
-        <p style="margin:0 0 12px 0;color:var(--muted);">Load an MCNP (<code>.inp</code>), Serpent 2 (<code>.serp</code>), OpenMC (<code>.xml</code>), or INCOGNITA (<code>.json</code>) deck. Peaceful-use safety filter blocks banned isotopes automatically.</p>
+        <div class="card-hd"><span>Import Reactor Deck</span></div>
+        <p style="margin:0 0 12px 0;color:var(--muted);">Load an MCNP (<code>.inp</code>), Serpent 2 (<code>.serp</code>), OpenMC (<code>.xml</code>), or full INCOGNITA (<code>.json</code>) deck. Restores parameters, custom assembly zones, and pin-level edits. Peaceful-use filter enforced automatically.</p>
         <input type="file" id="importFile" accept=".inp,.i,.mcnp,.serp,.xml,.json,.txt" style="display:none;"/>
-        <button class="btn primary" id="importBtn">Choose File to Import...</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="importBtn">Choose File to Import&hellip;</button>
+          <a class="btn" href="./" style="text-decoration:none;">&larr; Back to Site</a>
+        </div>
       </div>
       <div class="card">
-        <div class="card-hd"><span>Download Starter Templates</span></div>
-        <p style="margin:0 0 12px 0;color:var(--muted);">Generated live from your current reactor settings — edit in any text editor or re-import directly.</p>
+        <div class="card-hd"><span>Export Current Core Design</span></div>
+        <p style="margin:0 0 12px 0;color:var(--muted);">Generated live from your active reactor, rod banks, fuel cycle, assembly map, and custom pin edits.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="dlJson">Full Core (.json)</button>
+          <button class="btn" id="dlCsv">Assembly Map (.csv)</button>
           <button class="btn" id="dlMcnp">MCNP (.inp)</button>
           <button class="btn" id="dlSerp">Serpent 2 (.serp)</button>
           <button class="btn" id="dlOpenmc">OpenMC (.xml)</button>
-          <button class="btn" id="dlJson">INCOGNITA (.json)</button>
-          <button class="btn" id="exportBtn">Copy JSON</button>
-          <a class="btn" href="./" style="text-decoration:none;">Back to incognitanuclear.org</a>
+          <button class="btn" id="dlReport">Physics Report (.md)</button>
+          <button class="btn" id="dlPng">Core Snapshot (.png)</button>
         </div>
       </div>
     </div>
     <div class="card">
-      <div class="card-hd"><span>Live INCOGNITA-Core Input Deck (JSON)</span></div>
+      <div class="card-hd" style="flex-wrap:wrap;gap:10px;">
+        <span>Live Export Preview</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="seg" id="expPreviewSeg">
+            <button data-fmt="json" class="active">JSON</button>
+            <button data-fmt="csv">CSV</button>
+            <button data-fmt="mcnp">MCNP</button>
+            <button data-fmt="serp">Serpent</button>
+            <button data-fmt="openmc">OpenMC</button>
+            <button data-fmt="report">Report</button>
+          </div>
+          <button class="btn" id="exportBtn">Copy</button>
+          <button class="btn primary" id="dlActiveBtn">Download</button>
+        </div>
+      </div>
       <div class="code-out" id="jsonOut"></div>
     </div>
   </section>
@@ -1321,13 +1339,8 @@ function renderAll() {
     { xs: stps, ys: stps.map(()=>Math.abs(res.rhoRods)), color:"#047857", label:"Current Inserted", dash:true }
   ], 0, 228, 0, totW*1.05, "Steps Withdrawn", "Worth [pcm]");
 
-  $("jsonOut").textContent = JSON.stringify({
-    schema:"incognita_core_deck_v4", reactor:curReactor.id, library:"INCOGNITA_V9.0_7436",
-    cycle:cycleNum, banks_steps:st.banks, boron_ppm:Math.round(st.boron), enrichment_wt_pct:st.enrich,
-    burnup_gwd_t:Number(st.burnup.toFixed(1)), thermal_mw:st.power, live_mw:Math.round(res.liveMW),
-    k_eff:Number(res.keff.toFixed(5)), f_dh:Number(res.maxPow.toFixed(3)), dnbr:res.dnbr>9?null:Number(res.dnbr.toFixed(2)),
-    mtc_pcm_c:Number(res.mtcPcmC.toFixed(1)), rpv_fluence_1e19:Number(res.rpvFluence60.toFixed(2))
-  }, null, 2);
+  lastEval = res;
+  $("jsonOut").textContent = buildExportPayload(exportPreviewFmt).body;
 }
 
 function mirrorIds(id) {
@@ -1374,7 +1387,7 @@ function refuelOutage() {
 function triggerScram() {
   st.banks = [0,0,0,0]; activeScenario = null; autoControl = false;
   $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent = "Auto Trim: OFF";
-  setRunning(true); renderAll(); showToast("REACTOR SCRAM — All rods inserted");
+  setRunning(true); renderAll(); showToast("REACTOR SCRAM: All rods inserted");
 }
 
 function trimCritical() {
@@ -1393,14 +1406,204 @@ function trimCritical() {
   renderAll(); showToast(`Trimmed to k_eff = ${evaluateCore().keff.toFixed(5)}`);
 }
 
+let exportPreviewFmt = "json";
+let lastEval = null;
+
+function buildExportPayload(kind) {
+  const res = lastEval || evaluateCore();
+  const ref = curReactor.cfg;
+  const cells = cellsCache || [];
+  const u5 = (st.enrich / 100).toFixed(5);
+  const u8 = Math.max(0, 1 - st.enrich / 100).toFixed(5);
+  const tInK = Math.round(st.tin + 273.15);
+  const tFuelK = Math.round((res.tFuel || 650) + 273.15);
+  const tInMeV = (tInK * 8.617333e-11).toExponential(4);
+  const tFuelMeV = (tFuelK * 8.617333e-11).toExponential(4);
+  const pW = (st.power * 1e6).toExponential(3);
+  const halfH = ((ref.hActive || 3.66) * 50).toFixed(1);
+  const pitch = (0.8192 * (st.pd || 1.33) / 2).toFixed(4);
+  const borFrac = (st.boron * 1e-6).toExponential(3);
+  let name = `incognita_${curReactor.id}_c${cycleNum}`, mime = "text/plain", body = "";
+
+  if (kind === "json") {
+    name += ".json"; mime = "application/json";
+    body = JSON.stringify({
+      schema: "incognita_core_deck_v5",
+      exported_utc: new Date().toISOString(),
+      reactor: curReactor.id,
+      reactor_name: curReactor.name,
+      geometry: { shape: CUR_SHAPE, grid_n: CUR_GRID_N, assemblies: cells.length, active_height_m: ref.hActive, pd_ratio: st.pd },
+      cycle: { number: cycleNum, sim_time_s: Math.round(simTimeS), burnup_gwd_t: Number(st.burnup.toFixed(2)), batch_burnups_gwd_t: batchBurn.map(x => Number(x.toFixed(2))), discharged_assemblies: totalDischarged },
+      controls: { banks_steps: [...st.banks], boron_ppm: Math.round(st.boron), avg_enrichment_wt_pct: Number(st.enrich.toFixed(3)), burnable_poison_wt_pct: st.bp, rated_thermal_mw: st.power, flow_pct: st.flow, t_inlet_c: st.tin, pressure_mpa: st.press },
+      physics_snapshot: {
+        k_eff: Number(res.keff.toFixed(5)), rho_pcm: Number(res.rhoNetPcm.toFixed(1)), live_mw: Math.round(res.liveMW),
+        f_dh: Number(res.maxPow.toFixed(3)), dnbr: res.dnbr > 9 ? null : Number(res.dnbr.toFixed(2)),
+        t_fuel_peak_c: Math.round(res.tFuel), t_clad_peak_c: Math.round(res.tClad),
+        mtc_pcm_c: Number(res.mtcPcmC.toFixed(2)), alpha_d_pcm_k: ref.alphaD, rpv_fluence_1e19: Number(res.rpvFluence60.toFixed(2))
+      },
+      custom_edits: { templates: customTpl, zones: customZones, rods: customRods, pins: customPins, pin_enrichments: pinEnrich },
+      assemblies: cells.map(c => ({ id: c.id, r: c.r, c: c.c, zone: c.zone, bank: c.bank, enr_wt_pct: Number(c.enr.toFixed(3)), rel_power: Number(c.relPower.toFixed(3)) }))
+    }, null, 2);
+  } else if (kind === "csv") {
+    name += "_assemblies.csv"; mime = "text/csv";
+    const avgAsmMW = cells.length ? (res.liveMW / cells.length) : 0;
+    const rows = ["Assembly_ID,Row,Col,Zone,Rod_Bank,Enrichment_wt_pct,Rel_Power,Power_MWth,Est_Tfuel_C,Est_Tclad_C"];
+    cells.forEach(c => {
+      const mw = avgAsmMW * c.relPower;
+      const tf = st.tin + (res.tFuel - st.tin) * Math.min(1.2, c.relPower / Math.max(0.5, res.maxPow));
+      const tc = st.tin + (res.tClad - st.tin) * Math.min(1.15, c.relPower / Math.max(0.5, res.maxPow));
+      rows.push(`${c.id},${c.r},${c.c},${c.zone},${c.bank || "None"},${c.enr.toFixed(3)},${c.relPower.toFixed(3)},${mw.toFixed(2)},${tf.toFixed(1)},${tc.toFixed(1)}`);
+    });
+    body = rows.join("\n");
+  } else if (kind === "mcnp") {
+    name += ".inp";
+    const bCard = st.boron > 0 ? `\n   5010.80c -${(st.boron * 1.99e-7).toExponential(3)}  $ Soluble Boron-10 (${Math.round(st.boron)} ppm)\n   5011.80c -${(st.boron * 8.01e-7).toExponential(3)}` : "";
+    body = [
+      `INCOGNITA Core: ${curReactor.name} (Cycle ${cycleNum}, ${st.power} MWth)`,
+      `c  Geometry: ${CUR_SHAPE} ${CUR_GRID_N}x${CUR_GRID_N} (${cells.length} assemblies), H=${ref.hActive} m, P/D=${st.pd}`,
+      `c  Controls: Banks A-D=[${st.banks.join(",")}] steps, Boron=${Math.round(st.boron)} ppm, Burnup=${st.burnup.toFixed(1)} GWd/t`,
+      `c  Predicted: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, T_fuel=${Math.round(res.tFuel)} C`,
+      `1  1 -10.30   -1       imp:n=1 tmp=${tFuelMeV}  $ UO2 Fuel Pin (${st.enrich.toFixed(2)} wt% U-235)`,
+      `2  3  -6.55    1 -2    imp:n=1 tmp=${tInMeV}    $ Zircaloy Cladding`,
+      `3  2  -0.74    2 -3    imp:n=1 tmp=${tInMeV}    $ Primary Coolant (${ref.coolant})`,
+      `4  0           3       imp:n=0                  $ Outside World`,
+      ``,
+      `1  cz  0.4096          $ Fuel pellet outer radius [cm]`,
+      `2  cz  0.4750          $ Cladding outer radius [cm]`,
+      `3  rpp -${pitch} ${pitch} -${pitch} ${pitch} -${halfH} ${halfH}  $ Reflective unit cell`,
+      ``,
+      `mode n`,
+      `kcode 10000 1.000 50 250`,
+      `ksrc  0.0 0.0 0.0`,
+      `m1  $ Fuel (${st.enrich.toFixed(2)} wt% U-235, ${st.bp.toFixed(1)} wt% Gd2O3)`,
+      `  92235.80c -${u5}`,
+      `  92238.80c -${u8}`,
+      `   8016.80c -0.1185`,
+      `m2  $ Coolant (${st.tin} C, ${st.press} MPa)`,
+      `   1001.80c  2.0`,
+      `   8016.80c  1.0${bCard}`,
+      `mt2 lwtr.20t`,
+      `m3  $ Cladding (Zr-4)`,
+      `  40000.80c -0.982`,
+      `  50000.80c -0.015`,
+      `  26000.80c -0.003`
+    ].join("\n");
+  } else if (kind === "serp") {
+    name += ".serp";
+    const bLine = st.boron > 0 ? `\n  5010.09c -${(st.boron * 1.99e-7).toExponential(3)}  % Boron-10 (${Math.round(st.boron)} ppm)\n  5011.09c -${(st.boron * 8.01e-7).toExponential(3)}` : "";
+    body = [
+      `set title "INCOGNITA Core: ${curReactor.name} (Cycle ${cycleNum})"`,
+      `% Core: ${CUR_SHAPE} (${cells.length} assemblies), Banks=[${st.banks.join(",")}], Burnup=${st.burnup.toFixed(1)} GWd/t`,
+      `% Snapshot: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, Live=${Math.round(res.liveMW)} MWth`,
+      ``,
+      `mat fuel -10.30 tmp ${tFuelK} burn 1`,
+      `  92235.09c -${u5}`,
+      `  92238.09c -${u8}`,
+      `   8016.09c -0.1185`,
+      ``,
+      `mat clad -6.55 tmp ${tInK}`,
+      `  40000.09c -0.985`,
+      `  50000.09c -0.015`,
+      ``,
+      `mat cool -0.74 tmp ${tInK} moder lwtr 1001`,
+      `   1001.09c  2.0`,
+      `   8016.09c  1.0${bLine}`,
+      ``,
+      `therm lwtr lwj3.11t`,
+      `pin 1`,
+      `  fuel 0.4096`,
+      `  clad 0.4750`,
+      `  cool`,
+      `surf 1 sqc 0.0 0.0 ${pitch}`,
+      `cell 10 0 fill 1 -1`,
+      `cell 99 0 outside 1`,
+      `set bc 2`,
+      `set power ${pW}`,
+      `set pop 10000 250 50`
+    ].join("\n");
+  } else if (kind === "openmc") {
+    name += ".xml"; mime = "application/xml";
+    const bXml = st.boron > 0 ? `\n      <nuclide name="B10" wo="${(st.boron * 1.99e-7).toExponential(3)}"/><nuclide name="B11" wo="${(st.boron * 8.01e-7).toExponential(3)}"/>` : "";
+    body = [
+      `<?xml version="1.0" encoding="UTF-8"?>`,
+      `<!-- INCOGNITA Core: ${curReactor.name} | Cycle ${cycleNum} | Banks=[${st.banks.join(",")}] | k_eff=${res.keff.toFixed(5)} -->`,
+      `<model>`,
+      `  <materials>`,
+      `    <material id="1" name="fuel" temperature="${tFuelK}">`,
+      `      <density value="10.30" units="g/cm3"/>`,
+      `      <nuclide name="U235" wo="${u5}"/>`,
+      `      <nuclide name="U238" wo="${u8}"/>`,
+      `      <nuclide name="O16" wo="0.1185"/>`,
+      `    </material>`,
+      `    <material id="2" name="coolant" temperature="${tInK}">`,
+      `      <density value="0.74" units="g/cm3"/>`,
+      `      <nuclide name="H1" ao="2.0"/>`,
+      `      <nuclide name="O16" ao="1.0"/>${bXml}`,
+      `      <sab name="c_H_in_H2O"/>`,
+      `    </material>`,
+      `  </materials>`,
+      `  <geometry>`,
+      `    <surface id="1" type="z-cylinder" r="0.4096"/>`,
+      `    <surface id="2" type="x-plane" coeffs="-${pitch}" boundary="reflective"/>`,
+      `    <surface id="3" type="x-plane" coeffs="${pitch}" boundary="reflective"/>`,
+      `    <surface id="4" type="y-plane" coeffs="-${pitch}" boundary="reflective"/>`,
+      `    <surface id="5" type="y-plane" coeffs="${pitch}" boundary="reflective"/>`,
+      `    <cell id="1" material="1" region="-1"/>`,
+      `    <cell id="2" material="2" region="1 2 -3 4 -5"/>`,
+      `  </geometry>`,
+      `  <settings>`,
+      `    <run_mode>eigenvalue</run_mode>`,
+      `    <particles>10000</particles>`,
+      `    <batches>250</batches>`,
+      `    <inactive>50</inactive>`,
+      `    <power>${pW}</power>`,
+      `  </settings>`,
+      `</model>`
+    ].join("\n");
+  } else {
+    name += "_report.md"; mime = "text/markdown";
+    const top5 = [...cells].sort((a, b) => b.relPower - a.relPower).slice(0, 5);
+    body = [
+      `# INCOGNITA Reactor Studio: Core Physics Report`,
+      ``,
+      `- **Reactor:** ${curReactor.name} (${CUR_SHAPE}, ${cells.length} assemblies)`,
+      `- **Fuel Cycle:** Cycle ${cycleNum} | Burnup: ${st.burnup.toFixed(1)} GWd/t | Batches: [${batchBurn.map(x => x.toFixed(1)).join(", ")}] GWd/t`,
+      `- **Rated / Live Power:** ${st.power} MWth / ${Math.round(res.liveMW)} MWth`,
+      `- **Controls:** Rod Banks A–D = [${st.banks.join(", ")}] steps | Soluble Boron = ${Math.round(st.boron)} ppm | Avg U-235 = ${st.enrich.toFixed(2)} wt%`,
+      ``,
+      `## Reactivity & Thermal Margins`,
+      `| Metric | Value |`,
+      `|---|---|`,
+      `| Effective Multiplication (k_eff) | ${res.keff.toFixed(5)} (${res.rhoNetPcm >= 0 ? "+" : ""}${res.rhoNetPcm.toFixed(1)} pcm) |`,
+      `| Radial Peaking (F_ΔH) | ${res.maxPow.toFixed(3)} |`,
+      `| Minimum DNBR | ${res.dnbr > 9 ? "N/A (single-phase)" : res.dnbr.toFixed(2)} |`,
+      `| Peak Fuel / Clad Temp | ${Math.round(res.tFuel)} °C / ${Math.round(res.tClad)} °C |`,
+      `| Moderator Temp Coeff (MTC) | ${res.mtcPcmC.toFixed(1)} pcm/°C |`,
+      `| Doppler Coeff (α_D) | ${ref.alphaD} pcm/K |`,
+      `| 60-yr RPV Fluence | ${res.rpvFluence60.toFixed(2)} ×10¹⁹ n/cm² |`,
+      ``,
+      `## Top 5 Peak-Power Assemblies`,
+      `| Assembly | Zone | Bank | Enrichment (wt%) | Rel Power |`,
+      `|---|---|---|---|---|`,
+      ...top5.map(c => `| ${c.id} | ${c.zone} | ${c.bank || "None"} | ${c.enr.toFixed(2)}% | ${c.relPower.toFixed(3)}× |`)
+    ].join("\n");
+  }
+  return { name, mime, body };
+}
+
 function downloadTpl(kind) {
-  const u5=(st.enrich/100).toFixed(4), u8=(1-st.enrich/100).toFixed(4), tK=Math.round(st.tin+273.15), tMeV=(tK*8.617333e-11).toExponential(4), pW=(st.power*1e6).toExponential(3);
-  let name=`incognita_${curReactor.id}`, body="", mime="text/plain";
-  if (kind==="mcnp") { name+=".inp"; body=`INCOGNITA Core — ${curReactor.name}\n1 1 -10.30 -1 imp:n=1 tmp=${tMeV}\n2 2 -0.74 1 -2 imp:n=1 tmp=${tMeV}\n3 0 2 imp:n=0\n\n1 cz 0.4096\n2 rpp -0.63 0.63 -0.63 0.63 -183 183\n\nmode n\nkcode 10000 1.0 50 250\nksrc 0 0 0\nm1\n  92235.80c -${u5}\n  92238.80c -${u8}\n   8016.80c -0.1185\nm2\n   1001.80c 2.0\n   8016.80c 1.0\ntmp ${tMeV}`; }
-  else if (kind==="serp") { name+=".serp"; body=`set title "INCOGNITA Core — ${curReactor.name}"\nmat fuel -10.30 tmp ${tK}\n  92235.09c -${u5}\n  92238.09c -${u8}\n   8016.09c -0.1185\nset power ${pW}\nset pop 10000 250 50`; }
-  else if (kind==="openmc") { name+=".xml"; mime="application/xml"; body=`<?xml version="1.0"?>\n<model>\n  <materials>\n    <material id="1" name="fuel"><temperature>${tK}</temperature><nuclide name="U235" wo="${u5}"/><nuclide name="U238" wo="${u8}"/></material>\n  </materials>\n  <settings><power>${pW}</power></settings>\n</model>`; }
-  else { name+=".json"; mime="application/json"; body=$("jsonOut").textContent; }
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([body],{type:mime})); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+  if (kind === "png") {
+    const a = document.createElement("a");
+    a.href = $("coreView").toDataURL("image/png");
+    a.download = `incognita_${curReactor.id}_c${cycleNum}.png`;
+    a.click();
+    showToast(`Saved ${a.download}`);
+    return;
+  }
+  const { name, mime, body } = buildExportPayload(kind);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([body], { type: mime }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
   showToast(`Downloaded ${name}`);
 }
 
@@ -1414,10 +1617,23 @@ function importDeckText(text, fname) {
       const o = JSON.parse(tr);
       const r = REACTORS.find(x => x.id === o.reactor);
       if (r) loadReactor(r);
-      if (Array.isArray(o.banks_steps)) st.banks = o.banks_steps.map(v=>Math.max(0,Math.min(228,Math.round(v))));
-      if (typeof o.boron_ppm === "number") st.boron = o.boron_ppm;
-      if (typeof o.enrichment_wt_pct === "number") st.enrich = Math.max(0.71, Math.min(19.75, o.enrichment_wt_pct));
-      if (typeof o.thermal_mw === "number") st.power = Math.max(10, Math.min(4500, o.thermal_mw));
+      const c = o.controls || o;
+      if (Array.isArray(c.banks_steps)) st.banks = c.banks_steps.map(v=>Math.max(0,Math.min(228,Math.round(v))));
+      if (typeof c.boron_ppm === "number") st.boron = c.boron_ppm;
+      const enrVal = typeof c.avg_enrichment_wt_pct === "number" ? c.avg_enrichment_wt_pct : c.enrichment_wt_pct;
+      if (typeof enrVal === "number") st.enrich = Math.max(0.71, Math.min(19.75, enrVal));
+      const pwrVal = typeof c.rated_thermal_mw === "number" ? c.rated_thermal_mw : c.thermal_mw;
+      if (typeof pwrVal === "number") st.power = Math.max(10, Math.min(4500, pwrVal));
+      if (o.cycle && typeof o.cycle.burnup_gwd_t === "number") st.burnup = o.cycle.burnup_gwd_t;
+      if (o.cycle && typeof o.cycle.number === "number") cycleNum = o.cycle.number;
+      if (o.cycle && Array.isArray(o.cycle.batch_burnups_gwd_t) && o.cycle.batch_burnups_gwd_t.length === 3) batchBurn = [...o.cycle.batch_burnups_gwd_t];
+      if (o.custom_edits) {
+        if (o.custom_edits.templates) customTpl = { ...o.custom_edits.templates };
+        if (o.custom_edits.zones) customZones = { ...o.custom_edits.zones };
+        if (o.custom_edits.rods) customRods = { ...o.custom_edits.rods };
+        if (o.custom_edits.pins) customPins = { ...o.custom_edits.pins };
+        if (o.custom_edits.pin_enrichments) pinEnrich = { ...o.custom_edits.pin_enrichments };
+      }
     } else {
       const m5 = text.match(/92235(?:\.\d+[a-z])?\s+[-+]?([\d.eE+-]+)|U235[^>]*[aw]o="([\d.eE+-]+)"/i);
       const m8 = text.match(/92238(?:\.\d+[a-z])?\s+[-+]?([\d.eE+-]+)|U238[^>]*[aw]o="([\d.eE+-]+)"/i);
@@ -1643,7 +1859,18 @@ $("dlMcnp").onclick = () => downloadTpl("mcnp");
 $("dlSerp").onclick = () => downloadTpl("serp");
 $("dlOpenmc").onclick = () => downloadTpl("openmc");
 $("dlJson").onclick = () => downloadTpl("json");
-$("exportBtn").onclick = () => { navigator.clipboard?.writeText($("jsonOut").textContent); showToast("Copied JSON deck"); };
+$("dlCsv").onclick = () => downloadTpl("csv");
+$("dlReport").onclick = () => downloadTpl("report");
+$("dlPng").onclick = () => downloadTpl("png");
+$("dlActiveBtn").onclick = () => downloadTpl(exportPreviewFmt);
+$("exportBtn").onclick = () => { navigator.clipboard?.writeText($("jsonOut").textContent); showToast(`Copied ${exportPreviewFmt.toUpperCase()} export`); };
+$("expPreviewSeg").querySelectorAll("button").forEach(b => {
+  b.onclick = () => {
+    exportPreviewFmt = b.dataset.fmt;
+    $("expPreviewSeg").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+    $("jsonOut").textContent = buildExportPayload(exportPreviewFmt).body;
+  };
+});
 
 const cv = $("coreView");
 function hitAssemblyAt(mx, my) {
