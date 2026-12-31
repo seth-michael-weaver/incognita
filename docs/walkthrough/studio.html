@@ -235,19 +235,26 @@
   .kpi .ks { font-size: 10.5px; color: var(--muted); font-family: var(--mono); margin-top: 0; }
   .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); } .acc { color: var(--blue); }
 
-  .banks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+  .banks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
   .bank {
     background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
-    padding: 7px 4px; text-align: center;
+    padding: 6px 8px; text-align: center;
   }
-  .bank-n { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+  .bank-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .bank-n { font-size: 11px; font-weight: 700; color: var(--ink-2); margin: 0; }
   .rod-t {
-    height: 92px; width: 12px; margin: 0 auto 5px auto; background: #e2e8f0;
+    height: 44px; width: 10px; margin: 0 auto 4px auto; background: #e2e8f0;
     border-radius: 3px; position: relative; overflow: hidden; border: 1px solid var(--border-hi);
   }
   .rod-f { position: absolute; top: 0; left: 0; right: 0; background: #1e293b; }
-  .bank-s { font-family: var(--mono); font-size: 10.5px; font-weight: 700; }
-  .bank input[type="range"] { width: 100%; margin-top: 3px; }
+  .bank-s { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+  .bank input[type="range"] { width: 100%; margin: 2px 0 4px 0; }
+  .bank-nudge { display: flex; gap: 4px; justify-content: center; }
+  .bank-nudge button {
+    flex: 1; height: 22px; border: 1px solid var(--border-hi); background: var(--panel);
+    color: var(--ink-2); border-radius: 5px; font: 700 11px/1 var(--mono); cursor: pointer; padding: 0;
+  }
+  .bank-nudge button:hover { background: var(--subtle); color: var(--ink); }
 
   .ctrl { margin-bottom: 12px; }
   .ctrl:last-child { margin-bottom: 0; }
@@ -283,7 +290,22 @@
     background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f8fafc 72%, #f1f5f9 100%);
     box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
   }
-  canvas#coreView { width: 100%; height: clamp(500px, 74vh, 780px); display: block; }
+  .core-stage-row { display: flex; align-items: stretch; }
+  canvas#coreView { flex: 1; min-width: 0; width: 100%; height: clamp(500px, 74vh, 780px); display: block; }
+  canvas#axialView {
+    width: 114px; flex: none; height: clamp(500px, 74vh, 780px); display: block;
+    border-left: 1px solid var(--border); background: rgba(15, 23, 42, 0.02);
+  }
+  .studio-shell[data-studio-theme="dark"] canvas#axialView {
+    border-left-color: #1e293b; background: rgba(255, 255, 255, 0.02);
+  }
+  .core-tip {
+    display: none; position: fixed; z-index: 65; pointer-events: none;
+    background: rgba(15, 23, 42, 0.94); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px; padding: 7px 10px; font: 500 11.5px/1.45 var(--mono);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35); white-space: nowrap;
+  }
+  .core-tip.show { display: block; }
   .canvas-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 7px 12px; border-top: 1px solid var(--border); background: var(--subtle);
@@ -450,6 +472,7 @@
     <button class="btn" id="hdrJump24Btn" title="Jump forward 24 months (1 fuel cycle)" style="padding:5px 9px;">+24m</button>
     <span class="clock-pill" id="simClock">T+ 00:00:00</span>
     <span class="tag PASS" id="solverPill" style="display:none;">V9.0 Live</span>
+    <button class="btn" id="shareLinkBtn" title="Copy shareable URL of this exact core design" style="padding:5px 9px;">Share</button>
     <button class="btn" id="themeToggleBtn" title="Switch Light / Dark mode" style="padding:5px 9px;">&#9790; Dark</button>
     <button class="btn scram" id="scramTopBtn">SCRAM</button>
   </div>
@@ -556,7 +579,11 @@
               <option value="T3">Paint: T3 Once-Burned (20 GWd/t)</option>
               <option value="T4">Paint: T4 Twice-Burned Edge (38 GWd/t)</option>
             </select>
-            <button class="btn primary" id="adjointOptBtn" title="Low-leakage shuffle: puts twice-burned fuel on the edge to shield the vessel and checkerboards fresh fuel inside to flatten hot spots" style="padding:4px 9px;font-size:11.5px;">Auto-Balance Core</button>
+            <select id="balModeSelect" style="padding:4px 7px;font-size:11.5px;" title="Choose optimization target">
+              <option value="flat">Mode: Flattest F_ΔH</option>
+              <option value="lowleak">Mode: Low-Leakage RPV</option>
+            </select>
+            <button class="btn primary" id="adjointOptBtn" title="Optimize 1/4-core loading pattern for flattest F_ΔH or low-leakage vessel shielding" style="padding:4px 9px;font-size:11.5px;">Auto-Balance Core</button>
             <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Double-click any assembly to edit pins</span>
             <button class="btn" id="clearEditsBtn" style="padding:4px 8px;font-size:11.5px;margin-left:auto;">Reset Map</button>
           </div>
@@ -580,12 +607,16 @@
           </div>
 
           <div class="canvas-box">
-            <canvas id="coreView"></canvas>
+            <div class="core-stage-row">
+              <canvas id="coreView"></canvas>
+              <canvas id="axialView" title="Live Axial Power Profile F_Q(z) &amp; Bank D Tip"></canvas>
+            </div>
             <div class="canvas-foot">
               <span id="legendText">Click an assembly to inspect &middot; Double-click any assembly to edit its pins</span>
               <span><span id="legMin">0.35</span><span class="grad"></span><span id="legMax">1.55</span></span>
             </div>
           </div>
+          <div class="core-tip" id="coreTooltip"></div>
         </div>
       </main>
 
@@ -675,6 +706,15 @@
     </div>
 
     <div class="card">
+      <div class="card-hd">
+        <span>Xenon-135 Poisoning &amp; Restart Dead-Time (36h Forecast)</span>
+        <span class="tag PASS" id="xeRestartTag">RESTART READY</span>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-bottom:10px;font-family:var(--mono);" id="xeMetricsRow"></div>
+      <svg id="plotXe" viewBox="0 0 960 155" class="plot"></svg>
+    </div>
+
+    <div class="card">
       <div class="card-hd"><span>Reactivity Balance &amp; Kinetics</span></div>
       <table><tbody id="kinTable"></tbody></table>
     </div>
@@ -732,11 +772,11 @@
 <script>
 const REACTORS = [
   { id:"pwr",  name:"PWR (17×17 Commercial)", group:"Commercial",
-    cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1150,1250,1350,1450], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false } },
+    cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1750,1500,1150,750], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false } },
   { id:"bwr",  name:"BWR (10×10 Boiling Water)", group:"Commercial",
-    cfg:{ power:3926, boron:0, enrich:3.90, burnup:14.0, bp:5.0, pd:1.29, tin:278, press:7.1, flow:100, banks:[228,220,195,145], coolant:"Boiling H₂O (7.1 MPa)", fuel:"UO₂ + Gd₂O₃", alphaD:-2.5, alphaM:-38.0, beta:600, kBase:1.145, borWorth:0.0, rodWorth:[1400,1500,1600,1750], meltC:2800, cladLimitC:360, hActive:3.71, isBWR:true } },
+    cfg:{ power:3926, boron:0, enrich:3.90, burnup:14.0, bp:5.0, pd:1.29, tin:278, press:7.1, flow:100, banks:[228,220,195,145], coolant:"Boiling H₂O (7.1 MPa)", fuel:"UO₂ + Gd₂O₃", alphaD:-2.5, alphaM:-38.0, beta:600, kBase:1.145, borWorth:0.0, rodWorth:[1950,1650,1300,850], meltC:2800, cladLimitC:360, hActive:3.71, isBWR:true } },
   { id:"smr",  name:"Integral SMR (15×15)", group:"Commercial",
-    cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1300,1350,1450,1550], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false } },
+    cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1850,1550,1200,750], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false } },
   { id:"candu", name:"CANDU (37-Pin Heavy Water)", group:"Commercial",
     cfg:{ power:2064, boron:0, enrich:0.71, burnup:7.5, bp:0.0, pd:1.45, tin:266, press:10.0, flow:100, banks:[228,228,215,155], coolant:"D₂O (10.0 MPa)", fuel:"Natural UO₂", alphaD:-1.4, alphaM:-4.5, beta:580, kBase:1.055, borWorth:0.0, rodWorth:[850,900,1100,1200], meltC:2800, cladLimitC:350, hActive:5.94, isBWR:false } },
   { id:"sfr",  name:"Sodium Fast Reactor (SFR)", group:"Commercial",
@@ -1479,10 +1519,11 @@ function renderAll() {
   }
   $("kinTable").innerHTML = kList.map(([k,v]) => `<tr><td style="color:var(--muted);">${k}</td><td class="num">${v}</td></tr>`).join("");
 
+  drawAxialView(res);
   drawStripChart();
   const zs = Array.from({length:21}, (_,i)=>i/20), skew = res.axialOffset / 45;
   drawSvgPlot("plotAxial", [
-    { xs: zs.map(z=>z*ref.hActive), ys: zs.map(z=>Math.max(0.05, Math.sin(Math.PI*z)*(1+skew*(z-0.5))*1.45)), color:"#1d4ed8", label:"Axial Flux" },
+    { xs: zs.map(z=>z*ref.hActive), ys: zs.map(z=>Math.max(0.05, Math.sin(Math.PI*z)*(1+skew*(z-0.5))*(1 + 0.14*Math.min(1, st.burnup/30)*Math.cos(2*Math.PI*(z-0.5)))*1.45)), color:"#1d4ed8", label:"Axial Flux" },
     { xs: zs.map(z=>z*ref.hActive), ys: zs.map(z=>(st.tin+(res.tOut-st.tin)*(0.5-0.5*Math.cos(Math.PI*z)))/350), color:"#dc2626", label:"T_cool / 350°C", dash:true }
   ], 0, ref.hActive, 0, 1.8, "Core Height z [m]", "Normalized");
   const stps = Array.from({length:23}, (_,i)=>i*10), totW = ref.rodWorth.reduce((a,b)=>a+b,0)||1000;
@@ -1491,9 +1532,114 @@ function renderAll() {
     { xs: stps, ys: stps.map(()=>Math.abs(res.rhoRods)), color:"#047857", label:"Current Inserted", dash:true }
   ], 0, 228, 0, totW*1.05, "Steps Withdrawn", "Worth [pcm]");
 
+  // Feature 4: Xenon-135 36h Post-Shutdown / Transient Forecast & Restart Margin
+  const lamI = 0.1035, lamX = 0.0753;
+  const hrs = Array.from({length:37}, (_,i)=>i);
+  const xeEqPcm = -2650;
+  const xeNowPcm = Math.round(xeEqPcm * dyn.Xe135);
+  const pFrac = Math.max(0, Math.min(1.5, dyn.pRel));
+  const xeCurve = [];
+  let iCur = dyn.I135, xCur = dyn.Xe135;
+  for (let h = 0; h <= 36; h++) {
+    xeCurve.push(Math.abs(xeEqPcm * xCur));
+    for (let s = 0; s < 6; s++) {
+      const dtH = 1 / 6;
+      const dI = lamI * (pFrac - iCur);
+      const dX = (lamX + 0.306) * (0.92 * iCur + 0.08 * pFrac) - (lamX + 0.306 * pFrac) * xCur;
+      iCur = Math.max(0, iCur + dI * dtH);
+      xCur = Math.max(0.02, xCur + dX * dtH);
+    }
+  }
+  const peakXePcm = Math.round(Math.max(...xeCurve));
+  const availExcess = Math.round(Math.abs(res.rhoRods) + (ref.borWorth < 0 ? Math.min(st.boron, 450) * Math.abs(ref.borWorth) : 0) + Math.max(0, res.rhoNetPcm));
+  const restartMargin = availExcess - Math.abs(xeNowPcm);
+  const deadTime = restartMargin < 0;
+  if ($("xeRestartTag")) {
+    $("xeRestartTag").className = "tag " + (deadTime ? "FAIL" : (restartMargin < 600 ? "WARN" : "PASS"));
+    $("xeRestartTag").textContent = deadTime ? `XENON DEAD-TIME (${restartMargin} pcm)` : `RESTART READY (+${restartMargin} pcm)`;
+  }
+  if ($("xeMetricsRow")) {
+    $("xeMetricsRow").innerHTML =
+      `<span>Current Xe-135: <b>${xeNowPcm} pcm</b> (${dyn.Xe135.toFixed(2)}× eq)</span>` +
+      `<span>I-135 Precursor: <b>${dyn.I135.toFixed(2)}× eq</b></span>` +
+      `<span>36h Peak Xe: <b>-${peakXePcm} pcm</b></span>` +
+      `<span>Avail Excess (ARO+Dilution): <b>+${availExcess} pcm</b></span>`;
+  }
+  if ($("plotXe")) {
+    drawSvgPlot("plotXe", [
+      { xs: hrs, ys: xeCurve, color: "#7c3aed", label: "Xe-135 Poison [|pcm|]" },
+      { xs: hrs, ys: hrs.map(() => availExcess), color: "#dc2626", label: "Available Excess Reactivity", dash: true }
+    ], 0, 36, 0, Math.max(5200, peakXePcm * 1.12, availExcess * 1.1), "Hours Ahead [h]", "Reactivity [pcm]");
+  }
+
   lastEval = res;
   $("jsonOut").textContent = buildExportPayload(exportPreviewFmt).body;
   scheduleSessionSave();
+}
+
+function drawAxialView(res) {
+  const cv = $("axialView");
+  if (!cv) return;
+  const show = viewMode === "map2d";
+  cv.style.display = show ? "block" : "none";
+  if (!show) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const isDark = studioTheme === "dark";
+  const padT = 34, padB = 34, padL = 16, padR = 12;
+  const plotH = Math.max(60, h - padT - padB), plotW = Math.max(40, w - padL - padR);
+  const ref = curReactor.cfg, hA = ref.hActive || 3.66;
+  const N = 40, vals = [];
+  for (let i = 0; i <= N; i++) {
+    const z = i / N;
+    const saddle = 1 + 0.18 * Math.min(1, st.burnup / 32) * Math.cos(2 * Math.PI * (z - 0.5));
+    const tilt = 1 + (res.axialOffset / 100) * (2 * z - 1);
+    vals.push(Math.max(0.05, Math.sin(Math.PI * z) * tilt * saddle));
+  }
+  const meanV = vals.reduce((a, b) => a + b, 0) / vals.length || 1;
+  const norm = vals.map(v => v / meanV);
+  const maxV = Math.max(1.6, ...norm);
+  ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
+  ctx.font = '700 10px "IBM Plex Sans", sans-serif'; ctx.textAlign = "center";
+  ctx.fillText("AXIAL P(z)", w / 2, 14);
+  ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+  ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+  ctx.fillText(`AO ${res.axialOffset >= 0 ? "+" : ""}${res.axialOffset.toFixed(1)}%`, w / 2, 26);
+  const x1 = padL + (1.0 / maxV) * plotW;
+  ctx.strokeStyle = isDark ? "rgba(148,163,184,0.35)" : "rgba(100,116,139,0.35)";
+  ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x1, padT); ctx.lineTo(x1, padT + plotH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(padL, padT + plotH);
+  norm.forEach((v, i) => { ctx.lineTo(padL + (v / maxV) * plotW, padT + plotH - (i / N) * plotH); });
+  ctx.lineTo(padL, padT); ctx.closePath();
+  ctx.fillStyle = isDark ? "rgba(96,165,250,0.22)" : "rgba(29,78,216,0.14)"; ctx.fill();
+  ctx.strokeStyle = isDark ? "#60a5fa" : "#1d4ed8"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  norm.forEach((v, i) => {
+    const x = padL + (v / maxV) * plotW, y = padT + plotH - (i / N) * plotH;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  const insD = 1 - st.banks[3] / 228;
+  if (insD > 0.01) {
+    const rodY = padT + insD * plotH;
+    ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+    ctx.fillRect(padL - 5, padT, 5, rodY - padT);
+    ctx.fillStyle = isDark ? "#fbbf24" : "#b45309";
+    ctx.font = '700 8.5px "IBM Plex Mono", monospace'; ctx.textAlign = "left";
+    ctx.fillText("D", padL + 2, Math.min(padT + plotH - 4, rodY + 3));
+  }
+  ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+  ctx.font = '600 9.5px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
+  ctx.fillText(`F_Q ${res.fQ.toFixed(2)}`, w / 2, h - 18);
+  ctx.fillText(`H ${hA.toFixed(2)}m`, w / 2, h - 6);
 }
 
 function mirrorIds(id) {
@@ -1825,9 +1971,15 @@ document.querySelectorAll("#wsTabs button").forEach(b => {
 
 BANK_NAMES.forEach((nm, i) => {
   const d = document.createElement("div"); d.className = "bank";
-  d.innerHTML = `<div class="bank-n">${nm}</div><div class="rod-t"><div class="rod-f" id="rf_${i}"></div></div><div class="bank-s" id="rs_${i}">228</div><input type="range" id="rr_${i}" min="0" max="228" step="1" value="${st.banks[i]}"/>`;
+  d.innerHTML = `<div class="bank-top"><span class="bank-n">${nm}</span><span class="bank-s" id="rs_${i}">228</span></div><div class="rod-t"><div class="rod-f" id="rf_${i}"></div></div><input type="range" id="rr_${i}" min="0" max="228" step="1" value="${st.banks[i]}"/><div class="bank-nudge"><button type="button" data-d="-1" title="Insert 1 step">&minus;1</button><button type="button" data-d="1" title="Withdraw 1 step">+1</button></div>`;
   $("bankGrid").appendChild(d);
   d.querySelector("input").addEventListener("input", e => { st.banks[i] = parseInt(e.target.value, 10); renderAll(); });
+  d.querySelectorAll(".bank-nudge button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      st.banks[i] = Math.max(0, Math.min(228, st.banks[i] + parseInt(btn.dataset.d, 10)));
+      renderAll();
+    });
+  });
 });
 
 ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => {
@@ -1907,24 +2059,30 @@ $("adjointOptBtn").onclick = () => {
   groups.forEach(g => {
     g.flux = g.ids.reduce((s, id) => s + fluxOf(CORE_LAYOUT.find(x => x.id === id)), 0) / g.ids.length;
   });
+  const balMode = $("balModeSelect") ? $("balModeSelect").value : "flat";
   const sorted = [...groups].sort((a, b) => b.flux - a.flux);
   const nG = sorted.length;
   sorted.forEach((g, idx) => {
     const f = idx / Math.max(1, nG - 1);
-    const t = f < 0.34 ? "T4" : (f < 0.56 ? "T3" : (f < 0.78 ? "T2" : "T1"));
+    const t = (balMode === "lowleak" && g.rFrac >= 0.85) ? "T4"
+      : (f < 0.34 ? "T4" : (f < 0.56 ? "T3" : (f < 0.78 ? "T2" : "T1")));
     g.ids.forEach(id => { customTpl[id] = t; });
   });
 
   // 2. Inventory-conserving pairwise swap optimizer minimizing F_dH + RMS flatness + RPV fluence
   const obj = r => {
     const rms = Math.sqrt(r.cells.reduce((s, c) => s + (c.relPower - 1) ** 2, 0) / r.cells.length);
-    return 0.85 * r.maxPow + 0.15 * rms + 0.04 * Math.max(0, r.rpvFluence60 - 3.30);
+    return balMode === "lowleak"
+      ? (0.65 * r.maxPow + 0.15 * rms + 0.35 * Math.max(0, r.rpvFluence60 - 2.65))
+      : (0.85 * r.maxPow + 0.15 * rms + 0.04 * Math.max(0, r.rpvFluence60 - 3.30));
   };
   let curObj = obj(evaluateCore()), moves = 0;
   for (let pass = 0; pass < 3; pass++) {
     let improved = false;
     for (let i = 0; i < sorted.length; i++) {
+      if (balMode === "lowleak" && sorted[i].rFrac >= 0.85) continue;
       for (let j = i + 1; j < sorted.length; j++) {
+        if (balMode === "lowleak" && sorted[j].rFrac >= 0.85) continue;
         const ti = customTpl[sorted[i].ids[0]], tj = customTpl[sorted[j].ids[0]];
         if (ti === tj) continue;
         sorted[i].ids.forEach(id => { customTpl[id] = tj; });
@@ -1943,6 +2101,7 @@ $("adjointOptBtn").onclick = () => {
   // 3. Peak-shaving polish on any remaining hot group (handles small cores like 37-asm SMR)
   for (let p = 0; p < 2; p++) {
     for (const g of sorted) {
+      if (balMode === "lowleak" && g.rFrac >= 0.85) continue;
       const prevT = customTpl[g.ids[0]];
       let bestT = prevT, bestF = evaluateCore().maxPow;
       for (const cand of ["T1","T2","T3","T4"]) {
@@ -1956,7 +2115,8 @@ $("adjointOptBtn").onclick = () => {
     }
   }
   const a = evaluateCore(); renderAll();
-  showToast(`Balanced Core (${moves} swaps): F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
+  const mLabel = balMode === "lowleak" ? "Low-Leakage RPV" : "Flattest F_ΔH";
+  showToast(`${mLabel} (${moves} swaps): F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
 };
 
 $("btnAsmZone").onclick = () => {
@@ -2156,7 +2316,26 @@ cv.addEventListener("dblclick", e => {
 });
 cv.addEventListener("pointerdown", e => { if (viewMode === "core3d") { drag=true; dx0=e.clientX; dy0=e.clientY; cv.style.cursor="grabbing"; } });
 window.addEventListener("pointerup", () => { if (drag) { drag=false; if (viewMode==="core3d") cv.style.cursor="grab"; } });
+cv.addEventListener("pointerleave", () => { const tip = $("coreTooltip"); if (tip) tip.classList.remove("show"); });
 window.addEventListener("pointermove", e => {
+  const tip = $("coreTooltip");
+  if (viewMode === "map2d") {
+    const rect = cv.getBoundingClientRect();
+    const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+    const hit = inside ? hitAssemblyAt(e.clientX - rect.left, e.clientY - rect.top) : null;
+    if (hit && tip) {
+      const avgMW = cellsCache.length ? ((lastEval ? lastEval.liveMW : st.power) / cellsCache.length) : 0;
+      const bTxt = hit.bankActive >= 0 ? ` · Bank ${"ABCD"[hit.bankActive]}` : "";
+      tip.textContent = `${hit.id} · Zone ${hit.zone}${bTxt} · ${hit.enr.toFixed(2)} wt% · ${hit.relPower.toFixed(2)}× (${(avgMW * hit.relPower).toFixed(1)} MWth) · ${Math.round(hit.exitT)} °C`;
+      tip.style.left = `${Math.min(window.innerWidth - 360, e.clientX + 14)}px`;
+      tip.style.top = `${Math.max(10, e.clientY - 34)}px`;
+      tip.classList.add("show");
+    } else if (tip) {
+      tip.classList.remove("show");
+    }
+    return;
+  }
+  if (tip) tip.classList.remove("show");
   if (viewMode === "pin17") {
     const rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
     const hit = pinHits.find(p => Math.hypot(mx - p.cx, my - p.cy) <= p.rad + 2);
@@ -2306,8 +2485,52 @@ window.addEventListener("incognita-theme-change", e => {
 });
 try { const savedT = localStorage.getItem(THEME_KEY); if (savedT === "dark") applyStudioTheme("dark", false); } catch {}
 
+// Feature 5: Shareable Core URL (#core=...)
+function buildSharePayload() {
+  return {
+    r: curReactor.id, b: st.banks, bo: Math.round(st.boron), en: Number(st.enrich.toFixed(2)),
+    bu: Number(st.burnup.toFixed(1)), pw: st.power, fl: st.flow, cy: cycleNum,
+    ct: customTpl, cz: customZones, cr: customRods, cp: customPins, pe: pinEnrich
+  };
+}
+function tryLoadSharedCoreFromHash() {
+  try {
+    if (!location.hash || !location.hash.startsWith("#core=")) return false;
+    const raw = decodeURIComponent(atob(location.hash.slice(6)));
+    const s = JSON.parse(raw);
+    const r = REACTORS.find(x => x.id === s.r);
+    if (!r) return false;
+    loadReactor(r);
+    if (Array.isArray(s.b) && s.b.length === 4) st.banks = s.b.map(v => Math.max(0, Math.min(228, Math.round(v))));
+    if (typeof s.bo === "number") st.boron = Math.max(0, Math.min(2200, s.bo));
+    if (typeof s.en === "number") st.enrich = Math.max(0.71, Math.min(19.75, s.en));
+    if (typeof s.bu === "number") st.burnup = Math.max(0, Math.min(60, s.bu));
+    if (typeof s.pw === "number") st.power = Math.max(10, Math.min(4500, s.pw));
+    if (typeof s.fl === "number") st.flow = Math.max(10, Math.min(120, s.fl));
+    if (typeof s.cy === "number") cycleNum = s.cy;
+    if (s.ct) customTpl = { ...s.ct };
+    if (s.cz) customZones = { ...s.cz };
+    if (s.cr) customRods = { ...s.cr };
+    if (s.cp) customPins = { ...s.cp };
+    if (s.pe) pinEnrich = { ...s.pe };
+    ["power","boron","enrich","burnup","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+    renderAll();
+    showToast(`Loaded shared core (${r.name}, Cycle ${cycleNum})`);
+    return true;
+  } catch { return false; }
+}
+$("shareLinkBtn").onclick = () => {
+  try {
+    const enc = btoa(encodeURIComponent(JSON.stringify(buildSharePayload())));
+    const url = `${location.origin}${location.pathname}#core=${enc}`;
+    try { history.replaceState(null, "", `#core=${enc}`); } catch {}
+    navigator.clipboard?.writeText(url);
+    showToast("Shareable core link copied to clipboard");
+  } catch { showToast("Could not build share link"); }
+};
+
 loadReactor(REACTORS[0]);
-tryRecoverSession();
+if (!tryLoadSharedCoreFromHash()) tryRecoverSession();
 sessionReady = true;
 setInterval(() => { if (simRunning) { stepPhysics(0.12); renderAll(); } }, 120);
 </script>
