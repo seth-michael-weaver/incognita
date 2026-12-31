@@ -1563,6 +1563,7 @@ function buildExportPayload(kind) {
   const borFrac = (st.boron * 1e-6).toExponential(3);
   let name = `incognita_${curReactor.id}_c${cycleNum}`, mime = "text/plain", body = "";
 
+  const shapeLabel = CUR_CORE_KIND === "hex" ? "Hexagonal" : "Square";
   if (kind === "json") {
     name += ".json"; mime = "application/json";
     body = JSON.stringify({
@@ -1570,7 +1571,7 @@ function buildExportPayload(kind) {
       exported_utc: new Date().toISOString(),
       reactor: curReactor.id,
       reactor_name: curReactor.name,
-      geometry: { shape: CUR_SHAPE, grid_n: CUR_GRID_N, assemblies: cells.length, active_height_m: ref.hActive, pd_ratio: st.pd },
+      geometry: { shape: shapeLabel, grid_n: CUR_GRID_N, assemblies: cells.length, active_height_m: ref.hActive, pd_ratio: st.pd },
       cycle: { number: cycleNum, sim_time_s: Math.round(simTimeS), burnup_gwd_t: Number(st.burnup.toFixed(2)), batch_burnups_gwd_t: batchBurn.map(x => Number(x.toFixed(2))), discharged_assemblies: totalDischarged },
       controls: { banks_steps: [...st.banks], boron_ppm: Math.round(st.boron), avg_enrichment_wt_pct: Number(st.enrich.toFixed(3)), burnable_poison_wt_pct: st.bp, rated_thermal_mw: st.power, flow_pct: st.flow, t_inlet_c: st.tin, pressure_mpa: st.press },
       physics_snapshot: {
@@ -1598,7 +1599,7 @@ function buildExportPayload(kind) {
     const bCard = st.boron > 0 ? `\n   5010.80c -${(st.boron * 1.99e-7).toExponential(3)}  $ Soluble Boron-10 (${Math.round(st.boron)} ppm)\n   5011.80c -${(st.boron * 8.01e-7).toExponential(3)}` : "";
     body = [
       `INCOGNITA Core: ${curReactor.name} (Cycle ${cycleNum}, ${st.power} MWth)`,
-      `c  Geometry: ${CUR_SHAPE} ${CUR_GRID_N}x${CUR_GRID_N} (${cells.length} assemblies), H=${ref.hActive} m, P/D=${st.pd}`,
+      `c  Geometry: ${shapeLabel} ${CUR_GRID_N}x${CUR_GRID_N} (${cells.length} assemblies), H=${ref.hActive} m, P/D=${st.pd}`,
       `c  Controls: Banks A-D=[${st.banks.join(",")}] steps, Boron=${Math.round(st.boron)} ppm, Burnup=${st.burnup.toFixed(1)} GWd/t`,
       `c  Predicted: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, T_fuel=${Math.round(res.tFuel)} C`,
       `1  1 -10.30   -1       imp:n=1 tmp=${tFuelMeV}  $ UO2 Fuel Pin (${st.enrich.toFixed(2)} wt% U-235)`,
@@ -1631,7 +1632,7 @@ function buildExportPayload(kind) {
     const bLine = st.boron > 0 ? `\n  5010.09c -${(st.boron * 1.99e-7).toExponential(3)}  % Boron-10 (${Math.round(st.boron)} ppm)\n  5011.09c -${(st.boron * 8.01e-7).toExponential(3)}` : "";
     body = [
       `set title "INCOGNITA Core: ${curReactor.name} (Cycle ${cycleNum})"`,
-      `% Core: ${CUR_SHAPE} (${cells.length} assemblies), Banks=[${st.banks.join(",")}], Burnup=${st.burnup.toFixed(1)} GWd/t`,
+      `% Core: ${shapeLabel} (${cells.length} assemblies), Banks=[${st.banks.join(",")}], Burnup=${st.burnup.toFixed(1)} GWd/t`,
       `% Snapshot: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, Live=${Math.round(res.liveMW)} MWth`,
       ``,
       `mat fuel -10.30 tmp ${tFuelK} burn 1`,
@@ -1704,7 +1705,7 @@ function buildExportPayload(kind) {
     body = [
       `# INCOGNITA Reactor Studio: Core Physics Report`,
       ``,
-      `- **Reactor:** ${curReactor.name} (${CUR_SHAPE}, ${cells.length} assemblies)`,
+      `- **Reactor:** ${curReactor.name} (${shapeLabel}, ${cells.length} assemblies)`,
       `- **Fuel Cycle:** Cycle ${cycleNum} | Burnup: ${st.burnup.toFixed(1)} GWd/t | Batches: [${batchBurn.map(x => x.toFixed(1)).join(", ")}] GWd/t`,
       `- **Rated / Live Power:** ${st.power} MWth / ${Math.round(res.liveMW)} MWth`,
       `- **Controls:** Rod Banks A–D = [${st.banks.join(", ")}] steps | Soluble Boron = ${Math.round(st.boron)} ppm | Avg U-235 = ${st.enrich.toFixed(2)} wt%`,
@@ -2182,29 +2183,7 @@ $("recoveryKeepBtn").onclick = () => { $("recoveryBar").classList.remove("show")
 $("recoveryFreshBtn").onclick = () => {
   try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
   $("recoveryBar").classList.remove("show");
-  const THEME_KEY = "incognita_theme_v1";
-let studioTheme = "light";
-function applyStudioTheme(t, persist = true) {
-  studioTheme = t === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", studioTheme);
-  const sh = document.querySelector(".studio-shell");
-  const md = $("introModal");
-  if (sh) sh.setAttribute("data-studio-theme", studioTheme);
-  if (md) md.setAttribute("data-studio-theme", studioTheme);
-  document.body.classList.toggle("studio-dark", studioTheme === "dark");
-  const btn = $("themeToggleBtn");
-  if (btn) btn.innerHTML = studioTheme === "dark" ? "&#9728; Light" : "&#9790; Dark";
-  if (persist) { try { localStorage.setItem(THEME_KEY, studioTheme); } catch {} }
-  if (curReactor) renderAll();
-}
-$("themeToggleBtn").onclick = () => applyStudioTheme(studioTheme === "dark" ? "light" : "dark", true);
-window.addEventListener("incognita-theme-change", e => {
-  const nt = e.detail && e.detail.theme === "dark" ? "dark" : "light";
-  if (nt !== studioTheme) applyStudioTheme(nt, false);
-});
-try { const savedT = localStorage.getItem(THEME_KEY); if (savedT === "dark") applyStudioTheme("dark", false); } catch {}
-
-loadReactor(REACTORS[0]);
+  loadReactor(REACTORS[0]);
   showToast("Started a fresh default core");
 };
 
