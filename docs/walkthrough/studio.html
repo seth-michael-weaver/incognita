@@ -180,6 +180,12 @@
     font-family: var(--mono); font-size: 12px; font-weight: 700;
     background: var(--subtle); border: 1px solid var(--border);
     padding: 5px 10px; border-radius: 7px; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .clock-pill.running { border-color: var(--green); color: var(--green); }
+  .clock-pill.running::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    display: inline-block; flex: none;
   }
 
   .wrap { max-width: 1620px; margin: 0 auto; padding: 8px 16px 24px 16px; }
@@ -1348,9 +1354,16 @@ function drawSvgPlot(id, series, xMin, xMax, yMin, yMax, xLbl, yLbl) {
 
 function fmtClock(sec) {
   const s = Math.floor(sec);
-  if (s >= 86400*30) return `T+ ${Math.floor(s/(86400*30))}mo ${String(Math.floor((s%(86400*30))/86400)).padStart(2,"0")}d`;
-  if (s >= 86400) return `T+ ${Math.floor(s/86400)}d ${String(Math.floor((s%86400)/3600)).padStart(2,"0")}h`;
-  return `T+ ${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  const hms = `${String(Math.floor((s%86400)/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  if (s >= 86400*30) {
+    const mo = Math.floor(s/(86400*30)), d = String(Math.floor((s%(86400*30))/86400)).padStart(2,"0");
+    return simSpeed < 86400 ? `T+ ${mo}mo ${d}d ${hms}` : `T+ ${mo}mo ${d}d`;
+  }
+  if (s >= 86400) {
+    const d = Math.floor(s/86400);
+    return simSpeed < 86400 ? `T+ ${d}d ${hms}` : `T+ ${d}d ${String(Math.floor((s%86400)/3600)).padStart(2,"0")}h`;
+  }
+  return `T+ ${hms}`;
 }
 
 function showToast(msg) {
@@ -1362,6 +1375,7 @@ function setRunning(on) {
   simRunning = on;
   $("playBtn").classList.toggle("active", simRunning);
   $("pauseBtn").classList.toggle("active", !simRunning);
+  $("simClock").classList.toggle("running", simRunning);
 }
 
 function renderAll() {
