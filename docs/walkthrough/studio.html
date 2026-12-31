@@ -423,6 +423,12 @@
     background: #0f172a; color: #f8fafc; border: 1px solid #0f172a;
   }
   .intro-btn-pri:hover { background: #1e293b; border-color: #1e293b; }
+  .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .builder-field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .builder-field input, .builder-field select {
+    width: 100%; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--border-hi);
+    background: var(--panel); color: var(--ink); font-size: 12.5px; font-family: var(--sans);
+  }
 </style>
 </head>
 <body>
@@ -459,6 +465,83 @@
   </div>
 </div>
 
+<div class="intro-backdrop hidden" id="builderModal" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+  <div class="intro-card" style="max-width:580px;">
+    <div class="intro-body">
+      <div class="intro-kicker">Custom &amp; Exotic Reactor Architect</div>
+      <h2 id="builderTitle">Build Your Own Reactor</h2>
+      <p class="intro-lead" style="margin-bottom:14px;">Design a custom fission, magnetic fusion, inertial fusion, or zero-gravity space reactor. Peaceful bounds (&lt;20% U-235) enforced on all fission cores.</p>
+      <div class="builder-grid">
+        <div class="builder-field" style="grid-column:1 / -1;">
+          <label>Reactor Name</label>
+          <input type="text" id="cbName" value="Orbital D-He3 Stellarator" maxlength="44"/>
+        </div>
+        <div class="builder-field">
+          <label>Architecture</label>
+          <select id="cbArch">
+            <option value="tokamak">Magnetic Fusion (Tokamak)</option>
+            <option value="stellarator">Magnetic Fusion (Stellarator)</option>
+            <option value="frc">Aneutronic FRC Plasmoid</option>
+            <option value="icf">Inertial Fusion (Laser ICF)</option>
+            <option value="fission_sq">Fission Core (Square Lattice)</option>
+            <option value="fission_hex">Fission Core (Hexagonal)</option>
+            <option value="space_ntr">Space Nuclear Thermal (0g)</option>
+          </select>
+        </div>
+        <div class="builder-field">
+          <label>Fuel Cycle</label>
+          <select id="cbFuel">
+            <option value="D-T">D-T Fusion (14.1 MeV n + 3.5 MeV α)</option>
+            <option value="D-He3">D-He3 Aneutronic Fusion</option>
+            <option value="p-B11">p-B11 Aneutronic Fusion</option>
+            <option value="D-D">D-D Catalyzed Fusion</option>
+            <option value="UO2">UO₂ LEU (&lt;5% U-235)</option>
+            <option value="TRISO">HALEU TRISO (&lt;19.75% U-235)</option>
+            <option value="FLiBe">Molten Salt UF₄ in FLiBe</option>
+          </select>
+        </div>
+        <div class="builder-field">
+          <label>Environment / Gravity</label>
+          <select id="cbEnv">
+            <option value="1.0g Earth">1.0g Earth Grid</option>
+            <option value="0.0g Microgravity">0.0g Microgravity (Space)</option>
+            <option value="0.16g Lunar">0.16g Lunar Surface</option>
+            <option value="0.38g Mars">0.38g Mars Base</option>
+            <option value="Deep Sea (400 bar)">Deep Sea (400 bar)</option>
+          </select>
+        </div>
+        <div class="builder-field">
+          <label>Target Thermal Power (MW)</label>
+          <input type="number" id="cbPower" min="10" max="4500" step="10" value="800"/>
+        </div>
+        <div class="builder-field" id="cbMagWrap">
+          <label>Magnetic Field B (Tesla)</label>
+          <input type="number" id="cbMagB" min="2" max="25" step="0.5" value="12"/>
+        </div>
+        <div class="builder-field" id="cbTiWrap">
+          <label>Ion Temp T_i (keV)</label>
+          <input type="number" id="cbTi" min="5" max="180" step="1" value="22"/>
+        </div>
+        <div class="builder-field" id="cbEnrWrap" style="display:none;">
+          <label>U-235 Enrichment (wt%, &lt;19.75)</label>
+          <input type="number" id="cbEnr" min="0.71" max="19.75" step="0.1" value="14.5"/>
+        </div>
+        <div class="builder-field" id="cbTempWrap" style="display:none;">
+          <label>Coolant Inlet Temp (°C)</label>
+          <input type="number" id="cbTin" min="180" max="900" step="10" value="480"/>
+        </div>
+      </div>
+    </div>
+    <div class="intro-foot">
+      <span class="intro-foot-note">Launches live into the simulator</span>
+      <div class="intro-actions">
+        <button type="button" class="intro-btn-sec" id="cbCancelBtn">Cancel</button>
+        <button type="button" class="intro-btn-pri" id="cbLaunchBtn">Launch Reactor &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="studio-shell">
 <div class="gold-bar">
   RESEARCH &amp; EDUCATIONAL USE ONLY: Not NRC-qualified or for safety-basis / licensed reactor design. Strictly peaceful bounds (&lt;20% U-235 LEU/HALEU).
@@ -467,6 +550,7 @@
 <header class="header">
   <div class="h-left">
     <select id="reactorSelect" title="Choose reactor type"></select>
+    <button class="btn" id="openBuilderBtn" title="Build a custom Fusion, Space, or Exotic reactor" style="padding:5px 9px;font-weight:700;">+ Build Custom</button>
     <div class="nav-tabs" id="wsTabs">
       <button data-ws="ws_core" class="active">Core &amp; Pins</button>
       <button data-ws="ws_ops">Operations &amp; Cycles</button>
@@ -515,13 +599,36 @@
   <section id="ws_core" class="ws-pane active">
     <div class="grid-main">
       <aside>
-        <div class="card">
+        <div class="card" id="rodCard">
           <div class="card-hd">
             <span>Control Rods (0–228)</span>
             <button class="btn" id="allOutBtn" style="padding:2px 7px;font-size:11px;">ARO</button>
           </div>
           <div class="banks" id="bankGrid"></div>
           <button class="btn primary" id="critBtn" style="width:100%;">Trim to Critical (k = 1.0000)</button>
+        </div>
+
+        <div class="card" id="fusionCard" style="display:none;">
+          <div class="card-hd">
+            <span>Plasma &amp; Magnet Controls</span>
+            <span class="tag PASS" id="fusIgnTag">IGNITED</span>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Magnetic Field B</label><span class="v" id="v_magB">12.0 T</span></div>
+            <input type="range" id="magB" min="2" max="25" step="0.5" value="12"/>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Ion Temperature T_i</label><span class="v" id="v_ionT">18 keV</span></div>
+            <input type="range" id="ionT" min="5" max="180" step="1" value="18"/>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Confinement τ_E</label><span class="v" id="v_tauE">2.4 s</span></div>
+            <input type="range" id="tauE" min="0.2" max="10" step="0.1" value="2.4"/>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Aux Heating P_aux</label><span class="v" id="v_pAux">45 MW</span></div>
+            <input type="range" id="pAux" min="5" max="150" step="5" value="45"/>
+          </div>
         </div>
 
         <div class="card">
@@ -829,14 +936,26 @@ const REACTORS = [
     cfg:{ power:600, boron:0, enrich:14.00, burnup:30.0, bp:2.0, pd:1.42, tin:322, press:6.4, flow:100, banks:[228,228,198,162], coolant:"Helium (6.4 MPa)", fuel:"TRISO UCO", alphaD:-4.6, alphaM:-2.2, beta:615, kBase:1.125, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1800, cladLimitC:1250, hActive:7.93, isBWR:false } },
   { id:"msr",  name:"Molten Salt Reactor (MSR)", group:"Commercial",
     cfg:{ power:450, boron:0, enrich:12.00, burnup:18.0, bp:0.0, pd:1.38, tin:560, press:0.20, flow:100, banks:[228,228,205,170], coolant:"FLiBe Salt (0.2 MPa)", fuel:"UF₄ in FLiBe", alphaD:-3.9, alphaM:-3.4, beta:430, kBase:1.110, borWorth:0.0, rodWorth:[1400,1450,1550,1650], meltC:1400, cladLimitC:760, hActive:3.00, isBWR:false } },
-  { id:"kilopower", name:"0g Space Kilopower (Heat-Pipe)", group:"Experimental",
+  { id:"kilopower", name:"0g Space Kilopower (Heat-Pipe)", group:"Exotic & Space",
     cfg:{ power:50, boron:0, enrich:19.75, burnup:2.0, bp:0.0, pd:1.15, tin:680, press:0.10, flow:100, banks:[228,228,180,150], coolant:"Na Heat-Pipes (0g)", fuel:"HALEU UN", alphaD:-3.1, alphaM:-1.2, beta:660, kBase:1.090, borWorth:0.0, rodWorth:[1200,1200,1400,1600], meltC:2400, cladLimitC:1150, hActive:0.45, isBWR:false } },
-  { id:"lightbulb", name:"0g Gas-Core NTP (H₂)", group:"Experimental",
+  { id:"ntr_mars", name:"Nuclear Thermal Rocket (Mars NTR)", group:"Exotic & Space",
+    cfg:{ power:1200, boron:0, enrich:19.75, burnup:0.5, bp:0.0, pd:1.26, tin:280, press:7.0, flow:100, banks:[228,228,195,160], coolant:"LH₂ Propellant (Isp 900s)", fuel:"HALEU Cermet", alphaD:-4.2, alphaM:-1.8, beta:640, kBase:1.115, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:3100, cladLimitC:2400, hActive:1.30, isBWR:false } },
+  { id:"lightbulb", name:"0g Gas-Core Nuclear Lightbulb", group:"Exotic & Space",
     cfg:{ power:1500, boron:0, enrich:19.75, burnup:1.0, bp:0.0, pd:1.50, tin:400, press:12.0, flow:100, banks:[228,228,195,155], coolant:"H₂ Propellant (0g)", fuel:"Gas-Core U-Plasma", alphaD:-5.5, alphaM:-1.0, beta:630, kBase:1.105, borWorth:0.0, rodWorth:[1300,1300,1500,1650], meltC:3800, cladLimitC:1800, hActive:1.80, isBWR:false } },
-  { id:"ads", name:"Subcritical ADS Waste Burner", group:"Experimental",
+  { id:"twr_fast", name:"Traveling-Wave Reactor (Breed & Burn)", group:"Exotic & Space",
+    cfg:{ power:1150, boron:0, enrich:14.50, burnup:42.0, bp:0.0, pd:1.14, tin:380, press:0.15, flow:100, banks:[228,228,210,175], coolant:"Liquid Na (0.15 MPa)", fuel:"Depleted U-238 Wave", alphaD:-1.1, alphaM:-0.3, beta:460, kBase:1.105, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1200, cladLimitC:650, hActive:1.80, isBWR:false } },
+  { id:"ads", name:"Subcritical ADS Waste Burner", group:"Exotic & Space",
     cfg:{ power:800, boron:0, enrich:12.00, burnup:15.0, bp:0.0, pd:1.22, tin:320, press:0.20, flow:100, banks:[228,228,228,228], coolant:"Pb-Bi Eutectic", fuel:"ADS Transmutation", alphaD:-2.6, alphaM:-0.6, beta:420, kBase:0.955, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:1550, cladLimitC:600, hActive:1.20, isBWR:false } },
-  { id:"hts_fusion", name:"Compact HTS Fusion Shield", group:"Experimental",
-    cfg:{ power:500, boron:0, enrich:0.71, burnup:5.0, bp:0.0, pd:1.30, tin:350, press:8.0, flow:100, banks:[228,228,228,228], coolant:"Helium (8.0 MPa)", fuel:"D-T 14.1 MeV Shield", alphaD:-1.5, alphaM:0.0, beta:0, kBase:0.0, borWorth:0.0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.00, isBWR:false } }
+  { id:"hts_fusion", name:"HTS Compact Tokamak (D-T)", group:"Fusion",
+    cfg:{ power:500, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:350, press:8.0, flow:100, banks:[228,228,228,228], coolant:"FLiBe Blanket (8 MPa)", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.00, isBWR:false, isFusion:true, fusArch:"tokamak", fusFuel:"D-T", magB:12.0, ionT:18, tauE:2.4, pAux:45, env:"1.0g Earth" } },
+  { id:"stellarator_dt", name:"Stellarator Power Plant (D-T)", group:"Fusion",
+    cfg:{ power:1000, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:380, press:8.0, flow:100, banks:[228,228,228,228], coolant:"He + LiPb Blanket", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.50, isBWR:false, isFusion:true, fusArch:"stellarator", fusFuel:"D-T", magB:6.5, ionT:16, tauE:3.8, pAux:35, env:"1.0g Earth" } },
+  { id:"frc_dhe3", name:"Aneutronic FRC (D-He3 Direct)", group:"Fusion",
+    cfg:{ power:350, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:300, press:2.0, flow:100, banks:[228,228,228,228], coolant:"Direct EM Recovery", fuel:"D-He3 Aneutronic", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1800, cladLimitC:700, hActive:3.00, isBWR:false, isFusion:true, fusArch:"frc", fusFuel:"D-He3", magB:9.5, ionT:58, tauE:3.2, pAux:40, env:"1.0g Earth" } },
+  { id:"pb11_fusion", name:"Aneutronic p-B11 Ultra-Temp", group:"Fusion",
+    cfg:{ power:250, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:300, press:2.0, flow:100, banks:[228,228,228,228], coolant:"Direct Alpha Recovery", fuel:"p-B11 Aneutronic", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1800, cladLimitC:700, hActive:3.00, isBWR:false, isFusion:true, fusArch:"frc", fusFuel:"p-B11", magB:18.0, ionT:145, tauE:5.5, pAux:55, env:"1.0g Earth" } },
+  { id:"icf_laser", name:"Laser ICF Implosion (10 Hz)", group:"Fusion",
+    cfg:{ power:400, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:420, press:0.5, flow:100, banks:[228,228,228,228], coolant:"Liquid Li Waterfall", fuel:"D-T Micro-Pellets", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1700, cladLimitC:680, hActive:5.00, isBWR:false, isFusion:true, fusArch:"icf", fusFuel:"D-T", magB:14.0, ionT:25, tauE:2.8, pAux:25, env:"1.0g Earth" } }
 ];
 
 const ASM_TPLS = {
@@ -1103,8 +1222,125 @@ function stepPhysics(dtReal) {
   pushSnapshot();
 }
 
+function isFusionCore() {
+  return !!(curReactor && curReactor.cfg && curReactor.cfg.isFusion);
+}
+
+function evalFusion() {
+  const c = curReactor.cfg;
+  const B = st.magB ?? c.magB ?? 12.0;
+  const Ti = st.ionT ?? c.ionT ?? 18.0;
+  const tau = st.tauE ?? c.tauE ?? 2.4;
+  const pAux = st.pAux ?? c.pAux ?? 45.0;
+  const fuel = c.fusFuel || "D-T";
+  // Bosch-Hale calibrated peak-temp reactivity curve
+  const cfgF = fuel === "D-T" ? { tPeak: 22, sigMax: 1.0, nFrac: 0.80, lawson: 3.0 }
+    : (fuel === "D-He3" ? { tPeak: 65, sigMax: 0.24, nFrac: 0.05, lawson: 16.0 }
+    : (fuel === "p-B11" ? { tPeak: 145, sigMax: 0.075, nFrac: 0.002, lawson: 45.0 }
+    : { tPeak: 42, sigMax: 0.14, nFrac: 0.34, lawson: 22.0 }));
+  const x = Math.log(Math.max(2, Ti) / cfgF.tPeak);
+  const react = cfgF.sigMax * Math.exp(-0.55 * x * x);
+  const n20 = Math.min(8.0, 0.22 * (B * B) / Math.max(8, Ti * 0.45)); // density [1e20 m^-3]
+  const triple = n20 * 0.1 * Ti * tau; // [1e21 keV*s/m^3]
+  const qGain = Math.max(0.05, Math.min(80, (triple / cfgF.lawson) * (react / cfgF.sigMax) * 10.5));
+  const pFusMW = Math.min(4500, pAux * qGain);
+  const wallLoad = (pFusMW * cfgF.nFrac) / Math.max(45, 95 * Math.pow(st.power / 500, 0.5));
+  const status = qGain >= 15 ? "IGNITED" : (qGain >= 5 ? "BURNING" : (qGain >= 1 ? "BREAKEVEN" : "DRIVEN"));
+  return { B, Ti, tau, pAux, fuel, n20, triple, qGain, pFusMW, wallLoad, nFrac: cfgF.nFrac, status };
+}
+
+function drawFusionPlasma(ctx, w, h, fus, isDark) {
+  const arch = curReactor.cfg.fusArch || "tokamak";
+  const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.38;
+  // Deep plasma chamber background
+  const bg = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, Math.max(w, h) * 0.65);
+  bg.addColorStop(0, isDark ? "#1e1b4b" : "#1e293b");
+  bg.addColorStop(0.55, "#0f172a");
+  bg.addColorStop(1, "#070b14");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  if (arch === "icf") {
+    // Spherical ICF chamber + converging laser beams + glowing compressed D-T pellet
+    ctx.strokeStyle = "rgba(148,163,184,0.45)"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.08, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(56,189,248,0.28)"; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.01, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 1.06, cy + Math.sin(a) * R * 1.06); ctx.lineTo(cx, cy);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.55)"; ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    const pR = R * (0.18 + 0.08 * Math.min(1, fus.qGain / 20));
+    const pg = ctx.createRadialGradient(cx, cy, 2, cx, cy, pR * 2.2);
+    pg.addColorStop(0, "#ffffff"); pg.addColorStop(0.35, "#fbbf24"); pg.addColorStop(0.7, "#f97316"); pg.addColorStop(1, "rgba(239,68,68,0)");
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(cx, cy, pR * 2.2, 0, Math.PI * 2); ctx.fill();
+  } else if (arch === "frc") {
+    // Elongated FRC linear magnetic compression chamber + plasmoid
+    const cw = R * 2.1, ch = R * 0.95;
+    ctx.strokeStyle = "rgba(148,163,184,0.45)"; ctx.lineWidth = 3;
+    ctx.strokeRect(cx - cw / 2, cy - ch / 2, cw, ch);
+    for (let i = 0; i < 7; i++) {
+      const x = cx - cw * 0.44 + (i / 6) * cw * 0.88;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(x, cy - ch / 2 - 12); ctx.lineTo(x, cy - ch / 2 + 6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, cy + ch / 2 - 6); ctx.lineTo(x, cy + ch / 2 + 12); ctx.stroke();
+    }
+    const pg = ctx.createRadialGradient(cx, cy, 6, cx, cy, cw * 0.42);
+    pg.addColorStop(0, "#ffffff"); pg.addColorStop(0.3, "#a855f7"); pg.addColorStop(0.65, "#3b82f6"); pg.addColorStop(1, "rgba(59,130,246,0)");
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.ellipse(cx, cy, cw * 0.40, ch * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // Tokamak / Stellarator top-down toroidal plasma + breeding blanket + TF coils
+    const isStel = arch === "stellarator";
+    // Outer blanket & cryostat ring
+    ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(245,158,11,0.28)"; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.07, 0, Math.PI * 2); ctx.stroke();
+    // Toroidal plasma glow
+    const nPts = 120;
+    for (let ring = 4; ring >= 1; ring--) {
+      ctx.beginPath();
+      for (let i = 0; i <= nPts; i++) {
+        const th = (i / nPts) * Math.PI * 2;
+        const twist = isStel ? Math.sin(5 * th) * R * 0.11 : 0;
+        const rr = R * 0.72 + twist;
+        const px = cx + Math.cos(th) * rr, py = cy + Math.sin(th) * rr;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      const alphas = [0.92, 0.55, 0.28, 0.14];
+      const cols = ["#fef08a", "#f472b6", "#a855f7", "#3b82f6"];
+      ctx.strokeStyle = cols[ring - 1];
+      ctx.globalAlpha = alphas[ring - 1];
+      ctx.lineWidth = ring * (R * 0.11);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // TF / 3D coils
+    const nCoils = isStel ? 15 : 18;
+    for (let i = 0; i < nCoils; i++) {
+      const a = (i / nCoils) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * R * 0.36, cy + Math.sin(a) * R * 0.36);
+      ctx.lineTo(cx + Math.cos(a) * R * 1.15, cy + Math.sin(a) * R * 1.15);
+      ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 3; ctx.stroke();
+    }
+    // Central solenoid
+    ctx.fillStyle = "#0b1120"; ctx.beginPath(); ctx.arc(cx, cy, R * 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = "#cbd5e1"; ctx.font = '700 11px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
+    ctx.fillText(`${fus.B.toFixed(1)} T`, cx, cy + 4);
+  }
+  // HUD overlay
+  ctx.fillStyle = "#f8fafc"; ctx.font = '700 13px "IBM Plex Sans", sans-serif'; ctx.textAlign = "left";
+  ctx.fillText(`${curReactor.name} · ${fus.fuel} · ${curReactor.cfg.env || "1.0g Earth"}`, 16, 24);
+  ctx.fillStyle = "#94a3b8"; ctx.font = '600 11.5px "IBM Plex Mono", monospace';
+  ctx.fillText(`Q = ${fus.qGain.toFixed(2)} (${fus.status}) · P_fus = ${Math.round(fus.pFusMW)} MWth · nTτ = ${fus.triple.toFixed(2)}e21 keV·s/m³ · Wall = ${fus.wallLoad.toFixed(2)} MW/m²`, 16, h - 14);
+}
+
 function evaluateCore() {
-  const ref = curReactor.cfg, isFusion = curReactor.id === "hts_fusion", isADS = curReactor.id === "ads";
+  const ref = curReactor.cfg, isFusion = isFusionCore(), isADS = curReactor.id === "ads";
   const sr = staticReactivityPcm(), tMod0 = ref.tin + 17, tFuel0 = tMod0 + 240;
   const rhoTemp = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
   const rhoXe = isFusion ? 0 : -2650 * (dyn.Xe135 - 1);
@@ -1214,6 +1450,11 @@ function drawCoreView(res) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
   const isDark = studioTheme === "dark";
+
+  if (isFusionCore()) {
+    drawFusionPlasma(ctx, w, h, evalFusion(), isDark);
+    return;
+  }
 
   if (viewMode === "map2d") {
     if (CUR_CORE_KIND === "hex") {
@@ -1530,9 +1771,30 @@ function renderAll() {
     $(`rr_${i}`).value = steps;
   });
 
-  $("asmBar").classList.toggle("show", viewMode === "map2d");
-  $("pinBar").classList.toggle("show", viewMode === "pin17");
-  $("camBar").classList.toggle("show", viewMode === "core3d");
+  const isFus = isFusionCore();
+  if ($("rodCard")) $("rodCard").style.display = isFus ? "none" : "block";
+  if ($("fusionCard")) $("fusionCard").style.display = isFus ? "block" : "none";
+  if (isFus) {
+    const f = evalFusion();
+    if ($("v_magB")) $("v_magB").textContent = `${f.B.toFixed(1)} T`;
+    if ($("v_ionT")) $("v_ionT").textContent = `${Math.round(f.Ti)} keV`;
+    if ($("v_tauE")) $("v_tauE").textContent = `${f.tau.toFixed(1)} s`;
+    if ($("v_pAux")) $("v_pAux").textContent = `${Math.round(f.pAux)} MW`;
+    if ($("fusIgnTag")) {
+      $("fusIgnTag").className = "tag " + (f.qGain >= 5 ? "PASS" : (f.qGain >= 1 ? "WARN" : "FAIL"));
+      $("fusIgnTag").textContent = `${f.status} (Q=${f.qGain.toFixed(1)})`;
+    }
+    $("k_eff").textContent = `Q = ${f.qGain.toFixed(2)}`;
+    $("k_rho").textContent = `nTτ ${f.triple.toFixed(2)}e21 keV·s/m³`;
+    $("k_mw").textContent = `${Math.round(f.pFusMW)} MWth`;
+    $("k_mws").textContent = `${f.fuel} · ${f.status}`;
+    $("k_fdh").textContent = `${f.wallLoad.toFixed(2)} MW/m²`;
+    $("k_dnbr").textContent = `${Math.round((1 - f.nFrac) * 100)}% charged α`;
+  }
+
+  $("asmBar").classList.toggle("show", !isFus && viewMode === "map2d");
+  $("pinBar").classList.toggle("show", !isFus && viewMode === "pin17");
+  $("camBar").classList.toggle("show", !isFus && viewMode === "core3d");
   $("coreView").style.cursor = viewMode === "core3d" ? (drag ? "grabbing" : "grab") : "pointer";
   const legRanges = { power:["0.35","1.55 F_ΔH"], flux:["0.25","1.55 rel"], enrich:["2.5%","5.2% U-235"], temp:[`${Math.round(st.tin)}°C`,`${Math.round(st.tin+60)}°C`] };
   $("legMin").textContent = legRanges[layerMode][0]; $("legMax").textContent = legRanges[layerMode][1];
@@ -1692,6 +1954,11 @@ function drawAxialView(res) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
   const isDark = studioTheme === "dark";
+
+  if (isFusionCore()) {
+    drawFusionPlasma(ctx, w, h, evalFusion(), isDark);
+    return;
+  }
   const padT = 34, padB = 34, padL = 16, padR = 12;
   const plotH = Math.max(60, h - padT - padB), plotW = Math.max(40, w - padL - padR);
   const ref = curReactor.cfg, hA = ref.hActive || 3.66;
@@ -2052,14 +2319,73 @@ function importDeckText(text, fname) {
 }
 
 const rSel = $("reactorSelect");
-["Commercial", "Experimental"].forEach(grp => {
-  const og = document.createElement("optgroup"); og.label = grp;
-  REACTORS.filter(r => r.group === grp).forEach(r => {
-    const o = document.createElement("option"); o.value = r.id; o.textContent = r.name; og.appendChild(o);
+function rebuildReactorSelect() {
+  rSel.innerHTML = "";
+  ["Commercial", "Fusion", "Exotic & Space", "Custom"].forEach(grp => {
+    const items = REACTORS.filter(r => r.group === grp);
+    if (!items.length) return;
+    const og = document.createElement("optgroup"); og.label = grp;
+    items.forEach(r => {
+      const o = document.createElement("option"); o.value = r.id; o.textContent = r.name; og.appendChild(o);
+    });
+    rSel.appendChild(og);
   });
-  rSel.appendChild(og);
-});
+  if (curReactor) rSel.value = curReactor.id;
+}
+rebuildReactorSelect();
 rSel.onchange = e => { const r = REACTORS.find(x => x.id === e.target.value); if (r) loadReactor(r); };
+
+["magB", "ionT", "tauE", "pAux"].forEach(k => {
+  if ($(k)) $(k).addEventListener("input", e => { st[k] = parseFloat(e.target.value); renderAll(); });
+});
+
+// Custom & Exotic Reactor Builder Modal
+function syncBuilderFields() {
+  const arch = $("cbArch") ? $("cbArch").value : "tokamak";
+  const isF = ["tokamak", "stellarator", "frc", "icf"].includes(arch);
+  if ($("cbMagWrap")) $("cbMagWrap").style.display = isF ? "block" : "none";
+  if ($("cbTiWrap")) $("cbTiWrap").style.display = isF ? "block" : "none";
+  if ($("cbEnrWrap")) $("cbEnrWrap").style.display = isF ? "none" : "block";
+  if ($("cbTempWrap")) $("cbTempWrap").style.display = isF ? "none" : "block";
+}
+if ($("cbArch")) $("cbArch").onchange = syncBuilderFields;
+if ($("openBuilderBtn")) $("openBuilderBtn").onclick = () => { syncBuilderFields(); $("builderModal").classList.remove("hidden"); };
+if ($("cbCancelBtn")) $("cbCancelBtn").onclick = () => { $("builderModal").classList.add("hidden"); };
+if ($("cbLaunchBtn")) $("cbLaunchBtn").onclick = () => {
+  const name = ($("cbName").value || "Custom Exotic Reactor").trim();
+  const arch = $("cbArch").value;
+  const fuel = $("cbFuel").value;
+  const env = $("cbEnv").value;
+  const power = Math.max(10, Math.min(4500, parseFloat($("cbPower").value) || 800));
+  const isF = ["tokamak", "stellarator", "frc", "icf"].includes(arch);
+  const id = "custom_" + Date.now().toString(36);
+  const cfg = isF ? {
+    power, boron:0, enrich:0.71, burnup:0, bp:0, pd:1.3, tin:360, press:8.0, flow:100, banks:[228,228,228,228],
+    coolant:`${env} Blanket`, fuel:`${fuel} Fusion`, alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0],
+    meltC:1800, cladLimitC:700, hActive:4.0, isBWR:false, isFusion:true, fusArch:arch, fusFuel:fuel,
+    magB: Math.max(2, Math.min(25, parseFloat($("cbMagB").value) || 12)),
+    ionT: Math.max(5, Math.min(180, parseFloat($("cbTi").value) || 22)),
+    tauE: 3.0, pAux: Math.max(5, Math.min(150, Math.round(power / 12))), env
+  } : {
+    power, boron: fuel === "UO2" ? 750 : 0,
+    enrich: Math.max(0.71, Math.min(19.75, parseFloat($("cbEnr").value) || 14.5)),
+    burnup: 5.0, bp: fuel === "UO2" ? 3.5 : 0.0, pd: 1.32,
+    tin: Math.max(180, Math.min(900, parseFloat($("cbTin").value) || 480)),
+    press: fuel === "FLiBe" ? 0.2 : 12.0, flow: 100, banks:[228,228,205,165],
+    coolant:`${fuel} (${env})`, fuel:`${fuel} Custom`, alphaD:-3.4, alphaM:-6.0, beta:600, kBase:1.12,
+    borWorth: fuel === "UO2" ? -9.0 : 0, rodWorth:[1600,1450,1200,800], meltC:2400, cladLimitC:1100, hActive:2.6, isBWR:false, env
+  };
+  const customR = { id, name: `${name} (${env})`, group: "Custom", cfg };
+  REACTORS.push(customR);
+  rebuildReactorSelect();
+  loadReactor(customR);
+  if (isF) {
+    ["magB","ionT","tauE","pAux"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+    renderAll();
+  }
+  $("builderModal").classList.add("hidden");
+  showToast(`Launched custom reactor: ${name}`);
+};
 
 document.querySelectorAll("#wsTabs button").forEach(b => {
   b.onclick = () => {
