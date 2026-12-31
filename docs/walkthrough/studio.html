@@ -614,6 +614,15 @@
             <span class="tag PASS" id="fusIgnTag">IGNITED</span>
           </div>
           <div class="ctrl">
+            <div class="ctrl-r"><label>Fusion Fuel Cycle</label><span class="v" id="v_fusFuel">D-T</span></div>
+            <select id="fusFuelSelect" style="width:100%;padding:5px 8px;font-size:12px;">
+              <option value="D-T">D-T (14.1 MeV n + 3.5 MeV α)</option>
+              <option value="D-He3">D-He3 (Aneutronic, 95% charged)</option>
+              <option value="p-B11">p-B11 (Aneutronic, 99.8% charged)</option>
+              <option value="D-D">D-D (Catalyzed Deuterium)</option>
+            </select>
+          </div>
+          <div class="ctrl">
             <div class="ctrl-r"><label>Magnetic Field B</label><span class="v" id="v_magB">12.0 T</span></div>
             <input type="range" id="magB" min="2" max="25" step="0.5" value="12"/>
           </div>
@@ -629,6 +638,21 @@
             <div class="ctrl-r"><label>Aux Heating P_aux</label><span class="v" id="v_pAux">45 MW</span></div>
             <input type="range" id="pAux" min="5" max="150" step="5" value="45"/>
           </div>
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn primary" id="fusIgniteBtn" style="flex:1;font-size:11.5px;">Auto-Ignite</button>
+            <button class="btn" id="fusDisruptBtn" style="flex:1;font-size:11.5px;">Quench / Disrupt</button>
+          </div>
+          <div id="fusExtraReadout" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--ink-2);line-height:1.55;"></div>
+        </div>
+
+        <div class="card" id="exoticCard" style="display:none;">
+          <div class="card-hd">
+            <span id="exoticTitle">Exotic System Telemetry</span>
+            <span class="tag PASS" id="exoticTag">NOMINAL</span>
+          </div>
+          <div id="exoticCtrlWrap"></div>
+          <div id="exoticReadout" style="font-family:var(--mono);font-size:11.5px;color:var(--ink-2);line-height:1.6;margin-top:8px;"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;" id="exoticActions"></div>
         </div>
 
         <div class="card">
@@ -1232,21 +1256,24 @@ function evalFusion() {
   const Ti = st.ionT ?? c.ionT ?? 18.0;
   const tau = st.tauE ?? c.tauE ?? 2.4;
   const pAux = st.pAux ?? c.pAux ?? 45.0;
-  const fuel = c.fusFuel || "D-T";
-  // Bosch-Hale calibrated peak-temp reactivity curve
-  const cfgF = fuel === "D-T" ? { tPeak: 22, sigMax: 1.0, nFrac: 0.80, lawson: 3.0 }
-    : (fuel === "D-He3" ? { tPeak: 65, sigMax: 0.24, nFrac: 0.05, lawson: 16.0 }
-    : (fuel === "p-B11" ? { tPeak: 145, sigMax: 0.075, nFrac: 0.002, lawson: 45.0 }
-    : { tPeak: 42, sigMax: 0.14, nFrac: 0.34, lawson: 22.0 }));
+  const fuel = st.fusFuel || c.fusFuel || "D-T";
+  const arch = c.fusArch || "tokamak";
+  const cfgF = fuel === "D-T" ? { tPeak: 22, sigMax: 1.0, nFrac: 0.80, lawson: 3.0, tbr: 1.14 }
+    : (fuel === "D-He3" ? { tPeak: 65, sigMax: 0.24, nFrac: 0.05, lawson: 16.0, tbr: 0 }
+    : (fuel === "p-B11" ? { tPeak: 145, sigMax: 0.075, nFrac: 0.002, lawson: 45.0, tbr: 0 }
+    : { tPeak: 42, sigMax: 0.14, nFrac: 0.34, lawson: 22.0, tbr: 0 }));
   const x = Math.log(Math.max(2, Ti) / cfgF.tPeak);
   const react = cfgF.sigMax * Math.exp(-0.55 * x * x);
-  const n20 = Math.min(8.0, 0.22 * (B * B) / Math.max(8, Ti * 0.45)); // density [1e20 m^-3]
-  const triple = n20 * 0.1 * Ti * tau; // [1e21 keV*s/m^3]
-  const qGain = Math.max(0.05, Math.min(80, (triple / cfgF.lawson) * (react / cfgF.sigMax) * 10.5));
+  const n20 = Math.min(8.0, 0.22 * (B * B) / Math.max(8, Ti * 0.45));
+  const triple = n20 * 0.1 * Ti * tau;
+  const betaN = (n20 * Ti) / Math.max(2, B * B * 0.85); // normalized Troyon beta proxy
+  const disruptionRisk = arch === "tokamak" && (betaN > 3.6 || B < 4.5);
+  const qGain = st.fusQuenched ? 0.0 : Math.max(0.05, Math.min(80, (triple / cfgF.lawson) * (react / cfgF.sigMax) * 10.5));
   const pFusMW = Math.min(4500, pAux * qGain);
   const wallLoad = (pFusMW * cfgF.nFrac) / Math.max(45, 95 * Math.pow(st.power / 500, 0.5));
-  const status = qGain >= 15 ? "IGNITED" : (qGain >= 5 ? "BURNING" : (qGain >= 1 ? "BREAKEVEN" : "DRIVEN"));
-  return { B, Ti, tau, pAux, fuel, n20, triple, qGain, pFusMW, wallLoad, nFrac: cfgF.nFrac, status };
+  const tbr = cfgF.tbr > 0 ? (cfgF.tbr * (0.94 + 0.06 * Math.min(1.5, B / 10))) : 0;
+  const status = st.fusQuenched ? "QUENCHED" : (disruptionRisk ? "DISRUPTION RISK" : (qGain >= 15 ? "IGNITED" : (qGain >= 5 ? "BURNING" : (qGain >= 1 ? "BREAKEVEN" : "DRIVEN"))));
+  return { B, Ti, tau, pAux, fuel, arch, n20, triple, betaN, disruptionRisk, tbr, qGain, pFusMW, wallLoad, nFrac: cfgF.nFrac, status };
 }
 
 function drawFusionPlasma(ctx, w, h, fus, isDark) {
@@ -1776,15 +1803,24 @@ function renderAll() {
   if ($("fusionCard")) $("fusionCard").style.display = isFus ? "block" : "none";
   const fusNow = isFus ? evalFusion() : null;
   if (fusNow) {
+    if ($("fusFuelSelect")) $("fusFuelSelect").value = fusNow.fuel;
+    if ($("v_fusFuel")) $("v_fusFuel").textContent = fusNow.fuel;
     if ($("v_magB")) $("v_magB").textContent = `${fusNow.B.toFixed(1)} T`;
     if ($("v_ionT")) $("v_ionT").textContent = `${Math.round(fusNow.Ti)} keV`;
     if ($("v_tauE")) $("v_tauE").textContent = `${fusNow.tau.toFixed(1)} s`;
     if ($("v_pAux")) $("v_pAux").textContent = `${Math.round(fusNow.pAux)} MW`;
     if ($("fusIgnTag")) {
-      $("fusIgnTag").className = "tag " + (fusNow.qGain >= 5 ? "PASS" : (fusNow.qGain >= 1 ? "WARN" : "FAIL"));
+      $("fusIgnTag").className = "tag " + (fusNow.disruptionRisk || st.fusQuenched ? "FAIL" : (fusNow.qGain >= 5 ? "PASS" : (fusNow.qGain >= 1 ? "WARN" : "FAIL")));
       $("fusIgnTag").textContent = `${fusNow.status} (Q=${fusNow.qGain.toFixed(1)})`;
     }
+    if ($("fusExtraReadout")) {
+      const tbrTxt = fusNow.tbr > 0 ? `TBR: <b>${fusNow.tbr.toFixed(2)}</b> (Self-Sufficient)` : `TBR: <b>N/A (Aneutronic)</b>`;
+      const stabTxt = fusNow.arch === "stellarator" ? `Stability: <b style="color:var(--green);">Disruption-Free 3D Coils</b>`
+        : (fusNow.disruptionRisk ? `Stability: <b style="color:var(--red);">Troyon β_N=${fusNow.betaN.toFixed(2)} RISK</b>` : `Stability: <b>β_N=${fusNow.betaN.toFixed(2)} (Nominal)</b>`);
+      $("fusExtraReadout").innerHTML = `${tbrTxt}<br/>${stabTxt}<br/>Density: <b>${fusNow.n20.toFixed(2)}×10²⁰ m⁻³</b> · Charged α: <b>${Math.round((1-fusNow.nFrac)*100)}%</b>`;
+    }
   }
+  renderExoticCard(res);
 
   $("asmBar").classList.toggle("show", !isFus && viewMode === "map2d");
   $("pinBar").classList.toggle("show", !isFus && viewMode === "pin17");
@@ -2335,8 +2371,80 @@ rebuildReactorSelect();
 rSel.onchange = e => { const r = REACTORS.find(x => x.id === e.target.value); if (r) loadReactor(r); };
 
 ["magB", "ionT", "tauE", "pAux"].forEach(k => {
-  if ($(k)) $(k).addEventListener("input", e => { st[k] = parseFloat(e.target.value); renderAll(); });
+  if ($(k)) $(k).addEventListener("input", e => { st.fusQuenched = false; st[k] = parseFloat(e.target.value); renderAll(); });
 });
+if ($("fusFuelSelect")) $("fusFuelSelect").onchange = e => {
+  st.fusQuenched = false; st.fusFuel = e.target.value; renderAll();
+  showToast(`Switched fusion fuel cycle to ${st.fusFuel}`);
+};
+if ($("fusIgniteBtn")) $("fusIgniteBtn").onclick = () => {
+  st.fusQuenched = false;
+  const f = st.fusFuel || curReactor.cfg.fusFuel || "D-T";
+  st.ionT = f === "p-B11" ? 148 : (f === "D-He3" ? 65 : (f === "D-D" ? 44 : 22));
+  st.magB = f === "p-B11" ? 21 : (f === "D-He3" ? 14 : 13.5);
+  st.tauE = f === "p-B11" ? 7.5 : (f === "D-He3" ? 4.8 : 3.2);
+  ["magB","ionT","tauE"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+  renderAll(); showToast(`Plasma tuned for ${f} ignition`);
+};
+if ($("fusDisruptBtn")) $("fusDisruptBtn").onclick = () => {
+  st.fusQuenched = !st.fusQuenched;
+  renderAll();
+  showToast(st.fusQuenched ? "Plasma Quenched (0 MWth) - click Auto-Ignite to restart" : "Plasma restored");
+};
+
+let exoticState = { adsBeamMa: 14.0, twrWavePct: 35, spaceSinkK: 200 };
+function renderExoticCard(res) {
+  const card = $("exoticCard");
+  if (!card) return;
+  const id = curReactor.id;
+  const isEx = ["ntr_mars", "lightbulb", "kilopower", "ads", "twr_fast"].includes(id);
+  card.style.display = isEx ? "block" : "none";
+  if (!isEx) return;
+  const title = $("exoticTitle"), tag = $("exoticTag"), rd = $("exoticReadout"), act = $("exoticActions");
+  if (id === "ntr_mars" || id === "lightbulb") {
+    const isGas = id === "lightbulb";
+    const tChamberK = Math.round((isGas ? 14000 : 2750) * Math.max(0.25, dyn.pRel));
+    const isp = Math.round((isGas ? 1950 : 905) * Math.sqrt(Math.max(0.2, dyn.pRel)));
+    const mdot = (res.liveMW / (isGas ? 48 : 22)).toFixed(1);
+    const thrustKN = ((parseFloat(mdot) * isp * 9.81) / 1000).toFixed(1);
+    const marsDays = Math.max(78, Math.round(240 * (900 / Math.max(400, isp))));
+    title.textContent = isGas ? "Gas-Core Propulsion" : "Mars NTR Propulsion";
+    tag.className = "tag PASS"; tag.textContent = `Isp ${isp} s`;
+    rd.innerHTML = `Thrust: <b>${thrustKN} kN</b> · H₂ Flow: <b>${mdot} kg/s</b><br/>Chamber: <b>${tChamberK} K</b> · Mars Transit: <b>~${marsDays} d</b>`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">Full Mars Burn</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Coast Throttle</button>`;
+    $("exBtn1").onclick = () => { st.banks = [228,228,228,210]; dyn.pRel = 1.05; renderAll(); showToast("Mars Trans-Injection Burn active"); };
+    $("exBtn2").onclick = () => { st.banks[3] = 95; dyn.pRel = 0.25; renderAll(); showToast("Throttled down for interplanetary coast"); };
+  } else if (id === "kilopower") {
+    const kWe = (res.liveMW * 280).toFixed(1);
+    const radArea = Math.max(4, (res.liveMW * 1.8 * (260 / Math.max(40, exoticState.spaceSinkK)))).toFixed(1);
+    title.textContent = "0g Space Heat-Pipe Power";
+    tag.className = "tag PASS"; tag.textContent = `${kWe} kWe`;
+    rd.innerHTML = `Stirling Output: <b>${kWe} kWe</b> (28% eff)<br/>Sink Temp: <b>${exoticState.spaceSinkK} K</b> · Radiator: <b>${radArea} m²</b>`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">Lunar Night (40 K)</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Daylight (250 K)</button>`;
+    $("exBtn1").onclick = () => { exoticState.spaceSinkK = 40; renderAll(); showToast("Deep-space / Lunar Night 40 K radiator boost"); };
+    $("exBtn2").onclick = () => { exoticState.spaceSinkK = 250; renderAll(); showToast("Daylight 250 K thermal sink"); };
+  } else if (id === "ads") {
+    const gain = (1 / Math.max(0.01, 1 - res.keff)).toFixed(1);
+    const spall = (exoticState.adsBeamMa * 0.18).toFixed(2);
+    const burnKgYr = Math.round(res.liveMW * 0.31 * (exoticState.adsBeamMa / 14));
+    title.textContent = "1 GeV Accelerator Spallation";
+    tag.className = "tag " + (exoticState.adsBeamMa > 0 ? "PASS" : "WARN");
+    tag.textContent = exoticState.adsBeamMa > 0 ? `${exoticState.adsBeamMa.toFixed(1)} mA BEAM` : "BEAM OFF (SAFE)";
+    rd.innerHTML = `Spallation Src: <b>${spall}×10¹⁷ n/s</b> · Subcrit Gain: <b>${gain}×</b><br/>MA Transmutation: <b>${burnKgYr} kg/yr</b>`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">Beam 14 mA</button><button class="btn scram" id="exBtn2" style="flex:1;font-size:11.5px;">Beam Trip (0 mA)</button>`;
+    $("exBtn1").onclick = () => { exoticState.adsBeamMa = 14.0; dyn.pRel = 1.0; renderAll(); showToast("1 GeV proton beam restored (14 mA)"); };
+    $("exBtn2").onclick = () => { exoticState.adsBeamMa = 0.0; dyn.pRel = 0.02; renderAll(); showToast("Beam tripped: instant passive subcritical shutdown"); };
+  } else if (id === "twr_fast") {
+    const br = (1.16 + (st.enrich - 14.5) * 0.02).toFixed(2);
+    const yrsLeft = Math.max(0, Math.round((100 - exoticState.twrWavePct) * 0.6));
+    title.textContent = "Breed-and-Burn Wave";
+    tag.className = "tag PASS"; tag.textContent = `BR = ${br}`;
+    rd.innerHTML = `Burn Wave Front: <b>${exoticState.twrWavePct}%</b> of core<br/>Unrefueled Life Left: <b>~${yrsLeft} years</b>`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">Advance Wave +10 yr</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Reset Wave</button>`;
+    $("exBtn1").onclick = () => { exoticState.twrWavePct = Math.min(98, exoticState.twrWavePct + 16); st.burnup = Math.min(60, st.burnup + 4.5); $("burnup").value = st.burnup.toFixed(1); renderAll(); showToast(`TWR wave advanced to ${exoticState.twrWavePct}%`); };
+    $("exBtn2").onclick = () => { exoticState.twrWavePct = 15; st.burnup = 20; $("burnup").value = "20.0"; renderAll(); showToast("TWR wave reset to fresh ignition zone"); };
+  }
+}
 
 // Custom & Exotic Reactor Builder Modal
 function syncBuilderFields() {
