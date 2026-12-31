@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>INCOGNITA Core — Nuclear Reactor Engineering Studio</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --subtle: #f1f5f9;
+    --border: #e2e8f0;
+    --border-hi: #cbd5e1;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --green: #047857;
+    --green-bg: #ecfdf5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+    font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+
+  .gold-bar {
+    background: #fef3c7; border-bottom: 1px solid #f59e0b; color: #78350f;
+    padding: 5px 20px; font-size: 11px; font-weight: 600; text-align: center;
+  }
+
+  .header {
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 10px 22px; display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 40;
+  }
+  .h-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.3px; }
+  .logo-sq {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--ink); color: #fff;
+    display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  }
+  .nav-tabs {
+    display: inline-flex; background: var(--subtle); padding: 3px; border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .nav-tabs button {
+    border: none; background: transparent; color: var(--muted); font-size: 12.5px;
+    font-weight: 600; padding: 6px 13px; border-radius: 6px; cursor: pointer;
+  }
+  .nav-tabs button.active {
+    background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+  }
+  .h-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  select {
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--border-hi); border-radius: 7px;
+    padding: 6px 10px; cursor: pointer;
+  }
+  .btn {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border-hi);
+    background: var(--panel); color: var(--ink); cursor: pointer;
+  }
+  .btn:hover { background: var(--subtle); }
+  .btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #1e40af; }
+  .btn.scram { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
+  .btn.scram:hover { background: #b91c1c; }
+
+  .seg { display: inline-flex; border: 1px solid var(--border-hi); border-radius: 7px; overflow: hidden; background: var(--panel); }
+  .seg button {
+    border: none; background: transparent; color: var(--ink-2); font-size: 12px;
+    font-weight: 600; padding: 6px 10px; cursor: pointer; border-right: 1px solid var(--border);
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button.active { background: var(--ink); color: #fff; }
+
+  .clock-pill {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    background: var(--subtle); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 7px; color: var(--ink);
+  }
+
+  .wrap { max-width: 1580px; margin: 0 auto; padding: 18px 22px 40px 22px; }
+  .ws-pane { display: none; }
+  .ws-pane.active { display: block; }
+
+  .alarm {
+    display: none; background: var(--red-bg); border: 1px solid #fca5a5; color: var(--red);
+    padding: 9px 14px; border-radius: 9px; margin-bottom: 14px;
+    font-weight: 700; font-size: 12.5px; align-items: center; justify-content: space-between;
+  }
+  .alarm.show { display: flex; }
+
+  .grid-main {
+    display: grid; grid-template-columns: 280px minmax(0, 1fr) 310px; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1180px) { .grid-main { grid-template-columns: 260px minmax(0, 1fr); } .col-r { grid-column: 1 / -1; } }
+  @media (max-width: 800px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+    padding: 15px 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .card-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; font-size: 12px; font-weight: 700; color: var(--ink-2);
+    text-transform: uppercase; letter-spacing: 0.45px;
+  }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .kpi .kl { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi .kv {
+    font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 19px;
+    font-weight: 800; margin-top: 2px; white-space: nowrap;
+  }
+  .kpi .ks { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 1px; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); } .acc { color: var(--blue); }
+
+  .banks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+  .bank {
+    background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 4px; text-align: center;
+  }
+  .bank-n { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+  .rod-t {
+    height: 92px; width: 12px; margin: 0 auto 5px auto; background: #e2e8f0;
+    border-radius: 3px; position: relative; overflow: hidden; border: 1px solid var(--border-hi);
+  }
+  .rod-f { position: absolute; top: 0; left: 0; right: 0; background: #1e293b; }
+  .bank-s { font-family: var(--mono); font-size: 10.5px; font-weight: 700; }
+  .bank input[type="range"] { width: 100%; margin-top: 3px; }
+
+  .ctrl { margin-bottom: 12px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-r { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .ctrl label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .ctrl .v { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .ctrl.disabled { opacity: 0.4; pointer-events: none; }
+  input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+
+  details.adv {
+    border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;
+  }
+  details.adv summary {
+    font-size: 12px; font-weight: 700; color: var(--blue); cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.adv[open] summary { margin-bottom: 12px; }
+
+  .stage-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .sub-bar {
+    display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 10px; margin-bottom: 10px; background: var(--subtle);
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .sub-bar.show { display: flex; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  .canvas-box {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff;
+  }
+  canvas#coreView { width: 100%; height: 470px; display: block; }
+  .canvas-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-top: 1px solid var(--border); background: var(--subtle);
+    font-size: 11.5px; color: var(--muted); flex-wrap: wrap;
+  }
+  .grad {
+    display: inline-block; width: 96px; height: 8px; border-radius: 2px; vertical-align: middle; margin: 0 6px;
+    background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #10b981, #f59e0b, #dc2626);
+  }
+
+  .pin-modal {
+    display: none; position: fixed; z-index: 55; width: 285px;
+    background: #ffffff; border: 1.5px solid #93c5fd;
+    border-radius: 11px; padding: 13px 14px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  }
+  .pin-modal.show { display: block; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+  .kv-item { background: #fff; border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+  .kv-item .k { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .kv-item .val { font-family: var(--mono); font-size: 12.5px; font-weight: 700; margin-top: 1px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; font-weight: 600; }
+  td.num { font-family: var(--mono); text-align: right; font-weight: 600; }
+
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  }
+  .tag.PASS { background: var(--green-bg); color: var(--green); }
+  .tag.WARN { background: var(--amber-bg); color: var(--amber); }
+  .tag.FAIL { background: var(--red-bg); color: var(--red); }
+
+  .ops-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .ops-grid { grid-template-columns: 1fr; } }
+  svg.plot { width: 100%; height: auto; display: block; background: #fff; }
+  .code-out {
+    background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    max-height: 380px; overflow: auto; white-space: pre;
+  }
+  .toast {
+    position: fixed; bottom: 18px; right: 20px; z-index: 60;
+    background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+  }
+  .toast.show { opacity: 1; }
+  .intro-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .intro-backdrop.hidden { display: none; }
+  .intro-card {
+    background: #ffffff; border: 1px solid var(--border-hi); border-radius: 14px;
+    max-width: 540px; width: 100%; padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  }
+  .intro-badge {
+    display: inline-block; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .intro-card h2 { margin: 0 0 8px 0; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+  .intro-card p { margin: 0 0 11px 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+  .intro-card ul { margin: 0 0 16px 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .intro-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="intro-backdrop" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-card">
+    <span class="intro-badge">RESEARCH &amp; EDUCATIONAL PREVIEW</span>
+    <h2 id="introTitle">Welcome to INCOGNITA Reactor Studio</h2>
+    <p>An interactive nuclear reactor core physics and operations simulator for exploring how commercial and advanced reactors behave.</p>
+    <ul>
+      <li><strong>Real reactor workflows:</strong> Move control rod banks (A–D), trim criticality, run 18/24-month fuel cycles &amp; 1/3-core refueling outages, inspect 2D/3D cores, and double-click any assembly to edit individual fuel pins &amp; enrichments.</li>
+      <li><strong>Limits &amp; disclaimer:</strong> Not NRC-qualified and not for safety-basis or licensed reactor design. Runs fast browser physics in the public preview (with optional local <code>INCOGNITA-Core</code> Rust V9.0 solver acceleration).</li>
+      <li><strong>Safety bounds:</strong> Strictly peaceful commercial bounds (&lt;20% U-235 LEU/HALEU); 21/21 proliferation safety bans enforced.</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:0;">Do you understand these limitations and wish to proceed?</p>
+    <div class="intro-actions">
+      <a class="btn" href="./" style="text-decoration:none;">Return to Site</a>
+      <button class="btn primary" id="introProceedBtn" style="padding:8px 16px;font-size:13px;">I Understand &mdash; Proceed &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div class="gold-bar">
+  RESEARCH &amp; EDUCATIONAL USE ONLY &mdash; Not NRC-qualified or for safety-basis / licensed reactor design. Strictly peaceful bounds (&lt;20% U-235 LEU/HALEU); 21/21 proliferation safety bans enforced.
+</div>
+
+<header class="header">
+  <div class="h-left">
+    <div class="logo"><div class="logo-sq">IN</div>INCOGNITA Core</div>
+    <select id="reactorSelect" title="Choose reactor type"></select>
+    <div class="nav-tabs" id="wsTabs">
+      <button data-ws="ws_core" class="active">Core &amp; Pins</button>
+      <button data-ws="ws_ops">Operations &amp; Cycles</button>
+      <button data-ws="ws_files">Import / Export</button>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="seg">
+      <button id="hdrResetTimeBtn" title="Reset time to T+ 00:00:00 (keeps core edits)">&#8634;</button>
+      <button id="stepBackBtn" title="Rewind 1 step">&#9664;</button>
+      <button id="playBtn">&#9654; Play</button>
+      <button id="pauseBtn" class="active">&#10074;&#10074; Pause</button>
+    </div>
+    <input type="range" id="timeScrub" min="0" max="0" value="0" title="Scrub simulation timeline" style="width:90px;margin:0;"/>
+    <select id="speedSelect" style="padding:5px 8px;font-size:12px;">
+      <option value="1">1&times; Real-Time</option>
+      <option value="10">10&times; Fast</option>
+      <option value="3600">1h/s (Xe-135)</option>
+      <option value="86400">1d/s (Daily)</option>
+      <option value="2592000">1mo/s (Cycle)</option>
+    </select>
+    <button class="btn" id="hdrJump18Btn" title="Jump forward 18 months (1 fuel cycle)" style="padding:5px 9px;">+18m</button>
+    <button class="btn" id="hdrJump24Btn" title="Jump forward 24 months (1 fuel cycle)" style="padding:5px 9px;">+24m</button>
+    <span class="clock-pill" id="simClock">T+ 00:00:00</span>
+    <span class="tag PASS" id="solverPill" style="display:none;">V9.0 Live</span>
+    <button class="btn scram" id="scramTopBtn">SCRAM</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="alarm" id="alarmBanner">
+    <span id="alarmText">RPS TRIP CONDITION</span>
+    <button class="btn scram" id="alarmScramBtn">Insert All Rods</button>
+  </div>
+
+  <section id="ws_core" class="ws-pane active">
+    <div class="grid-main">
+      <aside>
+        <div class="card">
+          <div class="card-hd">
+            <span>Control Rods (0–228)</span>
+            <button class="btn" id="allOutBtn" style="padding:2px 7px;font-size:11px;">ARO</button>
+          </div>
+          <div class="banks" id="bankGrid"></div>
+          <button class="btn primary" id="critBtn" style="width:100%;">Trim to Critical (k = 1.0000)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <span>Core Controls</span>
+            <button class="btn active" id="autoCtrlBtn" style="padding:2px 7px;font-size:10.5px;">Auto Trim: ON</button>
+          </div>
+          <div class="ctrl" id="boronCtrl">
+            <div class="ctrl-r"><label>Soluble Boron</label><span class="v" id="v_boron">950 ppm</span></div>
+            <input type="range" id="boron" min="0" max="2200" step="10" value="950"/>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Avg U-235 Enrichment</label><span class="v" id="v_enrich">4.20 wt%</span></div>
+            <input type="range" id="enrich" min="0.71" max="19.75" step="0.05" value="4.20"/>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-r"><label>Primary Coolant Flow</label><span class="v" id="v_flow">100 %</span></div>
+            <input type="range" id="flow" min="10" max="120" step="1" value="100"/>
+          </div>
+
+          <details class="adv">
+            <summary>Advanced Parameters <span>&#9662;</span></summary>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>Rated Thermal Power</label><span class="v" id="v_power">3411 MW</span></div>
+              <input type="range" id="power" min="10" max="4500" step="10" value="3411"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>Core Burnup</label><span class="v" id="v_burnup">12.0 GWd/t</span></div>
+              <input type="range" id="burnup" min="0" max="60" step="0.5" value="12"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>Burnable Poison (Gd₂O₃)</label><span class="v" id="v_bp">4.0 wt%</span></div>
+              <input type="range" id="bp" min="0" max="10" step="0.5" value="4.0"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>Lattice P/D Ratio</label><span class="v" id="v_pd">1.33</span></div>
+              <input type="range" id="pd" min="1.08" max="1.65" step="0.01" value="1.33"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>Coolant Inlet Temp</label><span class="v" id="v_tin">292 °C</span></div>
+              <input type="range" id="tin" min="180" max="750" step="2" value="292"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-r"><label>System Pressure</label><span class="v" id="v_press">15.5 MPa</span></div>
+              <input type="range" id="press" min="0.1" max="18.0" step="0.1" value="15.5"/>
+            </div>
+          </details>
+        </div>
+      </aside>
+
+      <main>
+        <div class="kpis" id="kpiStrip"></div>
+
+        <div class="card" style="padding:14px;">
+          <div class="stage-bar">
+            <div class="seg" id="viewSeg">
+              <button data-v="map2d" class="active">2D Core</button>
+              <button data-v="core3d">3D Cutaway</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <select id="layerSelect" style="padding:5px 8px;font-size:12px;">
+                <option value="power">Color: Relative Power (F_ΔH)</option>
+                <option value="flux">Color: Live Thermal Flux</option>
+                <option value="enrich">Color: Enrichment</option>
+                <option value="temp">Color: Exit Temp (°C)</option>
+              </select>
+              <button class="btn active" id="symBtn" style="padding:5px 8px;font-size:11.5px;">1/4 Mirror: ON</button>
+            </div>
+          </div>
+
+          <div class="sub-bar show" id="asmBar">
+            <select id="asmBrushSelect" style="padding:4px 8px;font-size:11.5px;">
+              <option value="inspect">Click Mode: Inspect Assembly</option>
+              <option value="T1">Paint: T1 Fresh 4.95% + 16-Gd</option>
+              <option value="T2">Paint: T2 Fresh 4.50% + 8-Gd</option>
+              <option value="T3">Paint: T3 Once-Burned (20 GWd/t)</option>
+              <option value="T4">Paint: T4 Twice-Burned Edge (38 GWd/t)</option>
+            </select>
+            <button class="btn primary" id="adjointOptBtn" title="Low-leakage shuffle: puts twice-burned fuel on the edge to shield the vessel and checkerboards fresh fuel inside to flatten hot spots" style="padding:4px 9px;font-size:11.5px;">Auto-Balance Core</button>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Double-click any assembly to edit pins</span>
+            <button class="btn" id="clearEditsBtn" style="padding:4px 8px;font-size:11.5px;margin-left:auto;">Reset Map</button>
+          </div>
+
+          <div class="sub-bar" id="pinBar">
+            <button class="btn" id="pinBackBtn" style="padding:4px 9px;font-size:11.5px;">&larr; Back to 2D Core</button>
+            <span style="font-size:11.5px;font-weight:700;color:var(--ink-2);" id="pinBarLabel">17×17 Pin Lattice</span>
+            <span style="margin-left:auto;display:flex;gap:5px;">
+              <button class="btn" id="patZoned" style="padding:4px 8px;font-size:11px;">Corner-Low Enr</button>
+              <button class="btn" id="patGd16" style="padding:4px 8px;font-size:11px;">16-Gd Pattern</button>
+              <button class="btn" id="patClear" style="padding:4px 8px;font-size:11px;">Clear Pins</button>
+            </span>
+          </div>
+
+          <div class="sub-bar" id="camBar">
+            <button class="btn" id="camIso" style="padding:4px 8px;font-size:11.5px;">Isometric</button>
+            <button class="btn" id="camTop" style="padding:4px 8px;font-size:11.5px;">Top-Down (90°)</button>
+            <button class="btn" id="camSide" style="padding:4px 8px;font-size:11.5px;">Side (0°)</button>
+            <button class="btn" id="camUnder" style="padding:4px 8px;font-size:11.5px;">Bottom-Up</button>
+            <button class="btn" id="camZoomReset" style="padding:4px 8px;font-size:11.5px;margin-left:auto;">Reset Zoom</button>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="coreView"></canvas>
+            <div class="canvas-foot">
+              <span id="legendText">Click an assembly to inspect &middot; Double-click any assembly to edit its pins</span>
+              <span><span id="legMin">0.35</span><span class="grad"></span><span id="legMax">1.55</span></span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="col-r">
+        <div class="pin-modal" id="pinModal">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13px;color:var(--blue);" id="pinInspTitle">Pin Editor</strong>
+            <button class="btn" id="pinCloseBtn" style="padding:2px 7px;font-size:11px;">Done</button>
+          </div>
+          <div class="seg" id="pinInspType" style="width:100%;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:10px;">
+            <button data-pt="fuel" class="active">Fuel</button>
+            <button data-pt="bp">Gd₂O₃</button>
+            <button data-pt="rod">Rod</button>
+            <button data-pt="water">Water</button>
+          </div>
+          <div class="ctrl" id="pinInspEnrWrap">
+            <div class="ctrl-r"><label>Rod Enrichment (U-235)</label><span class="v" id="pinInspEnrVal">4.20 wt%</span></div>
+            <input type="range" id="pinInspEnrRange" min="0.71" max="19.75" step="0.05" value="4.20"/>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-item"><div class="k">Pin Power</div><div class="val" id="pinKvPow">1.05×</div></div>
+            <div class="kv-item"><div class="k">Linear Heat</div><div class="val" id="pinKvLhr">18.4 kW/m</div></div>
+            <div class="kv-item"><div class="k">Centerline T</div><div class="val" id="pinKvTemp">940 °C</div></div>
+            <div class="kv-item"><div class="k">Pellet / Clad</div><div class="val">8.19mm Zr-4</div></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn primary" id="pinApplySymBtn" style="flex:1;font-size:11.5px;">Mirror 1/8 Octant</button>
+            <button class="btn" id="pinResetOneBtn" style="font-size:11.5px;">Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <span>Selected Assembly</span>
+            <span class="clock-pill" id="cycleBadge" style="padding:2px 7px;font-size:10.5px;">Cycle 1</span>
+          </div>
+          <div id="asmInspector" style="font-size:12.5px;color:var(--ink-2);margin-bottom:10px;"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn primary" id="btnEditPins" style="flex:1;">Open Pin Lattice &rarr;</button>
+            <button class="btn" id="btnAsmRod">Cycle Rod</button>
+            <button class="btn" id="btnAsmZone">Zone</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <details open>
+            <summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:0.45px;">
+              <span>Safety Envelope &#9662;</span>
+              <span class="tag PASS" id="overallGateTag">9/9 PASS</span>
+            </summary>
+            <table style="margin-top:10px;"><tbody id="limitsTable"></tbody></table>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="ws_ops" class="ws-pane">
+    <div class="card">
+      <div class="card-hd">
+        <span>Fuel Cycle &amp; Control-Room Transients</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="periodReadout">Period T: &infin; s</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn" id="jump18Btn">Jump +18 Months (EOC)</button>
+        <button class="btn" id="jump24Btn">Jump +24 Months (EOC)</button>
+        <button class="btn primary" id="refuelBtn">Refuel Outage (Swap 1/3 Core)</button>
+        <button class="btn" id="run3CycBtn">Run 3-Cycle Campaign (54 mo)</button>
+        <span style="width:1px;background:var(--border);margin:0 4px;"></span>
+        <button class="btn" id="scnRIA">Rod Ejection (RIA)</button>
+        <button class="btn" id="scnLOFA">Loss of Flow (LOFA)</button>
+        <button class="btn" id="scnLoad">Load Follow 100&rarr;50%</button>
+        <button class="btn" id="resetSimBtn" style="margin-left:auto;">Reset Steady</button>
+      </div>
+      <svg id="stripChart" viewBox="0 0 960 190" class="plot"></svg>
+    </div>
+
+    <div class="ops-grid">
+      <div class="card">
+        <div class="card-hd"><span>Axial Flux &amp; Coolant Temperature</span></div>
+        <svg id="plotAxial" viewBox="0 0 460 210" class="plot"></svg>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>Control Rod Integral Worth (S-Curve)</span></div>
+        <svg id="plotWorth" viewBox="0 0 460 210" class="plot"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>Reactivity Balance &amp; Kinetics</span></div>
+      <table><tbody id="kinTable"></tbody></table>
+    </div>
+  </section>
+
+  <section id="ws_files" class="ws-pane">
+    <div class="ops-grid">
+      <div class="card">
+        <div class="card-hd"><span>Import Existing Reactor Deck</span></div>
+        <p style="margin:0 0 12px 0;color:var(--muted);">Load an MCNP (<code>.inp</code>), Serpent 2 (<code>.serp</code>), OpenMC (<code>.xml</code>), or INCOGNITA (<code>.json</code>) deck. Peaceful-use safety filter blocks banned isotopes automatically.</p>
+        <input type="file" id="importFile" accept=".inp,.i,.mcnp,.serp,.xml,.json,.txt" style="display:none;"/>
+        <button class="btn primary" id="importBtn">Choose File to Import...</button>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>Download Starter Templates</span></div>
+        <p style="margin:0 0 12px 0;color:var(--muted);">Generated live from your current reactor settings — edit in any text editor or re-import directly.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="dlMcnp">MCNP (.inp)</button>
+          <button class="btn" id="dlSerp">Serpent 2 (.serp)</button>
+          <button class="btn" id="dlOpenmc">OpenMC (.xml)</button>
+          <button class="btn" id="dlJson">INCOGNITA (.json)</button>
+          <button class="btn" id="exportBtn">Copy JSON</button>
+          <a class="btn" href="./" style="text-decoration:none;">Back to incognitanuclear.org</a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span>Live INCOGNITA-Core Input Deck (JSON)</span></div>
+      <div class="code-out" id="jsonOut"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const REACTORS = [
+  { id:"pwr",  name:"PWR (17×17 Commercial)", group:"Commercial",
+    cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1150,1250,1350,1450], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false } },
+  { id:"bwr",  name:"BWR (10×10 Boiling Water)", group:"Commercial",
+    cfg:{ power:3926, boron:0, enrich:3.90, burnup:14.0, bp:5.0, pd:1.29, tin:278, press:7.1, flow:100, banks:[228,220,195,145], coolant:"Boiling H₂O (7.1 MPa)", fuel:"UO₂ + Gd₂O₃", alphaD:-2.5, alphaM:-38.0, beta:600, kBase:1.145, borWorth:0.0, rodWorth:[1400,1500,1600,1750], meltC:2800, cladLimitC:360, hActive:3.71, isBWR:true } },
+  { id:"smr",  name:"Integral SMR (15×15)", group:"Commercial",
+    cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1300,1350,1450,1550], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false } },
+  { id:"candu", name:"CANDU (37-Pin Heavy Water)", group:"Commercial",
+    cfg:{ power:2064, boron:0, enrich:0.71, burnup:7.5, bp:0.0, pd:1.45, tin:266, press:10.0, flow:100, banks:[228,228,215,155], coolant:"D₂O (10.0 MPa)", fuel:"Natural UO₂", alphaD:-1.4, alphaM:-4.5, beta:580, kBase:1.055, borWorth:0.0, rodWorth:[850,900,1100,1200], meltC:2800, cladLimitC:350, hActive:5.94, isBWR:false } },
+  { id:"sfr",  name:"Sodium Fast Reactor (SFR)", group:"Commercial",
+    cfg:{ power:1000, boron:0, enrich:15.50, burnup:25.0, bp:0.0, pd:1.18, tin:395, press:0.15, flow:100, banks:[228,228,200,158], coolant:"Liquid Na (0.15 MPa)", fuel:"U-10Zr (HALEU)", alphaD:-0.85, alphaM:-0.4, beta:490, kBase:1.115, borWorth:0.0, rodWorth:[1600,1650,1750,1900], meltC:1180, cladLimitC:650, hActive:1.05, isBWR:false } },
+  { id:"htgr", name:"HTGR (Prismatic TRISO)", group:"Commercial",
+    cfg:{ power:600, boron:0, enrich:14.00, burnup:30.0, bp:2.0, pd:1.42, tin:322, press:6.4, flow:100, banks:[228,228,198,162], coolant:"Helium (6.4 MPa)", fuel:"TRISO UCO", alphaD:-4.6, alphaM:-2.2, beta:615, kBase:1.125, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1800, cladLimitC:1250, hActive:7.93, isBWR:false } },
+  { id:"msr",  name:"Molten Salt Reactor (MSR)", group:"Commercial",
+    cfg:{ power:450, boron:0, enrich:12.00, burnup:18.0, bp:0.0, pd:1.38, tin:560, press:0.20, flow:100, banks:[228,228,205,170], coolant:"FLiBe Salt (0.2 MPa)", fuel:"UF₄ in FLiBe", alphaD:-3.9, alphaM:-3.4, beta:430, kBase:1.110, borWorth:0.0, rodWorth:[1400,1450,1550,1650], meltC:1400, cladLimitC:760, hActive:3.00, isBWR:false } },
+  { id:"kilopower", name:"0g Space Kilopower (Heat-Pipe)", group:"Experimental",
+    cfg:{ power:50, boron:0, enrich:19.75, burnup:2.0, bp:0.0, pd:1.15, tin:680, press:0.10, flow:100, banks:[228,228,180,150], coolant:"Na Heat-Pipes (0g)", fuel:"HALEU UN", alphaD:-3.1, alphaM:-1.2, beta:660, kBase:1.090, borWorth:0.0, rodWorth:[1200,1200,1400,1600], meltC:2400, cladLimitC:1150, hActive:0.45, isBWR:false } },
+  { id:"lightbulb", name:"0g Gas-Core NTP (H₂)", group:"Experimental",
+    cfg:{ power:1500, boron:0, enrich:19.75, burnup:1.0, bp:0.0, pd:1.50, tin:400, press:12.0, flow:100, banks:[228,228,195,155], coolant:"H₂ Propellant (0g)", fuel:"Gas-Core U-Plasma", alphaD:-5.5, alphaM:-1.0, beta:630, kBase:1.105, borWorth:0.0, rodWorth:[1300,1300,1500,1650], meltC:3800, cladLimitC:1800, hActive:1.80, isBWR:false } },
+  { id:"ads", name:"Subcritical ADS Waste Burner", group:"Experimental",
+    cfg:{ power:800, boron:0, enrich:12.00, burnup:15.0, bp:0.0, pd:1.22, tin:320, press:0.20, flow:100, banks:[228,228,228,228], coolant:"Pb-Bi Eutectic", fuel:"ADS Transmutation", alphaD:-2.6, alphaM:-0.6, beta:420, kBase:0.955, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:1550, cladLimitC:600, hActive:1.20, isBWR:false } },
+  { id:"hts_fusion", name:"Compact HTS Fusion Shield", group:"Experimental",
+    cfg:{ power:500, boron:0, enrich:0.71, burnup:5.0, bp:0.0, pd:1.30, tin:350, press:8.0, flow:100, banks:[228,228,228,228], coolant:"Helium (8.0 MPa)", fuel:"D-T 14.1 MeV Shield", alphaD:-1.5, alphaM:0.0, beta:0, kBase:0.0, borWorth:0.0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.00, isBWR:false } }
+];
+
+const ASM_TPLS = {
+  T1: { enr:4.95, burn:0.0, boost:1.10, zone:3 },
+  T2: { enr:4.50, burn:0.0, boost:1.05, zone:3 },
+  T3: { enr:3.80, burn:20.0, boost:0.97, zone:2 },
+  T4: { enr:2.80, burn:38.0, boost:0.78, zone:1 }
+};
+
+const BANK_NAMES = ["Bank A", "Bank B", "Bank C", "Bank D"];
+const GRID_N = 15;
+const BETA_FRAC = [0.033, 0.219, 0.196, 0.395, 0.115, 0.042];
+const LAMBDA_G = [0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01];
+const $ = id => document.getElementById(id);
+
+let curReactor = REACTORS[0];
+let st = JSON.parse(JSON.stringify(curReactor.cfg));
+let viewMode = "map2d";
+let layerMode = "power";
+let symQuarter = true;
+let asmBrush = "inspect";
+let selectedCell = { r: 7, c: 7 };
+let selectedPinKey = null;
+let hoverPinInfo = "";
+let customRods = {}, customZones = {}, customPins = {}, pinEnrich = {}, customTpl = {};
+let camYaw = 0.62, camPitch = 0.45, camZoom = 1.0, drag = false, dx0 = 0, dy0 = 0;
+let cellsCache = [], pinHits = [];
+
+let simRunning = false;
+let simSpeed = 1;
+let simTimeS = 0;
+let autoControl = true;
+let cycleNum = 1;
+let batchBurn = [24.0, 12.0, 0.0];
+let totalDischarged = 0;
+let dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tFuel: 560, tMod: 309, I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
+let hist = [];
+let snapshots = [];
+let activeScenario = null;
+
+function pushSnapshot() {
+  snapshots.push({
+    simTimeS, cycleNum, totalDischarged,
+    batchBurn: [...batchBurn],
+    st: JSON.parse(JSON.stringify(st)),
+    dyn: JSON.parse(JSON.stringify(dyn)),
+    histLen: hist.length
+  });
+  if (snapshots.length > 240) snapshots.shift();
+  const sc = $("timeScrub");
+  if (sc) { sc.max = Math.max(0, snapshots.length - 1); sc.value = snapshots.length - 1; }
+}
+
+function restoreSnapshot(idx) {
+  const s = snapshots[Math.max(0, Math.min(snapshots.length - 1, idx))];
+  if (!s) return;
+  setRunning(false);
+  simTimeS = s.simTimeS;
+  cycleNum = s.cycleNum;
+  totalDischarged = s.totalDischarged;
+  batchBurn = [...s.batchBurn];
+  st = JSON.parse(JSON.stringify(s.st));
+  dyn = JSON.parse(JSON.stringify(s.dyn));
+  ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+  if (hist.length > s.histLen && s.histLen >= 2) hist = hist.slice(0, s.histLen);
+  renderAll();
+}
+
+let CORE_LAYOUT = [];
+let CUR_GRID_N = 15;
+let CUR_CORE_KIND = "sq";
+
+function buildCoreLayoutFor(rId) {
+  const layout = [];
+  if (["sfr", "htgr", "msr", "kilopower", "ads"].includes(rId)) {
+    CUR_CORE_KIND = "hex";
+    const R = rId === "sfr" ? 5 : (rId === "htgr" || rId === "ads" ? 4 : (rId === "msr" ? 3 : 2));
+    CUR_GRID_N = 2 * R + 1;
+    let idx = 0;
+    for (let q = -R; q <= R; q++) {
+      for (let r = Math.max(-R, -q - R); r <= Math.min(R, -q + R); r++) {
+        const dist = Math.max(Math.abs(q), Math.abs(r), Math.abs(-q - r));
+        const xNorm = (Math.sqrt(3) * q + Math.sqrt(3) / 2 * r) / (Math.sqrt(3) * (R + 0.5));
+        const yNorm = (1.5 * r) / (Math.sqrt(3) * (R + 0.5));
+        const zone = dist <= R * 0.42 ? 1 : (dist <= R * 0.75 ? 2 : 3);
+        let bank = -1;
+        if (q === 0 && r === 0) bank = 3;
+        else if (dist === Math.max(1, Math.floor(R * 0.5)) && (q === 0 || r === 0 || q + r === 0)) bank = 2;
+        else if (dist === Math.max(2, R - 1) && (Math.abs(q) === Math.abs(r))) bank = 1;
+        layout.push({ r: r + R, c: q + R, q, hr: r, xNorm, yNorm, dist: (dist / Math.max(1, R)) * 7.0, zone, bank, id: `H-${String(++idx).padStart(2, "0")}` });
+      }
+    }
+    return layout;
+  }
+  CUR_CORE_KIND = "sq";
+  const N = rId === "smr" ? 7 : (rId === "bwr" || rId === "candu" ? 19 : (rId === "lightbulb" || rId === "hts_fusion" ? 9 : 15));
+  CUR_GRID_N = N;
+  const mid = (N - 1) / 2, maxD = mid + 0.35;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const dr = r - mid, dc = c - mid, d = Math.hypot(dr, dc);
+    if (d > maxD) continue;
+    const dNorm = (d / maxD) * 7.0;
+    const zone = dNorm < 3.1 ? 1 : (dNorm < 5.3 ? 2 : 3);
+    let bank = -1;
+    const step = N <= 9 ? 2 : 4;
+    if ((Math.abs(Math.round(dr)) + Math.abs(Math.round(dc))) % step === 0 && dNorm < 6.0) {
+      bank = (dr === 0 && dc === 0) ? 3 : (Math.abs(dr) === Math.abs(dc) ? 2 : (dNorm < 4.2 ? 1 : 0));
+    }
+    layout.push({ r, c, xNorm: dc / (mid + 0.6), yNorm: dr / (mid + 0.6), dist: dNorm, zone, bank, id: `${String.fromCharCode(65 + (c % 26))}-${String(r + 1).padStart(2, "0")}` });
+  }
+  return layout;
+}
+CORE_LAYOUT = buildCoreLayoutFor("pwr");
+
+function latticeSpec() {
+  const id = curReactor.id;
+  if (id === "bwr") return { kind:"sq", N:10, label:"10×10 BWR Lattice" };
+  if (id === "smr") return { kind:"sq", N:15, label:"15×15 SMR Lattice" };
+  if (id === "candu") return { kind:"candu", N:37, label:"37-Pin CANDU Bundle" };
+  if (id === "sfr") return { kind:"hex", rings:5, label:"Hex SFR Bundle" };
+  if (id === "htgr") return { kind:"hex", rings:4, label:"Hex HTGR Block" };
+  if (id === "msr") return { kind:"hex", rings:3, label:"Hex MSR Channel" };
+  if (id === "kilopower") return { kind:"hex", rings:3, label:"0g Heat-Pipe Core" };
+  if (id === "lightbulb") return { kind:"candu", N:37, label:"Gas-Core Cells" };
+  if (id === "ads") return { kind:"hex", rings:4, label:"ADS Spallation Hex" };
+  if (id === "hts_fusion") return { kind:"candu", N:37, label:"HTS Shield Blanket" };
+  return { kind:"sq", N:17, label:"17×17 Pin Lattice" };
+}
+
+function sCurve(steps) {
+  const x = Math.max(0, Math.min(1, 1 - steps / 228));
+  return x - Math.sin(2 * Math.PI * x) / (2 * Math.PI);
+}
+
+function staticReactivityPcm() {
+  const ref = curReactor.cfg;
+  if (curReactor.id === "hts_fusion") return { ext:0, rods:0, boron:0 };
+  const rhoEnrich = (st.enrich - ref.enrich) * (ref.enrich < 2 ? 12000 : 1850);
+  const rhoBurnup = -(st.burnup - ref.burnup) * 260;
+  const rhoBP = -(st.bp - ref.bp) * 420 * Math.exp(-st.burnup / 18);
+  const rhoBoron = (st.boron - ref.boron) * ref.borWorth;
+  const rhoPD = -Math.pow(st.pd - ref.pd, 2) * 18000 + (st.pd - ref.pd) * 1400;
+  let rhoRods = 0, rhoRodsRef = 0;
+  st.banks.forEach((steps, i) => {
+    rhoRods -= ref.rodWorth[i] * sCurve(steps);
+    rhoRodsRef -= ref.rodWorth[i] * sCurve(ref.banks[i]);
+  });
+  let rhoPin = 0;
+  Object.values(customPins).forEach(t => {
+    if (t === "bp") rhoPin -= 8; else if (t === "rod") rhoPin -= 18; else if (t === "water") rhoPin += 3;
+  });
+  Object.values(pinEnrich).forEach(enr => { rhoPin += (enr - st.enrich) * 2.2; });
+  rhoPin = Math.max(-2500, Math.min(1800, rhoPin));
+  return { ext: (rhoEnrich + rhoBurnup + rhoBP + rhoBoron + rhoPD + (rhoRods - rhoRodsRef) + rhoPin + dyn.rhoBaseTrim), rods: rhoRods, boron: st.boron * ref.borWorth };
+}
+
+function resetDynamics() {
+  const ref = curReactor.cfg;
+  const dT0 = 34 * (st.power / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
+  dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tMod: st.tin + dT0 * 0.5, tFuel: st.tin + dT0 * 0.5 + 240 * (st.power / Math.max(10, ref.power)), I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
+  simTimeS = 0; cycleNum = 1; batchBurn = [Math.max(0, st.burnup * 1.4), st.burnup, 0.0]; totalDischarged = 0; activeScenario = null;
+  hist = Array.from({length: 90}, () => ({ p: 100, rho: 0, tf: dyn.tFuel, xe: -2600 }));
+  snapshots = [];
+  pushSnapshot();
+}
+
+function stepPhysics(dtReal) {
+  const ref = curReactor.cfg, isFusion = curReactor.id === "hts_fusion", isADS = curReactor.id === "ads";
+  const dtTot = dtReal * simSpeed;
+  simTimeS += dtTot;
+  if (isFusion) {
+    hist.push({ p: 100 * (st.power / Math.max(10, ref.power)), rho: 0, tf: st.tin + 300, xe: 0 });
+    if (hist.length > 160) hist.shift();
+    return;
+  }
+  if (activeScenario === "lofa" && st.flow > 16) {
+    st.flow = Math.max(16, st.flow - dtReal * 18); $("flow").value = Math.round(st.flow);
+  }
+  const tMod0 = ref.tin + 17, tFuel0 = tMod0 + 240;
+
+  if (simSpeed >= 86400) {
+    const dtDays = dtTot / 86400;
+    if (dyn.pRel > 0.01) {
+      const dBurn = (dyn.pRel * (st.power / Math.max(10, ref.power))) * 0.036 * dtDays;
+      st.burnup = Math.min(60, st.burnup + dBurn);
+      batchBurn = batchBurn.map(b => Math.min(70, b + dBurn));
+      $("burnup").value = st.burnup.toFixed(1);
+    }
+    if (autoControl && !isADS && !activeScenario) {
+      const srNow = staticReactivityPcm();
+      if (ref.borWorth < 0 && st.boron > 0) {
+        st.boron = Math.max(0, Math.min(2200, st.boron - srNow.ext / ref.borWorth));
+        $("boron").value = Math.round(st.boron);
+      } else if (Math.abs(srNow.ext) > 8) {
+        let best = st.banks[3], bestE = 99999;
+        for (let s = 0; s <= 228; s++) { st.banks[3] = s; const e = Math.abs(staticReactivityPcm().ext); if (e < bestE) { bestE = e; best = s; } }
+        st.banks[3] = best;
+      }
+    }
+    const srEq = staticReactivityPcm();
+    const powerCoeff = ref.alphaD * 240 + ref.alphaM * 17 * (100 / Math.max(10, st.flow));
+    const targetPRel = isADS
+      ? Math.max(0.01, (st.power / Math.max(10, ref.power)) * (5000 / Math.max(500, 5000 - srEq.ext)))
+      : (srEq.ext < -1500 ? 0.002 : Math.max(0.002, Math.min(1.6, 1.0 - srEq.ext / Math.min(-50, powerCoeff))));
+    dyn.pRel += (targetPRel - dyn.pRel) * 0.45;
+    for (let i = 0; i < 6; i++) dyn.C[i] = dyn.pRel;
+    const pNorm = dyn.pRel * (st.power / Math.max(10, ref.power));
+    const dT = 34 * pNorm * (100 / Math.max(10, st.flow));
+    dyn.tMod = st.tin + dT * 0.5; dyn.tFuel = dyn.tMod + 240 * pNorm;
+    const lamX = 2.09e-5, sigPhi = 8.5e-5;
+    dyn.I135 = pNorm; dyn.Xe135 = Math.max(0.05, ((lamX + sigPhi) * pNorm) / (lamX + sigPhi * pNorm));
+    const rhoT = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
+    hist.push({ p: dyn.pRel * 100, rho: (isADS ? -5000 : 0) + srEq.ext + rhoT - 2650 * (dyn.Xe135 - 1), tf: dyn.tFuel, xe: -2650 * dyn.Xe135 });
+    if (hist.length > 160) hist.shift();
+    pushSnapshot();
+    return;
+  }
+
+  const subSteps = simSpeed > 60 ? 20 : 12, dt = Math.min(0.25, dtTot / subSteps), dtXe = dtTot / subSteps;
+  const betaTot = Math.max(1e-4, ref.beta * 1e-5);
+  for (let k = 0; k < subSteps; k++) {
+    const sr = staticReactivityPcm();
+    const rhoNetPcm = (isADS ? -5000 : 0) + sr.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) - 2650 * (dyn.Xe135 - 1);
+    const rho = rhoNetPcm * 1e-5;
+    if (isADS) {
+      dyn.pRel += (Math.max(0.01, (st.power / Math.max(10, ref.power)) * (0.05 / Math.max(0.01, -rho))) - dyn.pRel) * Math.min(1, dt * 2.5);
+    } else {
+      const sumLamC = BETA_FRAC.reduce((a, bf, i) => a + bf * dyn.C[i], 0);
+      const pEq = Math.max(0.0005, Math.min(2.8, (betaTot * sumLamC) / Math.max(0.0004, betaTot - rho)));
+      dyn.pRel = (rho >= betaTot * 0.92) ? Math.min(2.8, dyn.pRel * Math.exp(((rho - betaTot) / 0.00015) * dt)) : dyn.pRel + (pEq - dyn.pRel) * Math.min(1, dt * 18);
+      for (let i = 0; i < 6; i++) dyn.C[i] += LAMBDA_G[i] * (dyn.pRel - dyn.C[i]) * dt;
+    }
+    const pNorm = dyn.pRel * (st.power / Math.max(10, ref.power));
+    const dT = 34 * pNorm * (100 / Math.max(10, st.flow));
+    dyn.tMod += (st.tin + dT * 0.5 - dyn.tMod) * Math.min(1, dt / 3.5);
+    dyn.tFuel += (dyn.tMod + 240 * pNorm - dyn.tFuel) * Math.min(1, dt / 2.2);
+    const lamI = 2.87e-5, lamX = 2.09e-5, sigPhi = 8.5e-5;
+    dyn.I135 += lamI * (pNorm - dyn.I135) * dtXe;
+    dyn.Xe135 = Math.max(0.05, Math.min(3.5, dyn.Xe135 + ((lamX + sigPhi) * (0.92 * dyn.I135 + 0.08 * pNorm) - (lamX + sigPhi * pNorm) * dyn.Xe135) * dtXe));
+  }
+  const srF = staticReactivityPcm();
+  const rhoF = (isADS ? -5000 : 0) + srF.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) - 2650 * (dyn.Xe135 - 1);
+  hist.push({ p: dyn.pRel * 100, rho: rhoF, tf: dyn.tFuel, xe: -2650 * dyn.Xe135 });
+  if (hist.length > 160) hist.shift();
+  pushSnapshot();
+}
+
+function evaluateCore() {
+  const ref = curReactor.cfg, isFusion = curReactor.id === "hts_fusion", isADS = curReactor.id === "ads";
+  const sr = staticReactivityPcm(), tMod0 = ref.tin + 17, tFuel0 = tMod0 + 240;
+  const rhoTemp = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
+  const rhoXe = isFusion ? 0 : -2650 * (dyn.Xe135 - 1);
+  const rhoNetPcm = isFusion ? 0 : ((isADS ? -5000 : 0) + sr.ext + rhoTemp + rhoXe);
+  const keff = isFusion ? 0 : Math.max(0.70, Math.min(1.18, 1 / (1 - rhoNetPcm / 1e5)));
+  const liveMW = isFusion ? st.power : (st.power * dyn.pRel);
+  const dT = 34 * (liveMW / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
+  const tOut = st.tin + dT;
+  const axialOffset = ((228 - st.banks[3]) / 228) * -18.5 + (st.isBWR ? -8.0 : 0) + (st.tin - ref.tin) * 0.04;
+
+  let maxPow = 0, sumPow = 0, edgeSum = 0, edgeCnt = 0;
+  const specN = latticeSpec().kind === "sq" ? latticeSpec().N * latticeSpec().N : 37;
+  const cells = CORE_LAYOUT.map(cell => {
+    const rad = Math.max(0.45, Math.pow(Math.cos((cell.dist / 8.8) * (Math.PI / 2)), 0.62));
+    const tpl = customTpl[cell.id] ? ASM_TPLS[customTpl[cell.id]] : null;
+    const zEff = tpl ? tpl.zone : (customZones[cell.id] !== undefined ? customZones[cell.id] : cell.zone);
+    const zBoost = tpl ? tpl.boost : (zEff === 3 ? 1.08 : (zEff === 2 ? 1.04 : 0.90));
+    const bIdx = customRods[cell.id] !== undefined ? customRods[cell.id] : cell.bank;
+    const ins = bIdx >= 0 ? (1 - st.banks[bIdx] / 228) : 0;
+    const baseEnr = tpl ? tpl.enr : Math.min(19.75, Math.max(0.71, st.enrich * (zEff === 3 ? 1.12 : (zEff === 2 ? 1.0 : 0.88))));
+
+    const pfx = cell.id + ":";
+    let nBP = 0, nRod = 0, nWat = 0, enrDeltaSum = 0, hasPinEdits = false;
+    for (const k in customPins) {
+      if (!k.startsWith(pfx)) continue;
+      hasPinEdits = true;
+      const t = customPins[k];
+      if (t === "bp") nBP++; else if (t === "rod") nRod++; else if (t === "water") nWat++;
+    }
+    for (const k in pinEnrich) {
+      if (!k.startsWith(pfx)) continue;
+      hasPinEdits = true;
+      enrDeltaSum += (pinEnrich[k] - baseEnr);
+    }
+    const effEnr = Math.min(19.75, Math.max(0.71, baseEnr + enrDeltaSum / Math.max(16, specN * 0.85)));
+    const pinPowMult = Math.max(0.35, Math.min(1.45, (1 + (effEnr - baseEnr) * 0.14) * (1 - (nBP * 0.012 + nRod * 0.022) + nWat * 0.004)));
+    const rawP = rad * zBoost * (1 - 0.28 * ins) * pinPowMult;
+    sumPow += rawP;
+    return { ...cell, zone: zEff, tpl, bankActive: bIdx, inserted: ins, rawP, effEnr, hasPinEdits };
+  });
+  const meanRaw = sumPow / cells.length;
+  cells.forEach(cell => {
+    cell.relPower = cell.rawP / meanRaw;
+    if (cell.relPower > maxPow) maxPow = cell.relPower;
+    if (cell.dist > 5.8) { edgeSum += cell.relPower; edgeCnt++; }
+    cell.enr = cell.effEnr;
+    cell.burn = cell.tpl ? cell.tpl.burn : Math.max(0, batchBurn[cell.zone - 1] ?? st.burnup);
+    cell.exitT = st.tin + dT * cell.relPower;
+  });
+  cellsCache = cells;
+
+  const fQ = maxPow * (1.24 + Math.abs(axialOffset) / 65);
+  const fScale = curReactor.id === "msr" ? 35 : (curReactor.id === "sfr" ? 110 : (curReactor.id === "htgr" ? 180 : 250));
+  const peakFuelC = dyn.tFuel + fScale * fQ * (liveMW / Math.max(10, ref.power));
+  const peakCladC = tOut + (curReactor.id === "msr" ? 16 : 18) * maxPow * (100 / Math.max(10, st.flow)) * (liveMW / Math.max(10, ref.power));
+  const dnbr = (ref.coolant.includes("H₂O") || ref.coolant.includes("D₂O"))
+    ? Math.max(0.55, (2.60 * (st.flow / 100) * Math.sqrt(st.press / Math.max(1, ref.press))) / (maxPow * Math.max(0.15, liveMW / Math.max(10, ref.power)))) : 9.99;
+  const sdmPcm = isFusion ? 0 : Math.round(ref.rodWorth.reduce((a,b)=>a+b,0) - Math.abs(sr.rods) - Math.max(0, rhoNetPcm));
+  const periodS = (Math.abs(rhoNetPcm) < 0.8 || isFusion || isADS) ? Infinity : ((ref.beta - rhoNetPcm) / (0.08 * rhoNetPcm));
+  const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 4.2 * (liveMW / Math.max(10, ref.power));
+  const mtcPcmC = ref.alphaM + (ref.borWorth < 0 ? (st.boron - 950) * 0.016 : 0);
+
+  return { keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm, rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoXe: -2650 * dyn.Xe135, periodS, rpvFluence60, mtcPcmC, isFusion, isADS, cells };
+}
+
+function enrichColor(enr) {
+  if (st.enrich > 6.0) {
+    return heatColor((enr - Math.max(0.71, st.enrich - 4)) / 8);
+  }
+  const stops = [
+    [2.4, [49, 46, 129]],
+    [2.8, [29, 78, 216]],
+    [3.0, [2, 132, 199]],
+    [3.2, [6, 182, 212]],
+    [3.4, [13, 148, 136]],
+    [3.6, [5, 150, 105]],
+    [3.9, [101, 163, 13]],
+    [4.2, [202, 138, 4]],
+    [4.5, [234, 88, 12]],
+    [4.8, [220, 38, 38]],
+    [5.2, [159, 18, 57]]
+  ];
+  if (enr <= stops[0][0]) return `rgb(${stops[0][1].join(",")})`;
+  for (let i = 0; i < stops.length - 1; i++) {
+    if (enr <= stops[i + 1][0]) {
+      const f = (enr - stops[i][0]) / (stops[i + 1][0] - stops[i][0]);
+      const a = stops[i][1], b = stops[i + 1][1];
+      return `rgb(${Math.round(a[0]+f*(b[0]-a[0]))},${Math.round(a[1]+f*(b[1]-a[1]))},${Math.round(a[2]+f*(b[2]-a[2]))})`;
+    }
+  }
+  return `rgb(${stops[stops.length - 1][1].join(",")})`;
+}
+
+function heatColor(t) {
+  const x = Math.max(0, Math.min(1, t)), stops = [[29,78,216],[14,165,233],[16,185,129],[245,158,11],[220,38,38]];
+  const s = x * 4, i = Math.min(3, Math.floor(s)), f = s - i;
+  return `rgb(${Math.round(stops[i][0]+f*(stops[i+1][0]-stops[i][0]))},${Math.round(stops[i][1]+f*(stops[i+1][1]-stops[i][1]))},${Math.round(stops[i][2]+f*(stops[i+1][2]-stops[i][2]))})`;
+}
+
+function drawCoreView(res) {
+  const cv = $("coreView"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  if (viewMode === "map2d") {
+    if (CUR_CORE_KIND === "hex") {
+      const cx0 = w / 2, cy0 = h / 2, Rpx = Math.min(w - 56, h - 56) * 0.48;
+      const hexR = Rpx / (CUR_GRID_N * 0.92);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.6, 0, Math.PI * 2); ctx.stroke();
+      const hexHits = [];
+      res.cells.forEach(cell => {
+        const px = cx0 + cell.xNorm * Rpx, py = cy0 + cell.yNorm * Rpx;
+        const fillCol = layerMode === "enrich" ? enrichColor(cell.enr)
+          : heatColor(layerMode === "power" ? (cell.relPower - 0.35)/1.2
+            : (layerMode === "flux" ? (cell.relPower*dyn.pRel - 0.25)/1.3 : (cell.exitT - st.tin)/60));
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 6;
+          const vx = px + Math.cos(a) * (hexR - 1), vy = py + Math.sin(a) * (hexR - 1);
+          if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = fillCol; ctx.fill();
+        ctx.strokeStyle = (selectedCell.r === cell.r && selectedCell.c === cell.c) ? "#0f172a" : "rgba(255,255,255,0.7)";
+        ctx.lineWidth = (selectedCell.r === cell.r && selectedCell.c === cell.c) ? 2.6 : 1; ctx.stroke();
+        if (cell.bankActive >= 0) {
+          ctx.fillStyle = cell.inserted > 0.05 ? "#0f172a" : "rgba(255,255,255,0.92)";
+          ctx.beginPath(); ctx.arc(px, py, hexR * 0.42, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.1; ctx.stroke();
+          ctx.fillStyle = cell.inserted > 0.05 ? "#fff" : "#0f172a";
+          ctx.font = `700 ${Math.max(8, Math.floor(hexR * 0.55))}px ui-monospace, monospace`; ctx.textAlign = "center";
+          ctx.fillText("ABCD"[cell.bankActive], px, py + 3);
+        } else if (hexR >= 14) {
+          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.font = "600 8.5px ui-monospace, monospace"; ctx.textAlign = "center";
+          const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
+          ctx.fillText(t, px, py + 3);
+        }
+        hexHits.push({ cell, px, py, rad: hexR });
+      });
+      cv._gridMeta = { kind: "hex", hexHits };
+    } else {
+      const N = CUR_GRID_N, pad = 26, sz = Math.floor(Math.min(w - pad*2, h - pad*2) / N);
+      const ox = Math.floor((w - sz*N)/2), oy = Math.floor((h - sz*N)/2);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(w/2, h/2, sz*(N/2 + 0.15), 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = "#64748b"; ctx.font = "600 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
+      for (let i = 0; i < N; i++) {
+        ctx.fillText(String.fromCharCode(65 + (i % 26)), ox + i*sz + sz/2, oy - 7);
+        ctx.fillText(String(i + 1), ox - 12, oy + i*sz + sz/2 + 3);
+      }
+      res.cells.forEach(cell => {
+        const x = ox + cell.c*sz, y = oy + cell.r*sz;
+        const fillCol = layerMode === "enrich" ? enrichColor(cell.enr)
+          : heatColor(layerMode === "power" ? (cell.relPower - 0.35)/1.2
+            : (layerMode === "flux" ? (cell.relPower*dyn.pRel - 0.25)/1.3 : (cell.exitT - st.tin)/60));
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(x+1, y+1, sz-2, sz-2);
+        if (cell.bankActive >= 0) {
+          ctx.fillStyle = cell.inserted > 0.05 ? "#0f172a" : "rgba(255,255,255,0.92)";
+          ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.27, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = cell.inserted > 0.05 ? "#fff" : "#0f172a";
+          ctx.font = `700 ${Math.max(8, Math.floor(sz*0.36))}px ui-monospace, monospace`;
+          ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+3);
+        } else if (sz >= 20) {
+          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.font = "600 8.5px ui-monospace, monospace";
+          const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
+          ctx.fillText(t, x+sz/2, y+sz/2+3);
+        }
+        if (cell.hasPinEdits) {
+          ctx.fillStyle = "#0f172a"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
+        }
+        if (selectedCell.r === cell.r && selectedCell.c === cell.c) {
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.6; ctx.strokeRect(x+1, y+1, sz-2, sz-2);
+        }
+      });
+      cv._gridMeta = { kind: "sq", ox, oy, cellSz: sz };
+    }
+  } else if (viewMode === "pin17") {
+    const spec = latticeSpec(), sel = res.cells.find(x => x.r === selectedCell.r && x.c === selectedCell.c) || res.cells[0];
+    const rodIn = sel.bankActive >= 0 && sel.inserted > 0.05;
+    pinHits = [];
+    const drawPin = (key, cx, cy, rad, defType, pLocal) => {
+      const pType = customPins[key] || defType;
+      const pEnr = pinEnrich[key] !== undefined ? pinEnrich[key] : sel.enr;
+      const pEff = pLocal * (0.45 + 0.55 * (pType === "fuel" ? pEnr / Math.max(0.71, sel.enr) : 1));
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2);
+      if (pType === "rod") { ctx.fillStyle = rodIn ? "#0f172a" : "#cbd5e1"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4; ctx.stroke(); }
+      else if (pType === "bp") { ctx.fillStyle = "#047857"; ctx.fill(); ctx.strokeStyle = "#064e3b"; ctx.lineWidth = 1; ctx.stroke(); }
+      else if (pType === "water") { ctx.fillStyle = "#e0f2fe"; ctx.fill(); ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.2; ctx.stroke(); }
+      else {
+        const useE = (layerMode === "enrich") || (pinEnrich[key] !== undefined);
+        ctx.fillStyle = useE ? enrichColor(pEnr) : heatColor((pEff - 0.4)/1.15);
+        ctx.fill();
+        ctx.strokeStyle = pinEnrich[key] !== undefined ? "#0f172a" : "rgba(15,23,42,0.22)";
+        ctx.lineWidth = pinEnrich[key] !== undefined ? 1.4 : 0.8; ctx.stroke();
+        if (rad >= 9) { ctx.fillStyle = "#fff"; ctx.font = "700 8px ui-monospace, monospace"; ctx.textAlign = "center"; ctx.fillText(pEnr.toFixed(1), cx, cy+2.8); }
+      }
+      if (selectedPinKey === key) { ctx.beginPath(); ctx.arc(cx, cy, rad+2.5, 0, Math.PI*2); ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.6; ctx.stroke(); }
+      pinHits.push({ key, cx, cy, rad, defType, pType, pEnr, pEff });
+    };
+    if (spec.kind === "sq") {
+      const N = spec.N, pad = 34, sz = Math.floor(Math.min(w-pad*2, h-pad*2)/N);
+      const ox = Math.floor((w-sz*N)/2), oy = Math.floor((h-sz*N)/2);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5; ctx.strokeRect(ox-5, oy-5, N*sz+10, N*sz+10);
+      const gt = N===17 ? new Set(["2,5","2,8","2,11","3,3","3,13","5,2","5,5","5,8","5,11","5,14","8,2","8,5","8,8","8,11","8,14","11,2","11,5","11,8","11,11","11,14","13,3","13,13","14,5","14,8","14,11"])
+        : (N===15 ? new Set(["2,4","2,7","2,10","4,2","4,7","4,12","7,2","7,4","7,7","7,10","7,12","10,2","10,7","10,12","12,4","12,7","12,10"]) : new Set(["4,4","4,5","5,4","5,5"]));
+      for (let r=0;r<N;r++) for (let c=0;c<N;c++) {
+        const isGT = gt.has(`${r},${c}`), isBP = !isGT && st.bp > 0 && ((r===3||r===N-4)&&(c===3||c===N-4));
+        const dC = Math.hypot(r-(N-1)/2, c-(N-1)/2)/(N*0.7);
+        drawPin(`${sel.id}:${r},${c}`, ox+c*sz+sz/2, oy+r*sz+sz/2, sz*0.38, isGT?"rod":(isBP?"bp":"fuel"), sel.relPower*(1.06-0.14*dC)*(rodIn?0.85:1));
+      }
+    } else if (spec.kind === "candu") {
+      const cx0 = w/2, cy0 = h/2, R = Math.min(w,h)*0.40;
+      ctx.beginPath(); ctx.arc(cx0, cy0, R+12, 0, Math.PI*2); ctx.strokeStyle="#64748b"; ctx.lineWidth=3; ctx.stroke();
+      let idx = 0;
+      [[0,1],[0.27,6],[0.55,12],[0.83,18]].forEach(([fr, cnt]) => {
+        for (let i=0;i<cnt;i++) { const a=(i/cnt)*Math.PI*2; drawPin(`${sel.id}:c${idx++}`, cx0+Math.cos(a)*R*fr, cy0+Math.sin(a)*R*fr, R*0.095, "fuel", sel.relPower*(0.9+0.18*fr)); }
+      });
+    } else {
+      const cx0 = w/2, cy0 = h/2, R = spec.rings, pitch = Math.min(w-80,h-80)/(2*R+1.5);
+      for (let q=-R;q<=R;q++) for (let r=Math.max(-R,-q-R);r<=Math.min(R,-q+R);r++) {
+        const px = cx0 + pitch*(Math.sqrt(3)*q + Math.sqrt(3)/2*r)*0.56, py = cy0 + pitch*(1.5*r)*0.56;
+        const dist = Math.max(Math.abs(q), Math.abs(r), Math.abs(-q-r));
+        drawPin(`${sel.id}:h${q}_${r}`, px, py, pitch*0.23, (q===0&&r===0)?"rod":((dist===2&&(q===0||r===0))?"water":"fuel"), sel.relPower*(1.08-0.08*dist));
+      }
+    }
+    const fPins = pinHits.filter(p => p.pType === "fuel");
+    const avgE = fPins.length ? fPins.reduce((s,p)=>s+p.pEnr,0)/fPins.length : sel.enr;
+    ctx.fillStyle = "#334155"; ctx.font = "600 11px Inter, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(hoverPinInfo || `${spec.label} (${sel.id}) · Avg Pin Enr: ${avgE.toFixed(2)} wt% · Click any pin to open Pin Editor`, 14, 20);
+  } else {
+    const cx = w/2, cy = h*0.56, f = (Math.min(w,h)/340)*camZoom;
+    const proj = (x, y, z) => {
+      const cyw = Math.cos(camYaw), syw = Math.sin(camYaw), cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+      const x1 = x*cyw - z*syw, z1 = x*syw + z*cyw, y2 = y*cp - z1*sp, z2 = y*sp + z1*cp;
+      const d = 620 / (620 - z2);
+      return { x: cx + x1*d*f, y: cy + y2*d*f, z: z2, d };
+    };
+    const bgG = ctx.createLinearGradient(0, 0, 0, h);
+    bgG.addColorStop(0, "#f8fafc"); bgG.addColorStop(1, "#e8eef6");
+    ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
+
+    const drawArc = (rad, y, stp, stroke, fill, lw) => {
+      ctx.beginPath();
+      for (let i=0;i<=stp;i++) { const a=(i/stp)*Math.PI*2, p=proj(Math.cos(a)*rad, y, Math.sin(a)*rad); if(i===0)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); }
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.4; ctx.stroke(); }
+    };
+    for (let i=0;i<36;i++) {
+      const t0=(i/36)*Math.PI*2, t1=((i+1)/36)*Math.PI*2;
+      const p00=proj(Math.cos(t0)*136,-108,Math.sin(t0)*136), p10=proj(Math.cos(t1)*136,-108,Math.sin(t1)*136);
+      const p11=proj(Math.cos(t1)*136,78,Math.sin(t1)*136), p01=proj(Math.cos(t0)*136,78,Math.sin(t0)*136);
+      if ((p00.z+p10.z)*0.5 > 0) continue;
+      ctx.beginPath(); ctx.moveTo(p00.x,p00.y); ctx.lineTo(p10.x,p10.y); ctx.lineTo(p11.x,p11.y); ctx.lineTo(p01.x,p01.y); ctx.closePath();
+      ctx.fillStyle = "rgba(148,163,184,0.22)"; ctx.fill(); ctx.strokeStyle = "rgba(100,116,139,0.25)"; ctx.lineWidth = 0.6; ctx.stroke();
+    }
+    drawArc(136, 78, 44, "#64748b", "rgba(148,163,184,0.16)", 1.6);
+    drawArc(124, 64, 40, "#475569", "rgba(203,213,225,0.45)", 1.4);
+    drawArc(144, -108, 44, "#475569", null, 2.2);
+    for (let i=0;i<4;i++) {
+      const a=(i/4)*Math.PI*2+0.4, pIn=proj(Math.cos(a)*136,-78,Math.sin(a)*136), pOut=proj(Math.cos(a)*168,-78,Math.sin(a)*168);
+      ctx.beginPath(); ctx.moveTo(pIn.x,pIn.y); ctx.lineTo(pOut.x,pOut.y);
+      ctx.strokeStyle = i%2===0 ? "#dc2626" : "#1d4ed8"; ctx.lineWidth = 9*pIn.d; ctx.lineCap = "round"; ctx.stroke();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.2*pIn.d; ctx.stroke();
+    }
+    const shade = (rgb, m) => { const x = rgb.match(/\d+/g); return x ? `rgb(${Math.min(255,Math.round(x[0]*m))},${Math.min(255,Math.round(x[1]*m))},${Math.min(255,Math.round(x[2]*m))})` : rgb; };
+    const items = res.cells.map(cell => {
+      const x = cell.xNorm * 102, z = cell.yNorm * 102, hBar = 44 + cell.relPower*Math.max(0.28,dyn.pRel)*76;
+      return { cell, x, z, hBar, depth: proj(x,0,z).z };
+    }).sort((a,b)=>a.depth-b.depth);
+    const barHalf = Math.max(3.6, Math.min(11.0, 76 / CUR_GRID_N));
+    items.forEach(it => {
+      const s = barHalf, y0=62, y1=62-Math.min(142,it.hBar);
+      const t0=proj(it.x-s,y1,it.z-s), t1=proj(it.x+s,y1,it.z-s), t2=proj(it.x+s,y1,it.z+s), t3=proj(it.x-s,y1,it.z+s);
+      const b1=proj(it.x+s,y0,it.z-s), b2=proj(it.x+s,y0,it.z+s), b3=proj(it.x-s,y0,it.z+s);
+      const col = layerMode==="enrich" ? enrichColor(it.cell.enr)
+        : heatColor(layerMode==="flux"?(it.cell.relPower*dyn.pRel-0.25)/1.3:(layerMode==="temp"?(it.cell.exitT-st.tin)/60:(it.cell.relPower-0.35)/1.2));
+      ctx.strokeStyle="rgba(15,23,42,0.22)"; ctx.lineWidth=0.6;
+      ctx.fillStyle=shade(col,0.72); ctx.beginPath(); ctx.moveTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.lineTo(b2.x,b2.y); ctx.lineTo(b1.x,b1.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=shade(col,0.86); ctx.beginPath(); ctx.moveTo(t2.x,t2.y); ctx.lineTo(t3.x,t3.y); ctx.lineTo(b3.x,b3.y); ctx.lineTo(b2.x,b2.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=shade(col,1.08); ctx.beginPath(); ctx.moveTo(t0.x,t0.y); ctx.lineTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.lineTo(t3.x,t3.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (it.cell.bankActive >= 0) {
+        const bCols = ["#1d4ed8","#047857","#b45309","#dc2626"];
+        const rt = proj(it.x, -126+52*it.cell.inserted, it.z), rb = proj(it.x, Math.min(y0, y1+(y0-y1)*it.cell.inserted), it.z), rh = proj(it.x, -108, it.z);
+        ctx.beginPath(); ctx.moveTo(rh.x,rh.y); ctx.lineTo(rt.x,rt.y); ctx.strokeStyle="#64748b"; ctx.lineWidth=3.4*rt.d; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(rt.x,rt.y); ctx.lineTo(rb.x,rb.y); ctx.strokeStyle="#0f172a"; ctx.lineWidth=2.5*rt.d; ctx.stroke();
+        ctx.beginPath(); ctx.arc(rt.x,rt.y,3.5*rt.d,0,Math.PI*2); ctx.fillStyle=bCols[it.cell.bankActive]; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
+      }
+    });
+  }
+}
+
+function drawStripChart() {
+  const W=960, H=190, pL=44, pR=14, pT=20, pB=22, n=hist.length;
+  if (n < 2) return;
+  const sx = i => pL + (i/(n-1))*(W-pL-pR);
+  const syP = v => H-pB-(Math.max(0,Math.min(180,v))/180)*(H-pT-pB);
+  const syR = v => H-pB-((Math.max(-2500,Math.min(1000,v))+2500)/3500)*(H-pT-pB);
+  const syT = v => H-pB-((Math.max(200,Math.min(1400,v))-200)/1200)*(H-pT-pB);
+  let out = "";
+  [0,50,100,150].forEach(v => { const y=syP(v); out += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W-pR}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/><text x="${pL-5}" y="${(y+3).toFixed(1)}" fill="#64748b" font-size="9.5" text-anchor="end">${v}%</text>`; });
+  out += `<polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="${hist.map((d,i)=>`${sx(i).toFixed(1)},${syP(d.p).toFixed(1)}`).join(" ")}"/>`;
+  out += `<polyline fill="none" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,2" points="${hist.map((d,i)=>`${sx(i).toFixed(1)},${syR(d.rho).toFixed(1)}`).join(" ")}"/>`;
+  out += `<polyline fill="none" stroke="#dc2626" stroke-width="1.6" points="${hist.map((d,i)=>`${sx(i).toFixed(1)},${syT(d.tf).toFixed(1)}`).join(" ")}"/>`;
+  out += `<rect x="52" y="4" width="9" height="9" fill="#1d4ed8"/><text x="65" y="12" fill="#0f172a" font-size="10.5" font-weight="600">Power (%)</text>`;
+  out += `<rect x="145" y="4" width="9" height="9" fill="#047857"/><text x="158" y="12" fill="#0f172a" font-size="10.5" font-weight="600">Reactivity ρ (pcm)</text>`;
+  out += `<rect x="285" y="4" width="9" height="9" fill="#dc2626"/><text x="298" y="12" fill="#0f172a" font-size="10.5" font-weight="600">Avg Fuel Temp (°C)</text>`;
+  $("stripChart").innerHTML = out;
+}
+
+function drawSvgPlot(id, series, xMin, xMax, yMin, yMax, xLbl, yLbl) {
+  const W=460, H=210, pL=46, pR=14, pT=16, pB=32;
+  const sx = x => pL+((x-xMin)/(xMax-xMin||1))*(W-pL-pR), sy = y => H-pB-((y-yMin)/(yMax-yMin||1))*(H-pT-pB);
+  let out = "";
+  for (let i=0;i<=4;i++) {
+    const f=i/4, gy=pT+f*(H-pT-pB), v=yMax-f*(yMax-yMin);
+    out += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W-pR}" y2="${gy.toFixed(1)}" stroke="#e2e8f0"/><text x="${pL-6}" y="${(gy+3).toFixed(1)}" fill="#64748b" font-size="9.5" text-anchor="end">${Math.abs(v)<10?v.toFixed(2):Math.round(v)}</text>`;
+  }
+  series.forEach((s, idx) => {
+    out += `<polyline fill="none" stroke="${s.color}" stroke-width="2" ${s.dash?'stroke-dasharray="4,3"':''} points="${s.xs.map((x,i)=>`${sx(x).toFixed(1)},${sy(s.ys[i]).toFixed(1)}`).join(" ")}"/>`;
+    out += `<rect x="${pL+8+idx*150}" y="4" width="9" height="9" fill="${s.color}"/><text x="${pL+21+idx*150}" y="12" fill="#334155" font-size="10" font-weight="600">${s.label}</text>`;
+  });
+  out += `<text x="${(pL+W-pR)/2}" y="${H-7}" fill="#64748b" font-size="10" text-anchor="middle">${xLbl}</text>`;
+  out += `<text x="12" y="${(pT+H-pB)/2}" fill="#64748b" font-size="10" text-anchor="middle" transform="rotate(-90 12 ${(pT+H-pB)/2})">${yLbl}</text>`;
+  $(id).innerHTML = out;
+}
+
+function fmtClock(sec) {
+  const s = Math.floor(sec);
+  if (s >= 86400*30) return `T+ ${Math.floor(s/(86400*30))}mo ${String(Math.floor((s%(86400*30))/86400)).padStart(2,"0")}d`;
+  if (s >= 86400) return `T+ ${Math.floor(s/86400)}d ${String(Math.floor((s%86400)/3600)).padStart(2,"0")}h`;
+  return `T+ ${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor((s%3600)/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+}
+
+function showToast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function setRunning(on) {
+  simRunning = on;
+  $("playBtn").classList.toggle("active", simRunning);
+  $("pauseBtn").classList.toggle("active", !simRunning);
+}
+
+function renderAll() {
+  const res = evaluateCore(), ref = curReactor.cfg;
+  $("simClock").textContent = fmtClock(simTimeS);
+  $("cycleBadge").textContent = `Cycle ${cycleNum} (${st.burnup < 15 ? "BOC" : (st.burnup < 28 ? "MOC" : "EOC")})`;
+  $("pinBarLabel").textContent = latticeSpec().label;
+
+  const hasB = ref.borWorth < 0;
+  $("boronCtrl").classList.toggle("disabled", !hasB);
+  $("boron").disabled = !hasB;
+  $("v_boron").textContent = hasB ? `${Math.round(st.boron)} ppm` : "N/A";
+  $("v_enrich").textContent = `${st.enrich.toFixed(2)} wt%`;
+  $("v_flow").textContent = `${Math.round(st.flow)} %`;
+  $("v_power").textContent = `${st.power} MW`;
+  $("v_burnup").textContent = `${st.burnup.toFixed(1)} GWd/t`;
+  $("v_bp").textContent = `${st.bp.toFixed(1)} wt%`;
+  $("v_pd").textContent = st.pd.toFixed(2);
+  $("v_tin").textContent = `${st.tin} °C`;
+  $("v_press").textContent = `${st.press.toFixed(1)} MPa`;
+
+  st.banks.forEach((steps, i) => {
+    $(`rf_${i}`).style.height = `${((228 - steps)/228)*100}%`;
+    $(`rs_${i}`).textContent = `${steps}`;
+    $(`rr_${i}`).value = steps;
+  });
+
+  $("asmBar").classList.toggle("show", viewMode === "map2d");
+  $("pinBar").classList.toggle("show", viewMode === "pin17");
+  $("camBar").classList.toggle("show", viewMode === "core3d");
+  $("coreView").style.cursor = viewMode === "core3d" ? (drag ? "grabbing" : "grab") : "pointer";
+  const legRanges = { power:["0.35","1.55 F_ΔH"], flux:["0.25","1.55 rel"], enrich:["2.5%","5.2% U-235"], temp:[`${Math.round(st.tin)}°C`,`${Math.round(st.tin+60)}°C`] };
+  $("legMin").textContent = legRanges[layerMode][0]; $("legMax").textContent = legRanges[layerMode][1];
+
+  const trips = [];
+  if (res.dnbr < 1.25) trips.push(`LOW DNBR (${res.dnbr.toFixed(2)})`);
+  if (res.peakFuelC > ref.meltC - 150) trips.push(`HIGH FUEL TEMP (${Math.round(res.peakFuelC)} °C)`);
+  if (res.liveMW > ref.power * 1.18) trips.push(`OVERPOWER (${Math.round(res.liveMW/ref.power*100)}%)`);
+  $("alarmBanner").classList.toggle("show", trips.length > 0);
+  if (trips.length > 0) $("alarmText").textContent = "RPS TRIP: " + trips.join(" | ");
+
+  const kCls = res.isFusion ? "acc" : (res.isADS ? (res.keff<=0.97&&res.keff>=0.90?"ok":"warn") : (Math.abs(res.rhoNetPcm)<=40?"ok":(Math.abs(res.rhoNetPcm)<=250?"warn":"bad")));
+  const dCls = res.dnbr >= 1.45 ? "ok" : (res.dnbr >= 1.25 ? "warn" : "bad");
+  const fCls = res.peakFuelC < ref.meltC - 350 ? "ok" : (res.peakFuelC < ref.meltC - 120 ? "warn" : "bad");
+
+  $("kpiStrip").innerHTML = [
+    { l:"Live Power", v:`${Math.round(res.liveMW)} MWth`, s:`${Math.round(dyn.pRel*100)}% rated`, c: res.liveMW>ref.power*1.12?"bad":"acc" },
+    { l:"k_eff", v: res.isFusion?"N/A":res.keff.toFixed(5), s: res.isFusion?"Fusion Shield":`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, c: kCls },
+    { l:"Min DNBR / Peak", v: res.dnbr>9?`F_ΔH ${res.maxPow.toFixed(2)}`:`${res.dnbr.toFixed(2)} DNBR`, s:`F_ΔH = ${res.maxPow.toFixed(3)}`, c: dCls },
+    { l:"Peak Fuel Temp", v:`${Math.round(res.peakFuelC)} °C`, s:`Clad ${Math.round(res.peakCladC)} / ${ref.cladLimitC} °C`, c: fCls }
+  ].map(m => `<div class="kpi"><div class="kl">${m.l}</div><div class="kv ${m.c}">${m.v}</div><div class="ks">${m.s}</div></div>`).join("");
+
+  const sel = res.cells.find(x => x.r === selectedCell.r && x.c === selectedCell.c) || res.cells[0];
+  $("asmInspector").innerHTML = `Assembly <strong>${sel.id}</strong> (Zone ${sel.zone}) &middot; <strong>${sel.enr.toFixed(2)}%</strong> U-235<br/>Power <strong>${sel.relPower.toFixed(3)}×</strong> &middot; Burnup <strong>${sel.burn.toFixed(1)} GWd/t</strong> &middot; Rod: <strong>${sel.bankActive>=0 ? BANK_NAMES[sel.bankActive] : "None"}</strong>`;
+
+  const limits = [
+    { n:"Reactivity Balance", v: res.isFusion?"Fusion":`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, s: kCls==="ok"?"PASS":(kCls==="warn"?"WARN":"FAIL") },
+    { n:"Shutdown Margin", v: res.isFusion?"N/A":`${res.sdmPcm} pcm`, s: (res.isFusion||res.sdmPcm>=1300)?"PASS":(res.sdmPcm>=500?"WARN":"FAIL") },
+    { n:"Peak Fuel Temp", v:`${Math.round(res.peakFuelC)} °C`, s: fCls==="ok"?"PASS":(fCls==="warn"?"WARN":"FAIL") },
+    { n:"Peak Cladding", v:`${Math.round(res.peakCladC)} °C`, s: res.peakCladC<ref.cladLimitC?"PASS":(res.peakCladC<ref.cladLimitC+40?"WARN":"FAIL") },
+    { n:"DNBR Margin", v: res.dnbr>9?"1-Phase":res.dnbr.toFixed(2), s: dCls==="ok"?"PASS":(dCls==="warn"?"WARN":"FAIL") },
+    { n:"Radial Peak F_ΔH", v: res.maxPow.toFixed(3), s: res.maxPow<=1.55?"PASS":(res.maxPow<=1.70?"WARN":"FAIL") },
+    { n:"Mod Temp (MTC)", v:`${res.mtcPcmC.toFixed(1)} pcm/°C`, s: res.mtcPcmC<=0?"PASS":"FAIL" },
+    { n:"60-yr RPV Fluence", v:`${res.rpvFluence60.toFixed(2)}e19`, s: res.rpvFluence60<=3.5?"PASS":(res.rpvFluence60<=4.5?"WARN":"FAIL") },
+    { n:"Peaceful-Use Ban", v:"21/21", s:"PASS" }
+  ];
+  const passN = limits.filter(l => l.s === "PASS").length;
+  $("overallGateTag").textContent = `${passN}/${limits.length} PASS`;
+  $("overallGateTag").className = "tag " + (passN === limits.length ? "PASS" : (limits.some(l=>l.s==="FAIL") ? "FAIL" : "WARN"));
+  $("limitsTable").innerHTML = limits.map(l => `<tr><td>${l.n}</td><td class="num">${l.v}</td><td style="text-align:right;"><span class="tag ${l.s}">${l.s}</span></td></tr>`).join("");
+
+  drawCoreView(res);
+
+  if (selectedPinKey && viewMode === "pin17") {
+    const pHit = pinHits.find(p => p.key === selectedPinKey);
+    if (pHit) {
+      $("pinModal").classList.add("show");
+      $("pinInspTitle").textContent = `Edit Pin ${pHit.key}`;
+      document.querySelectorAll("#pinInspType button").forEach(b => b.classList.toggle("active", b.dataset.pt === pHit.pType));
+      $("pinInspEnrWrap").style.display = pHit.pType === "fuel" ? "block" : "none";
+      $("pinInspEnrVal").textContent = `${pHit.pEnr.toFixed(2)} wt%`;
+      $("pinInspEnrRange").value = pHit.pEnr.toFixed(2);
+      $("pinKvPow").textContent = `${pHit.pEff.toFixed(2)}×`;
+      $("pinKvLhr").textContent = `${(18.2 * pHit.pEff * dyn.pRel).toFixed(1)} kW/m`;
+      $("pinKvTemp").textContent = `${Math.round(res.peakFuelC * (0.72 + 0.25 * pHit.pEff))} °C`;
+    }
+  } else {
+    $("pinModal").classList.remove("show");
+  }
+
+  $("periodReadout").textContent = isFinite(res.periodS) ? `Period T: ${res.periodS>0?"+":""}${res.periodS.toFixed(1)} s` : "Period T: ∞ s (Steady)";
+  const kList = [
+    ["Reactor / Coolant / Fuel", `${curReactor.name} | ${ref.coolant} | ${ref.fuel}`],
+    ["Cycle / 3-Batch Burnup", `Cycle ${cycleNum} | ${batchBurn.map(b=>b.toFixed(1)).join(" / ")} GWd/t (Discharged: ${totalDischarged} asm)`],
+    ["Control Rod / Boron Worth", `${Math.round(res.rhoRods)} pcm / ${Math.round(res.rhoBoron)} pcm`],
+    ["Doppler + Mod / Xe-135", `${Math.round(res.rhoTemp)} pcm / ${Math.round(res.rhoXe)} pcm (${dyn.Xe135.toFixed(2)}× eq)`]
+  ];
+  if (rustLive && rustLive.ok) {
+    kList.push(["INCOGNITA-Core V9.0 S_N", `k_eff=${rustLive.k_eff.toFixed(5)} | α_D=${rustLive.alpha_d_pcm_k.toFixed(2)} pcm/K | α_V=${rustLive.alpha_v_pcm_pct.toFixed(1)} pcm/% (${rustLive.v9_curves} V9 curves, ${rustLive.solve_ms.toFixed(1)} ms)`]);
+  }
+  $("kinTable").innerHTML = kList.map(([k,v]) => `<tr><td style="color:var(--muted);">${k}</td><td class="num">${v}</td></tr>`).join("");
+
+  drawStripChart();
+  const zs = Array.from({length:21}, (_,i)=>i/20), skew = res.axialOffset / 45;
+  drawSvgPlot("plotAxial", [
+    { xs: zs.map(z=>z*ref.hActive), ys: zs.map(z=>Math.max(0.05, Math.sin(Math.PI*z)*(1+skew*(z-0.5))*1.45)), color:"#1d4ed8", label:"Axial Flux" },
+    { xs: zs.map(z=>z*ref.hActive), ys: zs.map(z=>(st.tin+(res.tOut-st.tin)*(0.5-0.5*Math.cos(Math.PI*z)))/350), color:"#dc2626", label:"T_cool / 350°C", dash:true }
+  ], 0, ref.hActive, 0, 1.8, "Core Height z [m]", "Normalized");
+  const stps = Array.from({length:23}, (_,i)=>i*10), totW = ref.rodWorth.reduce((a,b)=>a+b,0)||1000;
+  drawSvgPlot("plotWorth", [
+    { xs: stps, ys: stps.map(s=>totW*sCurve(s)), color:"#0f172a", label:"Integral Rod Worth" },
+    { xs: stps, ys: stps.map(()=>Math.abs(res.rhoRods)), color:"#047857", label:"Current Inserted", dash:true }
+  ], 0, 228, 0, totW*1.05, "Steps Withdrawn", "Worth [pcm]");
+
+  $("jsonOut").textContent = JSON.stringify({
+    schema:"incognita_core_deck_v4", reactor:curReactor.id, library:"INCOGNITA_V9.0_7436",
+    cycle:cycleNum, banks_steps:st.banks, boron_ppm:Math.round(st.boron), enrichment_wt_pct:st.enrich,
+    burnup_gwd_t:Number(st.burnup.toFixed(1)), thermal_mw:st.power, live_mw:Math.round(res.liveMW),
+    k_eff:Number(res.keff.toFixed(5)), f_dh:Number(res.maxPow.toFixed(3)), dnbr:res.dnbr>9?null:Number(res.dnbr.toFixed(2)),
+    mtc_pcm_c:Number(res.mtcPcmC.toFixed(1)), rpv_fluence_1e19:Number(res.rpvFluence60.toFixed(2))
+  }, null, 2);
+}
+
+function mirrorIds(id) {
+  const cell = CORE_LAYOUT.find(x => x.id === id);
+  if (!cell || !symQuarter) return [id];
+  const m = CUR_GRID_N - 1;
+  return [...new Set([[cell.r,cell.c],[cell.r,m-cell.c],[m-cell.r,cell.c],[m-cell.r,m-cell.c]].map(([r,c])=>CORE_LAYOUT.find(x=>x.r===r&&x.c===c)?.id).filter(Boolean))];
+}
+
+function loadReactor(r) {
+  curReactor = r; st = JSON.parse(JSON.stringify(r.cfg));
+  CORE_LAYOUT = buildCoreLayoutFor(r.id);
+  const mid = Math.floor(CUR_GRID_N / 2);
+  selectedCell = { r: mid, c: mid };
+  customRods = {}; customZones = {}; customPins = {}; pinEnrich = {}; customTpl = {}; selectedPinKey = null;
+  ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+  $("reactorSelect").value = r.id;
+  resetDynamics(); renderAll(); scheduleRustSolve();
+}
+
+function jumpCycleMonths(months) {
+  const prev = simSpeed; simSpeed = 2592000; autoControl = true;
+  $("autoCtrlBtn").classList.add("active"); $("autoCtrlBtn").textContent = "Auto Trim: ON"; activeScenario = null;
+  for (let m = 0; m < months; m++) stepPhysics(1.0);
+  simSpeed = prev; renderAll();
+  showToast(`Advanced +${months} mo → Cycle ${cycleNum}, Burnup ${st.burnup.toFixed(1)} GWd/t`);
+}
+
+function refuelOutage() {
+  const ref = curReactor.cfg, disch = batchBurn[0];
+  totalDischarged += 64; batchBurn = [batchBurn[1], batchBurn[2], 0.0];
+  st.burnup = Number(((batchBurn[0]+batchBurn[1]+batchBurn[2])/3).toFixed(1));
+  $("burnup").value = st.burnup; cycleNum += 1; simTimeS += 30*86400; st.banks = [...ref.banks];
+  if (ref.borWorth < 0) { st.boron = Math.min(2200, Math.max(950, ref.boron + 220)); $("boron").value = Math.round(st.boron); }
+  dyn.pRel = 1.0; dyn.I135 = 1.0; dyn.Xe135 = 1.0; dyn.rhoBaseTrim = 0;
+  for (let i=0;i<6;i++) dyn.C[i] = 1.0;
+  hist.push({ p:0, rho:-4500, tf:st.tin, xe:0 }, { p:100, rho:0, tf:dyn.tFuel, xe:-2650 });
+  if (hist.length > 160) hist.splice(0, hist.length - 160);
+  pushSnapshot();
+  renderAll();
+  showToast(`Outage complete → Cycle ${cycleNum} BOC (Discharged 64 asm @ ${disch.toFixed(1)} GWd/t)`);
+}
+
+function triggerScram() {
+  st.banks = [0,0,0,0]; activeScenario = null; autoControl = false;
+  $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent = "Auto Trim: OFF";
+  setRunning(true); renderAll(); showToast("REACTOR SCRAM — All rods inserted");
+}
+
+function trimCritical() {
+  if (curReactor.id === "hts_fusion") return;
+  dyn.rhoBaseTrim = 0; activeScenario = null;
+  if (st.banks[0]<100 && st.banks[1]<100) { st.banks[0]=228; st.banks[1]=228; st.banks[2]=210; }
+  const tgt = curReactor.id === "ads" ? -5000 : 0;
+  let best = st.banks[3], bestE = 99999;
+  for (let s=0;s<=228;s++) { st.banks[3]=s; const e=Math.abs(evaluateCore().rhoNetPcm-tgt); if(e<bestE){bestE=e;best=s;} }
+  st.banks[3] = best;
+  if (bestE > 25 && curReactor.cfg.borWorth < 0) {
+    let bBest = st.boron, bE = bestE;
+    for (let b=0;b<=2200;b+=10) { st.boron=b; const e=Math.abs(evaluateCore().rhoNetPcm-tgt); if(e<bE){bE=e;bBest=b;} }
+    st.boron = bBest; $("boron").value = Math.round(bBest);
+  }
+  renderAll(); showToast(`Trimmed to k_eff = ${evaluateCore().keff.toFixed(5)}`);
+}
+
+function downloadTpl(kind) {
+  const u5=(st.enrich/100).toFixed(4), u8=(1-st.enrich/100).toFixed(4), tK=Math.round(st.tin+273.15), tMeV=(tK*8.617333e-11).toExponential(4), pW=(st.power*1e6).toExponential(3);
+  let name=`incognita_${curReactor.id}`, body="", mime="text/plain";
+  if (kind==="mcnp") { name+=".inp"; body=`INCOGNITA Core — ${curReactor.name}\n1 1 -10.30 -1 imp:n=1 tmp=${tMeV}\n2 2 -0.74 1 -2 imp:n=1 tmp=${tMeV}\n3 0 2 imp:n=0\n\n1 cz 0.4096\n2 rpp -0.63 0.63 -0.63 0.63 -183 183\n\nmode n\nkcode 10000 1.0 50 250\nksrc 0 0 0\nm1\n  92235.80c -${u5}\n  92238.80c -${u8}\n   8016.80c -0.1185\nm2\n   1001.80c 2.0\n   8016.80c 1.0\ntmp ${tMeV}`; }
+  else if (kind==="serp") { name+=".serp"; body=`set title "INCOGNITA Core — ${curReactor.name}"\nmat fuel -10.30 tmp ${tK}\n  92235.09c -${u5}\n  92238.09c -${u8}\n   8016.09c -0.1185\nset power ${pW}\nset pop 10000 250 50`; }
+  else if (kind==="openmc") { name+=".xml"; mime="application/xml"; body=`<?xml version="1.0"?>\n<model>\n  <materials>\n    <material id="1" name="fuel"><temperature>${tK}</temperature><nuclide name="U235" wo="${u5}"/><nuclide name="U238" wo="${u8}"/></material>\n  </materials>\n  <settings><power>${pW}</power></settings>\n</model>`; }
+  else { name+=".json"; mime="application/json"; body=$("jsonOut").textContent; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([body],{type:mime})); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+  showToast(`Downloaded ${name}`);
+}
+
+function importDeckText(text, fname) {
+  if (/\b(94239|94240|94241|95241|93237|84210|91233|1003)\b|\b(Pu239|Pu-239|Am241|Np237|Po210|Pa233|H3|tritium)\b/i.test(text)) {
+    showToast("BLOCKED by 21/21 Peaceful-Use Safety Ban"); return false;
+  }
+  try {
+    const tr = text.trim();
+    if (tr.startsWith("{")) {
+      const o = JSON.parse(tr);
+      const r = REACTORS.find(x => x.id === o.reactor);
+      if (r) loadReactor(r);
+      if (Array.isArray(o.banks_steps)) st.banks = o.banks_steps.map(v=>Math.max(0,Math.min(228,Math.round(v))));
+      if (typeof o.boron_ppm === "number") st.boron = o.boron_ppm;
+      if (typeof o.enrichment_wt_pct === "number") st.enrich = Math.max(0.71, Math.min(19.75, o.enrichment_wt_pct));
+      if (typeof o.thermal_mw === "number") st.power = Math.max(10, Math.min(4500, o.thermal_mw));
+    } else {
+      const m5 = text.match(/92235(?:\.\d+[a-z])?\s+[-+]?([\d.eE+-]+)|U235[^>]*[aw]o="([\d.eE+-]+)"/i);
+      const m8 = text.match(/92238(?:\.\d+[a-z])?\s+[-+]?([\d.eE+-]+)|U238[^>]*[aw]o="([\d.eE+-]+)"/i);
+      if (m5) {
+        const u5 = Math.abs(parseFloat(m5[1]||m5[2])), u8 = m8 ? Math.abs(parseFloat(m8[1]||m8[2])) : 0;
+        const pct = u8 > 0 ? (u5/(u5+u8))*100 : (u5<=1 ? u5*100 : u5);
+        if (pct >= 0.7 && pct <= 19.75) st.enrich = Number(pct.toFixed(2));
+      }
+      const mp = text.match(/set\s+power\s+([\d.eE+-]+)|<power[^>]*>([\d.eE+-]+)/i);
+      if (mp) { const mw = parseFloat(mp[1]||mp[2])/1e6; if (mw>=10&&mw<=4500) st.power = Math.round(mw); }
+    }
+    ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+    resetDynamics(); renderAll(); showToast(`Imported ${fname}`);
+  } catch { showToast("Import failed: unrecognized format"); }
+}
+
+const rSel = $("reactorSelect");
+["Commercial", "Experimental"].forEach(grp => {
+  const og = document.createElement("optgroup"); og.label = grp;
+  REACTORS.filter(r => r.group === grp).forEach(r => {
+    const o = document.createElement("option"); o.value = r.id; o.textContent = r.name; og.appendChild(o);
+  });
+  rSel.appendChild(og);
+});
+rSel.onchange = e => { const r = REACTORS.find(x => x.id === e.target.value); if (r) loadReactor(r); };
+
+document.querySelectorAll("#wsTabs button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#wsTabs button").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".ws-pane").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); $(b.dataset.ws).classList.add("active");
+    renderAll();
+  };
+});
+
+BANK_NAMES.forEach((nm, i) => {
+  const d = document.createElement("div"); d.className = "bank";
+  d.innerHTML = `<div class="bank-n">${nm}</div><div class="rod-t"><div class="rod-f" id="rf_${i}"></div></div><div class="bank-s" id="rs_${i}">228</div><input type="range" id="rr_${i}" min="0" max="228" step="1" value="${st.banks[i]}"/>`;
+  $("bankGrid").appendChild(d);
+  d.querySelector("input").addEventListener("input", e => { st.banks[i] = parseInt(e.target.value, 10); renderAll(); });
+});
+
+["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => {
+  $(k).addEventListener("input", e => { st[k] = parseFloat(e.target.value); renderAll(); scheduleRustSolve(); });
+});
+
+$("introProceedBtn").onclick = () => { $("introModal").classList.add("hidden"); };
+$("hdrResetTimeBtn").onclick = () => {
+  if (snapshots.length > 0) {
+    restoreSnapshot(0);
+    snapshots = snapshots.slice(0, 1);
+    $("timeScrub").max = 0;
+    $("timeScrub").value = 0;
+  } else {
+    resetDynamics();
+    setRunning(false);
+    renderAll();
+  }
+  showToast("Time reset to T+ 00:00:00 (core edits kept)");
+};
+$("stepBackBtn").onclick = () => {
+  const sc = $("timeScrub");
+  const cur = parseInt(sc.value, 10) || 0;
+  if (cur > 0) { sc.value = cur - 1; restoreSnapshot(cur - 1); showToast(`Rewound to ${fmtClock(simTimeS)}`); }
+  else showToast("Already at start of timeline");
+};
+$("timeScrub").addEventListener("input", e => {
+  const idx = parseInt(e.target.value, 10);
+  restoreSnapshot(idx);
+});
+$("playBtn").onclick = () => setRunning(true);
+$("pauseBtn").onclick = () => setRunning(false);
+$("speedSelect").onchange = e => { simSpeed = parseFloat(e.target.value); };
+$("scramTopBtn").onclick = triggerScram;
+$("alarmScramBtn").onclick = triggerScram;
+$("allOutBtn").onclick = () => { st.banks = [228,228,228,228]; renderAll(); showToast("All Rods Out (228)"); };
+$("critBtn").onclick = trimCritical;
+$("autoCtrlBtn").onclick = () => { autoControl = !autoControl; $("autoCtrlBtn").classList.toggle("active", autoControl); $("autoCtrlBtn").textContent = `Auto Trim: ${autoControl?"ON":"OFF"}`; };
+$("layerSelect").onchange = e => { layerMode = e.target.value; renderAll(); };
+$("asmBrushSelect").onchange = e => { asmBrush = e.target.value; };
+$("symBtn").onclick = () => { symQuarter = !symQuarter; $("symBtn").classList.toggle("active", symQuarter); $("symBtn").textContent = `1/4 Mirror: ${symQuarter?"ON":"OFF"}`; };
+$("clearEditsBtn").onclick = () => { customRods={}; customZones={}; customPins={}; pinEnrich={}; customTpl={}; selectedPinKey=null; renderAll(); showToast("Map & pins reset"); };
+
+$("adjointOptBtn").onclick = () => {
+  const b = evaluateCore();
+  CORE_LAYOUT.forEach(c => { customTpl[c.id] = c.dist>5.75 ? "T4" : (c.dist<2.2 ? "T3" : ((c.r+c.c)%2===0 ? "T1" : "T3")); });
+  const a = evaluateCore(); renderAll();
+  showToast(`Low-Leakage Shuffle: F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
+};
+
+$("btnAsmZone").onclick = () => {
+  const sel = cellsCache.find(x => x.r===selectedCell.r && x.c===selectedCell.c); if (!sel) return;
+  const next = (sel.zone % 3) + 1; mirrorIds(sel.id).forEach(m => { delete customTpl[m]; customZones[m] = next; }); renderAll();
+};
+$("btnAsmRod").onclick = () => {
+  const sel = cellsCache.find(x => x.r===selectedCell.r && x.c===selectedCell.c); if (!sel) return;
+  const next = sel.bankActive >= 3 ? -1 : sel.bankActive + 1; mirrorIds(sel.id).forEach(m => { customRods[m] = next; }); renderAll();
+};
+$("btnEditPins").onclick = () => {
+  viewMode = "pin17";
+  document.querySelectorAll("#viewSeg button").forEach(x => x.classList.remove("active"));
+  renderAll();
+};
+$("pinBackBtn").onclick = () => {
+  viewMode = "map2d";
+  selectedPinKey = null;
+  document.querySelectorAll("#viewSeg button").forEach(x => x.classList.toggle("active", x.dataset.v === "map2d"));
+  renderAll();
+};
+
+document.querySelectorAll("#viewSeg button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#viewSeg button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); viewMode = b.dataset.v; renderAll();
+  };
+});
+
+$("pinCloseBtn").onclick = () => { selectedPinKey = null; renderAll(); };
+document.querySelectorAll("#pinInspType button").forEach(b => {
+  b.onclick = () => {
+    if (!selectedPinKey) return;
+    customPins[selectedPinKey] = b.dataset.pt;
+    if (b.dataset.pt !== "fuel") delete pinEnrich[selectedPinKey];
+    else if (pinEnrich[selectedPinKey] === undefined) pinEnrich[selectedPinKey] = st.enrich;
+    renderAll();
+  };
+});
+$("pinInspEnrRange").addEventListener("input", e => {
+  if (!selectedPinKey) return;
+  customPins[selectedPinKey] = "fuel"; pinEnrich[selectedPinKey] = parseFloat(e.target.value); renderAll();
+});
+$("pinApplySymBtn").onclick = () => {
+  if (!selectedPinKey) return;
+  const spec = latticeSpec(); if (spec.kind !== "sq") return;
+  const [asm, rc] = selectedPinKey.split(":"), [pr, pc] = rc.split(",").map(Number), N = spec.N;
+  const pt = customPins[selectedPinKey] || "fuel", pe = pinEnrich[selectedPinKey];
+  [[pr,N-1-pc],[N-1-pr,pc],[N-1-pr,N-1-pc],[pc,pr],[pc,N-1-pr],[N-1-pc,pr],[N-1-pc,N-1-pr]].forEach(([mr,mc]) => {
+    const k = `${asm}:${mr},${mc}`; customPins[k] = pt;
+    if (pt === "fuel" && pe !== undefined) pinEnrich[k] = pe; else delete pinEnrich[k];
+  });
+  renderAll(); showToast(`Mirrored ${selectedPinKey} across 1/8 octant`);
+};
+$("pinResetOneBtn").onclick = () => { if (!selectedPinKey) return; delete customPins[selectedPinKey]; delete pinEnrich[selectedPinKey]; renderAll(); };
+
+$("patZoned").onclick = () => {
+  const spec = latticeSpec(), sel = cellsCache.find(x => x.r===selectedCell.r && x.c===selectedCell.c);
+  if (spec.kind !== "sq" || !sel) return;
+  const N = spec.N, lo = Math.max(0.71, +(sel.enr*0.72).toFixed(2)), md = Math.max(0.71, +(sel.enr*0.88).toFixed(2)), hi = Math.min(19.75, +(sel.enr*1.08).toFixed(2));
+  for (let r=0;r<N;r++) for (let c=0;c<N;c++) {
+    const edge = (r===0||r===N-1||c===0||c===N-1), corner = (r<=1||r>=N-2)&&(c<=1||c>=N-2);
+    pinEnrich[`${sel.id}:${r},${c}`] = corner ? lo : (edge ? md : hi);
+  }
+  renderAll(); showToast(`Applied corner-low enrichment (${lo}%/${md}%/${hi}%)`);
+};
+$("patGd16").onclick = () => {
+  const spec = latticeSpec(), sel = cellsCache.find(x => x.r===selectedCell.r && x.c===selectedCell.c);
+  if (spec.kind !== "sq" || !sel) return;
+  const N = spec.N;
+  [[2,2],[2,6],[6,2],[4,4]].forEach(([r,c]) => {
+    if (r<N && c<N) [[r,c],[r,N-1-c],[N-1-r,c],[N-1-r,N-1-c],[c,r],[c,N-1-r],[N-1-c,r],[N-1-c,N-1-r]].forEach(([mr,mc]) => { customPins[`${sel.id}:${mr},${mc}`] = "bp"; });
+  });
+  renderAll(); showToast(`Applied 16-Gd pattern to ${sel.id}`);
+};
+$("patClear").onclick = () => {
+  const sel = cellsCache.find(x => x.r===selectedCell.r && x.c===selectedCell.c); if (!sel) return;
+  Object.keys(customPins).forEach(k => { if (k.startsWith(sel.id+":")) delete customPins[k]; });
+  Object.keys(pinEnrich).forEach(k => { if (k.startsWith(sel.id+":")) delete pinEnrich[k]; });
+  selectedPinKey = null; renderAll(); showToast(`Cleared pin edits in ${sel.id}`);
+};
+
+$("camIso").onclick = () => { camYaw=0.62; camPitch=0.45; camZoom=1.0; renderAll(); };
+$("camTop").onclick = () => { camYaw=0.0; camPitch=1.54; camZoom=1.05; renderAll(); };
+$("camSide").onclick = () => { camYaw=0.0; camPitch=0.0; camZoom=1.0; renderAll(); };
+$("camUnder").onclick = () => { camYaw=0.62; camPitch=-0.78; camZoom=1.0; renderAll(); };
+$("camZoomReset").onclick = () => { camZoom=1.0; renderAll(); };
+
+let rustLive = null;
+let rustTimer = null;
+function scheduleRustSolve() {
+  if (!rustLive) return;
+  clearTimeout(rustTimer);
+  rustTimer = setTimeout(async () => {
+    try {
+      const resp = await fetch("http://127.0.0.1:8787/api/solve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reactor: curReactor.id,
+          enrich_wt_pct: st.enrich,
+          t_fuel_c: dyn.tFuel,
+          void_frac: curReactor.id === "bwr" ? 0.40 : Math.max(0, (100 - st.flow) / 180)
+        })
+      });
+      if (resp.ok) {
+        const d = await resp.json();
+        if (d && d.ok) {
+          rustLive = d;
+          curReactor.cfg.alphaD = Number(d.alpha_d_pcm_k.toFixed(2));
+          $("solverPill").style.display = "inline-block";
+          $("solverPill").textContent = `V9.0 Rust (${d.solve_ms.toFixed(0)} ms)`;
+          renderAll();
+        }
+      }
+    } catch {}
+  }, 90);
+}
+
+$("hdrJump18Btn").onclick = () => jumpCycleMonths(18);
+$("hdrJump24Btn").onclick = () => jumpCycleMonths(24);
+$("jump18Btn").onclick = () => jumpCycleMonths(18);
+$("jump24Btn").onclick = () => jumpCycleMonths(24);
+$("refuelBtn").onclick = refuelOutage;
+$("run3CycBtn").onclick = () => { loadReactor(curReactor); for(let c=0;c<3;c++){jumpCycleMonths(18); if(c<2)refuelOutage();} showToast(`Completed 3-Cycle Campaign (54 mo)`); };
+$("scnRIA").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=228; dyn.rhoBaseTrim=520; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Rod Ejection (RIA) injected"); };
+$("scnLOFA").onclick = () => { resetDynamics(); setRunning(true); activeScenario="lofa"; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Loss of Flow (LOFA) active"); };
+$("scnLoad").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=Math.max(40,st.banks[3]-34); simSpeed=3600; $("speedSelect").value="3600"; renderAll(); showToast("Load Follow 100→50% @ 1h/s"); };
+$("resetSimBtn").onclick = () => { simSpeed=1; $("speedSelect").value="1"; autoControl=true; $("autoCtrlBtn").classList.add("active"); $("autoCtrlBtn").textContent="Auto Trim: ON"; loadReactor(curReactor); setRunning(false); showToast("Reset to steady state (Paused)"); };
+
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importDeckText(String(r.result||""), f.name); r.readAsText(f); e.target.value=""; };
+$("dlMcnp").onclick = () => downloadTpl("mcnp");
+$("dlSerp").onclick = () => downloadTpl("serp");
+$("dlOpenmc").onclick = () => downloadTpl("openmc");
+$("dlJson").onclick = () => downloadTpl("json");
+$("exportBtn").onclick = () => { navigator.clipboard?.writeText($("jsonOut").textContent); showToast("Copied JSON deck"); };
+
+const cv = $("coreView");
+function hitAssemblyAt(mx, my) {
+  if (!cv._gridMeta) return null;
+  if (cv._gridMeta.kind === "hex") {
+    const h = cv._gridMeta.hexHits.find(x => Math.hypot(mx - x.px, my - x.py) <= x.rad);
+    return h ? h.cell : null;
+  }
+  const c = Math.floor((mx - cv._gridMeta.ox)/cv._gridMeta.cellSz), r = Math.floor((my - cv._gridMeta.oy)/cv._gridMeta.cellSz);
+  return cellsCache.find(x => x.r===r && x.c===c) || null;
+}
+
+cv.addEventListener("click", e => {
+  const rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  if (viewMode === "map2d") {
+    const hit = hitAssemblyAt(mx, my);
+    if (hit) {
+      if (asmBrush !== "inspect") mirrorIds(hit.id).forEach(m => { customTpl[m] = asmBrush; });
+      selectedCell = { r: hit.r, c: hit.c }; renderAll();
+    }
+  } else if (viewMode === "pin17") {
+    const hit = pinHits.find(p => Math.hypot(mx - p.cx, my - p.cy) <= p.rad + 2);
+    if (hit) {
+      selectedPinKey = hit.key;
+      const pm = $("pinModal");
+      const popW = 295, popH = 290;
+      const left = Math.min(window.innerWidth - popW - 12, Math.max(12, e.clientX + 16));
+      const top = Math.min(window.innerHeight - popH - 12, Math.max(12, e.clientY - 40));
+      pm.style.left = `${left}px`;
+      pm.style.top = `${top}px`;
+      renderAll();
+    } else if (selectedPinKey) {
+      selectedPinKey = null;
+      renderAll();
+    }
+  }
+});
+cv.addEventListener("dblclick", e => {
+  if (viewMode !== "map2d") return;
+  const rect = cv.getBoundingClientRect();
+  const hit = hitAssemblyAt(e.clientX - rect.left, e.clientY - rect.top);
+  if (hit) {
+    selectedCell = { r: hit.r, c: hit.c };
+    viewMode = "pin17";
+    document.querySelectorAll("#viewSeg button").forEach(x => x.classList.remove("active"));
+    renderAll();
+  }
+});
+cv.addEventListener("pointerdown", e => { if (viewMode === "core3d") { drag=true; dx0=e.clientX; dy0=e.clientY; cv.style.cursor="grabbing"; } });
+window.addEventListener("pointerup", () => { if (drag) { drag=false; if (viewMode==="core3d") cv.style.cursor="grab"; } });
+window.addEventListener("pointermove", e => {
+  if (viewMode === "pin17") {
+    const rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const hit = pinHits.find(p => Math.hypot(mx - p.cx, my - p.cy) <= p.rad + 2);
+    const info = hit ? `Pin ${hit.key} · ${hit.pType==="fuel"?hit.pEnr.toFixed(2)+" wt% U-235":hit.pType.toUpperCase()} · Power ${hit.pEff.toFixed(2)}×` : "";
+    if (info !== hoverPinInfo) { hoverPinInfo = info; renderAll(); }
+    return;
+  }
+  if (!drag || viewMode !== "core3d") return;
+  camYaw += (e.clientX - dx0) * 0.009;
+  camPitch = Math.max(-1.55, Math.min(1.55, camPitch + (e.clientY - dy0) * 0.009));
+  dx0 = e.clientX; dy0 = e.clientY; renderAll();
+});
+cv.addEventListener("wheel", e => {
+  if (viewMode !== "core3d") return;
+  e.preventDefault(); camZoom = Math.max(0.45, Math.min(2.5, camZoom - e.deltaY*0.0009)); renderAll();
+}, { passive: false });
+
+(async () => {
+  try {
+    const c = new AbortController(); setTimeout(() => c.abort(), 500);
+    const r = await fetch("http://127.0.0.1:8787/api/health", { signal: c.signal });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.ok) {
+        rustLive = d;
+        $("solverPill").style.display = "inline-block";
+        $("solverPill").textContent = `V9.0 Rust (${d.v9_curves} curves)`;
+        scheduleRustSolve();
+      }
+    }
+  } catch {}
+})();
+
+loadReactor(REACTORS[0]);
+setInterval(() => { if (simRunning) { stepPhysics(0.12); renderAll(); } }, 120);
+</script>
+</body>
+</html>
