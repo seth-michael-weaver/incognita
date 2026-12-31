@@ -587,7 +587,6 @@
 <header class="header">
   <div class="h-left">
     <select id="reactorSelect" title="Choose reactor type"></select>
-    <button class="btn" id="openBuilderBtn" title="Build a custom Fusion, Space, or Exotic reactor" style="padding:5px 9px;font-weight:700;">+ Build Custom</button>
     <div class="nav-tabs" id="wsTabs">
       <button data-ws="ws_core" class="active">Core &amp; Pins</button>
       <button data-ws="ws_ops">Operations &amp; Cycles</button>
@@ -2406,10 +2405,23 @@ function rebuildReactorSelect() {
     });
     rSel.appendChild(og);
   });
+  const ogNew = document.createElement("optgroup"); ogNew.label = "Architect";
+  const oNew = document.createElement("option"); oNew.value = "__build_custom__"; oNew.textContent = "+ Build Custom Reactor...";
+  ogNew.appendChild(oNew);
+  rSel.appendChild(ogNew);
   if (curReactor) rSel.value = curReactor.id;
 }
 rebuildReactorSelect();
-rSel.onchange = e => { const r = REACTORS.find(x => x.id === e.target.value); if (r) loadReactor(r); };
+rSel.onchange = e => {
+  if (e.target.value === "__build_custom__") {
+    rSel.value = curReactor.id;
+    syncBuilderFields();
+    $("builderModal").classList.remove("hidden");
+    return;
+  }
+  const r = REACTORS.find(x => x.id === e.target.value);
+  if (r) loadReactor(r);
+};
 
 ["magB", "ionT", "tauE", "pAux"].forEach(k => {
   if ($(k)) $(k).addEventListener("input", e => { st.fusQuenched = false; st[k] = parseFloat(e.target.value); renderAll(); });
