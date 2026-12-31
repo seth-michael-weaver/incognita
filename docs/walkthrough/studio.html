@@ -1132,18 +1132,18 @@ function drawCoreView(res) {
         ctx.lineWidth = isSel ? 2.6 : 1.1; ctx.stroke();
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
-          ctx.beginPath(); ctx.arc(px, py, hexR * 0.45, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, hexR * 0.48, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
-          const bf = Math.max(9.5, Math.min(14, Math.floor(hexR * 0.62)));
-          ctx.font = `700 ${bf}px ui-monospace, monospace`; ctx.textAlign = "center";
-          ctx.fillText("ABCD"[cell.bankActive], px, py + Math.round(bf * 0.35));
-        } else if (hexR >= 13) {
-          const nf = Math.max(9.5, Math.min(13, Math.floor(hexR * 0.56)));
-          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px ui-monospace, monospace`; ctx.textAlign = "center";
-          ctx.shadowColor = "rgba(11,17,32,0.55)"; ctx.shadowBlur = 2;
+          const bf = Math.max(11, Math.min(16, Math.floor(hexR * 0.72)));
+          ctx.font = `800 ${bf}px "IBM Plex Sans", system-ui, sans-serif`; ctx.textAlign = "center";
+          ctx.fillText("ABCD"[cell.bankActive], px, py + Math.round(bf * 0.36));
+        } else if (hexR >= 12) {
+          const nf = Math.max(11, Math.min(16, Math.floor(hexR * 0.68)));
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px "IBM Plex Sans", system-ui, sans-serif`; ctx.textAlign = "center";
+          ctx.shadowColor = "rgba(11,17,32,0.65)"; ctx.shadowBlur = 2.5;
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
-          ctx.fillText(t, px, py + Math.round(nf * 0.35));
+          ctx.fillText(t, px, py + Math.round(nf * 0.36));
           ctx.shadowBlur = 0;
         }
         hexHits.push({ cell, px, py, rad: hexR });
@@ -1173,18 +1173,18 @@ function drawCoreView(res) {
         ctx.strokeRect(x+1, y+1, sz-2, sz-2);
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
-          ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.30, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.34, 0, Math.PI*2); ctx.fill();
           ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
-          const bf = Math.max(10, Math.min(14, Math.floor(sz*0.40)));
-          ctx.font = `700 ${bf}px ui-monospace, monospace`;
-          ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+Math.round(bf*0.35));
-        } else if (sz >= 18) {
-          const nf = Math.max(10, Math.min(14, Math.floor(sz*0.34)));
-          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px ui-monospace, monospace`;
-          ctx.shadowColor = "rgba(11,17,32,0.55)"; ctx.shadowBlur = 2;
+          const bf = Math.max(11, Math.min(16, Math.floor(sz*0.46)));
+          ctx.font = `800 ${bf}px "IBM Plex Sans", system-ui, sans-serif`;
+          ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+Math.round(bf*0.36));
+        } else if (sz >= 16) {
+          const nf = Math.max(11, Math.min(16, Math.floor(sz*0.42)));
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px "IBM Plex Sans", system-ui, sans-serif`;
+          ctx.shadowColor = "rgba(11,17,32,0.65)"; ctx.shadowBlur = 2.5;
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
-          ctx.fillText(t, x+sz/2, y+sz/2+Math.round(nf*0.35));
+          ctx.fillText(t, x+sz/2, y+sz/2+Math.round(nf*0.36));
           ctx.shadowBlur = 0;
         }
         if (cell.hasPinEdits) {
