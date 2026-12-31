@@ -57,22 +57,21 @@ dialog.ask3d .ask3d-go { background: var(--accent); color: var(--paper); border:
       e.preventDefault(); e.stopPropagation(); ask3d(a.href);
     });
   }
-  // "Reactor Studio" button (every page): refined high-contrast pill on the right side of the top menu, right before GitHub.
+  // "Reactor Studio" button (every page): refined brushed-gold hairline pill matching nav-3d geometry on the right side of the top menu.
   const isStudio = /\/studio(\.html)?$/.test(location.pathname);
   if (sl && !head.querySelector(".nav-studio")) {
     if (!document.getElementById("navstudio-css")) { const st = document.createElement("style"); st.id = "navstudio-css"; st.textContent = `
-.site .site-links a.nav-studio { display: inline-flex; align-items: center; gap: 7px; font: 600 13.5px/1 var(--sans); letter-spacing: -0.01em; color: #0b0f18; background: #edf1f7; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 8px 14px; text-decoration: none; white-space: nowrap; margin-left: 6px; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
-.site .site-links a.nav-studio:hover, .site .site-links a.nav-studio:focus-visible { background: #ffffff; border-color: rgba(255, 255, 255, 0.55); transform: translateY(-0.5px); }
-.site .site-links a.nav-studio.here { background: #ffffff; }
-:root[data-theme="light"] .site .site-links a.nav-studio { color: #f8fafc; background: #111827; border-color: #111827; }
-:root[data-theme="light"] .site .site-links a.nav-studio:hover, :root[data-theme="light"] .site .site-links a.nav-studio:focus-visible { background: #1f2937; border-color: #1f2937; }
-.site .site-links a.nav-studio svg { flex: none; opacity: 0.85; }
-@media (max-width: 1240px) and (min-width: 861px) { .site .site-links a.nav-studio { padding: 8px 11px; } }`; document.head.appendChild(st); }
+.site .site-links a.nav-studio { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; font: 600 13.5px/1 var(--sans); letter-spacing: -0.01em; color: #0b0f18; background: #e8b84b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); border: 0; border-radius: 999px; text-decoration: none; white-space: nowrap; margin-left: 6px; transition: background .15s ease, transform .15s ease; }
+.site .site-links a.nav-studio:hover, .site .site-links a.nav-studio:focus-visible, .site .site-links a.nav-studio.here { color: #0b0f18; background: #f2c962; transform: translateY(-0.5px); }
+:root[data-theme="light"] .site .site-links a.nav-studio { color: #ffffff; background: #b45309; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+:root[data-theme="light"] .site .site-links a.nav-studio:hover, :root[data-theme="light"] .site .site-links a.nav-studio:focus-visible, :root[data-theme="light"] .site .site-links a.nav-studio.here { color: #ffffff; background: #92400e; }
+.site .site-links a.nav-studio svg { flex: none; }
+@media (max-width: 1240px) and (min-width: 861px) { .site .site-links a.nav-studio { padding: 0 11px; } }`; document.head.appendChild(st); }
     const s = document.createElement("a"); s.href = "studio.html"; s.className = "nav-studio";
     s.setAttribute("aria-label", "Reactor Studio");
     s.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="currentColor"/></svg><span>Reactor Studio</span>`;
     if (isStudio) { s.classList.add("here"); s.setAttribute("aria-current", "page"); }
-    sl.insertBefore(s, sl.querySelector(".gh"));
+    sl.appendChild(s);
   }
   function ask3d(href) {
     let d = document.getElementById("ask3d");
