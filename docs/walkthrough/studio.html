@@ -229,41 +229,73 @@
   .toast.show { opacity: 1; }
   .intro-backdrop {
     position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center; padding: 18px;
+    background: rgba(11, 15, 24, 0.72); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .intro-backdrop.hidden { display: none; }
   .intro-card {
-    background: #ffffff; border: 1px solid var(--border-hi); border-radius: 14px;
-    max-width: 540px; width: 100%; padding: 24px 26px;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    background: #ffffff; border: 1px solid #dbe2ec; border-radius: 16px;
+    max-width: 520px; width: 100%; overflow: hidden;
+    box-shadow: 0 28px 70px -16px rgba(11, 15, 24, 0.48);
   }
-  .intro-badge {
-    display: inline-block; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  .intro-body { padding: 28px 30px 22px; }
+  .intro-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #92400e; margin-bottom: 8px;
   }
-  .intro-card h2 { margin: 0 0 8px 0; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
-  .intro-card p { margin: 0 0 11px 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
-  .intro-card ul { margin: 0 0 16px 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
-  .intro-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+  .intro-card h2 {
+    margin: 0 0 10px 0; font-size: 22px; font-weight: 700; color: #0f172a;
+    letter-spacing: -0.025em; line-height: 1.2;
+  }
+  .intro-lead {
+    margin: 0 0 18px 0; font-size: 14px; color: #475569; line-height: 1.6;
+  }
+  .intro-notice {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 13px 15px; font-size: 12.5px; color: #334155; line-height: 1.55;
+  }
+  .intro-notice strong { color: #0f172a; font-weight: 600; }
+  .intro-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 30px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+  }
+  .intro-foot-note { font-size: 12px; color: #64748b; }
+  .intro-actions { display: flex; align-items: center; gap: 10px; }
+  .intro-btn-sec, .intro-btn-pri {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 16px; border-radius: 9px;
+    font: 600 13px/1 var(--sans); text-decoration: none; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .intro-btn-sec {
+    background: #ffffff; color: #334155; border: 1px solid #cbd5e1;
+  }
+  .intro-btn-sec:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+  .intro-btn-pri {
+    background: #0f172a; color: #f8fafc; border: 1px solid #0f172a;
+  }
+  .intro-btn-pri:hover { background: #1e293b; border-color: #1e293b; }
 </style>
 </head>
 <body>
 
 <div class="intro-backdrop" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="intro-card">
-    <span class="intro-badge">RESEARCH &amp; EDUCATIONAL PREVIEW</span>
-    <h2 id="introTitle">Welcome to INCOGNITA Reactor Studio</h2>
-    <p>An interactive nuclear reactor core physics and operations simulator for exploring how commercial and advanced reactors behave.</p>
-    <ul>
-      <li><strong>Real reactor workflows:</strong> Move control rod banks (A–D), trim criticality, run 18/24-month fuel cycles &amp; 1/3-core refueling outages, inspect 2D/3D cores, and double-click any assembly to edit individual fuel pins &amp; enrichments.</li>
-      <li><strong>Limits &amp; disclaimer:</strong> Not NRC-qualified and not for safety-basis or licensed reactor design. Runs fast browser physics in the public preview (with optional local <code>INCOGNITA-Core</code> Rust V9.0 solver acceleration).</li>
-      <li><strong>Safety bounds:</strong> Strictly peaceful commercial bounds (&lt;20% U-235 LEU/HALEU); 21/21 proliferation safety bans enforced.</li>
-    </ul>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:0;">Do you understand these limitations and wish to proceed?</p>
-    <div class="intro-actions">
-      <a class="btn" href="./" style="text-decoration:none;">Return to Site</a>
-      <button class="btn primary" id="introProceedBtn" style="padding:8px 16px;font-size:13px;">I Understand &mdash; Proceed &rarr;</button>
+    <div class="intro-body">
+      <div class="intro-kicker">INCOGNITA Reactor Studio &middot; Research Preview</div>
+      <h2 id="introTitle">Interactive Reactor Core Simulator</h2>
+      <p class="intro-lead">Explore commercial and advanced reactor cores: move control rod banks, trim criticality, run 18- and 24-month fuel cycles with refueling outages, inspect 2D/3D cutaways, and double-click any assembly to edit individual fuel pins.</p>
+      <div class="intro-notice">
+        <strong>Research &amp; Educational Use Only.</strong> Not NRC-qualified and not intended for safety-basis or licensed reactor design. Strictly bounded to peaceful commercial fuel (&lt;20% U-235).
+      </div>
+    </div>
+    <div class="intro-foot">
+      <span class="intro-foot-note">Proceed to simulator?</span>
+      <div class="intro-actions">
+        <a class="intro-btn-sec" href="./">Return to Site</a>
+        <button class="intro-btn-pri" id="introProceedBtn">Enter Studio &rarr;</button>
+      </div>
     </div>
   </div>
 </div>
