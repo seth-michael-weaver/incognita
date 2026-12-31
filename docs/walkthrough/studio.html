@@ -35,7 +35,64 @@
     font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased;
   }
   .studio-shell *, .intro-backdrop * { box-sizing: border-box; }
-  .studio-shell { background: var(--bg); min-height: calc(100vh - 58px); }
+  .studio-shell { background: var(--bg); min-height: calc(100vh - 58px); transition: background .15s ease, color .15s ease; }
+  body.studio-dark { background: #0b1120; }
+  .studio-shell[data-studio-theme="dark"], .intro-backdrop[data-studio-theme="dark"] {
+    --bg: #0b1120;
+    --panel: #111827;
+    --subtle: #182235;
+    --border: #243047;
+    --border-hi: #334155;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --blue: #60a5fa;
+    --blue-bg: rgba(59, 130, 246, 0.18);
+    --green: #34d399;
+    --green-bg: rgba(16, 185, 129, 0.16);
+    --amber: #fbbf24;
+    --amber-bg: rgba(245, 158, 11, 0.16);
+    --red: #f87171;
+    --red-bg: rgba(239, 68, 68, 0.18);
+  }
+  .studio-shell[data-studio-theme="dark"] .gold-bar {
+    background: #271f0b; border-bottom-color: #785510; color: #fcd34d;
+  }
+  .studio-shell[data-studio-theme="dark"] .btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+  .studio-shell[data-studio-theme="dark"] .btn.primary:hover { background: #1d4ed8; }
+  .studio-shell[data-studio-theme="dark"] .pin-modal {
+    background: #111827; border-color: #3b82f6; box-shadow: 0 18px 42px rgba(0,0,0,0.6);
+  }
+  .studio-shell[data-studio-theme="dark"] .recovery-bar {
+    background: rgba(30, 58, 138, 0.25); border-color: #1d4ed8; color: #bfdbfe;
+  }
+  .studio-shell[data-studio-theme="dark"] .canvas-box {
+    border-color: #1e293b;
+    background: radial-gradient(circle at 50% 48%, #162238 0%, #0b1120 68%, #070b14 100%);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  }
+  .studio-shell[data-studio-theme="dark"] .canvas-foot {
+    border-top-color: #1e293b; background: #0f172a; color: #94a3b8;
+  }
+  .intro-backdrop[data-studio-theme="dark"] .intro-card {
+    background: #111827; border-color: #243047;
+  }
+  .intro-backdrop[data-studio-theme="dark"] .intro-kicker { color: #fbbf24; }
+  .intro-backdrop[data-studio-theme="dark"] h2 { color: #f8fafc; }
+  .intro-backdrop[data-studio-theme="dark"] .intro-lead { color: #cbd5e1; }
+  .intro-backdrop[data-studio-theme="dark"] .intro-notice {
+    background: #182235; border-color: #243047; color: #cbd5e1;
+  }
+  .intro-backdrop[data-studio-theme="dark"] .intro-notice strong { color: #f8fafc; }
+  .intro-backdrop[data-studio-theme="dark"] .intro-foot {
+    background: #0f172a; border-top-color: #243047;
+  }
+  .intro-backdrop[data-studio-theme="dark"] .intro-btn-sec {
+    background: #182235; color: #cbd5e1; border-color: #334155;
+  }
+  .intro-backdrop[data-studio-theme="dark"] .intro-btn-pri {
+    background: #e8b84b; color: #0b0f18; border-color: #e8b84b;
+  }
 
   .gold-bar {
     background: #fef3c7; border-bottom: 1px solid #f59e0b; color: #78350f;
@@ -208,15 +265,15 @@
   .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
   .canvas-box {
-    border: 1px solid #1e293b; border-radius: 10px; overflow: hidden;
-    background: radial-gradient(circle at 50% 48%, #162238 0%, #0b1120 68%, #070b14 100%);
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 8px 24px -10px rgba(11, 17, 32, 0.35);
+    border: 1px solid var(--border-hi); border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f8fafc 72%, #f1f5f9 100%);
+    box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
   }
   canvas#coreView { width: 100%; height: clamp(500px, 74vh, 780px); display: block; }
   .canvas-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 7px 12px; border-top: 1px solid #1e293b; background: #0f172a;
-    font-size: 11px; color: #94a3b8; flex-wrap: wrap;
+    padding: 7px 12px; border-top: 1px solid var(--border); background: var(--subtle);
+    font-size: 11px; color: var(--muted); flex-wrap: wrap;
   }
   .grad {
     display: inline-block; width: 96px; height: 8px; border-radius: 2px; vertical-align: middle; margin: 0 6px;
@@ -379,6 +436,7 @@
     <button class="btn" id="hdrJump24Btn" title="Jump forward 24 months (1 fuel cycle)" style="padding:5px 9px;">+24m</button>
     <span class="clock-pill" id="simClock">T+ 00:00:00</span>
     <span class="tag PASS" id="solverPill" style="display:none;">V9.0 Live</span>
+    <button class="btn" id="themeToggleBtn" title="Switch Light / Dark mode" style="padding:5px 9px;">&#9790; Dark</button>
     <button class="btn scram" id="scramTopBtn">SCRAM</button>
   </div>
 </header>
@@ -1037,14 +1095,15 @@ function drawCoreView(res) {
   const ctx = cv.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
+  const isDark = studioTheme === "dark";
 
   if (viewMode === "map2d") {
     if (CUR_CORE_KIND === "hex") {
       const cx0 = w / 2, cy0 = h / 2, Rpx = Math.min(w - 36, h - 36) * 0.49;
       const hexR = Rpx / (CUR_GRID_N * 0.92);
-      ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 6;
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.18)" : "rgba(148,163,184,0.28)"; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.88, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.42)" : "#94a3b8"; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.58, 0, Math.PI * 2); ctx.stroke();
       const hexHits = [];
       res.cells.forEach(cell => {
@@ -1061,12 +1120,12 @@ function drawCoreView(res) {
         ctx.closePath();
         ctx.fillStyle = fillCol; ctx.fill();
         const isSel = selectedCell.r === cell.r && selectedCell.c === cell.c;
-        ctx.strokeStyle = isSel ? "#ffffff" : "rgba(11,17,32,0.75)";
+        ctx.strokeStyle = isSel ? (isDark ? "#ffffff" : "#0f172a") : (isDark ? "rgba(11,17,32,0.75)" : "rgba(255,255,255,0.8)");
         ctx.lineWidth = isSel ? 2.6 : 1.1; ctx.stroke();
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
           ctx.beginPath(); ctx.arc(px, py, hexR * 0.42, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = cell.inserted > 0.05 ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
           ctx.font = `700 ${Math.max(8, Math.floor(hexR * 0.55))}px ui-monospace, monospace`; ctx.textAlign = "center";
           ctx.fillText("ABCD"[cell.bankActive], px, py + 3);
@@ -1082,11 +1141,11 @@ function drawCoreView(res) {
       const N = CUR_GRID_N, pad = 22, sz = Math.floor(Math.min(w - pad*2, h - pad*2) / N);
       const ox = Math.floor((w - sz*N)/2), oy = Math.floor((h - sz*N)/2);
       const rBarrel = sz*(N/2 + 0.16);
-      ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 7;
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.16)" : "rgba(148,163,184,0.28)"; ctx.lineWidth = 7;
       ctx.beginPath(); ctx.arc(w/2, h/2, rBarrel + 10, 0, Math.PI*2); ctx.stroke();
-      ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.42)" : "#94a3b8"; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.arc(w/2, h/2, rBarrel, 0, Math.PI*2); ctx.stroke();
-      ctx.fillStyle = "#94a3b8"; ctx.font = "600 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = isDark ? "#94a3b8" : "#64748b"; ctx.font = "600 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
       for (let i = 0; i < N; i++) {
         ctx.fillText(String.fromCharCode(65 + (i % 26)), ox + i*sz + sz/2, oy - 7);
         ctx.fillText(String(i + 1), ox - 12, oy + i*sz + sz/2 + 3);
@@ -1098,12 +1157,12 @@ function drawCoreView(res) {
             : (layerMode === "flux" ? (cell.relPower*dyn.pRel - 0.25)/1.3 : (cell.exitT - st.tin)/60));
         ctx.fillStyle = fillCol;
         ctx.fillRect(x+1, y+1, sz-2, sz-2);
-        ctx.strokeStyle = "rgba(11,17,32,0.55)"; ctx.lineWidth = 0.8;
+        ctx.strokeStyle = isDark ? "rgba(11,17,32,0.55)" : "rgba(255,255,255,0.6)"; ctx.lineWidth = 0.8;
         ctx.strokeRect(x+1, y+1, sz-2, sz-2);
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
           ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.27, 0, Math.PI*2); ctx.fill();
-          ctx.strokeStyle = cell.inserted > 0.05 ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
           ctx.font = `700 ${Math.max(8, Math.floor(sz*0.36))}px ui-monospace, monospace`;
           ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+3);
@@ -1113,10 +1172,10 @@ function drawCoreView(res) {
           ctx.fillText(t, x+sz/2, y+sz/2+3);
         }
         if (cell.hasPinEdits) {
-          ctx.fillStyle = "#f8fafc"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
+          ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
         }
         if (selectedCell.r === cell.r && selectedCell.c === cell.c) {
-          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.strokeRect(x+0.5, y+0.5, sz-1, sz-1);
+          ctx.strokeStyle = isDark ? "#ffffff" : "#0f172a"; ctx.lineWidth = 2.6; ctx.strokeRect(x+0.5, y+0.5, sz-1, sz-1);
         }
       });
       cv._gridMeta = { kind: "sq", ox, oy, cellSz: sz };
@@ -1130,18 +1189,18 @@ function drawCoreView(res) {
       const pEnr = pinEnrich[key] !== undefined ? pinEnrich[key] : sel.enr;
       const pEff = pLocal * (0.45 + 0.55 * (pType === "fuel" ? pEnr / Math.max(0.71, sel.enr) : 1));
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2);
-      if (pType === "rod") { ctx.fillStyle = rodIn ? "#0f172a" : "#94a3b8"; ctx.fill(); ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.4; ctx.stroke(); }
-      else if (pType === "bp") { ctx.fillStyle = "#10b981"; ctx.fill(); ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 1.1; ctx.stroke(); }
-      else if (pType === "water") { ctx.fillStyle = "#0c4a6e"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (pType === "rod") { ctx.fillStyle = rodIn ? "#0f172a" : (isDark ? "#94a3b8" : "#cbd5e1"); ctx.fill(); ctx.strokeStyle = isDark ? "#f8fafc" : "#0f172a"; ctx.lineWidth = 1.4; ctx.stroke(); }
+      else if (pType === "bp") { ctx.fillStyle = isDark ? "#10b981" : "#047857"; ctx.fill(); ctx.strokeStyle = isDark ? "#a7f3d0" : "#064e3b"; ctx.lineWidth = 1.1; ctx.stroke(); }
+      else if (pType === "water") { ctx.fillStyle = isDark ? "#0c4a6e" : "#e0f2fe"; ctx.fill(); ctx.strokeStyle = isDark ? "#38bdf8" : "#0284c7"; ctx.lineWidth = 1.2; ctx.stroke(); }
       else {
         const useE = (layerMode === "enrich") || (pinEnrich[key] !== undefined);
         ctx.fillStyle = useE ? enrichColor(pEnr) : heatColor((pEff - 0.4)/1.15);
         ctx.fill();
-        ctx.strokeStyle = pinEnrich[key] !== undefined ? "#ffffff" : "rgba(11,17,32,0.55)";
+        ctx.strokeStyle = pinEnrich[key] !== undefined ? (isDark ? "#ffffff" : "#0f172a") : (isDark ? "rgba(11,17,32,0.55)" : "rgba(15,23,42,0.22)");
         ctx.lineWidth = pinEnrich[key] !== undefined ? 1.6 : 0.9; ctx.stroke();
         if (rad >= 9) { ctx.fillStyle = "#fff"; ctx.font = "700 8px ui-monospace, monospace"; ctx.textAlign = "center"; ctx.fillText(pEnr.toFixed(1), cx, cy+2.8); }
       }
-      if (selectedPinKey === key) { ctx.beginPath(); ctx.arc(cx, cy, rad+2.5, 0, Math.PI*2); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.stroke(); }
+      if (selectedPinKey === key) { ctx.beginPath(); ctx.arc(cx, cy, rad+2.5, 0, Math.PI*2); ctx.strokeStyle = isDark ? "#ffffff" : "#1d4ed8"; ctx.lineWidth = 2.6; ctx.stroke(); }
       pinHits.push({ key, cx, cy, rad, defType, pType, pEnr, pEff });
     };
     if (spec.kind === "sq") {
@@ -1172,7 +1231,7 @@ function drawCoreView(res) {
     }
     const fPins = pinHits.filter(p => p.pType === "fuel");
     const avgE = fPins.length ? fPins.reduce((s,p)=>s+p.pEnr,0)/fPins.length : sel.enr;
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "600 11px IBM Plex Sans, sans-serif"; ctx.textAlign = "left";
+    ctx.fillStyle = isDark ? "#cbd5e1" : "#334155"; ctx.font = "600 11px IBM Plex Sans, sans-serif"; ctx.textAlign = "left";
     ctx.fillText(hoverPinInfo || `${spec.label} (${sel.id}) · Avg Pin Enr: ${avgE.toFixed(2)} wt% · Click any pin to open Pin Editor`, 14, 20);
   } else {
     const cx = w/2, cy = h*0.56, f = (Math.min(w,h)/340)*camZoom;
@@ -2107,13 +2166,47 @@ $("recoveryKeepBtn").onclick = () => { $("recoveryBar").classList.remove("show")
 $("recoveryFreshBtn").onclick = () => {
   try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
   $("recoveryBar").classList.remove("show");
-  loadReactor(REACTORS[0]);
+  const THEME_KEY = "incognita_studio_theme_v1";
+let studioTheme = "light";
+function applyStudioTheme(t) {
+  studioTheme = t === "dark" ? "dark" : "light";
+  const sh = document.querySelector(".studio-shell");
+  const md = $("introModal");
+  if (sh) sh.setAttribute("data-studio-theme", studioTheme);
+  if (md) md.setAttribute("data-studio-theme", studioTheme);
+  document.body.classList.toggle("studio-dark", studioTheme === "dark");
+  const btn = $("themeToggleBtn");
+  if (btn) btn.innerHTML = studioTheme === "dark" ? "&#9728; Light" : "&#9790; Dark";
+  try { localStorage.setItem(THEME_KEY, studioTheme); } catch {}
+  if (curReactor) renderAll();
+}
+$("themeToggleBtn").onclick = () => applyStudioTheme(studioTheme === "dark" ? "light" : "dark");
+try { const savedT = localStorage.getItem(THEME_KEY); if (savedT === "dark") applyStudioTheme("dark"); } catch {}
+
+loadReactor(REACTORS[0]);
   showToast("Started a fresh default core");
 };
 
 window.addEventListener("pagehide", saveSessionNow);
 window.addEventListener("beforeunload", saveSessionNow);
 window.addEventListener("resize", () => { if (curReactor) renderAll(); });
+
+const THEME_KEY = "incognita_studio_theme_v1";
+let studioTheme = "light";
+function applyStudioTheme(t) {
+  studioTheme = t === "dark" ? "dark" : "light";
+  const sh = document.querySelector(".studio-shell");
+  const md = $("introModal");
+  if (sh) sh.setAttribute("data-studio-theme", studioTheme);
+  if (md) md.setAttribute("data-studio-theme", studioTheme);
+  document.body.classList.toggle("studio-dark", studioTheme === "dark");
+  const btn = $("themeToggleBtn");
+  if (btn) btn.innerHTML = studioTheme === "dark" ? "&#9728; Light" : "&#9790; Dark";
+  try { localStorage.setItem(THEME_KEY, studioTheme); } catch {}
+  if (curReactor) renderAll();
+}
+$("themeToggleBtn").onclick = () => applyStudioTheme(studioTheme === "dark" ? "light" : "dark");
+try { const savedT = localStorage.getItem(THEME_KEY); if (savedT === "dark") applyStudioTheme("dark"); } catch {}
 
 loadReactor(REACTORS[0]);
 tryRecoverSession();
