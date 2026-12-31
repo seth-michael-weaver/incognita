@@ -605,6 +605,8 @@
               <option value="lowleak">Mode: Low-Leakage RPV</option>
             </select>
             <button class="btn primary" id="adjointOptBtn" title="Optimize 1/4-core loading pattern for flattest F_ΔH or low-leakage vessel shielding" style="padding:4px 9px;font-size:11.5px;">Auto-Balance Core</button>
+            <button class="btn" id="undoBtn" title="Undo core/pin edit (Ctrl+Z)" style="padding:4px 7px;font-size:11.5px;">&#8630; Undo</button>
+            <button class="btn" id="redoBtn" title="Redo core/pin edit (Ctrl+Y)" style="padding:4px 7px;font-size:11.5px;">&#8631; Redo</button>
             <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Double-click any assembly to edit pins</span>
             <button class="btn" id="clearEditsBtn" style="padding:4px 8px;font-size:11.5px;margin-left:auto;">Reset Map</button>
           </div>
@@ -612,7 +614,10 @@
           <div class="sub-bar" id="pinBar">
             <button class="btn" id="pinBackBtn" style="padding:4px 9px;font-size:11.5px;">&larr; Back to 2D Core</button>
             <span style="font-size:11.5px;font-weight:700;color:var(--ink-2);" id="pinBarLabel">17×17 Pin Lattice</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="pinTelemetryStrip"></span>
             <span style="margin-left:auto;display:flex;gap:5px;">
+              <button class="btn" id="pinUndoBtn" title="Undo (Ctrl+Z)" style="padding:4px 7px;font-size:11px;">&#8630;</button>
+              <button class="btn" id="pinRedoBtn" title="Redo (Ctrl+Y)" style="padding:4px 7px;font-size:11px;">&#8631;</button>
               <button class="btn" id="patZoned" style="padding:4px 8px;font-size:11px;">Corner-Low Enr</button>
               <button class="btn" id="patGd16" style="padding:4px 8px;font-size:11px;">16-Gd Pattern</button>
               <button class="btn" id="patClear" style="padding:4px 8px;font-size:11px;">Clear Pins</button>
@@ -1333,8 +1338,16 @@ function drawCoreView(res) {
     }
     const fPins = pinHits.filter(p => p.pType === "fuel");
     const avgE = fPins.length ? fPins.reduce((s,p)=>s+p.pEnr,0)/fPins.length : sel.enr;
+    const minE = fPins.length ? Math.min(...fPins.map(p=>p.pEnr)) : sel.enr;
+    const maxE = fPins.length ? Math.max(...fPins.map(p=>p.pEnr)) : sel.enr;
+    const peakPin = fPins.length ? Math.max(...fPins.map(p=>p.pEff)) : sel.relPower;
+    const nGd = pinHits.filter(p => p.pType === "bp").length;
+    const nRd = pinHits.filter(p => p.pType === "rod").length;
+    if ($("pinTelemetryStrip")) {
+      $("pinTelemetryStrip").textContent = `Peak ${peakPin.toFixed(2)}× · Enr ${minE.toFixed(2)}/${avgE.toFixed(2)}/${maxE.toFixed(2)} wt% · Gd₂O₃: ${nGd} · Rods: ${nRd}`;
+    }
     ctx.fillStyle = isDark ? "#cbd5e1" : "#334155"; ctx.font = "600 11px IBM Plex Sans, sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(hoverPinInfo || `${spec.label} (${sel.id}) · Avg Pin Enr: ${avgE.toFixed(2)} wt% · Click any pin to open Pin Editor`, 14, 20);
+    ctx.fillText(hoverPinInfo || `${spec.label} (${sel.id}) · Peak Pin ${peakPin.toFixed(2)}× · Avg Enr ${avgE.toFixed(2)} wt% · Click any pin to edit`, 14, 20);
   } else {
     const cx = w/2, cy = h*0.56, f = (Math.min(w,h)/340)*camZoom;
     const proj = (x, y, z) => {
@@ -1344,7 +1357,8 @@ function drawCoreView(res) {
       return { x: cx + x1*d*f, y: cy + y2*d*f, z: z2, d };
     };
     const bgG = ctx.createLinearGradient(0, 0, 0, h);
-    bgG.addColorStop(0, "#f8fafc"); bgG.addColorStop(1, "#e8eef6");
+    if (isDark) { bgG.addColorStop(0, "#111827"); bgG.addColorStop(1, "#070b14"); }
+    else { bgG.addColorStop(0, "#f8fafc"); bgG.addColorStop(1, "#e8eef6"); }
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
 
     const drawArc = (rad, y, stp, stroke, fill, lw) => {
@@ -1387,18 +1401,32 @@ function drawCoreView(res) {
       ctx.fillStyle=shade(col,0.86); ctx.beginPath(); ctx.moveTo(t2.x,t2.y); ctx.lineTo(t3.x,t3.y); ctx.lineTo(b3.x,b3.y); ctx.lineTo(b2.x,b2.y); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle=shade(col,1.08); ctx.beginPath(); ctx.moveTo(t0.x,t0.y); ctx.lineTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.lineTo(t3.x,t3.y); ctx.closePath(); ctx.fill(); ctx.stroke();
       if (it.cell.bankActive >= 0) {
-        const bCols = ["#1d4ed8","#047857","#b45309","#dc2626"];
-        const rt = proj(it.x, -126+52*it.cell.inserted, it.z), rb = proj(it.x, Math.min(y0, y1+(y0-y1)*it.cell.inserted), it.z), rh = proj(it.x, -108, it.z);
-        ctx.beginPath(); ctx.moveTo(rh.x,rh.y); ctx.lineTo(rt.x,rt.y); ctx.strokeStyle="#64748b"; ctx.lineWidth=3.4*rt.d; ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(rt.x,rt.y); ctx.lineTo(rb.x,rb.y); ctx.strokeStyle="#0f172a"; ctx.lineWidth=2.5*rt.d; ctx.stroke();
-        ctx.beginPath(); ctx.arc(rt.x,rt.y,3.5*rt.d,0,Math.PI*2); ctx.fillStyle=bCols[it.cell.bankActive]; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
+        const bCols = ["#2563eb","#059669","#d97706","#dc2626"];
+        const ins = it.cell.inserted;
+        const yHub = -124 + 54 * ins;
+        const yTip = Math.min(y0, y1 + (y0 - y1) * ins);
+        const rt = proj(it.x, yHub, it.z), rh = proj(it.x, -112, it.z);
+        // Drive shaft above RPV head
+        ctx.beginPath(); ctx.moveTo(rh.x, rh.y); ctx.lineTo(rt.x, rt.y);
+        ctx.strokeStyle = isDark ? "#94a3b8" : "#64748b"; ctx.lineWidth = 2.8 * rt.d; ctx.stroke();
+        // 4-finger RCCA spider rodlets descending into the fuel assembly
+        const rOff = s * 0.48;
+        [[-rOff,-rOff],[rOff,-rOff],[rOff,rOff],[-rOff,rOff]].forEach(([dx, dz]) => {
+          const pTop = proj(it.x + dx, yHub, it.z + dz), pBot = proj(it.x + dx, yTip, it.z + dz);
+          ctx.beginPath(); ctx.moveTo(rt.x, rt.y); ctx.lineTo(pTop.x, pTop.y); ctx.lineTo(pBot.x, pBot.y);
+          ctx.strokeStyle = isDark ? "#e2e8f0" : "#0f172a"; ctx.lineWidth = 1.6 * pTop.d; ctx.stroke();
+        });
+        // Spider hub cap colored by Bank A-D
+        ctx.beginPath(); ctx.arc(rt.x, rt.y, 4.0 * rt.d, 0, Math.PI * 2);
+        ctx.fillStyle = bCols[it.cell.bankActive]; ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.1; ctx.stroke();
       }
     });
   }
 }
 
 function drawStripChart() {
-  const W=960, H=190, pL=44, pR=14, pT=20, pB=22, n=hist.length;
+  const W=960, H=320, pL=44, pR=14, pT=22, pB=24, n=hist.length;
   if (n < 2) return;
   const sx = i => pL + (i/(n-1))*(W-pL-pR);
   const syP = v => H-pB-(Math.max(0,Math.min(180,v))/180)*(H-pT-pB);
@@ -2080,9 +2108,48 @@ $("autoCtrlBtn").onclick = () => { autoControl = !autoControl; $("autoCtrlBtn").
 $("layerSelect").onchange = e => { layerMode = e.target.value; renderAll(); };
 $("asmBrushSelect").onchange = e => { asmBrush = e.target.value; };
 $("symBtn").onclick = () => { symQuarter = !symQuarter; $("symBtn").classList.toggle("active", symQuarter); $("symBtn").textContent = `1/4 Mirror: ${symQuarter?"ON":"OFF"}`; };
-$("clearEditsBtn").onclick = () => { customRods={}; customZones={}; customPins={}; pinEnrich={}; customTpl={}; selectedPinKey=null; renderAll(); showToast("Map & pins reset"); };
+let editUndoStack = [], editRedoStack = [];
+function snapEdits() {
+  return JSON.stringify({ customTpl, customZones, customRods, customPins, pinEnrich });
+}
+function recordEdit() {
+  editUndoStack.push(snapEdits());
+  if (editUndoStack.length > 60) editUndoStack.shift();
+  editRedoStack = [];
+}
+function applyEditSnap(raw) {
+  const o = JSON.parse(raw);
+  customTpl = o.customTpl || {}; customZones = o.customZones || {};
+  customRods = o.customRods || {}; customPins = o.customPins || {}; pinEnrich = o.pinEnrich || {};
+  renderAll();
+}
+function doUndo() {
+  if (!editUndoStack.length) { showToast("Nothing to undo"); return; }
+  editRedoStack.push(snapEdits());
+  applyEditSnap(editUndoStack.pop());
+  showToast("Undid last core/pin edit");
+}
+function doRedo() {
+  if (!editRedoStack.length) { showToast("Nothing to redo"); return; }
+  editUndoStack.push(snapEdits());
+  applyEditSnap(editRedoStack.pop());
+  showToast("Redid core/pin edit");
+}
+if ($("undoBtn")) $("undoBtn").onclick = doUndo;
+if ($("redoBtn")) $("redoBtn").onclick = doRedo;
+if ($("pinUndoBtn")) $("pinUndoBtn").onclick = doUndo;
+if ($("pinRedoBtn")) $("pinRedoBtn").onclick = doRedo;
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+    if (e.key.toLowerCase() === "z" && !e.shiftKey) { e.preventDefault(); doUndo(); }
+    else if (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey)) { e.preventDefault(); doRedo(); }
+  }
+});
+
+$("clearEditsBtn").onclick = () => { recordEdit(); customRods={}; customZones={}; customPins={}; pinEnrich={}; customTpl={}; selectedPinKey=null; renderAll(); showToast("Map & pins reset"); };
 
 $("adjointOptBtn").onclick = () => {
+  recordEdit();
   const b = evaluateCore();
   const maxDist = Math.max(1, ...CORE_LAYOUT.map(c => c.dist));
   // Build unique symmetric equivalence groups (1/4-core for square, radial-ring for hex)
@@ -2347,7 +2414,7 @@ cv.addEventListener("click", e => {
   if (viewMode === "map2d") {
     const hit = hitAssemblyAt(mx, my);
     if (hit) {
-      if (asmBrush !== "inspect") mirrorIds(hit.id).forEach(m => { customTpl[m] = asmBrush; });
+      if (asmBrush !== "inspect") { recordEdit(); mirrorIds(hit.id).forEach(m => { customTpl[m] = asmBrush; }); }
       selectedCell = { r: hit.r, c: hit.c }; renderAll();
     }
   } else if (viewMode === "pin17") {
