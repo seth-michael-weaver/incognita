@@ -466,38 +466,75 @@
 </div>
 
 <div class="intro-backdrop hidden" id="builderModal" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
-  <div class="intro-card" style="max-width:580px;">
+  <div class="intro-card" style="max-width:620px;">
     <div class="intro-body">
       <div class="intro-kicker">Custom &amp; Exotic Reactor Architect</div>
       <h2 id="builderTitle">Build Your Own Reactor</h2>
-      <p class="intro-lead" style="margin-bottom:14px;">Design a custom fission, magnetic fusion, inertial fusion, or zero-gravity space reactor. Peaceful bounds (&lt;20% U-235) enforced on all fission cores.</p>
+      <p class="intro-lead" style="margin-bottom:14px;">Pick your exact architecture, fuel form, coolant, cladding, core layout, gravity, and thermal specs. Peaceful bounds (&lt;20% U-235) enforced on all fission cores.</p>
       <div class="builder-grid">
         <div class="builder-field" style="grid-column:1 / -1;">
           <label>Reactor Name</label>
-          <input type="text" id="cbName" value="Orbital D-He3 Stellarator" maxlength="44"/>
+          <input type="text" id="cbName" value="Custom Lead-Cooled Fast SMR" maxlength="44"/>
         </div>
         <div class="builder-field">
           <label>Architecture</label>
           <select id="cbArch">
+            <option value="fission_sq">Fission Core (Square Lattice)</option>
+            <option value="fission_hex">Fission Core (Hexagonal Core)</option>
+            <option value="space_ntr">Space Nuclear Thermal (0g)</option>
             <option value="tokamak">Magnetic Fusion (Tokamak)</option>
             <option value="stellarator">Magnetic Fusion (Stellarator)</option>
             <option value="frc">Aneutronic FRC Plasmoid</option>
             <option value="icf">Inertial Fusion (Laser ICF)</option>
-            <option value="fission_sq">Fission Core (Square Lattice)</option>
-            <option value="fission_hex">Fission Core (Hexagonal)</option>
-            <option value="space_ntr">Space Nuclear Thermal (0g)</option>
+          </select>
+        </div>
+        <div class="builder-field" id="cbLayoutWrap">
+          <label>Core Layout &amp; Size</label>
+          <select id="cbLayout">
+            <option value="sq_7">7×7 Compact SMR (37 asm)</option>
+            <option value="sq_11">11×11 Medium Square (89 asm)</option>
+            <option value="sq_15" selected>15×15 Commercial PWR (177 asm)</option>
+            <option value="sq_19">19×19 Large Core (277 asm)</option>
+            <option value="hex_4">Hexagonal 5-Ring (61 asm)</option>
+            <option value="hex_5">Hexagonal 6-Ring (91 asm)</option>
+            <option value="hex_6">Hexagonal 7-Ring (127 asm)</option>
           </select>
         </div>
         <div class="builder-field">
-          <label>Fuel Cycle</label>
+          <label>Fuel Type</label>
           <select id="cbFuel">
-            <option value="D-T">D-T Fusion (14.1 MeV n + 3.5 MeV α)</option>
+            <option value="UO2">UO₂ Ceramic Pellet (LEU/HALEU)</option>
+            <option value="UN">UN Uranium Nitride (High Density)</option>
+            <option value="U10Zr">U-10Zr Metallic Alloy (Fast)</option>
+            <option value="TRISO">TRISO UCO Particles (HTGR)</option>
+            <option value="FLiBe">UF₄ Dissolved in FLiBe Salt</option>
+            <option value="D-T">D-T Fusion (14.1 MeV n + α)</option>
             <option value="D-He3">D-He3 Aneutronic Fusion</option>
             <option value="p-B11">p-B11 Aneutronic Fusion</option>
             <option value="D-D">D-D Catalyzed Fusion</option>
-            <option value="UO2">UO₂ LEU (&lt;5% U-235)</option>
-            <option value="TRISO">HALEU TRISO (&lt;19.75% U-235)</option>
-            <option value="FLiBe">Molten Salt UF₄ in FLiBe</option>
+          </select>
+        </div>
+        <div class="builder-field" id="cbCoolWrap">
+          <label>Coolant / Moderator</label>
+          <select id="cbCoolant">
+            <option value="H2O">Light Water H₂O (15.5 MPa)</option>
+            <option value="D2O">Heavy Water D₂O (10.0 MPa)</option>
+            <option value="Na">Liquid Sodium Na (0.15 MPa)</option>
+            <option value="PbBi">Lead-Bismuth Pb-Bi (0.2 MPa)</option>
+            <option value="FLiBe">FLiBe Molten Salt (0.2 MPa)</option>
+            <option value="He">Helium Gas He (6.5 MPa)</option>
+            <option value="LH2">Liquid H₂ Propellant (7.0 MPa)</option>
+            <option value="HP">Na Heat-Pipes (0g Space)</option>
+          </select>
+        </div>
+        <div class="builder-field" id="cbCladWrap">
+          <label>Cladding / Structure</label>
+          <select id="cbClad">
+            <option value="Zr4">Zircaloy-4 (limit 380 °C)</option>
+            <option value="HT9">HT-9 Steel (limit 650 °C)</option>
+            <option value="HastN">Hastelloy-N (limit 760 °C)</option>
+            <option value="SiC">SiC / Graphite (limit 1250 °C)</option>
+            <option value="W">Tungsten Refractory (limit 2200 °C)</option>
           </select>
         </div>
         <div class="builder-field">
@@ -514,21 +551,21 @@
           <label>Target Thermal Power (MW)</label>
           <input type="number" id="cbPower" min="10" max="4500" step="10" value="800"/>
         </div>
-        <div class="builder-field" id="cbMagWrap">
-          <label>Magnetic Field B (Tesla)</label>
-          <input type="number" id="cbMagB" min="2" max="25" step="0.5" value="12"/>
-        </div>
-        <div class="builder-field" id="cbTiWrap">
-          <label>Ion Temp T_i (keV)</label>
-          <input type="number" id="cbTi" min="5" max="180" step="1" value="22"/>
-        </div>
-        <div class="builder-field" id="cbEnrWrap" style="display:none;">
+        <div class="builder-field" id="cbEnrWrap">
           <label>U-235 Enrichment (wt%, &lt;19.75)</label>
           <input type="number" id="cbEnr" min="0.71" max="19.75" step="0.1" value="14.5"/>
         </div>
-        <div class="builder-field" id="cbTempWrap" style="display:none;">
+        <div class="builder-field" id="cbTempWrap">
           <label>Coolant Inlet Temp (°C)</label>
-          <input type="number" id="cbTin" min="180" max="900" step="10" value="480"/>
+          <input type="number" id="cbTin" min="180" max="900" step="10" value="380"/>
+        </div>
+        <div class="builder-field" id="cbMagWrap" style="display:none;">
+          <label>Magnetic Field B (Tesla)</label>
+          <input type="number" id="cbMagB" min="2" max="25" step="0.5" value="12"/>
+        </div>
+        <div class="builder-field" id="cbTiWrap" style="display:none;">
+          <label>Ion Temp T_i (keV)</label>
+          <input type="number" id="cbTi" min="5" max="180" step="1" value="22"/>
         </div>
       </div>
     </div>
@@ -1054,9 +1091,12 @@ let CUR_CORE_KIND = "sq";
 
 function buildCoreLayoutFor(rId) {
   const layout = [];
-  if (["sfr", "htgr", "msr", "kilopower", "ads"].includes(rId)) {
+  const customLay = curReactor && curReactor.id === rId && curReactor.cfg && curReactor.cfg.customLayout;
+  const isHex = ["sfr", "htgr", "msr", "kilopower", "ads", "twr_fast"].includes(rId) || (customLay && customLay.startsWith("hex_"));
+  if (isHex) {
     CUR_CORE_KIND = "hex";
-    const R = rId === "sfr" ? 5 : (rId === "htgr" || rId === "ads" ? 4 : (rId === "msr" ? 3 : 2));
+    const R = (customLay && customLay.startsWith("hex_")) ? (parseInt(customLay.slice(4), 10) || 4)
+      : (rId === "sfr" || rId === "twr_fast" ? 5 : (rId === "htgr" || rId === "ads" ? 4 : (rId === "msr" ? 3 : 2)));
     CUR_GRID_N = 2 * R + 1;
     let idx = 0;
     for (let q = -R; q <= R; q++) {
@@ -1075,7 +1115,8 @@ function buildCoreLayoutFor(rId) {
     return layout;
   }
   CUR_CORE_KIND = "sq";
-  const N = rId === "smr" ? 7 : (rId === "bwr" || rId === "candu" ? 19 : (rId === "lightbulb" || rId === "hts_fusion" ? 9 : 15));
+  const N = (customLay && customLay.startsWith("sq_")) ? (parseInt(customLay.slice(3), 10) || 15)
+    : (rId === "smr" ? 7 : (rId === "bwr" || rId === "candu" ? 19 : (rId === "lightbulb" || rId === "ntr_mars" ? 11 : 15)));
   CUR_GRID_N = N;
   const mid = (N - 1) / 2, maxD = mid + 0.35;
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
@@ -2448,10 +2489,13 @@ function renderExoticCard(res) {
 
 // Custom & Exotic Reactor Builder Modal
 function syncBuilderFields() {
-  const arch = $("cbArch") ? $("cbArch").value : "tokamak";
+  const arch = $("cbArch") ? $("cbArch").value : "fission_sq";
   const isF = ["tokamak", "stellarator", "frc", "icf"].includes(arch);
   if ($("cbMagWrap")) $("cbMagWrap").style.display = isF ? "block" : "none";
   if ($("cbTiWrap")) $("cbTiWrap").style.display = isF ? "block" : "none";
+  if ($("cbLayoutWrap")) $("cbLayoutWrap").style.display = isF ? "none" : "block";
+  if ($("cbCoolWrap")) $("cbCoolWrap").style.display = isF ? "none" : "block";
+  if ($("cbCladWrap")) $("cbCladWrap").style.display = isF ? "none" : "block";
   if ($("cbEnrWrap")) $("cbEnrWrap").style.display = isF ? "none" : "block";
   if ($("cbTempWrap")) $("cbTempWrap").style.display = isF ? "none" : "block";
 }
@@ -2459,30 +2503,59 @@ if ($("cbArch")) $("cbArch").onchange = syncBuilderFields;
 if ($("openBuilderBtn")) $("openBuilderBtn").onclick = () => { syncBuilderFields(); $("builderModal").classList.remove("hidden"); };
 if ($("cbCancelBtn")) $("cbCancelBtn").onclick = () => { $("builderModal").classList.add("hidden"); };
 if ($("cbLaunchBtn")) $("cbLaunchBtn").onclick = () => {
-  const name = ($("cbName").value || "Custom Exotic Reactor").trim();
+  const name = ($("cbName").value || "Custom Reactor").trim();
   const arch = $("cbArch").value;
   const fuel = $("cbFuel").value;
+  const coolKey = $("cbCoolant") ? $("cbCoolant").value : "H2O";
+  const cladKey = $("cbClad") ? $("cbClad").value : "Zr4";
+  const layoutKey = $("cbLayout") ? $("cbLayout").value : (arch === "fission_hex" ? "hex_5" : "sq_15");
   const env = $("cbEnv").value;
   const power = Math.max(10, Math.min(4500, parseFloat($("cbPower").value) || 800));
-  const isF = ["tokamak", "stellarator", "frc", "icf"].includes(arch);
+  const isF = ["tokamak", "stellarator", "frc", "icf"].includes(arch) || ["D-T","D-He3","p-B11","D-D"].includes(fuel);
   const id = "custom_" + Date.now().toString(36);
+  const coolDB = {
+    H2O: { label:"H₂O (15.5 MPa)", press:15.5, alphaM:-18.5, borWorth:-9.2, boron:800 },
+    D2O: { label:"D₂O (10.0 MPa)", press:10.0, alphaM:-4.5, borWorth:0, boron:0 },
+    Na:  { label:"Liquid Na (0.15 MPa)", press:0.15, alphaM:-0.4, borWorth:0, boron:0 },
+    PbBi:{ label:"Pb-Bi Eutectic (0.2 MPa)", press:0.20, alphaM:-0.8, borWorth:0, boron:0 },
+    FLiBe:{ label:"FLiBe Salt (0.2 MPa)", press:0.20, alphaM:-3.4, borWorth:0, boron:0 },
+    He:  { label:"Helium Gas (6.5 MPa)", press:6.5, alphaM:-2.2, borWorth:0, boron:0 },
+    LH2: { label:"LH₂ Propellant (7.0 MPa)", press:7.0, alphaM:-1.8, borWorth:0, boron:0 },
+    HP:  { label:"Na Heat-Pipes (0g)", press:0.10, alphaM:-1.2, borWorth:0, boron:0 }
+  };
+  const fuelDB = {
+    UO2: { label:"UO₂ Ceramic", meltC:2800, alphaD:-2.8 },
+    UN:  { label:"UN Nitride", meltC:2650, alphaD:-3.1 },
+    U10Zr:{ label:"U-10Zr Metallic", meltC:1180, alphaD:-0.95 },
+    TRISO:{ label:"TRISO UCO", meltC:1800, alphaD:-4.6 },
+    FLiBe:{ label:"UF₄ in FLiBe", meltC:1400, alphaD:-3.9 }
+  };
+  const cladDB = { Zr4:380, HT9:650, HastN:760, SiC:1250, W:2200 };
+  const cSpec = coolDB[coolKey] || coolDB.H2O;
+  const fSpec = fuelDB[fuel] || fuelDB.UO2;
+  const cladLim = cladDB[cladKey] || 650;
   const cfg = isF ? {
     power, boron:0, enrich:0.71, burnup:0, bp:0, pd:1.3, tin:360, press:8.0, flow:100, banks:[228,228,228,228],
     coolant:`${env} Blanket`, fuel:`${fuel} Fusion`, alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0],
-    meltC:1800, cladLimitC:700, hActive:4.0, isBWR:false, isFusion:true, fusArch:arch, fusFuel:fuel,
+    meltC:1800, cladLimitC:700, hActive:4.0, isBWR:false, isFusion:true,
+    fusArch: ["tokamak","stellarator","frc","icf"].includes(arch) ? arch : "tokamak",
+    fusFuel: ["D-T","D-He3","p-B11","D-D"].includes(fuel) ? fuel : "D-T",
     magB: Math.max(2, Math.min(25, parseFloat($("cbMagB").value) || 12)),
     ionT: Math.max(5, Math.min(180, parseFloat($("cbTi").value) || 22)),
     tauE: 3.0, pAux: Math.max(5, Math.min(150, Math.round(power / 12))), env
   } : {
-    power, boron: fuel === "UO2" ? 750 : 0,
+    power, boron: cSpec.boron,
     enrich: Math.max(0.71, Math.min(19.75, parseFloat($("cbEnr").value) || 14.5)),
-    burnup: 5.0, bp: fuel === "UO2" ? 3.5 : 0.0, pd: 1.32,
-    tin: Math.max(180, Math.min(900, parseFloat($("cbTin").value) || 480)),
-    press: fuel === "FLiBe" ? 0.2 : 12.0, flow: 100, banks:[228,228,205,165],
-    coolant:`${fuel} (${env})`, fuel:`${fuel} Custom`, alphaD:-3.4, alphaM:-6.0, beta:600, kBase:1.12,
-    borWorth: fuel === "UO2" ? -9.0 : 0, rodWorth:[1600,1450,1200,800], meltC:2400, cladLimitC:1100, hActive:2.6, isBWR:false, env
+    burnup: 6.0, bp: coolKey === "H2O" ? 3.5 : 0.0, pd: 1.32,
+    tin: Math.max(180, Math.min(900, parseFloat($("cbTin").value) || 380)),
+    press: cSpec.press, flow: 100, banks:[228,228,205,165],
+    coolant:`${cSpec.label} · ${env}`, fuel:`${fSpec.label} (${cladKey})`,
+    alphaD: fSpec.alphaD, alphaM: cSpec.alphaM, beta: 590, kBase: 1.12,
+    borWorth: cSpec.borWorth, rodWorth:[1650,1450,1150,750],
+    meltC: fSpec.meltC, cladLimitC: cladLim, hActive: 2.8, isBWR: false, env,
+    customLayout: layoutKey
   };
-  const customR = { id, name: `${name} (${env})`, group: "Custom", cfg };
+  const customR = { id, name: `${name}`, group: "Custom", cfg };
   REACTORS.push(customR);
   rebuildReactorSelect();
   loadReactor(customR);
@@ -2491,7 +2564,7 @@ if ($("cbLaunchBtn")) $("cbLaunchBtn").onclick = () => {
     renderAll();
   }
   $("builderModal").classList.add("hidden");
-  showToast(`Launched custom reactor: ${name}`);
+  showToast(`Launched ${name} (${isF ? cfg.fusFuel : `${cfg.fuel}, ${cSpec.label}`})`);
 };
 
 document.querySelectorAll("#wsTabs button").forEach(b => {
