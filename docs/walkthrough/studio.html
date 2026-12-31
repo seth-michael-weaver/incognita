@@ -1130,15 +1130,19 @@ function drawCoreView(res) {
         ctx.lineWidth = isSel ? 2.6 : 1.1; ctx.stroke();
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
-          ctx.beginPath(); ctx.arc(px, py, hexR * 0.42, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, hexR * 0.45, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
-          ctx.font = `700 ${Math.max(8, Math.floor(hexR * 0.55))}px ui-monospace, monospace`; ctx.textAlign = "center";
-          ctx.fillText("ABCD"[cell.bankActive], px, py + 3);
-        } else if (hexR >= 14) {
-          ctx.fillStyle = "rgba(255,255,255,0.96)"; ctx.font = "600 8.5px ui-monospace, monospace"; ctx.textAlign = "center";
+          const bf = Math.max(9.5, Math.min(14, Math.floor(hexR * 0.62)));
+          ctx.font = `700 ${bf}px ui-monospace, monospace`; ctx.textAlign = "center";
+          ctx.fillText("ABCD"[cell.bankActive], px, py + Math.round(bf * 0.35));
+        } else if (hexR >= 13) {
+          const nf = Math.max(9.5, Math.min(13, Math.floor(hexR * 0.56)));
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px ui-monospace, monospace`; ctx.textAlign = "center";
+          ctx.shadowColor = "rgba(11,17,32,0.55)"; ctx.shadowBlur = 2;
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
-          ctx.fillText(t, px, py + 3);
+          ctx.fillText(t, px, py + Math.round(nf * 0.35));
+          ctx.shadowBlur = 0;
         }
         hexHits.push({ cell, px, py, rad: hexR });
       });
@@ -1167,15 +1171,19 @@ function drawCoreView(res) {
         ctx.strokeRect(x+1, y+1, sz-2, sz-2);
         if (cell.bankActive >= 0) {
           ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
-          ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.27, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.30, 0, Math.PI*2); ctx.fill();
           ctx.strokeStyle = (cell.inserted > 0.05 && isDark) ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
           ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
-          ctx.font = `700 ${Math.max(8, Math.floor(sz*0.36))}px ui-monospace, monospace`;
-          ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+3);
-        } else if (sz >= 20) {
-          ctx.fillStyle = "rgba(255,255,255,0.96)"; ctx.font = "600 8.5px ui-monospace, monospace";
+          const bf = Math.max(10, Math.min(14, Math.floor(sz*0.40)));
+          ctx.font = `700 ${bf}px ui-monospace, monospace`;
+          ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+Math.round(bf*0.35));
+        } else if (sz >= 18) {
+          const nf = Math.max(10, Math.min(14, Math.floor(sz*0.34)));
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${nf}px ui-monospace, monospace`;
+          ctx.shadowColor = "rgba(11,17,32,0.55)"; ctx.shadowBlur = 2;
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
-          ctx.fillText(t, x+sz/2, y+sz/2+3);
+          ctx.fillText(t, x+sz/2, y+sz/2+Math.round(nf*0.35));
+          ctx.shadowBlur = 0;
         }
         if (cell.hasPinEdits) {
           ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
