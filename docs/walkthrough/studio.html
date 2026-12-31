@@ -135,7 +135,7 @@
   .recovery-bar.show { display: flex; }
 
   .grid-main {
-    display: grid; grid-template-columns: 268px minmax(0, 1fr) 300px; gap: 12px; align-items: start;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr) 272px; gap: 12px; align-items: start;
   }
   @media (max-width: 1180px) { .grid-main { grid-template-columns: 260px minmax(0, 1fr); } .col-r { grid-column: 1 / -1; } }
   @media (max-width: 800px) { .grid-main { grid-template-columns: 1fr; } }
@@ -208,13 +208,15 @@
   .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
   .canvas-box {
-    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff;
+    border: 1px solid #1e293b; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 48%, #162238 0%, #0b1120 68%, #070b14 100%);
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45), 0 8px 24px -10px rgba(11, 17, 32, 0.35);
   }
-  canvas#coreView { width: 100%; height: clamp(320px, calc(100vh - 295px), 580px); display: block; }
+  canvas#coreView { width: 100%; height: clamp(340px, calc(100vh - 280px), 600px); display: block; }
   .canvas-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 8px 12px; border-top: 1px solid var(--border); background: var(--subtle);
-    font-size: 11.5px; color: var(--muted); flex-wrap: wrap;
+    padding: 7px 12px; border-top: 1px solid #1e293b; background: #0f172a;
+    font-size: 11px; color: #94a3b8; flex-wrap: wrap;
   }
   .grad {
     display: inline-block; width: 96px; height: 8px; border-radius: 2px; vertical-align: middle; margin: 0 6px;
@@ -1038,10 +1040,12 @@ function drawCoreView(res) {
 
   if (viewMode === "map2d") {
     if (CUR_CORE_KIND === "hex") {
-      const cx0 = w / 2, cy0 = h / 2, Rpx = Math.min(w - 56, h - 56) * 0.48;
+      const cx0 = w / 2, cy0 = h / 2, Rpx = Math.min(w - 52, h - 52) * 0.48;
       const hexR = Rpx / (CUR_GRID_N * 0.92);
-      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.6, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(148,163,184,0.18)"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.88, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx0, cy0, Rpx + hexR * 0.58, 0, Math.PI * 2); ctx.stroke();
       const hexHits = [];
       res.cells.forEach(cell => {
         const px = cx0 + cell.xNorm * Rpx, py = cy0 + cell.yNorm * Rpx;
@@ -1056,17 +1060,18 @@ function drawCoreView(res) {
         }
         ctx.closePath();
         ctx.fillStyle = fillCol; ctx.fill();
-        ctx.strokeStyle = (selectedCell.r === cell.r && selectedCell.c === cell.c) ? "#0f172a" : "rgba(255,255,255,0.7)";
-        ctx.lineWidth = (selectedCell.r === cell.r && selectedCell.c === cell.c) ? 2.6 : 1; ctx.stroke();
+        const isSel = selectedCell.r === cell.r && selectedCell.c === cell.c;
+        ctx.strokeStyle = isSel ? "#ffffff" : "rgba(11,17,32,0.75)";
+        ctx.lineWidth = isSel ? 2.6 : 1.1; ctx.stroke();
         if (cell.bankActive >= 0) {
-          ctx.fillStyle = cell.inserted > 0.05 ? "#0f172a" : "rgba(255,255,255,0.92)";
+          ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
           ctx.beginPath(); ctx.arc(px, py, hexR * 0.42, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.1; ctx.stroke();
-          ctx.fillStyle = cell.inserted > 0.05 ? "#fff" : "#0f172a";
+          ctx.strokeStyle = cell.inserted > 0.05 ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
           ctx.font = `700 ${Math.max(8, Math.floor(hexR * 0.55))}px ui-monospace, monospace`; ctx.textAlign = "center";
           ctx.fillText("ABCD"[cell.bankActive], px, py + 3);
         } else if (hexR >= 14) {
-          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.font = "600 8.5px ui-monospace, monospace"; ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(255,255,255,0.96)"; ctx.font = "600 8.5px ui-monospace, monospace"; ctx.textAlign = "center";
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
           ctx.fillText(t, px, py + 3);
         }
@@ -1076,9 +1081,12 @@ function drawCoreView(res) {
     } else {
       const N = CUR_GRID_N, pad = 26, sz = Math.floor(Math.min(w - pad*2, h - pad*2) / N);
       const ox = Math.floor((w - sz*N)/2), oy = Math.floor((h - sz*N)/2);
-      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(w/2, h/2, sz*(N/2 + 0.15), 0, Math.PI*2); ctx.stroke();
-      ctx.fillStyle = "#64748b"; ctx.font = "600 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
+      const rBarrel = sz*(N/2 + 0.16);
+      ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(w/2, h/2, rBarrel + 10, 0, Math.PI*2); ctx.stroke();
+      ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(w/2, h/2, rBarrel, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "600 9.5px ui-monospace, monospace"; ctx.textAlign = "center";
       for (let i = 0; i < N; i++) {
         ctx.fillText(String.fromCharCode(65 + (i % 26)), ox + i*sz + sz/2, oy - 7);
         ctx.fillText(String(i + 1), ox - 12, oy + i*sz + sz/2 + 3);
@@ -1090,23 +1098,25 @@ function drawCoreView(res) {
             : (layerMode === "flux" ? (cell.relPower*dyn.pRel - 0.25)/1.3 : (cell.exitT - st.tin)/60));
         ctx.fillStyle = fillCol;
         ctx.fillRect(x+1, y+1, sz-2, sz-2);
+        ctx.strokeStyle = "rgba(11,17,32,0.55)"; ctx.lineWidth = 0.8;
+        ctx.strokeRect(x+1, y+1, sz-2, sz-2);
         if (cell.bankActive >= 0) {
-          ctx.fillStyle = cell.inserted > 0.05 ? "#0f172a" : "rgba(255,255,255,0.92)";
+          ctx.fillStyle = cell.inserted > 0.05 ? "#0b1120" : "rgba(255,255,255,0.94)";
           ctx.beginPath(); ctx.arc(x+sz/2, y+sz/2, sz*0.27, 0, Math.PI*2); ctx.fill();
-          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2; ctx.stroke();
-          ctx.fillStyle = cell.inserted > 0.05 ? "#fff" : "#0f172a";
+          ctx.strokeStyle = cell.inserted > 0.05 ? "#e2e8f0" : "#0b1120"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = cell.inserted > 0.05 ? "#ffffff" : "#0b1120";
           ctx.font = `700 ${Math.max(8, Math.floor(sz*0.36))}px ui-monospace, monospace`;
           ctx.fillText("ABCD"[cell.bankActive], x+sz/2, y+sz/2+3);
         } else if (sz >= 20) {
-          ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.font = "600 8.5px ui-monospace, monospace";
+          ctx.fillStyle = "rgba(255,255,255,0.96)"; ctx.font = "600 8.5px ui-monospace, monospace";
           const t = layerMode === "temp" ? `${Math.round(cell.exitT)}°` : (layerMode === "enrich" ? cell.enr.toFixed(1) : cell.relPower.toFixed(2));
           ctx.fillText(t, x+sz/2, y+sz/2+3);
         }
         if (cell.hasPinEdits) {
-          ctx.fillStyle = "#0f172a"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
+          ctx.fillStyle = "#f8fafc"; ctx.fillRect(x + sz - 6, y + 2, 4, 4);
         }
         if (selectedCell.r === cell.r && selectedCell.c === cell.c) {
-          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.6; ctx.strokeRect(x+1, y+1, sz-2, sz-2);
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.strokeRect(x+0.5, y+0.5, sz-1, sz-1);
         }
       });
       cv._gridMeta = { kind: "sq", ox, oy, cellSz: sz };
@@ -1120,18 +1130,18 @@ function drawCoreView(res) {
       const pEnr = pinEnrich[key] !== undefined ? pinEnrich[key] : sel.enr;
       const pEff = pLocal * (0.45 + 0.55 * (pType === "fuel" ? pEnr / Math.max(0.71, sel.enr) : 1));
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2);
-      if (pType === "rod") { ctx.fillStyle = rodIn ? "#0f172a" : "#cbd5e1"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4; ctx.stroke(); }
-      else if (pType === "bp") { ctx.fillStyle = "#047857"; ctx.fill(); ctx.strokeStyle = "#064e3b"; ctx.lineWidth = 1; ctx.stroke(); }
-      else if (pType === "water") { ctx.fillStyle = "#e0f2fe"; ctx.fill(); ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (pType === "rod") { ctx.fillStyle = rodIn ? "#0f172a" : "#94a3b8"; ctx.fill(); ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.4; ctx.stroke(); }
+      else if (pType === "bp") { ctx.fillStyle = "#10b981"; ctx.fill(); ctx.strokeStyle = "#a7f3d0"; ctx.lineWidth = 1.1; ctx.stroke(); }
+      else if (pType === "water") { ctx.fillStyle = "#0c4a6e"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.2; ctx.stroke(); }
       else {
         const useE = (layerMode === "enrich") || (pinEnrich[key] !== undefined);
         ctx.fillStyle = useE ? enrichColor(pEnr) : heatColor((pEff - 0.4)/1.15);
         ctx.fill();
-        ctx.strokeStyle = pinEnrich[key] !== undefined ? "#0f172a" : "rgba(15,23,42,0.22)";
-        ctx.lineWidth = pinEnrich[key] !== undefined ? 1.4 : 0.8; ctx.stroke();
+        ctx.strokeStyle = pinEnrich[key] !== undefined ? "#ffffff" : "rgba(11,17,32,0.55)";
+        ctx.lineWidth = pinEnrich[key] !== undefined ? 1.6 : 0.9; ctx.stroke();
         if (rad >= 9) { ctx.fillStyle = "#fff"; ctx.font = "700 8px ui-monospace, monospace"; ctx.textAlign = "center"; ctx.fillText(pEnr.toFixed(1), cx, cy+2.8); }
       }
-      if (selectedPinKey === key) { ctx.beginPath(); ctx.arc(cx, cy, rad+2.5, 0, Math.PI*2); ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 2.6; ctx.stroke(); }
+      if (selectedPinKey === key) { ctx.beginPath(); ctx.arc(cx, cy, rad+2.5, 0, Math.PI*2); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.stroke(); }
       pinHits.push({ key, cx, cy, rad, defType, pType, pEnr, pEff });
     };
     if (spec.kind === "sq") {
@@ -1162,7 +1172,7 @@ function drawCoreView(res) {
     }
     const fPins = pinHits.filter(p => p.pType === "fuel");
     const avgE = fPins.length ? fPins.reduce((s,p)=>s+p.pEnr,0)/fPins.length : sel.enr;
-    ctx.fillStyle = "#334155"; ctx.font = "600 11px Inter, sans-serif"; ctx.textAlign = "left";
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "600 11px IBM Plex Sans, sans-serif"; ctx.textAlign = "left";
     ctx.fillText(hoverPinInfo || `${spec.label} (${sel.id}) · Avg Pin Enr: ${avgE.toFixed(2)} wt% · Click any pin to open Pin Editor`, 14, 20);
   } else {
     const cx = w/2, cy = h*0.56, f = (Math.min(w,h)/340)*camZoom;
