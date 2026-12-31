@@ -1090,7 +1090,7 @@ function evaluateCore() {
   cells.forEach(cell => {
     cell.relPower = cell.rawP / meanRaw;
     if (cell.relPower > maxPow) maxPow = cell.relPower;
-    if (cell.dist >= maxDist * 0.80) { edgeSum += cell.relPower; edgeCnt++; }
+    if (cell.dist >= maxDist * 0.86) { edgeSum += cell.relPower; edgeCnt++; }
     cell.enr = cell.effEnr;
     cell.burn = cell.tpl ? cell.tpl.burn : Math.max(0, batchBurn[cell.zone - 1] ?? st.burnup);
     cell.exitT = st.tin + dT * cell.relPower;
@@ -1105,7 +1105,7 @@ function evaluateCore() {
     ? Math.max(0.55, (2.60 * (st.flow / 100) * Math.sqrt(st.press / Math.max(1, ref.press))) / (maxPow * Math.max(0.15, liveMW / Math.max(10, ref.power)))) : 9.99;
   const sdmPcm = isFusion ? 0 : Math.round(ref.rodWorth.reduce((a,b)=>a+b,0) - Math.abs(sr.rods) - Math.max(0, rhoNetPcm));
   const periodS = (Math.abs(rhoNetPcm) < 0.8 || isFusion || isADS) ? Infinity : ((ref.beta - rhoNetPcm) / (0.08 * rhoNetPcm));
-  const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 4.2 * (liveMW / Math.max(10, ref.power));
+  const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 3.85 * (liveMW / Math.max(10, ref.power));
   const mtcPcmC = ref.alphaM + (ref.borWorth < 0 ? (st.boron - 950) * 0.016 : 0);
 
   return { keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm, rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoXe: -2650 * dyn.Xe135, periodS, rpvFluence60, mtcPcmC, isFusion, isADS, cells };
