@@ -235,24 +235,25 @@
   .kpi .ks { font-size: 10.5px; color: var(--muted); font-family: var(--mono); margin-top: 0; }
   .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); } .acc { color: var(--blue); }
 
-  .banks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+  .banks { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
   .bank {
     background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 8px; text-align: center;
+    padding: 6px 8px;
   }
-  .bank-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .bank-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
   .bank-n { font-size: 11px; font-weight: 700; color: var(--ink-2); margin: 0; }
+  .bank-r { display: flex; align-items: center; gap: 5px; }
+  .bank-s { font-family: var(--mono); font-size: 11px; font-weight: 700; min-width: 28px; text-align: right; }
   .rod-t {
-    height: 44px; width: 10px; margin: 0 auto 4px auto; background: #e2e8f0;
+    height: 6px; width: 100%; margin: 2px 0 3px 0; background: #e2e8f0;
     border-radius: 3px; position: relative; overflow: hidden; border: 1px solid var(--border-hi);
   }
-  .rod-f { position: absolute; top: 0; left: 0; right: 0; background: #1e293b; }
-  .bank-s { font-family: var(--mono); font-size: 11px; font-weight: 700; }
-  .bank input[type="range"] { width: 100%; margin: 2px 0 4px 0; }
-  .bank-nudge { display: flex; gap: 4px; justify-content: center; }
+  .rod-f { position: absolute; top: 0; left: 0; bottom: 0; background: #1e293b; }
+  .bank input[type="range"] { width: 100%; margin: 0; }
+  .bank-nudge { display: inline-flex; gap: 3px; }
   .bank-nudge button {
-    flex: 1; height: 22px; border: 1px solid var(--border-hi); background: var(--panel);
-    color: var(--ink-2); border-radius: 5px; font: 700 11px/1 var(--mono); cursor: pointer; padding: 0;
+    width: 22px; height: 20px; border: 1px solid var(--border-hi); background: var(--panel);
+    color: var(--ink-2); border-radius: 4px; font: 700 11px/1 var(--mono); cursor: pointer; padding: 0;
   }
   .bank-nudge button:hover { background: var(--subtle); color: var(--ink); }
 
@@ -1439,7 +1440,7 @@ function renderAll() {
   $("v_press").textContent = `${st.press.toFixed(1)} MPa`;
 
   st.banks.forEach((steps, i) => {
-    $(`rf_${i}`).style.height = `${((228 - steps)/228)*100}%`;
+    $(`rf_${i}`).style.width = `${((228 - steps)/228)*100}%`;
     $(`rs_${i}`).textContent = `${steps}`;
     $(`rr_${i}`).value = steps;
   });
@@ -1971,7 +1972,7 @@ document.querySelectorAll("#wsTabs button").forEach(b => {
 
 BANK_NAMES.forEach((nm, i) => {
   const d = document.createElement("div"); d.className = "bank";
-  d.innerHTML = `<div class="bank-top"><span class="bank-n">${nm}</span><span class="bank-s" id="rs_${i}">228</span></div><div class="rod-t"><div class="rod-f" id="rf_${i}"></div></div><input type="range" id="rr_${i}" min="0" max="228" step="1" value="${st.banks[i]}"/><div class="bank-nudge"><button type="button" data-d="-1" title="Insert 1 step">&minus;1</button><button type="button" data-d="1" title="Withdraw 1 step">+1</button></div>`;
+  d.innerHTML = `<div class="bank-top"><span class="bank-n">${nm}</span><div class="bank-r"><span class="bank-s" id="rs_${i}">228</span><span class="bank-nudge"><button type="button" data-d="-1" title="Insert 1 step">&minus;</button><button type="button" data-d="1" title="Withdraw 1 step">+</button></span></div></div><input type="range" id="rr_${i}" min="0" max="228" step="1" value="${st.banks[i]}"/><div class="rod-t" title="Inserted fraction"><div class="rod-f" id="rf_${i}"></div></div>`;
   $("bankGrid").appendChild(d);
   d.querySelector("input").addEventListener("input", e => { st.banks[i] = parseInt(e.target.value, 10); renderAll(); });
   d.querySelectorAll(".bank-nudge button").forEach(btn => {
