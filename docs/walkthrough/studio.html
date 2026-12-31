@@ -1774,22 +1774,16 @@ function renderAll() {
   const isFus = isFusionCore();
   if ($("rodCard")) $("rodCard").style.display = isFus ? "none" : "block";
   if ($("fusionCard")) $("fusionCard").style.display = isFus ? "block" : "none";
-  if (isFus) {
-    const f = evalFusion();
-    if ($("v_magB")) $("v_magB").textContent = `${f.B.toFixed(1)} T`;
-    if ($("v_ionT")) $("v_ionT").textContent = `${Math.round(f.Ti)} keV`;
-    if ($("v_tauE")) $("v_tauE").textContent = `${f.tau.toFixed(1)} s`;
-    if ($("v_pAux")) $("v_pAux").textContent = `${Math.round(f.pAux)} MW`;
+  const fusNow = isFus ? evalFusion() : null;
+  if (fusNow) {
+    if ($("v_magB")) $("v_magB").textContent = `${fusNow.B.toFixed(1)} T`;
+    if ($("v_ionT")) $("v_ionT").textContent = `${Math.round(fusNow.Ti)} keV`;
+    if ($("v_tauE")) $("v_tauE").textContent = `${fusNow.tau.toFixed(1)} s`;
+    if ($("v_pAux")) $("v_pAux").textContent = `${Math.round(fusNow.pAux)} MW`;
     if ($("fusIgnTag")) {
-      $("fusIgnTag").className = "tag " + (f.qGain >= 5 ? "PASS" : (f.qGain >= 1 ? "WARN" : "FAIL"));
-      $("fusIgnTag").textContent = `${f.status} (Q=${f.qGain.toFixed(1)})`;
+      $("fusIgnTag").className = "tag " + (fusNow.qGain >= 5 ? "PASS" : (fusNow.qGain >= 1 ? "WARN" : "FAIL"));
+      $("fusIgnTag").textContent = `${fusNow.status} (Q=${fusNow.qGain.toFixed(1)})`;
     }
-    $("k_eff").textContent = `Q = ${f.qGain.toFixed(2)}`;
-    $("k_rho").textContent = `nTτ ${f.triple.toFixed(2)}e21 keV·s/m³`;
-    $("k_mw").textContent = `${Math.round(f.pFusMW)} MWth`;
-    $("k_mws").textContent = `${f.fuel} · ${f.status}`;
-    $("k_fdh").textContent = `${f.wallLoad.toFixed(2)} MW/m²`;
-    $("k_dnbr").textContent = `${Math.round((1 - f.nFrac) * 100)}% charged α`;
   }
 
   $("asmBar").classList.toggle("show", !isFus && viewMode === "map2d");
@@ -1810,12 +1804,17 @@ function renderAll() {
   const dCls = res.dnbr >= 1.45 ? "ok" : (res.dnbr >= 1.25 ? "warn" : "bad");
   const fCls = res.peakFuelC < ref.meltC - 350 ? "ok" : (res.peakFuelC < ref.meltC - 120 ? "warn" : "bad");
 
-  $("kpiStrip").innerHTML = [
+  $("kpiStrip").innerHTML = (fusNow ? [
+    { l:"Fusion Power", v:`${Math.round(fusNow.pFusMW)} MWth`, s:`${fusNow.fuel} · ${fusNow.status}`, c:"acc" },
+    { l:"Fusion Gain Q", v:`Q = ${fusNow.qGain.toFixed(2)}`, s:`nTτ ${fusNow.triple.toFixed(2)}e21 keV·s/m³`, c: fusNow.qGain>=5?"ok":(fusNow.qGain>=1?"warn":"bad") },
+    { l:"First-Wall Load", v:`${fusNow.wallLoad.toFixed(2)} MW/m²`, s:`${Math.round((1-fusNow.nFrac)*100)}% charged α`, c: fusNow.wallLoad<=3.5?"ok":(fusNow.wallLoad<=6?"warn":"bad") },
+    { l:"Plasma Field / Temp", v:`${fusNow.B.toFixed(1)} T · ${Math.round(fusNow.Ti)} keV`, s:`τ_E = ${fusNow.tau.toFixed(1)} s · ${ref.env||"1.0g Earth"}`, c:"acc" }
+  ] : [
     { l:"Live Power", v:`${Math.round(res.liveMW)} MWth`, s:`${Math.round(dyn.pRel*100)}% rated`, c: res.liveMW>ref.power*1.12?"bad":"acc" },
-    { l:"k_eff", v: res.isFusion?"N/A":res.keff.toFixed(5), s: res.isFusion?"Fusion Shield":`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, c: kCls },
+    { l:"k_eff", v: res.keff.toFixed(5), s:`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, c: kCls },
     { l:"Min DNBR / Peak", v: res.dnbr>9?`F_ΔH ${res.maxPow.toFixed(2)}`:`${res.dnbr.toFixed(2)} DNBR`, s:`F_ΔH = ${res.maxPow.toFixed(3)}`, c: dCls },
     { l:"Peak Fuel Temp", v:`${Math.round(res.peakFuelC)} °C`, s:`Clad ${Math.round(res.peakCladC)} / ${ref.cladLimitC} °C`, c: fCls }
-  ].map(m => `<div class="kpi"><div class="kl">${m.l}</div><div class="kv ${m.c}">${m.v}</div><div class="ks">${m.s}</div></div>`).join("");
+  ]).map(m => `<div class="kpi"><div class="kl">${m.l}</div><div class="kv ${m.c}">${m.v}</div><div class="ks">${m.s}</div></div>`).join("");
 
   const sel = res.cells.find(x => x.r === selectedCell.r && x.c === selectedCell.c) || res.cells[0];
   $("asmInspector").innerHTML = `Assembly <strong>${sel.id}</strong> (Zone ${sel.zone}) &middot; <strong>${sel.enr.toFixed(2)}%</strong> U-235<br/>Power <strong>${sel.relPower.toFixed(3)}×</strong> &middot; Burnup <strong>${sel.burn.toFixed(1)} GWd/t</strong> &middot; Rod: <strong>${sel.bankActive>=0 ? BANK_NAMES[sel.bankActive] : "None"}</strong>`;
