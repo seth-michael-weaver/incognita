@@ -107,6 +107,12 @@
     font-weight: 700; font-size: 12.5px; align-items: center; justify-content: space-between;
   }
   .alarm.show { display: flex; }
+  .recovery-bar {
+    display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    padding: 9px 14px; border-radius: 9px; margin-bottom: 14px;
+    font-size: 12.5px; font-weight: 500; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .recovery-bar.show { display: flex; }
 
   .grid-main {
     display: grid; grid-template-columns: 280px minmax(0, 1fr) 310px; gap: 16px; align-items: start;
@@ -356,6 +362,13 @@
 </header>
 
 <div class="wrap">
+  <div class="recovery-bar" id="recoveryBar">
+    <span id="recoveryText">Recovered your previous session.</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn" id="recoveryFreshBtn">Start Fresh</button>
+      <button class="btn primary" id="recoveryKeepBtn">Keep Work</button>
+    </div>
+  </div>
   <div class="alarm" id="alarmBanner">
     <span id="alarmText">RPS TRIP CONDITION</span>
     <button class="btn scram" id="alarmScramBtn">Insert All Rods</button>
@@ -1360,6 +1373,7 @@ function renderAll() {
 
   lastEval = res;
   $("jsonOut").textContent = buildExportPayload(exportPreviewFmt).body;
+  scheduleSessionSave();
 }
 
 function mirrorIds(id) {
@@ -1699,7 +1713,10 @@ BANK_NAMES.forEach((nm, i) => {
   $(k).addEventListener("input", e => { st[k] = parseFloat(e.target.value); renderAll(); scheduleRustSolve(); });
 });
 
-$("introProceedBtn").onclick = () => { $("introModal").classList.add("hidden"); };
+$("introProceedBtn").onclick = () => {
+  $("introModal").classList.add("hidden");
+  try { sessionStorage.setItem("incognita_studio_entered", "1"); } catch {}
+};
 $("hdrResetTimeBtn").onclick = () => {
   if (snapshots.length > 0) {
     restoreSnapshot(0);
@@ -1974,7 +1991,102 @@ if (IS_LOCAL_HOST) (async () => {
   } catch {}
 })();
 
+const AUTOSAVE_KEY = "incognita_studio_autosave_v1";
+let saveSessionTimer = null;
+let sessionReady = false;
+
+function countUserEdits() {
+  return Object.keys(customTpl).length + Object.keys(customZones).length +
+    Object.keys(customRods).length + Object.keys(customPins).length + Object.keys(pinEnrich).length;
+}
+
+function hasSessionWork() {
+  if (!curReactor) return false;
+  if (curReactor.id !== REACTORS[0].id) return true;
+  if (cycleNum > 1 || simTimeS > 0 || countUserEdits() > 0) return true;
+  const def = REACTORS[0].cfg;
+  if (st.banks.some((v, i) => v !== def.banks[i])) return true;
+  return ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].some(k => Math.abs(st[k] - def[k]) > 1e-6);
+}
+
+function saveSessionNow() {
+  if (!sessionReady || !curReactor) return;
+  try {
+    if (!hasSessionWork()) { localStorage.removeItem(AUTOSAVE_KEY); return; }
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
+      v: 1, savedAt: Date.now(), reactorId: curReactor.id, st, cycleNum,
+      batchBurn, totalDischarged, simTimeS, dyn,
+      customTpl, customZones, customRods, customPins, pinEnrich,
+      selectedCell, viewMode, autoControl, symQuarter
+    }));
+  } catch {}
+}
+
+function scheduleSessionSave() {
+  if (!sessionReady) return;
+  clearTimeout(saveSessionTimer);
+  saveSessionTimer = setTimeout(saveSessionNow, 400);
+}
+
+function tryRecoverSession() {
+  try {
+    const raw = localStorage.getItem(AUTOSAVE_KEY);
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s || s.v !== 1 || !s.reactorId) return false;
+    const r = REACTORS.find(x => x.id === s.reactorId);
+    if (!r) return false;
+    loadReactor(r);
+    if (s.st) Object.assign(st, s.st);
+    if (typeof s.cycleNum === "number") cycleNum = s.cycleNum;
+    if (Array.isArray(s.batchBurn) && s.batchBurn.length === 3) batchBurn = [...s.batchBurn];
+    if (typeof s.totalDischarged === "number") totalDischarged = s.totalDischarged;
+    if (typeof s.simTimeS === "number") simTimeS = s.simTimeS;
+    if (s.dyn) Object.assign(dyn, s.dyn);
+    if (s.customTpl) customTpl = { ...s.customTpl };
+    if (s.customZones) customZones = { ...s.customZones };
+    if (s.customRods) customRods = { ...s.customRods };
+    if (s.customPins) customPins = { ...s.customPins };
+    if (s.pinEnrich) pinEnrich = { ...s.pinEnrich };
+    if (s.selectedCell) selectedCell = s.selectedCell;
+    if (typeof s.autoControl === "boolean") {
+      autoControl = s.autoControl;
+      $("autoCtrlBtn").classList.toggle("active", autoControl);
+      $("autoCtrlBtn").textContent = autoControl ? "Auto Trim: ON" : "Auto Trim: OFF";
+    }
+    if (typeof s.symQuarter === "boolean") {
+      symQuarter = s.symQuarter;
+      $("symBtn").classList.toggle("active", symQuarter);
+      $("symBtn").textContent = symQuarter ? "1/4 Sym: ON" : "1/4 Sym: OFF";
+    }
+    ["power","boron","enrich","burnup","bp","pd","tin","press","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+    renderAll();
+    const tStr = new Date(s.savedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const edits = countUserEdits();
+    const editNote = edits > 0 ? `, ${edits} custom edit${edits === 1 ? "" : "s"}` : "";
+    $("recoveryText").textContent = `Recovered your previous session from ${tStr} (${r.name}, Cycle ${cycleNum}${editNote}).`;
+    $("recoveryBar").classList.add("show");
+    if (sessionStorage.getItem("incognita_studio_entered") === "1") {
+      $("introModal").classList.add("hidden");
+    }
+    return true;
+  } catch { return false; }
+}
+
+$("recoveryKeepBtn").onclick = () => { $("recoveryBar").classList.remove("show"); };
+$("recoveryFreshBtn").onclick = () => {
+  try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
+  $("recoveryBar").classList.remove("show");
+  loadReactor(REACTORS[0]);
+  showToast("Started a fresh default core");
+};
+
+window.addEventListener("pagehide", saveSessionNow);
+window.addEventListener("beforeunload", saveSessionNow);
+
 loadReactor(REACTORS[0]);
+tryRecoverSession();
+sessionReady = true;
 setInterval(() => { if (simRunning) { stepPhysics(0.12); renderAll(); } }, 120);
 </script>
 <script src="js/i18n.js?v=154"></script>
