@@ -167,6 +167,10 @@
   .btn.primary:hover { background: #1e40af; }
   .btn.scram { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; }
   .btn.scram:hover { background: #b91c1c; }
+  .btn.reset-def { background: var(--amber-bg); color: var(--amber); border-color: #f59e0b; font-weight: 700; }
+  .btn.reset-def:hover { background: #fef3c7; border-color: #d97706; }
+  .studio-shell[data-studio-theme="dark"] .btn.reset-def { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: #b45309; }
+  .studio-shell[data-studio-theme="dark"] .btn.reset-def:hover { background: rgba(245,158,11,0.28); }
 
   .seg { display: inline-flex; border: 1px solid var(--border-hi); border-radius: 7px; overflow: hidden; background: var(--panel); }
   .seg button {
@@ -475,6 +479,7 @@
     <button class="btn" id="hdrJump24Btn" title="Jump forward 24 months (1 fuel cycle)" style="padding:5px 9px;">+24m</button>
     <span class="clock-pill" id="simClock">T+ 00:00:00</span>
     <span class="tag PASS" id="solverPill" style="display:none;">V9.0 Live</span>
+    <button class="btn reset-def" id="hdrResetDefaultBtn" title="Reset entire reactor, controls, time, and core map back to clean defaults" style="padding:5px 10px;">&#8634; Reset Default</button>
     <button class="btn" id="shareLinkBtn" title="Copy shareable URL of this exact core design" style="padding:5px 9px;">Share</button>
     <button class="btn" id="themeToggleBtn" title="Switch Light / Dark mode" style="padding:5px 9px;">&#9790; Dark</button>
     <button class="btn scram" id="scramTopBtn">SCRAM</button>
@@ -2249,7 +2254,16 @@ $("run3CycBtn").onclick = () => { loadReactor(curReactor); for(let c=0;c<3;c++){
 $("scnRIA").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=228; dyn.rhoBaseTrim=520; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Rod Ejection (RIA) injected"); };
 $("scnLOFA").onclick = () => { resetDynamics(); setRunning(true); activeScenario="lofa"; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Loss of Flow (LOFA) active"); };
 $("scnLoad").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=Math.max(40,st.banks[3]-34); simSpeed=3600; $("speedSelect").value="3600"; renderAll(); showToast("Load Follow 100→50% @ 1h/s"); };
-$("resetSimBtn").onclick = () => { simSpeed=1; $("speedSelect").value="1"; autoControl=true; $("autoCtrlBtn").classList.add("active"); $("autoCtrlBtn").textContent="Auto Trim: ON"; loadReactor(curReactor); setRunning(false); showToast("Reset to steady state (Paused)"); };
+$("hdrResetDefaultBtn").onclick = () => {
+  try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
+  $("recoveryBar").classList.remove("show");
+  simSpeed = 1; $("speedSelect").value = "1";
+  autoControl = true; $("autoCtrlBtn").classList.add("active"); $("autoCtrlBtn").textContent = "Auto Trim: ON";
+  loadReactor(curReactor);
+  setRunning(false);
+  showToast(`Reset ${curReactor.name} to clean defaults`);
+};
+$("resetSimBtn").onclick = () => $("hdrResetDefaultBtn").onclick();
 
 $("importBtn").onclick = () => $("importFile").click();
 $("importFile").onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>importDeckText(String(r.result||""), f.name); r.readAsText(f); e.target.value=""; };
