@@ -1838,16 +1838,17 @@ $("introProceedBtn").onclick = () => {
   try { sessionStorage.setItem("incognita_studio_entered", "1"); } catch {}
 };
 $("hdrResetTimeBtn").onclick = () => {
-  if (snapshots.length > 0) {
-    restoreSnapshot(0);
-    snapshots = snapshots.slice(0, 1);
-    $("timeScrub").max = 0;
-    $("timeScrub").value = 0;
-  } else {
-    resetDynamics();
-    setRunning(false);
-    renderAll();
-  }
+  const ref = curReactor.cfg;
+  st.burnup = ref.burnup;
+  st.boron = ref.boron;
+  st.flow = ref.flow;
+  st.banks = [...ref.banks];
+  ["burnup","boron","flow"].forEach(k => { if ($(k)) $(k).value = st[k]; });
+  resetDynamics();
+  setRunning(false);
+  $("timeScrub").max = 0;
+  $("timeScrub").value = 0;
+  renderAll();
   showToast("Time reset to T+ 00:00:00 (core edits kept)");
 };
 $("stepBackBtn").onclick = () => {
