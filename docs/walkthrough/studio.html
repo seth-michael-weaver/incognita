@@ -1042,11 +1042,12 @@ function evaluateCore() {
     sumPow += rawP;
     return { ...cell, zone: zEff, tpl, bankActive: bIdx, inserted: ins, rawP, effEnr, hasPinEdits };
   });
+  const maxDist = Math.max(1, ...CORE_LAYOUT.map(c => c.dist));
   const meanRaw = sumPow / cells.length;
   cells.forEach(cell => {
     cell.relPower = cell.rawP / meanRaw;
     if (cell.relPower > maxPow) maxPow = cell.relPower;
-    if (cell.dist > 5.8) { edgeSum += cell.relPower; edgeCnt++; }
+    if (cell.dist >= maxDist * 0.80) { edgeSum += cell.relPower; edgeCnt++; }
     cell.enr = cell.effEnr;
     cell.burn = cell.tpl ? cell.tpl.burn : Math.max(0, batchBurn[cell.zone - 1] ?? st.burnup);
     cell.exitT = st.tin + dT * cell.relPower;
@@ -1876,9 +1877,86 @@ $("clearEditsBtn").onclick = () => { customRods={}; customZones={}; customPins={
 
 $("adjointOptBtn").onclick = () => {
   const b = evaluateCore();
-  CORE_LAYOUT.forEach(c => { customTpl[c.id] = c.dist>5.75 ? "T4" : (c.dist<2.2 ? "T3" : ((c.r+c.c)%2===0 ? "T1" : "T3")); });
+  const maxDist = Math.max(1, ...CORE_LAYOUT.map(c => c.dist));
+  // Build unique symmetric equivalence groups (1/4-core for square, radial-ring for hex)
+  const seen = new Set(), groups = [];
+  CORE_LAYOUT.forEach(c => {
+    if (seen.has(c.id)) return;
+    let grp;
+    if (CUR_CORE_KIND === "sq") {
+      const m = CUR_GRID_N - 1;
+      grp = [...new Set([[c.r,c.c],[c.r,m-c.c],[m-c.r,c.c],[m-c.r,m-c.c]].map(([r,col]) => CORE_LAYOUT.find(x => x.r===r && x.c===col)?.id).filter(Boolean))];
+    } else {
+      const ring = Math.round(c.dist * 2);
+      grp = CORE_LAYOUT.filter(x => Math.round(x.dist * 2) === ring).map(x => x.id);
+    }
+    grp.forEach(id => seen.add(id));
+    const avgFrac = grp.reduce((s, id) => s + (CORE_LAYOUT.find(x => x.id===id)?.dist || 0), 0) / (grp.length * maxDist);
+    groups.push({ ids: grp, rFrac: avgFrac });
+  });
+
+  // 1. Seed a real 3-batch Ring-of-Fire Low-Leakage Loading Pattern (L3P):
+  //    Sort symmetric groups by unperturbed local flux (radial * rod transmission) so
+  //    highest-flux locations get burned/Gd-suppressed fuel and lower-flux outer rings get fresh fuel.
+  const fluxOf = c => {
+    const rad = Math.max(0.45, Math.pow(Math.cos((c.dist / 8.8) * (Math.PI / 2)), 0.62));
+    const bIdx = customRods[c.id] !== undefined ? customRods[c.id] : c.bank;
+    const ins = bIdx >= 0 ? (1 - st.banks[bIdx] / 228) : 0;
+    return rad * (1 - 0.28 * ins);
+  };
+  groups.forEach(g => {
+    g.flux = g.ids.reduce((s, id) => s + fluxOf(CORE_LAYOUT.find(x => x.id === id)), 0) / g.ids.length;
+  });
+  const sorted = [...groups].sort((a, b) => b.flux - a.flux);
+  const nG = sorted.length;
+  sorted.forEach((g, idx) => {
+    const f = idx / Math.max(1, nG - 1);
+    const t = f < 0.34 ? "T4" : (f < 0.56 ? "T3" : (f < 0.78 ? "T2" : "T1"));
+    g.ids.forEach(id => { customTpl[id] = t; });
+  });
+
+  // 2. Inventory-conserving pairwise swap optimizer minimizing F_dH + RMS flatness + RPV fluence
+  const obj = r => {
+    const rms = Math.sqrt(r.cells.reduce((s, c) => s + (c.relPower - 1) ** 2, 0) / r.cells.length);
+    return 0.85 * r.maxPow + 0.15 * rms + 0.04 * Math.max(0, r.rpvFluence60 - 3.30);
+  };
+  let curObj = obj(evaluateCore()), moves = 0;
+  for (let pass = 0; pass < 3; pass++) {
+    let improved = false;
+    for (let i = 0; i < sorted.length; i++) {
+      for (let j = i + 1; j < sorted.length; j++) {
+        const ti = customTpl[sorted[i].ids[0]], tj = customTpl[sorted[j].ids[0]];
+        if (ti === tj) continue;
+        sorted[i].ids.forEach(id => { customTpl[id] = tj; });
+        sorted[j].ids.forEach(id => { customTpl[id] = ti; });
+        const sc = obj(evaluateCore());
+        if (sc < curObj - 1e-4) {
+          curObj = sc; improved = true; moves++;
+        } else {
+          sorted[i].ids.forEach(id => { customTpl[id] = ti; });
+          sorted[j].ids.forEach(id => { customTpl[id] = tj; });
+        }
+      }
+    }
+    if (!improved) break;
+  }
+  // 3. Peak-shaving polish on any remaining hot group (handles small cores like 37-asm SMR)
+  for (let p = 0; p < 2; p++) {
+    for (const g of sorted) {
+      const prevT = customTpl[g.ids[0]];
+      let bestT = prevT, bestF = evaluateCore().maxPow;
+      for (const cand of ["T1","T2","T3","T4"]) {
+        if (cand === prevT) continue;
+        g.ids.forEach(id => { customTpl[id] = cand; });
+        const fNow = evaluateCore().maxPow;
+        if (fNow < bestF - 1e-4) { bestF = fNow; bestT = cand; }
+      }
+      g.ids.forEach(id => { customTpl[id] = bestT; });
+      if (bestT !== prevT) moves++;
+    }
+  }
   const a = evaluateCore(); renderAll();
-  showToast(`Low-Leakage Shuffle: F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
+  showToast(`Balanced Core (${moves} swaps): F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
 };
 
 $("btnAsmZone").onclick = () => {
