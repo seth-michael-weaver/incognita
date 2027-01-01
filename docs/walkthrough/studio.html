@@ -362,6 +362,20 @@
     background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
     font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
   }
+  .margin-hud {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;
+  }
+  @media (max-width: 820px) { .margin-hud { grid-template-columns: repeat(2, 1fr); } }
+  .mh-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .mh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .mh-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
+  .mh-val { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .mh-bar { height: 6px; border-radius: 999px; background: var(--subtle); border: 1px solid var(--border); overflow: hidden; }
+  .mh-fill { height: 100%; border-radius: 999px; transition: width 0.15s ease; }
+  .mh-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 3px; display: flex; justify-content: space-between; }
   svg.plot { width: 100%; height: auto; display: block; background: #fff; }
   .code-out {
     background: var(--subtle); border: 1px solid var(--border); border-radius: 8px;
@@ -674,6 +688,10 @@
             <div class="ctrl-r"><label>Aux Heating P_aux</label><span class="v" id="v_pAux">45 MW</span></div>
             <input type="range" id="pAux" min="5" max="150" step="5" value="45"/>
           </div>
+          <div class="ctrl" id="li6CtrlWrap">
+            <div class="ctrl-r"><label>Blanket Li-6 Enrich</label><span class="v" id="v_li6Enr">60 %</span></div>
+            <input type="range" id="li6Enr" min="7.5" max="90" step="2.5" value="60"/>
+          </div>
           <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
             <button class="btn primary" id="fusIgniteBtn" style="flex:1;font-size:11.5px;">Auto-Ignite</button>
             <button class="btn" id="fusDisruptBtn" style="flex:1;font-size:11.5px;">Quench / Disrupt</button>
@@ -871,16 +889,20 @@
     <div class="kpis">
       <div class="kpi"><div class="kl">Fuel Cycle &amp; Burnup</div><div class="kv" id="opsKpiCyc">Cycle 1 &middot; 12.0</div><div class="ks" id="opsKpiBatch">3-Batch: 16.8 / 12.0 / 0.0 GWd/t</div></div>
       <div class="kpi"><div class="kl">Est. Cycle Length</div><div class="kv acc" id="opsKpiEfpd">512 EFPD</div><div class="ks" id="opsKpiEcon">Fuel ~0.58 &cent;/kWh</div></div>
-      <div class="kpi"><div class="kl">Xenon-135 Worth</div><div class="kv" id="opsKpiXe">-2650 pcm</div><div class="ks" id="opsKpiXeSub">I-135 1.00&times; eq</div></div>
+      <div class="kpi"><div class="kl">Xe-135 + Sm-149 Worth</div><div class="kv" id="opsKpiXe">-3330 pcm</div><div class="ks" id="opsKpiXeSub">Xe 1.00&times; &middot; Sm 1.00&times; eq</div></div>
       <div class="kpi"><div class="kl">Reactor Period</div><div class="kv ok" id="periodReadout">&infin; s (Steady)</div><div class="ks"><span class="tag PASS" id="xeRestartTag" style="padding:1px 6px;font-size:10px;">RESTART READY</span></div></div>
     </div>
+
+    <div class="margin-hud" id="opsMarginHud"></div>
 
     <div class="ops-console">
       <div class="card" style="margin-bottom:0;">
         <div class="card-hd" style="flex-wrap:wrap;gap:8px;">
           <div class="seg" id="opsPlotSeg">
             <button data-plot="op_live" class="active">Live Telemetry</button>
-            <button data-plot="op_xe">Xenon-135 (36h)</button>
+            <button data-plot="op_xe">Xe-135 + Sm-149 (72h)</button>
+            <button data-plot="op_cycle">Cycle Letdown (24m)</button>
+            <button data-plot="op_fpka">FPKA Sensitivity</button>
             <button data-plot="op_axial">Axial Flux P(z)</button>
             <button data-plot="op_worth">Rod Worth S-Curve</button>
           </div>
@@ -892,6 +914,12 @@
         </div>
         <div id="op_xe" class="ops-plot-pane">
           <svg id="plotXe" viewBox="0 0 960 300" class="plot"></svg>
+        </div>
+        <div id="op_cycle" class="ops-plot-pane">
+          <svg id="plotCycle" viewBox="0 0 960 300" class="plot"></svg>
+        </div>
+        <div id="op_fpka" class="ops-plot-pane">
+          <svg id="plotFpka" viewBox="0 0 960 300" class="plot"></svg>
         </div>
         <div id="op_axial" class="ops-plot-pane">
           <svg id="plotAxial" viewBox="0 0 960 300" class="plot"></svg>
@@ -919,7 +947,12 @@
           <div class="ops-btn-stack">
             <button class="btn" id="scnRIA">Rod Ejection Accident (RIA)</button>
             <button class="btn" id="scnLOFA">Loss of Coolant Flow (LOFA)</button>
+            <button class="btn" id="scnULOF">Unprotected LOFA / SHRT-45R (ULOF)</button>
+            <button class="btn" id="scnMSLB">Cold-Water / Steam Line Break (MSLB)</button>
+            <button class="btn" id="scnATWS">Loss of Flow w/o SCRAM (ATWS)</button>
             <button class="btn" id="scnLoad">Load Follow Ramp (100% &rarr; 50%)</button>
+            <button class="btn primary" id="caocTrimBtn">CAOC Axial Offset Trim (&plusmn;5%)</button>
+            <button class="btn" id="fpkaSweepBtn">Fast Sensitivity Sweep (&lt;1 ms)</button>
           </div>
         </div>
 
@@ -1019,33 +1052,33 @@ function v9ActiveCrossSectionLine() {
 
 const REACTORS = [
   { id:"pwr",  name:"PWR (17×17 Commercial)", group:"Commercial",
-    cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1750,1500,1150,750], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false } },
+    cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1750,1500,1150,750], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false, xeWorth:-2650, smWorth:-680 } },
   { id:"bwr",  name:"BWR (10×10 Boiling Water)", group:"Commercial",
-    cfg:{ power:3926, boron:0, enrich:3.90, burnup:14.0, bp:5.0, pd:1.29, tin:278, press:7.1, flow:100, banks:[228,220,195,145], coolant:"Boiling H₂O (7.1 MPa)", fuel:"UO₂ + Gd₂O₃", alphaD:-2.5, alphaM:-38.0, beta:600, kBase:1.145, borWorth:0.0, rodWorth:[1950,1650,1300,850], meltC:2800, cladLimitC:360, hActive:3.71, isBWR:true } },
+    cfg:{ power:3926, boron:0, enrich:3.90, burnup:14.0, bp:5.0, pd:1.29, tin:278, press:7.1, flow:100, banks:[228,220,195,145], coolant:"Boiling H₂O (7.1 MPa)", fuel:"UO₂ + Gd₂O₃", alphaD:-2.5, alphaM:-38.0, alphaVoid:-115.0, nomVoid:0.40, beta:600, kBase:1.145, borWorth:0.0, rodWorth:[1950,1650,1300,850], meltC:2800, cladLimitC:360, hActive:3.71, isBWR:true, xeWorth:-2550, smWorth:-650 } },
   { id:"smr",  name:"Integral SMR (15×15)", group:"Commercial",
-    cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1850,1550,1200,750], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false } },
+    cfg:{ power:950, boron:650, enrich:4.85, burnup:10.0, bp:3.5, pd:1.35, tin:265, press:12.8, flow:100, banks:[228,228,205,172], coolant:"H₂O (12.8 MPa)", fuel:"UO₂", alphaD:-3.1, alphaM:-21.0, beta:625, kBase:1.165, borWorth:-9.8, rodWorth:[1850,1550,1200,750], meltC:2800, cladLimitC:375, hActive:2.10, isBWR:false, xeWorth:-2450, smWorth:-640 } },
   { id:"candu", name:"CANDU (37-Pin Heavy Water)", group:"Commercial",
-    cfg:{ power:2064, boron:0, enrich:0.71, burnup:7.5, bp:0.0, pd:1.45, tin:266, press:10.0, flow:100, banks:[228,228,215,155], coolant:"D₂O (10.0 MPa)", fuel:"Natural UO₂", alphaD:-1.4, alphaM:-4.5, beta:580, kBase:1.055, borWorth:0.0, rodWorth:[850,900,1100,1200], meltC:2800, cladLimitC:350, hActive:5.94, isBWR:false } },
+    cfg:{ power:2064, boron:0, enrich:0.71, burnup:7.5, bp:0.0, pd:1.45, tin:266, press:10.0, flow:100, banks:[228,228,215,155], coolant:"D₂O (10.0 MPa)", fuel:"Natural UO₂", alphaD:-1.4, alphaM:-4.5, beta:580, kBase:1.055, borWorth:0.0, rodWorth:[850,900,1100,1200], meltC:2800, cladLimitC:350, hActive:5.94, isBWR:false, xeWorth:-2800, smWorth:-720 } },
   { id:"sfr",  name:"Sodium Fast Reactor (EBR-II Hex, U-10Zr)", group:"Commercial",
-    cfg:{ power:840, boron:0, enrich:19.50, burnup:28.0, bp:0.0, pd:1.16, tin:371, press:0.15, flow:100, banks:[228,228,202,160], coolant:"Liquid Na Pool (0.15 MPa)", fuel:"HALEU U-10Zr Metallic", alphaD:-0.95, alphaM:-1.45, beta:650, kBase:1.120, borWorth:0.0, rodWorth:[1600,1500,1150,850], meltC:1160, cladLimitC:650, hActive:0.85, isBWR:false, isFast:true, xeWorth:-45, dTNom:132 } },
+    cfg:{ power:840, boron:0, enrich:19.50, burnup:28.0, bp:0.0, pd:1.16, tin:371, press:0.15, flow:100, banks:[228,228,202,160], coolant:"Liquid Na Pool (0.15 MPa)", fuel:"HALEU U-10Zr Metallic", alphaD:-0.95, alphaM:-1.45, alphaAx:-0.45, alphaRad:-0.85, alphaBow:-0.40, natCircPct:12, beta:650, kBase:1.120, borWorth:0.0, rodWorth:[1600,1500,1150,850], meltC:1160, cladLimitC:650, hActive:0.85, isBWR:false, isFast:true, xeWorth:-45, smWorth:-22, dTNom:132 } },
   { id:"htgr", name:"HTGR (Prismatic TRISO)", group:"Commercial",
-    cfg:{ power:600, boron:0, enrich:14.00, burnup:30.0, bp:2.0, pd:1.42, tin:322, press:6.4, flow:100, banks:[228,228,198,162], coolant:"Helium (6.4 MPa)", fuel:"TRISO UCO", alphaD:-4.6, alphaM:-2.2, beta:615, kBase:1.125, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1800, cladLimitC:1250, hActive:7.93, isBWR:false } },
+    cfg:{ power:600, boron:0, enrich:14.00, burnup:30.0, bp:2.0, pd:1.42, tin:322, press:6.4, flow:100, banks:[228,228,198,162], coolant:"Helium (6.4 MPa)", fuel:"TRISO UCO", alphaD:-4.6, alphaM:-2.2, beta:615, kBase:1.125, borWorth:0.0, rodWorth:[1500,1550,1650,1800], meltC:1800, cladLimitC:1250, hActive:7.93, isBWR:false, xeWorth:-1850, smWorth:-520, dTNom:285 } },
   { id:"msr",  name:"Molten Salt Reactor (MSR)", group:"Commercial",
-    cfg:{ power:450, boron:0, enrich:12.00, burnup:18.0, bp:0.0, pd:1.38, tin:560, press:0.20, flow:100, banks:[228,228,205,170], coolant:"FLiBe Salt (0.2 MPa)", fuel:"UF₄ in FLiBe", alphaD:-3.9, alphaM:-3.4, beta:430, kBase:1.110, borWorth:0.0, rodWorth:[1400,1450,1550,1650], meltC:1400, cladLimitC:760, hActive:3.00, isBWR:false } },
+    cfg:{ power:450, boron:0, enrich:12.00, burnup:18.0, bp:0.0, pd:1.38, tin:560, press:0.20, flow:100, banks:[228,228,205,170], coolant:"FLiBe Salt (0.2 MPa)", fuel:"UF₄ in FLiBe", alphaD:-3.9, alphaM:-3.4, beta:650, kBase:1.110, borWorth:0.0, rodWorth:[1400,1450,1550,1650], meltC:1400, cladLimitC:760, hActive:3.00, isBWR:false, isMSR:true, tauCoreS:4.0, tauLoopS:6.5, xeWorth:-360, xeWorthNoSparge:-2100, smWorth:-480, dTNom:95 } },
   { id:"kilopower", name:"0g Space Kilopower (Heat-Pipe)", group:"Exotic & Space",
-    cfg:{ power:50, boron:0, enrich:19.75, burnup:2.0, bp:0.0, pd:1.15, tin:680, press:0.10, flow:100, banks:[228,228,180,150], coolant:"Na Heat-Pipes (0g)", fuel:"HALEU UN", alphaD:-3.1, alphaM:-1.2, beta:660, kBase:1.090, borWorth:0.0, rodWorth:[1200,1200,1400,1600], meltC:2400, cladLimitC:1150, hActive:0.45, isBWR:false } },
+    cfg:{ power:50, boron:0, enrich:19.75, burnup:2.0, bp:0.0, pd:1.15, tin:680, press:0.10, flow:100, banks:[228,228,180,150], coolant:"Na Heat-Pipes (0g)", fuel:"HALEU UN", alphaD:-3.1, alphaM:-1.2, beta:660, kBase:1.090, borWorth:0.0, rodWorth:[1200,1200,1400,1600], meltC:2400, cladLimitC:1150, hActive:0.45, isBWR:false, isFast:true, xeWorth:-35, smWorth:-18, dTNom:110 } },
   { id:"ntr_mars", name:"Nuclear Thermal Rocket (Mars NTR)", group:"Exotic & Space",
-    cfg:{ power:1200, boron:0, enrich:19.75, burnup:0.5, bp:0.0, pd:1.26, tin:280, press:7.0, flow:100, banks:[228,228,195,160], coolant:"LH₂ Propellant (Isp 900s)", fuel:"HALEU Cermet", alphaD:-4.2, alphaM:-1.8, beta:640, kBase:1.115, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:3100, cladLimitC:2400, hActive:1.30, isBWR:false } },
+    cfg:{ power:1200, boron:0, enrich:19.75, burnup:0.5, bp:0.0, pd:1.26, tin:280, press:7.0, flow:100, banks:[228,228,195,160], coolant:"LH₂ Propellant (Isp 900s)", fuel:"HALEU Cermet", alphaD:-4.2, alphaM:-1.8, beta:640, kBase:1.115, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:3100, cladLimitC:2400, hActive:1.30, isBWR:false, xeWorth:-25, smWorth:-12, dTNom:420 } },
   { id:"ads", name:"Subcritical ADS Waste Burner", group:"Exotic & Space",
-    cfg:{ power:800, boron:0, enrich:12.00, burnup:15.0, bp:0.0, pd:1.22, tin:320, press:0.20, flow:100, banks:[228,228,228,228], coolant:"Pb-Bi Eutectic", fuel:"ADS Transmutation", alphaD:-2.6, alphaM:-0.6, beta:420, kBase:0.955, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:1550, cladLimitC:600, hActive:1.20, isBWR:false } },
+    cfg:{ power:800, boron:0, enrich:12.00, burnup:15.0, bp:0.0, pd:1.22, tin:320, press:0.20, flow:100, banks:[228,228,228,228], coolant:"Pb-Bi Eutectic", fuel:"ADS Transmutation", alphaD:-2.6, alphaM:-0.6, beta:420, kBase:0.955, borWorth:0.0, rodWorth:[1400,1400,1500,1600], meltC:1550, cladLimitC:600, hActive:1.20, isBWR:false, isFast:true, xeWorth:-40, smWorth:-25, dTNom:140 } },
   { id:"hts_fusion", name:"HTS Compact Tokamak (D-T)", group:"Fusion",
-    cfg:{ power:500, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:350, press:8.0, flow:100, banks:[228,228,228,228], coolant:"FLiBe Blanket (8 MPa)", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.00, isBWR:false, isFusion:true, fusArch:"tokamak", fusFuel:"D-T", magB:12.0, ionT:18, tauE:2.4, pAux:45, env:"1.0g Earth" } },
+    cfg:{ power:500, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:350, press:8.0, flow:100, banks:[228,228,228,228], coolant:"FLiBe Blanket (8 MPa)", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.00, isBWR:false, isFusion:true, fusArch:"tokamak", fusFuel:"D-T", magB:12.0, ionT:18, tauE:2.4, pAux:45, li6Enr:60, env:"1.0g Earth" } },
   { id:"stellarator_dt", name:"Stellarator Power Plant (D-T)", group:"Fusion",
-    cfg:{ power:1000, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:380, press:8.0, flow:100, banks:[228,228,228,228], coolant:"He + LiPb Blanket", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.50, isBWR:false, isFusion:true, fusArch:"stellarator", fusFuel:"D-T", magB:6.5, ionT:16, tauE:3.8, pAux:35, env:"1.0g Earth" } },
+    cfg:{ power:1000, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:380, press:8.0, flow:100, banks:[228,228,228,228], coolant:"He + LiPb Blanket", fuel:"D-T Fusion", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1650, cladLimitC:650, hActive:4.50, isBWR:false, isFusion:true, fusArch:"stellarator", fusFuel:"D-T", magB:6.5, ionT:16, tauE:3.8, pAux:35, li6Enr:65, env:"1.0g Earth" } },
   { id:"frc_dhe3", name:"Aneutronic FRC (D-He3 / p-B11)", group:"Fusion",
-    cfg:{ power:350, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:300, press:2.0, flow:100, banks:[228,228,228,228], coolant:"Direct EM Recovery", fuel:"D-He3 Aneutronic", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1800, cladLimitC:700, hActive:3.00, isBWR:false, isFusion:true, fusArch:"frc", fusFuel:"D-He3", magB:9.5, ionT:58, tauE:3.2, pAux:40, env:"1.0g Earth" } },
+    cfg:{ power:350, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:300, press:2.0, flow:100, banks:[228,228,228,228], coolant:"Direct EM Recovery", fuel:"D-He3 Aneutronic", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1800, cladLimitC:700, hActive:3.00, isBWR:false, isFusion:true, fusArch:"frc", fusFuel:"D-He3", magB:9.5, ionT:58, tauE:3.2, pAux:40, li6Enr:60, env:"1.0g Earth" } },
   { id:"icf_laser", name:"Laser ICF Implosion (10 Hz)", group:"Fusion",
-    cfg:{ power:400, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:420, press:0.5, flow:100, banks:[228,228,228,228], coolant:"Liquid Li Waterfall", fuel:"D-T Micro-Pellets", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1700, cladLimitC:680, hActive:5.00, isBWR:false, isFusion:true, fusArch:"icf", fusFuel:"D-T", magB:14.0, ionT:25, tauE:2.8, pAux:25, env:"1.0g Earth" } }
+    cfg:{ power:400, boron:0, enrich:0.71, burnup:0.0, bp:0.0, pd:1.30, tin:420, press:0.5, flow:100, banks:[228,228,228,228], coolant:"Liquid Li Waterfall", fuel:"D-T Micro-Pellets", alphaD:0, alphaM:0, beta:0, kBase:0, borWorth:0, rodWorth:[0,0,0,0], meltC:1700, cladLimitC:680, hActive:5.00, isBWR:false, isFusion:true, fusArch:"icf", fusFuel:"D-T", magB:14.0, ionT:25, tauE:2.8, pAux:25, li6Enr:55, env:"1.0g Earth" } }
 ];
 
 const ASM_TPLS = {
@@ -1081,7 +1114,7 @@ let autoControl = true;
 let cycleNum = 1;
 let batchBurn = [24.0, 12.0, 0.0];
 let totalDischarged = 0;
-let dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tFuel: 560, tMod: 309, I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
+let dyn = { pRel: 1.0, pDecay: 0.0, tScramS: 0, C: [1,1,1,1,1,1], tFuel: 560, tMod: 309, I135: 1.0, Xe135: 1.0, Pm149: 1.0, Sm149: 1.0, rhoBaseTrim: 0 };
 let hist = [];
 let snapshots = [];
 let activeScenario = null;
@@ -1206,31 +1239,112 @@ function staticReactivityPcm() {
   return { ext: (rhoEnrich + rhoBurnup + rhoBP + rhoBoron + rhoPD + (rhoRods - rhoRodsRef) + rhoPin + dyn.rhoBaseTrim), rods: rhoRods, boron: st.boron * ref.borWorth };
 }
 
+function isMSRCore() {
+  return !!(curReactor && (curReactor.id === "msr" || (curReactor.cfg && (curReactor.cfg.isMSR || (curReactor.cfg.fuel && curReactor.cfg.fuel.includes("FLiBe"))))));
+}
+
+function isSFRCore() {
+  return !!(curReactor && (curReactor.id === "sfr" || (curReactor.cfg && curReactor.cfg.coolant && curReactor.cfg.coolant.includes("Na") && curReactor.cfg.fuel && curReactor.cfg.fuel.includes("U-10Zr"))));
+}
+
+function activePoisonWorths() {
+  const ref = curReactor.cfg;
+  const xeBase = isMSRCore()
+    ? (exoticState.msrSpargeOn ? (ref.xeWorth ?? -360) : (ref.xeWorthNoSparge ?? -2100))
+    : (ref.xeWorth !== undefined ? ref.xeWorth : (ref.isFast ? -45 : -2650));
+  const smBase = ref.smWorth !== undefined ? ref.smWorth : (ref.isFast ? -22 : -680);
+  return { xeRef: xeBase, smRef: smBase };
+}
+
+function msrPrecursorDrift(flowPct) {
+  const ref = curReactor.cfg;
+  const beta0 = ref.beta || 650;
+  if (!isMSRCore() || flowPct <= 0.5) return { betaEff: beta0, driftLossPcm: 0, driftDeltaPcm: 0, tauCore: 999, tauLoop: 999 };
+  const tauC0 = ref.tauCoreS || 4.0, tauL0 = ref.tauLoopS || 6.5;
+  const evalAt = fl => {
+    const tc = tauC0 * (100 / Math.max(2, fl)), tl = tauL0 * (100 / Math.max(2, fl));
+    let frac = 0;
+    for (let i = 0; i < 6; i++) {
+      const lam = LAMBDA_G[i];
+      frac += BETA_FRAC[i] * ((lam * tc) / (lam * tc + (1 - Math.exp(-lam * tl))));
+    }
+    return { betaEff: beta0 * frac, tauCore: tc, tauLoop: tl };
+  };
+  const nom = evalAt(100), cur = evalAt(flowPct);
+  return {
+    betaEff: cur.betaEff,
+    driftLossPcm: cur.betaEff - beta0,
+    driftDeltaPcm: cur.betaEff - nom.betaEff,
+    tauCore: cur.tauCore,
+    tauLoop: cur.tauLoop
+  };
+}
+
+function bwrVoidFraction(pNorm, flowPct, pressMpa) {
+  if (!curReactor.cfg || !curReactor.cfg.isBWR) return 0.0;
+  const nom = curReactor.cfg.nomVoid || 0.40;
+  const ratio = Math.max(0, pNorm) / Math.max(0.22, flowPct / 100);
+  const pFactor = Math.pow(7.1 / Math.max(3.0, pressMpa), 0.25);
+  return Math.max(0.0, Math.min(0.78, nom * ratio * pFactor));
+}
+
+function sfrExpansionFeedback(tFuel, tFuel0, tIn, tIn0, dT, dT0) {
+  if (!isSFRCore()) return { axPcm: 0, radPcm: 0, bowPcm: 0, totalPcm: 0 };
+  const ref = curReactor.cfg;
+  const axPcm = (ref.alphaAx ?? -0.45) * (tFuel - tFuel0);
+  const radPcm = (ref.alphaRad ?? -0.85) * (tIn - tIn0);
+  const bowPcm = (ref.alphaBow ?? -0.40) * (dT - dT0);
+  return { axPcm, radPcm, bowPcm, totalPcm: axPcm + radPcm + bowPcm };
+}
+
 function resetDynamics() {
   const ref = curReactor.cfg;
-  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  const dTNom = ref.dTNom || 34;
+  const { xeRef, smRef } = activePoisonWorths();
   const dT0 = dTNom * (st.power / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
-  dyn = { pRel: 1.0, C: [1,1,1,1,1,1], tMod: st.tin + dT0 * 0.5, tFuel: st.tin + dT0 * 0.5 + (ref.isFast ? 185 : 240) * (st.power / Math.max(10, ref.power)), I135: 1.0, Xe135: 1.0, rhoBaseTrim: 0 };
+  dyn = {
+    pRel: 1.0, pDecay: 0.0, tScramS: 0, C: [1,1,1,1,1,1],
+    tMod: st.tin + dT0 * 0.5,
+    tFuel: st.tin + dT0 * 0.5 + (ref.isFast ? 185 : 240) * (st.power / Math.max(10, ref.power)),
+    I135: 1.0, Xe135: 1.0, Pm149: 1.0, Sm149: 1.0, rhoBaseTrim: 0
+  };
+  exoticState.msrDrained = false;
   simTimeS = 0; cycleNum = 1; batchBurn = [Math.max(0, st.burnup * 1.4), st.burnup, 0.0]; totalDischarged = 0; activeScenario = null;
-  hist = Array.from({length: 90}, () => ({ p: 100, rho: 0, tf: dyn.tFuel, xe: xeRef }));
+  hist = Array.from({length: 90}, () => ({ p: 100, rho: 0, tf: dyn.tFuel, xe: xeRef, sm: smRef }));
   snapshots = [];
   pushSnapshot();
 }
 
 function stepPhysics(dtReal) {
-  const ref = curReactor.cfg, isFusion = curReactor.id === "hts_fusion", isADS = curReactor.id === "ads";
+  const ref = curReactor.cfg, isFusion = isFusionCore(), isADS = curReactor.id === "ads";
   const dtTot = dtReal * simSpeed;
   simTimeS += dtTot;
   if (isFusion) {
-    hist.push({ p: 100 * (st.power / Math.max(10, ref.power)), rho: 0, tf: st.tin + 300, xe: 0 });
+    const fus = evalFusion();
+    hist.push({ p: 100 * (fus.pFusMW / Math.max(10, ref.power)), rho: 0, tf: st.tin + 300, xe: 0, sm: 0 });
     if (hist.length > 160) hist.shift();
     return;
   }
-  if (activeScenario === "lofa" && st.flow > 16) {
-    st.flow = Math.max(16, st.flow - dtReal * 18); $("flow").value = Math.round(st.flow);
+  if ((activeScenario === "lofa" || activeScenario === "ulof" || activeScenario === "atws") && st.flow > (isSFRCore() ? (ref.natCircPct || 12) : 16)) {
+    const floorFlow = isSFRCore() ? (ref.natCircPct || 12) : 16;
+    st.flow = Math.max(floorFlow, st.flow - dtReal * 18);
+    if ($("flow")) $("flow").value = Math.round(st.flow);
   }
-  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  if (activeScenario === "mslb" && st.tin > Math.max(185, ref.tin - 45)) {
+    st.tin = Math.max(Math.max(185, ref.tin - 45), st.tin - dtReal * 14);
+    if ($("tin")) $("tin").value = Math.round(st.tin);
+  }
+  if (isMSRCore() && exoticState.msrDrained) {
+    dyn.pRel = Math.max(0, dyn.pRel * Math.exp(-dtReal * 2.5));
+    hist.push({ p: dyn.pRel * 100, rho: -8500, tf: Math.max(480, dyn.tFuel - 30), xe: 0, sm: 0 });
+    if (hist.length > 160) hist.shift();
+    pushSnapshot();
+    return;
+  }
+  const dTNom = ref.dTNom || 34;
+  const { xeRef, smRef } = activePoisonWorths();
   const tMod0 = ref.tin + dTNom * 0.5, tFuel0 = tMod0 + (ref.isFast ? 185 : 240);
+  const drift = msrPrecursorDrift(st.flow);
 
   if (simSpeed >= 86400) {
     const dtDays = dtTot / 86400;
@@ -1252,19 +1366,22 @@ function stepPhysics(dtReal) {
       }
     }
     const srEq = staticReactivityPcm();
-    const lamX = 2.09e-5, sigPhi = 8.5e-5;
+    const lamX = 2.09e-5 + (isMSRCore() && exoticState.msrSpargeOn ? 1.8e-4 : 0), sigPhi = 8.5e-5;
     const rhoAtP = p => {
       const pN = p * (st.power / Math.max(10, ref.power));
       const dTp = dTNom * pN * (100 / Math.max(10, st.flow));
       const tm = st.tin + dTp * 0.5, tf = tm + (ref.isFast ? 185 : 240) * pN;
       const xe = Math.max(0.05, ((lamX + sigPhi) * pN) / (lamX + sigPhi * pN));
-      return srEq.ext + ref.alphaD * (tf - tFuel0) + ref.alphaM * (tm - tMod0) + xeRef * (xe - 1);
+      const vNow = bwrVoidFraction(pN, st.flow, st.press);
+      const rhoVoid = ref.isBWR ? (ref.alphaVoid || -115) * (vNow - (ref.nomVoid || 0.40)) * 100 : 0;
+      const sfrFb = sfrExpansionFeedback(tf, tFuel0, st.tin, ref.tin, dTp, dTNom);
+      return srEq.ext + ref.alphaD * (tf - tFuel0) + ref.alphaM * (tm - tMod0) + rhoVoid + sfrFb.totalPcm + drift.driftDeltaPcm + xeRef * (xe - 1) + smRef * (dyn.Sm149 - 1);
     };
     let targetPRel;
     if (isADS) {
       targetPRel = Math.max(0.01, (st.power / Math.max(10, ref.power)) * (5000 / Math.max(500, 5000 - srEq.ext)));
     } else if (rhoAtP(0) <= 0) {
-      targetPRel = 0.0; // Genuinely subcritical / fuel depleted: cannot sustain chain reaction
+      targetPRel = 0.0;
     } else if (rhoAtP(1.4) >= 0) {
       targetPRel = 1.4;
     } else {
@@ -1282,18 +1399,35 @@ function stepPhysics(dtReal) {
     const dT = dTNom * pNorm * (100 / Math.max(10, st.flow));
     dyn.tMod = st.tin + dT * 0.5; dyn.tFuel = dyn.tMod + (ref.isFast ? 185 : 240) * pNorm;
     dyn.I135 = pNorm; dyn.Xe135 = Math.max(0.05, ((lamX + sigPhi) * pNorm) / (lamX + sigPhi * pNorm));
-    const rhoT = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
-    hist.push({ p: dyn.pRel * 100, rho: (isADS ? -5000 : 0) + srEq.ext + rhoT + xeRef * (dyn.Xe135 - 1), tf: dyn.tFuel, xe: xeRef * dyn.Xe135 });
+    if (pNorm > 0.02) {
+      dyn.Pm149 += (pNorm - dyn.Pm149) * Math.min(1, dtDays * 0.35);
+      dyn.Sm149 += (1.0 - dyn.Sm149) * Math.min(1, dtDays * 0.45);
+    } else {
+      const dPm = dyn.Pm149 * (1 - Math.exp(-0.313 * dtDays));
+      dyn.Pm149 = Math.max(0, dyn.Pm149 - dPm);
+      dyn.Sm149 = Math.min(2.4, dyn.Sm149 + 1.16 * dPm);
+    }
+    const vNow = bwrVoidFraction(pNorm, st.flow, st.press);
+    const rhoVoid = ref.isBWR ? (ref.alphaVoid || -115) * (vNow - (ref.nomVoid || 0.40)) * 100 : 0;
+    const sfrFb = sfrExpansionFeedback(dyn.tFuel, tFuel0, st.tin, ref.tin, dT, dTNom);
+    const rhoT = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + rhoVoid + sfrFb.totalPcm;
+    hist.push({ p: dyn.pRel * 100, rho: (isADS ? -5000 : 0) + srEq.ext + rhoT + drift.driftDeltaPcm + xeRef * (dyn.Xe135 - 1) + smRef * (dyn.Sm149 - 1), tf: dyn.tFuel, xe: xeRef * dyn.Xe135, sm: smRef * dyn.Sm149 });
     if (hist.length > 160) hist.shift();
     pushSnapshot();
     return;
   }
 
   const subSteps = simSpeed > 60 ? 20 : 12, dt = Math.min(0.25, dtTot / subSteps), dtXe = dtTot / subSteps;
-  const betaTot = Math.max(1e-4, ref.beta * 1e-5);
+  const betaTot = Math.max(1e-4, drift.betaEff * 1e-5);
+  const lamX = 2.09e-5 + (isMSRCore() && exoticState.msrSpargeOn ? 1.8e-4 : 0);
   for (let k = 0; k < subSteps; k++) {
     const sr = staticReactivityPcm();
-    const rhoNetPcm = (isADS ? -5000 : 0) + sr.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + xeRef * (dyn.Xe135 - 1);
+    const pNormNow = dyn.pRel * (st.power / Math.max(10, ref.power));
+    const dTNow = dTNom * pNormNow * (100 / Math.max(10, st.flow));
+    const vNow = bwrVoidFraction(pNormNow, st.flow, st.press);
+    const rhoVoid = ref.isBWR ? (ref.alphaVoid || -115) * (vNow - (ref.nomVoid || 0.40)) * 100 : 0;
+    const sfrFb = sfrExpansionFeedback(dyn.tFuel, tFuel0, st.tin, ref.tin, dTNow, dTNom);
+    const rhoNetPcm = (isADS ? -5000 : 0) + sr.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + rhoVoid + sfrFb.totalPcm + drift.driftDeltaPcm + xeRef * (dyn.Xe135 - 1) + smRef * (dyn.Sm149 - 1);
     const rho = rhoNetPcm * 1e-5;
     if (isADS) {
       dyn.pRel += (Math.max(0.01, (st.power / Math.max(10, ref.power)) * (0.05 / Math.max(0.01, -rho))) - dyn.pRel) * Math.min(1, dt * 2.5);
@@ -1307,13 +1441,29 @@ function stepPhysics(dtReal) {
     const dT = dTNom * pNorm * (100 / Math.max(10, st.flow));
     dyn.tMod += (st.tin + dT * 0.5 - dyn.tMod) * Math.min(1, dt / 3.5);
     dyn.tFuel += (dyn.tMod + (ref.isFast ? 185 : 240) * pNorm - dyn.tFuel) * Math.min(1, dt / 2.2);
-    const lamI = 2.87e-5, lamX = 2.09e-5, sigPhi = 8.5e-5;
-    dyn.I135 += lamI * (pNorm - dyn.I135) * dtXe;
+    const lamI = 2.87e-5, sigPhi = 8.5e-5;
+    dyn.I135 = Math.max(0, dyn.I135 + lamI * (pNorm - dyn.I135) * dtXe);
     dyn.Xe135 = Math.max(0.05, Math.min(3.5, dyn.Xe135 + ((lamX + sigPhi) * (0.92 * dyn.I135 + 0.08 * pNorm) - (lamX + sigPhi * pNorm) * dyn.Xe135) * dtXe));
+    const lamPm = 3.63e-6, sigSmPhi = 4.21e-6;
+    dyn.Pm149 = Math.max(0, dyn.Pm149 + lamPm * (pNorm - dyn.Pm149) * dtXe);
+    dyn.Sm149 = Math.max(0.1, Math.min(2.5, dyn.Sm149 + sigSmPhi * (dyn.Pm149 - pNorm * dyn.Sm149) * dtXe));
+    if (dyn.pRel < 0.08) {
+      dyn.tScramS = (dyn.tScramS || 0) + dtXe;
+      const tEff = Math.max(1.0, dyn.tScramS);
+      dyn.pDecay = Math.max(0.004, Math.min(0.068, 0.066 * (Math.pow(tEff, -0.2) - Math.pow(tEff + 3.15e7, -0.2))));
+    } else {
+      dyn.tScramS = 0;
+      dyn.pDecay = 0;
+    }
   }
   const srF = staticReactivityPcm();
-  const rhoF = (isADS ? -5000 : 0) + srF.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + xeRef * (dyn.Xe135 - 1);
-  hist.push({ p: dyn.pRel * 100, rho: rhoF, tf: dyn.tFuel, xe: xeRef * dyn.Xe135 });
+  const pNormF = dyn.pRel * (st.power / Math.max(10, ref.power));
+  const dTF = dTNom * pNormF * (100 / Math.max(10, st.flow));
+  const vF = bwrVoidFraction(pNormF, st.flow, st.press);
+  const rhoVoidF = ref.isBWR ? (ref.alphaVoid || -115) * (vF - (ref.nomVoid || 0.40)) * 100 : 0;
+  const sfrFbF = sfrExpansionFeedback(dyn.tFuel, tFuel0, st.tin, ref.tin, dTF, dTNom);
+  const rhoF = (isADS ? -5000 : 0) + srF.ext + ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + rhoVoidF + sfrFbF.totalPcm + drift.driftDeltaPcm + xeRef * (dyn.Xe135 - 1) + smRef * (dyn.Sm149 - 1);
+  hist.push({ p: dyn.pRel * 100, rho: rhoF, tf: dyn.tFuel, xe: xeRef * dyn.Xe135, sm: smRef * dyn.Sm149 });
   if (hist.length > 160) hist.shift();
   pushSnapshot();
 }
@@ -1328,24 +1478,30 @@ function evalFusion() {
   const Ti = st.ionT ?? c.ionT ?? 18.0;
   const tau = st.tauE ?? c.tauE ?? 2.4;
   const pAux = st.pAux ?? c.pAux ?? 45.0;
+  const li6Enr = st.li6Enr ?? c.li6Enr ?? 60.0;
   const fuel = st.fusFuel || c.fusFuel || "D-T";
   const arch = c.fusArch || "tokamak";
-  const cfgF = fuel === "D-T" ? { tPeak: 22, sigMax: 1.0, nFrac: 0.80, lawson: 3.0, tbr: 1.14 }
-    : (fuel === "D-He3" ? { tPeak: 65, sigMax: 0.24, nFrac: 0.05, lawson: 16.0, tbr: 0 }
-    : (fuel === "p-B11" ? { tPeak: 145, sigMax: 0.075, nFrac: 0.002, lawson: 45.0, tbr: 0 }
-    : { tPeak: 42, sigMax: 0.14, nFrac: 0.34, lawson: 22.0, tbr: 0 }));
+  const cfgF = fuel === "D-T" ? { tPeak: 22, sigMax: 1.0, nFrac: 0.80, lawson: 3.0, hasTbr: true, etaElec: 0.40 }
+    : (fuel === "D-He3" ? { tPeak: 65, sigMax: 0.24, nFrac: 0.05, lawson: 16.0, hasTbr: false, etaElec: 0.78 }
+    : (fuel === "p-B11" ? { tPeak: 145, sigMax: 0.075, nFrac: 0.002, lawson: 45.0, hasTbr: false, etaElec: 0.82 }
+    : { tPeak: 42, sigMax: 0.14, nFrac: 0.34, lawson: 22.0, hasTbr: false, etaElec: 0.45 }));
   const x = Math.log(Math.max(2, Ti) / cfgF.tPeak);
   const react = cfgF.sigMax * Math.exp(-0.55 * x * x);
   const n20 = Math.min(8.0, 0.22 * (B * B) / Math.max(8, Ti * 0.45));
   const triple = n20 * 0.1 * Ti * tau;
-  const betaN = (n20 * Ti) / Math.max(2, B * B * 0.85); // normalized Troyon beta proxy
-  const disruptionRisk = arch === "tokamak" && (betaN > 3.6 || B < 4.5);
+  const betaN = (n20 * Ti) / Math.max(2, B * B * 0.85);
+  const greenwaldF = arch === "tokamak" ? Math.min(1.6, n20 / Math.max(1.2, 0.32 * B)) : 0.45;
+  const disruptionRisk = arch === "tokamak" && (betaN > 3.6 || greenwaldF > 1.0 || B < 4.5);
   const qGain = st.fusQuenched ? 0.0 : Math.max(0.05, Math.min(80, (triple / cfgF.lawson) * (react / cfgF.sigMax) * 10.5));
   const pFusMW = Math.min(4500, pAux * qGain);
   const wallLoad = (pFusMW * cfgF.nFrac) / Math.max(45, 95 * Math.pow(st.power / 500, 0.5));
-  const tbr = cfgF.tbr > 0 ? (cfgF.tbr * (0.94 + 0.06 * Math.min(1.5, B / 10))) : 0;
+  const pAlpha = pFusMW * (1 - cfgF.nFrac);
+  const qDivMWm2 = st.fusQuenched ? 0 : ((pAlpha + pAux) * 0.38) / Math.max(12, 18 * Math.pow(st.power / 500, 0.45));
+  const dpaYr = wallLoad * (fuel === "D-T" ? 11.2 : (fuel === "D-D" ? 4.2 : 0.3));
+  const tbr = cfgF.hasTbr ? ((0.88 + 0.33 * (1 - Math.exp(-li6Enr / 28))) * (0.94 + 0.06 * Math.min(1.5, B / 10))) : 0;
+  const netMWe = Math.round(pFusMW * cfgF.etaElec - pAux / 0.55);
   const status = st.fusQuenched ? "QUENCHED" : (disruptionRisk ? "DISRUPTION RISK" : (qGain >= 15 ? "IGNITED" : (qGain >= 5 ? "BURNING" : (qGain >= 1 ? "BREAKEVEN" : "DRIVEN"))));
-  return { B, Ti, tau, pAux, fuel, arch, n20, triple, betaN, disruptionRisk, tbr, qGain, pFusMW, wallLoad, nFrac: cfgF.nFrac, status };
+  return { B, Ti, tau, pAux, li6Enr, fuel, arch, n20, triple, betaN, greenwaldF, disruptionRisk, tbr, qGain, pFusMW, wallLoad, qDivMWm2, dpaYr, netMWe, nFrac: cfgF.nFrac, status };
 }
 
 function drawFusionPlasma(ctx, w, h, fus, isDark) {
@@ -1440,16 +1596,23 @@ function drawFusionPlasma(ctx, w, h, fus, isDark) {
 
 function evaluateCore() {
   const ref = curReactor.cfg, isFusion = isFusionCore(), isADS = curReactor.id === "ads";
-  const dTNom = ref.dTNom || 34, xeRef = ref.xeWorth !== undefined ? ref.xeWorth : -2650;
+  const dTNom = ref.dTNom || 34;
+  const { xeRef, smRef } = activePoisonWorths();
   const sr = staticReactivityPcm(), tMod0 = ref.tin + dTNom * 0.5, tFuel0 = tMod0 + (ref.isFast ? 185 : 240);
-  const rhoTemp = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0);
-  const rhoXe = isFusion ? 0 : xeRef * (dyn.Xe135 - 1);
-  const rhoNetPcm = isFusion ? 0 : ((isADS ? -5000 : 0) + sr.ext + rhoTemp + rhoXe);
-  const keff = isFusion ? 0 : Math.max(0.70, Math.min(1.18, 1 / (1 - rhoNetPcm / 1e5)));
-  const liveMW = isFusion ? st.power : (st.power * dyn.pRel);
-  const dT = dTNom * (liveMW / Math.max(10, ref.power)) * (100 / Math.max(10, st.flow));
+  const liveMW = isFusion ? st.power : (st.power * Math.max(dyn.pRel, dyn.pDecay || 0));
+  const pNorm = liveMW / Math.max(10, ref.power);
+  const dT = dTNom * pNorm * (100 / Math.max(10, st.flow));
   const tOut = st.tin + dT;
-  const axialOffset = ((228 - st.banks[3]) / 228) * -18.5 + (st.isBWR ? -8.0 : 0) + (st.tin - ref.tin) * 0.04;
+  const voidFrac = bwrVoidFraction(pNorm, st.flow, st.press);
+  const rhoVoid = ref.isBWR ? (ref.alphaVoid || -115) * (voidFrac - (ref.nomVoid || 0.40)) * 100 : 0;
+  const sfrFb = sfrExpansionFeedback(dyn.tFuel, tFuel0, st.tin, ref.tin, dT, dTNom);
+  const drift = msrPrecursorDrift(st.flow);
+  const rhoTemp = ref.alphaD * (dyn.tFuel - tFuel0) + ref.alphaM * (dyn.tMod - tMod0) + rhoVoid + sfrFb.totalPcm;
+  const rhoXeDelta = isFusion ? 0 : xeRef * (dyn.Xe135 - 1);
+  const rhoSmDelta = isFusion ? 0 : smRef * (dyn.Sm149 - 1);
+  const rhoNetPcm = isFusion ? 0 : ((isADS ? -5000 : 0) + (isMSRCore() && exoticState.msrDrained ? -8500 : 0) + sr.ext + rhoTemp + drift.driftDeltaPcm + rhoXeDelta + rhoSmDelta);
+  const keff = isFusion ? 0 : Math.max(0.70, Math.min(1.18, 1 / (1 - rhoNetPcm / 1e5)));
+  const axialOffset = ((228 - st.banks[3]) / 228) * -18.5 + (ref.isBWR ? -18.0 * voidFrac : 0) + (st.tin - ref.tin) * 0.04;
 
   let maxPow = 0, sumPow = 0, edgeSum = 0, edgeCnt = 0;
   const specN = latticeSpec().kind === "sq" ? latticeSpec().N * latticeSpec().N : 37;
@@ -1494,17 +1657,30 @@ function evaluateCore() {
   cellsCache = cells;
 
   const fQ = maxPow * (1.24 + Math.abs(axialOffset) / 65);
-  const fScale = curReactor.id === "msr" ? 35 : (curReactor.id === "sfr" ? 95 : (curReactor.id === "htgr" ? 180 : 250));
-  const peakFuelC = dyn.tFuel + fScale * fQ * (liveMW / Math.max(10, ref.power));
-  const peakCladC = tOut + (curReactor.id === "msr" ? 16 : 18) * maxPow * (100 / Math.max(10, st.flow)) * (liveMW / Math.max(10, ref.power));
-  const dnbr = (ref.coolant.includes("H₂O") || ref.coolant.includes("D₂O"))
-    ? Math.max(0.55, (2.60 * (st.flow / 100) * Math.sqrt(st.press / Math.max(1, ref.press))) / (maxPow * Math.max(0.15, liveMW / Math.max(10, ref.power)))) : 9.99;
+  const fScale = isMSRCore() ? 35 : (isSFRCore() ? 95 : (curReactor.id === "htgr" ? 180 : 250));
+  const peakFuelC = dyn.tFuel + fScale * fQ * pNorm;
+  const peakCladC = tOut + (isMSRCore() ? 16 : 18) * maxPow * (100 / Math.max(10, st.flow)) * pNorm;
+  const isWater = ref.coolant.includes("H₂O") || ref.coolant.includes("D₂O");
+  const tSatC = 100 * Math.pow(Math.max(0.1, st.press), 0.25) + 145;
+  const tSatRef = 100 * Math.pow(Math.max(0.1, ref.press), 0.25) + 145;
+  const subCoolFac = Math.max(0.45, Math.min(1.35, (tSatC - st.tin) / Math.max(8, tSatRef - ref.tin)));
+  const axPen = 1.24 / Math.max(1.0, fQ / Math.max(0.8, maxPow));
+  const dnbrBase = ref.isBWR ? 1.85 : 2.55;
+  const dnbr = isWater
+    ? Math.max(0.50, Math.min(9.5, (dnbrBase * Math.pow(st.flow / 100, 0.75) * Math.sqrt(st.press / Math.max(1, ref.press)) * subCoolFac * axPen) / (maxPow * Math.max(0.15, pNorm))))
+    : 9.99;
   const sdmPcm = isFusion ? 0 : Math.round(ref.rodWorth.reduce((a,b)=>a+b,0) - Math.abs(sr.rods) - Math.max(0, rhoNetPcm));
-  const periodS = (Math.abs(rhoNetPcm) < 0.8 || isFusion || isADS) ? Infinity : ((ref.beta - rhoNetPcm) / (0.08 * rhoNetPcm));
-  const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 3.85 * (liveMW / Math.max(10, ref.power));
+  const periodS = (Math.abs(rhoNetPcm) < 0.8 || isFusion || isADS) ? Infinity : ((drift.betaEff - rhoNetPcm) / (0.08 * rhoNetPcm));
+  const rpvFluence60 = (edgeCnt ? edgeSum / edgeCnt : 0.7) * 3.85 * pNorm;
   const mtcPcmC = ref.alphaM + (ref.borWorth < 0 ? (st.boron - 950) * 0.016 : 0);
 
-  return { keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm, rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoXe: xeRef * dyn.Xe135, periodS, rpvFluence60, mtcPcmC, isFusion, isADS, cells };
+  return {
+    keff, rhoNetPcm, liveMW, tOut, peakFuelC, peakCladC, maxPow, fQ, axialOffset, dnbr, sdmPcm,
+    rhoRods: sr.rods, rhoBoron: sr.boron, rhoTemp, rhoVoid, voidFrac, sfrFb,
+    betaEffPcm: drift.betaEff, precursorLossPcm: drift.driftLossPcm,
+    rhoXe: xeRef * dyn.Xe135, rhoSm: smRef * dyn.Sm149,
+    periodS, rpvFluence60, mtcPcmC, isFusion, isADS, isBWR: !!ref.isBWR, cells
+  };
 }
 
 function enrichColor(enr) {
@@ -1882,15 +2058,19 @@ function renderAll() {
     if ($("v_ionT")) $("v_ionT").textContent = `${Math.round(fusNow.Ti)} keV`;
     if ($("v_tauE")) $("v_tauE").textContent = `${fusNow.tau.toFixed(1)} s`;
     if ($("v_pAux")) $("v_pAux").textContent = `${Math.round(fusNow.pAux)} MW`;
+    if ($("v_li6Enr")) $("v_li6Enr").textContent = `${fusNow.li6Enr.toFixed(1)} %`;
+    if ($("li6CtrlWrap")) $("li6CtrlWrap").style.display = fusNow.fuel === "D-T" ? "block" : "none";
     if ($("fusIgnTag")) {
       $("fusIgnTag").className = "tag " + (fusNow.disruptionRisk || st.fusQuenched ? "FAIL" : (fusNow.qGain >= 5 ? "PASS" : (fusNow.qGain >= 1 ? "WARN" : "FAIL")));
       $("fusIgnTag").textContent = `${fusNow.status} (Q=${fusNow.qGain.toFixed(1)})`;
     }
     if ($("fusExtraReadout")) {
-      const tbrTxt = fusNow.tbr > 0 ? `TBR: <b>${fusNow.tbr.toFixed(2)}</b> (Self-Sufficient)` : `TBR: <b>N/A (Aneutronic)</b>`;
+      const tbrCol = fusNow.tbr >= 1.05 ? "var(--green)" : "var(--amber)";
+      const tbrTxt = fusNow.tbr > 0 ? `TBR: <b style="color:${tbrCol};">${fusNow.tbr.toFixed(2)}</b> (${fusNow.tbr >= 1.05 ? "Self-Sufficient" : "Sub-Breeding"})` : `TBR: <b>N/A (Aneutronic)</b>`;
       const stabTxt = fusNow.arch === "stellarator" ? `Stability: <b style="color:var(--green);">Disruption-Free 3D Coils</b>`
-        : (fusNow.disruptionRisk ? `Stability: <b style="color:var(--red);">Troyon β_N=${fusNow.betaN.toFixed(2)} RISK</b>` : `Stability: <b>β_N=${fusNow.betaN.toFixed(2)} (Nominal)</b>`);
-      $("fusExtraReadout").innerHTML = `${tbrTxt}<br/>${stabTxt}<br/>Density: <b>${fusNow.n20.toFixed(2)}×10²⁰ m⁻³</b> · Charged α: <b>${Math.round((1-fusNow.nFrac)*100)}%</b>`;
+        : (fusNow.disruptionRisk ? `Stability: <b style="color:var(--red);">β_N=${fusNow.betaN.toFixed(2)} f_GW=${fusNow.greenwaldF.toFixed(2)} RISK</b>` : `Stability: <b>β_N=${fusNow.betaN.toFixed(2)} · f_GW=${fusNow.greenwaldF.toFixed(2)}</b>`);
+      const divCol = fusNow.qDivMWm2 <= 10 ? "var(--green)" : (fusNow.qDivMWm2 <= 15 ? "var(--amber)" : "var(--red)");
+      $("fusExtraReadout").innerHTML = `${tbrTxt} · Net: <b>${fusNow.netMWe} MWe</b><br/>${stabTxt}<br/>Divertor: <b style="color:${divCol};">${fusNow.qDivMWm2.toFixed(1)} MW/m²</b> · 14.1 MeV: <b>${fusNow.dpaYr.toFixed(1)} dpa/yr</b>`;
     }
   }
   renderExoticCard(res);
@@ -1914,26 +2094,29 @@ function renderAll() {
   const fCls = res.peakFuelC < ref.meltC - 350 ? "ok" : (res.peakFuelC < ref.meltC - 120 ? "warn" : "bad");
 
   $("kpiStrip").innerHTML = (fusNow ? [
-    { l:"Fusion Power", v:`${Math.round(fusNow.pFusMW)} MWth`, s:`${fusNow.fuel} · ${fusNow.status}`, c:"acc" },
-    { l:"Fusion Gain Q", v:`Q = ${fusNow.qGain.toFixed(2)}`, s:`nTτ ${fusNow.triple.toFixed(2)}e21 keV·s/m³`, c: fusNow.qGain>=5?"ok":(fusNow.qGain>=1?"warn":"bad") },
-    { l:"First-Wall Load", v:`${fusNow.wallLoad.toFixed(2)} MW/m²`, s:`${Math.round((1-fusNow.nFrac)*100)}% charged α`, c: fusNow.wallLoad<=3.5?"ok":(fusNow.wallLoad<=6?"warn":"bad") },
-    { l:"Plasma Field / Temp", v:`${fusNow.B.toFixed(1)} T · ${Math.round(fusNow.Ti)} keV`, s:`τ_E = ${fusNow.tau.toFixed(1)} s · ${ref.env||"1.0g Earth"}`, c:"acc" }
+    { l:"Fusion Power", v:`${Math.round(fusNow.pFusMW)} MWth`, s:`Net ${fusNow.netMWe} MWe · ${fusNow.status}`, c: fusNow.netMWe>0?"acc":"warn" },
+    { l:"Fusion Gain Q", v:`Q = ${fusNow.qGain.toFixed(2)}`, s:`nTτ ${fusNow.triple.toFixed(2)}e21 · ${fusNow.tbr>0?"TBR "+fusNow.tbr.toFixed(2):"Aneutronic"}`, c: fusNow.qGain>=5?"ok":(fusNow.qGain>=1?"warn":"bad") },
+    { l:"Wall / Divertor", v:`${fusNow.wallLoad.toFixed(2)} / ${fusNow.qDivMWm2.toFixed(1)}`, s:`MW/m² · ${fusNow.dpaYr.toFixed(1)} dpa/yr`, c: (fusNow.wallLoad<=3.5&&fusNow.qDivMWm2<=10)?"ok":((fusNow.wallLoad<=6&&fusNow.qDivMWm2<=15)?"warn":"bad") },
+    { l:"Plasma Field / Temp", v:`${fusNow.B.toFixed(1)} T · ${Math.round(fusNow.Ti)} keV`, s:`τ_E ${fusNow.tau.toFixed(1)} s · f_GW ${fusNow.greenwaldF.toFixed(2)}`, c: fusNow.disruptionRisk?"bad":"acc" }
   ] : [
-    { l:"Live Power", v:`${Math.round(res.liveMW)} MWth`, s:`${Math.round(dyn.pRel*100)}% rated`, c: res.liveMW>ref.power*1.12?"bad":"acc" },
+    { l:"Live Power", v:`${Math.round(res.liveMW)} MWth`, s: (dyn.pDecay > 0.002 && dyn.pRel < 0.08) ? `ANS-5.1 Decay ${(dyn.pDecay*100).toFixed(1)}%` : `${Math.round(dyn.pRel*100)}% rated`, c: res.liveMW>ref.power*1.12?"bad":"acc" },
     { l:"k_eff", v: res.keff.toFixed(5), s:`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, c: kCls },
-    { l:"Min DNBR / Peak", v: res.dnbr>9?`F_ΔH ${res.maxPow.toFixed(2)}`:`${res.dnbr.toFixed(2)} DNBR`, s:`F_ΔH = ${res.maxPow.toFixed(3)}`, c: dCls },
+    { l: res.isBWR ? "Min MCPR / Void" : "Min DNBR / Peak", v: res.dnbr>9?`F_ΔH ${res.maxPow.toFixed(2)}`:`${res.dnbr.toFixed(2)} ${res.isBWR?"MCPR":"DNBR"}`, s: res.isBWR ? `Void ${(res.voidFrac*100).toFixed(1)}% · F_ΔH ${res.maxPow.toFixed(2)}` : `F_ΔH = ${res.maxPow.toFixed(3)} · AO ${res.axialOffset>=0?"+":""}${res.axialOffset.toFixed(1)}%`, c: dCls },
     { l:"Peak Fuel Temp", v:`${Math.round(res.peakFuelC)} °C`, s:`Clad ${Math.round(res.peakCladC)} / ${ref.cladLimitC} °C`, c: fCls }
   ]).map(m => `<div class="kpi"><div class="kl">${m.l}</div><div class="kv ${m.c}">${m.v}</div><div class="ks">${m.s}</div></div>`).join("");
 
   const sel = res.cells.find(x => x.r === selectedCell.r && x.c === selectedCell.c) || res.cells[0];
   $("asmInspector").innerHTML = `Assembly <strong>${sel.id}</strong> (Zone ${sel.zone}) &middot; <strong>${sel.enr.toFixed(2)}%</strong> U-235<br/>Power <strong>${sel.relPower.toFixed(3)}×</strong> &middot; Burnup <strong>${sel.burn.toFixed(1)} GWd/t</strong> &middot; Rod: <strong>${sel.bankActive>=0 ? BANK_NAMES[sel.bankActive] : "None"}</strong>`;
 
+  const aoAbs = Math.abs(res.axialOffset);
+  const aoStatus = res.isFusion ? "PASS" : (aoAbs <= 6.0 ? "PASS" : (aoAbs <= 12.0 ? "WARN" : "FAIL"));
   const limits = [
     { n:"Reactivity Balance", v: res.isFusion?"Fusion":`${res.rhoNetPcm>=0?"+":""}${Math.round(res.rhoNetPcm)} pcm`, s: kCls==="ok"?"PASS":(kCls==="warn"?"WARN":"FAIL") },
     { n:"Shutdown Margin", v: res.isFusion?"N/A":`${res.sdmPcm} pcm`, s: (res.isFusion||res.sdmPcm>=1300)?"PASS":(res.sdmPcm>=500?"WARN":"FAIL") },
     { n:"Peak Fuel Temp", v:`${Math.round(res.peakFuelC)} °C`, s: fCls==="ok"?"PASS":(fCls==="warn"?"WARN":"FAIL") },
     { n:"Peak Cladding", v:`${Math.round(res.peakCladC)} °C`, s: res.peakCladC<ref.cladLimitC?"PASS":(res.peakCladC<ref.cladLimitC+40?"WARN":"FAIL") },
-    { n:"DNBR Margin", v: res.dnbr>9?"1-Phase":res.dnbr.toFixed(2), s: dCls==="ok"?"PASS":(dCls==="warn"?"WARN":"FAIL") },
+    { n: res.isBWR ? "MCPR Margin" : "DNBR Margin", v: res.dnbr>9?"1-Phase":res.dnbr.toFixed(2), s: dCls==="ok"?"PASS":(dCls==="warn"?"WARN":"FAIL") },
+    { n:"Axial Offset (CAOC)", v: res.isFusion?"N/A":`${res.axialOffset>=0?"+":""}${res.axialOffset.toFixed(1)}%`, s: aoStatus },
     { n:"Radial Peak F_ΔH", v: res.maxPow.toFixed(3), s: res.maxPow<=1.55?"PASS":(res.maxPow<=1.70?"WARN":"FAIL") },
     { n:"Mod Temp (MTC)", v:`${res.mtcPcmC.toFixed(1)} pcm/°C`, s: res.mtcPcmC<=0?"PASS":"FAIL" },
     { n:"60-yr RPV Fluence", v:`${res.rpvFluence60.toFixed(2)}e19`, s: res.rpvFluence60<=3.5?"PASS":(res.rpvFluence60<=4.5?"WARN":"FAIL") },
@@ -1971,22 +2154,50 @@ function renderAll() {
   if ($("opsKpiBatch")) $("opsKpiBatch").textContent = `Batches: ${batchBurn.map(b=>b.toFixed(1)).join(" / ")} GWd/t`;
   if ($("opsKpiEfpd")) $("opsKpiEfpd").textContent = `${estEfpd} EFPD`;
   if ($("opsKpiEcon")) $("opsKpiEcon").textContent = `${(estEfpd/30.4).toFixed(1)} mo · ~${fuelCentsKwh} ¢/kWh · ${swuPerKg.toFixed(1)} SWU/kg`;
-  if ($("opsKpiXe")) $("opsKpiXe").textContent = `${Math.round(res.rhoXe)} pcm`;
-  if ($("opsKpiXeSub")) $("opsKpiXeSub").textContent = `I-135 ${dyn.I135.toFixed(2)}× · Xe ${dyn.Xe135.toFixed(2)}× eq`;
+  if ($("opsKpiXe")) $("opsKpiXe").textContent = `${Math.round(res.rhoXe + res.rhoSm)} pcm`;
+  if ($("opsKpiXeSub")) $("opsKpiXeSub").textContent = `Xe ${Math.round(res.rhoXe)} · Sm ${Math.round(res.rhoSm)} pcm`;
   const kList = [
     ["Reactor / Coolant / Fuel", `${curReactor.name} | ${ref.coolant} | ${ref.fuel}`],
     ["Nuclear Data Library", `${V9_NUCLEAR_DATA.release} | ${V9_NUCLEAR_DATA.chartCount} chart curves (${V9_NUCLEAR_DATA.coreCount} PSD covs)`],
     ["Active V9.0 Cross Sections", v9ActiveCrossSectionLine()],
     ["Cycle / 3-Batch Burnup", `Cycle ${cycleNum} | ${batchBurn.map(b=>b.toFixed(1)).join(" / ")} GWd/t (Discharged: ${totalDischarged} asm)`],
     ["Control Rod / Boron Worth", `${Math.round(res.rhoRods)} pcm / ${Math.round(res.rhoBoron)} pcm`],
-    ["Doppler + Mod / Xe-135", `${Math.round(res.rhoTemp)} pcm / ${Math.round(res.rhoXe)} pcm (${dyn.Xe135.toFixed(2)}× eq)`]
+    ["Xe-135 / Sm-149 Poisons", `${Math.round(res.rhoXe)} pcm (${dyn.Xe135.toFixed(2)}×) / ${Math.round(res.rhoSm)} pcm (${dyn.Sm149.toFixed(2)}×)`],
+    ["Axial Offset / β_eff", `${res.axialOffset>=0?"+":""}${res.axialOffset.toFixed(1)}% (CAOC ±6%) | β_eff = ${Math.round(res.betaEffPcm)} pcm${isMSRCore()?` (drift ${Math.round(res.precursorLossPcm)} pcm)`:""}`]
   ];
+  if (res.isBWR) {
+    kList.push(["BWR Two-Phase Void / MCPR", `α_v = ${(res.voidFrac*100).toFixed(1)}% (${res.rhoVoid>=0?"+":""}${Math.round(res.rhoVoid)} pcm) | MCPR = ${res.dnbr.toFixed(2)}`]);
+  }
+  if (isSFRCore()) {
+    kList.push(["SFR Expansion & Bowing", `Ax ${Math.round(res.sfrFb.axPcm)} | Rad ${Math.round(res.sfrFb.radPcm)} | Bow ${Math.round(res.sfrFb.bowPcm)} pcm`]);
+  }
   if (rustLive && rustLive.ok) {
-    kList.push(["INCOGNITA-Core V9.0 S_N", `k_eff=${rustLive.k_eff.toFixed(5)} | α_D=${rustLive.alpha_d_pcm_k.toFixed(2)} pcm/K | α_V=${rustLive.alpha_v_pcm_pct.toFixed(1)} pcm/% (${rustLive.v9_curves} V9 curves, ${rustLive.solve_ms.toFixed(1)} ms)`]);
+    const extBits = [];
+    if (typeof rustLive.xe135_pcm === "number") extBits.push(`Xe=${Math.round(rustLive.xe135_pcm)}`);
+    if (typeof rustLive.sm149_pcm === "number") extBits.push(`Sm=${Math.round(rustLive.sm149_pcm)}`);
+    if (typeof rustLive.dnbr_min === "number") extBits.push(`DNBR=${rustLive.dnbr_min.toFixed(2)}`);
+    if (typeof rustLive.mcpr === "number") extBits.push(`MCPR=${rustLive.mcpr.toFixed(2)}`);
+    if (typeof rustLive.beta_eff_pcm === "number") extBits.push(`β_eff=${Math.round(rustLive.beta_eff_pcm)}`);
+    if (typeof rustLive.void_exit_frac === "number") extBits.push(`α_v=${(rustLive.void_exit_frac*100).toFixed(1)}%`);
+    if (typeof rustLive.axial_offset_pct === "number") extBits.push(`AO=${rustLive.axial_offset_pct.toFixed(1)}%`);
+    if (typeof rustLive.boron_crit_ppm === "number") extBits.push(`B=${Math.round(rustLive.boron_crit_ppm)}ppm`);
+    if (typeof rustLive.msr_beta_loss_pct === "number") extBits.push(`MSR_loss=${rustLive.msr_beta_loss_pct.toFixed(1)}%`);
+    if (rustLive.sfr_feedback) {
+      const sf = rustLive.sfr_feedback;
+      extBits.push(`SFR[D:${Math.round(sf.doppler_pcm||0)},Na:${Math.round(sf.na_pcm||0)},Ax:${Math.round(sf.axial_pcm||0)},Rad:${Math.round(sf.radial_pcm||0)}]`);
+    }
+    if (rustLive.fusion) {
+      const ff = rustLive.fusion;
+      extBits.push(`Fus[TBR:${(ff.tbr||0).toFixed(2)},DPA:${(ff.dpa_yr||0).toFixed(1)},Net:${Math.round(ff.net_mwe||0)}MWe]`);
+    }
+    const extStr = extBits.length ? ` | ${extBits.join(" ")}` : "";
+    kList.push(["INCOGNITA-Core V9.0 S_N", `k_eff=${rustLive.k_eff.toFixed(5)} | α_D=${rustLive.alpha_d_pcm_k.toFixed(2)} pcm/K | α_V=${rustLive.alpha_v_pcm_pct.toFixed(1)} pcm/%${extStr} (${rustLive.solve_ms.toFixed(1)} ms)`]);
   }
   $("kinTable").innerHTML = kList.map(([k,v]) => `<tr><td style="color:var(--muted);">${k}</td><td class="num">${v}</td></tr>`).join("");
 
   drawAxialView(res);
+  renderMarginHud(res, ref);
+  drawFpkaSensitivity(res, ref);
   drawStripChart();
   const zs = Array.from({length:21}, (_,i)=>i/20), skew = res.axialOffset / 45;
   drawSvgPlot("plotAxial", [
@@ -1999,55 +2210,177 @@ function renderAll() {
     { xs: stps, ys: stps.map(()=>Math.abs(res.rhoRods)), color:"#047857", label:"Current Inserted", dash:true }
   ], 0, 228, 0, totW*1.05, "Steps Withdrawn", "Worth [pcm]");
 
-  // Feature 4: Xenon-135 36h Post-Shutdown / Transient Forecast & Restart Margin
-  const lamI = 0.1035, lamX = 0.0753;
-  const hrs = Array.from({length:37}, (_,i)=>i);
-  const xeEqPcm = -2650;
+  // Dual Fission Product Poison 72h Forecast: Xe-135 + Sm-149 & Restart Margin
+  const { xeRef: xeEqPcm, smRef: smEqPcm } = activePoisonWorths();
+  const lamI = 0.1035, lamX = 0.0753 + (isMSRCore() && exoticState.msrSpargeOn ? 0.648 : 0);
+  const lamPm = 0.01306, sigSmH = 0.01516;
+  const hrs = Array.from({length:73}, (_,i)=>i);
   const xeNowPcm = Math.round(xeEqPcm * dyn.Xe135);
+  const smNowPcm = Math.round(smEqPcm * dyn.Sm149);
   const pFrac = Math.max(0, Math.min(1.5, dyn.pRel));
-  const xeCurve = [];
-  let iCur = dyn.I135, xCur = dyn.Xe135;
-  for (let h = 0; h <= 36; h++) {
+  const xeCurve = [], smCurve = [];
+  let iCur = dyn.I135, xCur = dyn.Xe135, pmCur = dyn.Pm149, smCur = dyn.Sm149;
+  for (let h = 0; h <= 72; h++) {
     xeCurve.push(Math.abs(xeEqPcm * xCur));
+    smCurve.push(Math.abs(smEqPcm * smCur));
     for (let s = 0; s < 6; s++) {
       const dtH = 1 / 6;
       const dI = lamI * (pFrac - iCur);
       const dX = (lamX + 0.306) * (0.92 * iCur + 0.08 * pFrac) - (lamX + 0.306 * pFrac) * xCur;
+      const dPm = lamPm * (pFrac - pmCur);
+      const dSm = sigSmH * (pmCur - pFrac * smCur);
       iCur = Math.max(0, iCur + dI * dtH);
       xCur = Math.max(0.02, xCur + dX * dtH);
+      pmCur = Math.max(0, pmCur + dPm * dtH);
+      smCur = Math.max(0.1, Math.min(2.5, smCur + dSm * dtH));
     }
   }
   const peakXePcm = Math.round(Math.max(...xeCurve));
-  // True HZP excess reactivity available at ARO + boron dilution (accounts for fuel burnup depletion!)
+  const peakSmPcm = Math.round(Math.max(...smCurve));
   const srNow = staticReactivityPcm();
-  const hzpTempBonus = Math.round(-(ref.alphaD * 240 + ref.alphaM * 17)); // cold-to-HZP Doppler/mod bonus
-  const availExcess = Math.round(srNow.ext + Math.abs(res.rhoRods) + (ref.borWorth < 0 ? Math.min(st.boron, 450) * Math.abs(ref.borWorth) : 0) + hzpTempBonus + 2650);
-  const restartMargin = availExcess - Math.abs(xeNowPcm);
+  const hzpTempBonus = Math.round(-(ref.alphaD * 240 + ref.alphaM * 17));
+  const availExcess = Math.round(srNow.ext + Math.abs(res.rhoRods) + (ref.borWorth < 0 ? Math.min(st.boron, 450) * Math.abs(ref.borWorth) : 0) + hzpTempBonus + Math.abs(xeEqPcm) + Math.abs(smEqPcm));
+  const restartMargin = availExcess - Math.abs(xeNowPcm) - Math.abs(smNowPcm);
   const fuelDepleted = availExcess <= 0 || (ref.borWorth < 0 && st.boron <= 5 && st.banks[3] >= 220 && srNow.ext < -200);
   const deadTime = !fuelDepleted && restartMargin < 0;
   if ($("xeRestartTag")) {
     $("xeRestartTag").className = "tag " + ((fuelDepleted || deadTime) ? "FAIL" : (restartMargin < 600 ? "WARN" : "PASS"));
     $("xeRestartTag").textContent = fuelDepleted
       ? `REFUEL REQUIRED (${Math.round(srNow.ext)} pcm HFP)`
-      : (deadTime ? `XENON DEAD-TIME (${restartMargin} pcm)` : `RESTART READY (+${restartMargin} pcm)`);
+      : (deadTime ? `POISON DEAD-TIME (${restartMargin} pcm)` : `RESTART READY (+${restartMargin} pcm)`);
   }
   if ($("xeMetricsRow")) {
     $("xeMetricsRow").innerHTML =
-      `<span>Current Xe-135: <b>${xeNowPcm} pcm</b> (${dyn.Xe135.toFixed(2)}× eq)</span>` +
-      `<span>I-135 Precursor: <b>${dyn.I135.toFixed(2)}× eq</b></span>` +
-      `<span>36h Peak Xe: <b>-${peakXePcm} pcm</b></span>` +
-      `<span>HZP Excess (ARO+Dilution): <b>${availExcess >= 0 ? "+" : ""}${availExcess} pcm</b></span>`;
+      `<span>Xe-135: <b>${xeNowPcm} pcm</b> (${dyn.Xe135.toFixed(2)}×)</span>` +
+      `<span>Sm-149: <b>${smNowPcm} pcm</b> (${dyn.Sm149.toFixed(2)}×)</span>` +
+      `<span>72h Peak Xe / Sm: <b>-${peakXePcm} / -${peakSmPcm} pcm</b></span>` +
+      `<span>HZP Excess: <b>${availExcess >= 0 ? "+" : ""}${availExcess} pcm</b></span>`;
   }
   if ($("plotXe")) {
     drawSvgPlot("plotXe", [
-      { xs: hrs, ys: xeCurve, color: "#7c3aed", label: "Xe-135 Poison [|pcm|]" },
-      { xs: hrs, ys: hrs.map(() => Math.max(0, availExcess)), color: "#dc2626", label: "Available Excess Reactivity", dash: true }
-    ], 0, 36, 0, Math.max(5200, peakXePcm * 1.12, Math.max(0, availExcess) * 1.1), "Hours Ahead [h]", "Reactivity [pcm]");
+      { xs: hrs, ys: xeCurve, color: "#7c3aed", label: "Xe-135 [|pcm|]" },
+      { xs: hrs, ys: smCurve, color: "#d97706", label: "Sm-149 [|pcm|]" },
+      { xs: hrs, ys: hrs.map(() => Math.max(0, availExcess)), color: "#dc2626", label: "Avail Excess", dash: true }
+    ], 0, 72, 0, Math.max(5200, (peakXePcm + peakSmPcm) * 1.08, Math.max(0, availExcess) * 1.1), "Hours Ahead [h]", "Reactivity [pcm]");
+  }
+  if ($("plotCycle")) {
+    const efpds = Array.from({length: 37}, (_, i) => i * 20);
+    const borCurve = [], gdCurve = [];
+    const borMax = ref.borWorth < 0 ? Math.max(1050, Math.round(st.enrich * 310)) : 0;
+    const gdInit = st.bp * 420;
+    efpds.forEach(d => {
+      const buD = d * 0.036;
+      const gdRem = gdInit * Math.exp(-buD / 11.5);
+      const bVal = ref.borWorth < 0
+        ? Math.max(0, borMax * (1 - d / Math.max(360, estEfpd * 1.15)) - (gdRem / Math.abs(ref.borWorth || 9.2)) * 0.55)
+        : 0;
+      borCurve.push(bVal);
+      gdCurve.push(gdRem * 0.5);
+    });
+    const curEfpd = Math.min(720, st.burnup / 0.036);
+    const maxY = Math.max(1400, ...borCurve, ...gdCurve) * 1.1;
+    drawSvgPlot("plotCycle", [
+      { xs: efpds, ys: borCurve, color: "#1d4ed8", label: ref.borWorth < 0 ? "Crit Boron [ppm]" : "Boron (N/A)" },
+      { xs: efpds, ys: gdCurve, color: "#047857", label: "Gd-155/157 [pcm/2]", dash: true },
+      { xs: [curEfpd, curEfpd], ys: [0, maxY * 0.92], color: "#dc2626", label: `Now (${Math.round(curEfpd)} EFPD)`, dash: true }
+    ], 0, 720, 0, maxY, "Cycle Exposure [EFPD] (24 mo = 720 d)", "ppm / pcm/2");
   }
 
   lastEval = res;
   $("jsonOut").textContent = buildExportPayload(exportPreviewFmt).body;
   scheduleSessionSave();
+}
+
+function renderMarginHud(res, ref) {
+  const hud = $("opsMarginHud");
+  if (!hud) return;
+  const fuelLim = ref.meltC || 2800;
+  const fuelPct = Math.max(0, Math.min(100, (res.peakFuelC / fuelLim) * 100));
+  const fuelCol = fuelPct < 75 ? "var(--green)" : (fuelPct < 90 ? "var(--amber)" : "var(--red)");
+
+  const cladLim = isSFRCore() ? 883 : (isMSRCore() ? 1430 : (ref.cladLimitC || 380));
+  const cladLabel = isSFRCore() ? "Na Boil Margin" : (isMSRCore() ? "FLiBe Boil Margin" : "Peak Cladding");
+  const cladCur = (isSFRCore() || isMSRCore()) ? res.tOut : res.peakCladC;
+  const cladPct = Math.max(0, Math.min(100, (cladCur / cladLim) * 100));
+  const cladCol = cladPct < 80 ? "var(--green)" : (cladPct < 93 ? "var(--amber)" : "var(--red)");
+
+  const isWater = ref.coolant.includes("H₂O") || ref.coolant.includes("D₂O");
+  const dLim = res.isBWR ? 1.07 : 1.30;
+  const dLbl = res.isBWR ? "Min MCPR Margin" : "Min DNBR Margin";
+  const dPct = isWater ? Math.max(0, Math.min(100, ((res.dnbr - dLim) / Math.max(0.5, 2.8 - dLim)) * 100)) : 100;
+  const dCol = !isWater ? "var(--green)" : (res.dnbr >= (res.isBWR ? 1.25 : 1.45) ? "var(--green)" : (res.dnbr >= dLim ? "var(--amber)" : "var(--red)"));
+  const dValTxt = isWater ? `${res.dnbr.toFixed(2)}` : "1-Phase Safe";
+  const dSubTxt = isWater ? `Limit >= ${dLim.toFixed(2)} | F_Q ${res.fQ.toFixed(2)}` : `Coolant: ${ref.coolant}`;
+
+  const decMW = Math.round(st.power * (dyn.pDecay || 0));
+  const scnLabel = activeScenario ? activeScenario.toUpperCase() : (exoticState.msrDrained ? "DRAINED" : "STEADY");
+  const decPct = Math.max(0, Math.min(100, ((dyn.pDecay || 0) / 0.07) * 100));
+  const decCol = activeScenario ? "var(--amber)" : "var(--blue)";
+
+  hud.innerHTML = [
+    { l:"Peak Fuel Centerline", v:`${Math.round(res.peakFuelC)} C`, p:fuelPct, c:fuelCol, s1:`Limit ${fuelLim} C`, s2:`Margin +${Math.max(0, Math.round(fuelLim - res.peakFuelC))} C` },
+    { l:cladLabel, v:`${Math.round(cladCur)} C`, p:cladPct, c:cladCol, s1:`Limit ${cladLim} C`, s2:`Margin +${Math.max(0, Math.round(cladLim - cladCur))} C` },
+    { l:dLbl, v:dValTxt, p:dPct, c:dCol, s1:dSubTxt, s2:res.isBWR ? `Void ${(res.voidFrac*100).toFixed(0)}%` : `AO ${res.axialOffset>=0?"+":""}${res.axialOffset.toFixed(1)}%` },
+    { l:"ANS-5.1 Decay / Mode", v:`${decMW} MWth`, p:decPct, c:decCol, s1:`State: ${scnLabel}`, s2:`Live ${Math.round(res.liveMW)} MW` }
+  ].map(g => `<div class="mh-card"><div class="mh-top"><span class="mh-lbl">${g.l}</span><span class="mh-val" style="color:${g.c};">${g.v}</span></div><div class="mh-bar"><div class="mh-fill" style="width:${g.p.toFixed(1)}%;background:${g.c};"></div></div><div class="mh-sub"><span>${g.s1}</span><span>${g.s2}</span></div></div>`).join("");
+}
+
+function drawFpkaSensitivity(res, ref) {
+  const el = $("plotFpka");
+  if (!el) return;
+  const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  const { xeRef, smRef } = activePoisonWorths();
+  const sNow = sCurve(st.banks[3]), sDrop = sCurve(Math.max(0, st.banks[3] - 25));
+  const rodD = -(ref.rodWorth[3] || 750) * (sDrop - sNow);
+  const borOrFlow = ref.borWorth < 0
+    ? { lbl: "Boron (+100 ppm)", val: ref.borWorth * 100 }
+    : (ref.isBWR
+      ? { lbl: "Recirc Flow (-10%)", val: (ref.alphaVoid || -115) * (bwrVoidFraction(dyn.pRel, Math.max(25, st.flow - 10), st.press) - res.voidFrac) * 100 }
+      : { lbl: "Coolant Flow (-10%)", val: ref.alphaM * ((ref.dTNom || 34) * 0.06) });
+  const modOrVoid = ref.isBWR
+    ? { lbl: "BWR Void (+5% alpha)", val: (ref.alphaVoid || -115) * 5.0 }
+    : (isSFRCore()
+      ? { lbl: "Na + Radial Exp (+20 K)", val: ((ref.alphaM || -1.45) + (ref.alphaRad || -0.85) + (ref.alphaBow || -0.40)) * 20 }
+      : { lbl: "Moderator Temp (+10 K)", val: res.mtcPcmC * 10 });
+  const rows = [
+    { lbl: "Doppler Fuel (+100 K)", val: (ref.alphaD || -2.8) * 100 },
+    modOrVoid,
+    borOrFlow,
+    { lbl: "Bank D Rods (-25 steps)", val: rodD },
+    { lbl: "Xe-135 (eq -> 2x)", val: xeRef },
+    { lbl: "Sm-149 (eq -> 2x)", val: smRef },
+    { lbl: "Burnup (+5 GWd/t)", val: -1300 }
+  ];
+  const dtMs = Math.max(0.05, ((typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now()) - t0);
+  const W = 960, H = 300, pL = 210, pR = 85, pT = 32, pB = 22;
+  const maxAbs = Math.max(400, ...rows.map(r => Math.abs(r.val))) * 1.12;
+  const xZero = pL + (W - pL - pR) * 0.72;
+  const scaleNeg = (xZero - pL) / maxAbs;
+  const scalePos = (W - pR - xZero) / (maxAbs * 0.38);
+  const rowH = (H - pT - pB) / rows.length;
+  const isDark = studioTheme === "dark";
+  const ink = isDark ? "#e2e8f0" : "#0f172a";
+  const muted = isDark ? "#94a3b8" : "#64748b";
+  const grid = isDark ? "#243047" : "#e2e8f0";
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="${isDark ? "#111827" : "#ffffff"}"/>`;
+  out += `<text x="${pL}" y="18" fill="${ink}" font-size="12" font-weight="700">FPKA Zero-XS Fast Sensitivity Sweep (${curReactor.name})</text>`;
+  out += `<text x="${W - 14}" y="18" fill="${isDark ? "#34d399" : "#047857"}" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="700" text-anchor="end">Solved in ${dtMs.toFixed(2)} ms</text>`;
+  out += `<line x1="${xZero.toFixed(1)}" y1="${pT - 4}" x2="${xZero.toFixed(1)}" y2="${H - pB}" stroke="${muted}" stroke-width="1.2"/>`;
+  rows.forEach((r, i) => {
+    const cy = pT + i * rowH + rowH * 0.5;
+    const bh = Math.min(20, rowH * 0.58);
+    const isNeg = r.val <= 0;
+    const bw = Math.min(isNeg ? (xZero - pL - 4) : (W - pR - xZero - 4), Math.abs(r.val) * (isNeg ? scaleNeg : scalePos));
+    const bx = isNeg ? (xZero - bw) : xZero;
+    const col = isNeg ? (Math.abs(r.val) > 1200 ? "#dc2626" : "#2563eb") : "#059669";
+    out += `<line x1="${pL}" y1="${(pT + (i + 1) * rowH).toFixed(1)}" x2="${W - 14}" y2="${(pT + (i + 1) * rowH).toFixed(1)}" stroke="${grid}" stroke-width="0.7"/>`;
+    out += `<text x="${pL - 10}" y="${(cy + 4).toFixed(1)}" fill="${ink}" font-size="11.5" font-weight="600" text-anchor="end">${r.lbl}</text>`;
+    out += `<rect x="${bx.toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${Math.max(2, bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" opacity="0.88"/>`;
+    const valTxt = `${r.val >= 0 ? "+" : ""}${Math.round(r.val)} pcm`;
+    const tx = isNeg ? Math.max(pL + 4, bx - 6) : Math.min(W - 10, bx + bw + 6);
+    out += `<text x="${(isNeg ? xZero + 8 : tx).toFixed(1)}" y="${(cy + 4).toFixed(1)}" fill="${muted}" font-size="11" font-family="IBM Plex Mono, monospace" font-weight="700" text-anchor="start">${valTxt}</text>`;
+  });
+  el.innerHTML = out;
 }
 
 function drawAxialView(res) {
@@ -2069,24 +2402,44 @@ function drawAxialView(res) {
     drawFusionPlasma(ctx, w, h, evalFusion(), isDark);
     return;
   }
-  const padT = 34, padB = 34, padL = 16, padR = 12;
+  const padT = 34, padB = 46, padL = 16, padR = 12;
   const plotH = Math.max(60, h - padT - padB), plotW = Math.max(40, w - padL - padR);
   const ref = curReactor.cfg, hA = ref.hActive || 3.66;
-  const N = 40, vals = [];
+  const N = 40, vals = [], tCoolNorm = [], auxNorm = [];
   for (let i = 0; i <= N; i++) {
     const z = i / N;
     const saddle = 1 + 0.18 * Math.min(1, st.burnup / 32) * Math.cos(2 * Math.PI * (z - 0.5));
     const tilt = 1 + (res.axialOffset / 100) * (2 * z - 1);
     vals.push(Math.max(0.05, Math.sin(Math.PI * z) * tilt * saddle));
+    const tcF = 0.5 - 0.5 * Math.cos(Math.PI * z);
+    tCoolNorm.push(tcF);
+    if (res.isBWR) {
+      auxNorm.push(Math.min(1.0, Math.pow(Math.max(0, (z - 0.12) / 0.88), 0.72) * Math.min(1.0, res.voidFrac * 1.85)));
+    } else {
+      auxNorm.push(Math.min(1.0, tcF * 0.65 + vals[i] * 0.35));
+    }
   }
   const meanV = vals.reduce((a, b) => a + b, 0) / vals.length || 1;
   const norm = vals.map(v => v / meanV);
   const maxV = Math.max(1.6, ...norm);
+  // Shaded green CAOC [-6%, +6%] target midplane band
+  const yMid = padT + plotH * 0.5;
+  const caocH = plotH * 0.12;
+  ctx.fillStyle = isDark ? "rgba(16,185,129,0.14)" : "rgba(4,120,87,0.10)";
+  ctx.fillRect(padL, yMid - caocH * 0.5, plotW, caocH);
+  ctx.strokeStyle = isDark ? "rgba(52,211,153,0.4)" : "rgba(4,120,87,0.3)";
+  ctx.setLineDash([2, 2]); ctx.lineWidth = 0.9;
+  ctx.beginPath(); ctx.moveTo(padL, yMid - caocH * 0.5); ctx.lineTo(padL + plotW, yMid - caocH * 0.5);
+  ctx.moveTo(padL, yMid + caocH * 0.5); ctx.lineTo(padL + plotW, yMid + caocH * 0.5); ctx.stroke();
+  ctx.setLineDash([]);
+
   ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
   ctx.font = '700 10px "IBM Plex Sans", sans-serif'; ctx.textAlign = "center";
   ctx.fillText("AXIAL P(z)", w / 2, 14);
-  ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-  ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+  const aoOk = Math.abs(res.axialOffset) <= 6.0;
+  const aoWarn = Math.abs(res.axialOffset) <= 12.0;
+  ctx.fillStyle = aoOk ? (isDark ? "#34d399" : "#047857") : (aoWarn ? (isDark ? "#fbbf24" : "#b45309") : (isDark ? "#f87171" : "#dc2626"));
+  ctx.font = '700 9.5px "IBM Plex Mono", monospace';
   ctx.fillText(`AO ${res.axialOffset >= 0 ? "+" : ""}${res.axialOffset.toFixed(1)}%`, w / 2, 26);
   const x1 = padL + (1.0 / maxV) * plotW;
   ctx.strokeStyle = isDark ? "rgba(148,163,184,0.35)" : "rgba(100,116,139,0.35)";
@@ -2105,6 +2458,28 @@ function drawAxialView(res) {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.stroke();
+
+  // Overlay T_cool(z) (red dashed)
+  ctx.strokeStyle = isDark ? "#f87171" : "#dc2626"; ctx.lineWidth = 1.4; ctx.setLineDash([3, 2]);
+  ctx.beginPath();
+  tCoolNorm.forEach((v, i) => {
+    const x = padL + (0.08 + v * 0.84) * plotW, y = padT + plotH - (i / N) * plotH;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Overlay BWR Void alpha(z) (cyan) or Clad Temp T_clad(z) (amber dotted)
+  ctx.strokeStyle = res.isBWR ? (isDark ? "#38bdf8" : "#0284c7") : (isDark ? "#fbbf24" : "#d97706");
+  ctx.lineWidth = 1.4; ctx.setLineDash([1.5, 2]);
+  ctx.beginPath();
+  auxNorm.forEach((v, i) => {
+    const x = padL + (0.05 + v * 0.88) * plotW, y = padT + plotH - (i / N) * plotH;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+
   const insD = 1 - st.banks[3] / 228;
   if (insD > 0.01) {
     const rodY = padT + insD * plotH;
@@ -2115,9 +2490,13 @@ function drawAxialView(res) {
     ctx.fillText("D", padL + 2, Math.min(padT + plotH - 4, rodY + 3));
   }
   ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
-  ctx.font = '600 9.5px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
-  ctx.fillText(`F_Q ${res.fQ.toFixed(2)}`, w / 2, h - 18);
-  ctx.fillText(`H ${hA.toFixed(2)}m`, w / 2, h - 6);
+  ctx.font = '600 9px "IBM Plex Mono", monospace'; ctx.textAlign = "center";
+  ctx.fillText(`F_Q ${res.fQ.toFixed(2)} | H ${hA.toFixed(1)}m`, w / 2, h - 22);
+  ctx.font = '600 8.5px "IBM Plex Mono", monospace';
+  ctx.fillStyle = isDark ? "#60a5fa" : "#1d4ed8"; ctx.fillText("P", w * 0.20, h - 8);
+  ctx.fillStyle = isDark ? "#f87171" : "#dc2626"; ctx.fillText("Tc", w * 0.50, h - 8);
+  ctx.fillStyle = res.isBWR ? (isDark ? "#38bdf8" : "#0284c7") : (isDark ? "#fbbf24" : "#d97706");
+  ctx.fillText(res.isBWR ? "α(z)" : "Tcl", w * 0.80, h - 8);
 }
 
 function mirrorIds(id) {
@@ -2148,17 +2527,27 @@ function jumpCycleMonths(months) {
 
 function refuelOutage() {
   const ref = curReactor.cfg, disch = batchBurn[0];
-  totalDischarged += 64; batchBurn = [batchBurn[1], batchBurn[2], 0.0];
+  const nDisch = Math.max(12, Math.round(CORE_LAYOUT.length / 3));
+  totalDischarged += nDisch; batchBurn = [batchBurn[1], batchBurn[2], 0.0];
   st.burnup = Number(((batchBurn[0]+batchBurn[1]+batchBurn[2])/3).toFixed(1));
   $("burnup").value = st.burnup; cycleNum += 1; simTimeS += 30*86400; st.banks = [...ref.banks];
   if (ref.borWorth < 0) { st.boron = Math.min(2200, Math.max(950, ref.boron + 220)); $("boron").value = Math.round(st.boron); }
-  dyn.pRel = 1.0; dyn.I135 = 1.0; dyn.Xe135 = 1.0; dyn.rhoBaseTrim = 0;
+  // Real 1/3-core low-leakage loading shuffle: twice-burned T4 on periphery, T3 mid, fresh T1/T2 ring-of-fire
+  const maxDist = Math.max(1, ...CORE_LAYOUT.map(c => c.dist));
+  CORE_LAYOUT.forEach(cell => {
+    const rFrac = cell.dist / maxDist;
+    if (rFrac >= 0.85) customTpl[cell.id] = "T4";
+    else if (rFrac >= 0.56) customTpl[cell.id] = ((cell.r + cell.c) % 2 === 0) ? "T1" : "T2";
+    else customTpl[cell.id] = ((cell.r + cell.c) % 3 === 0) ? "T2" : "T3";
+  });
+  const { xeRef, smRef } = activePoisonWorths();
+  dyn.pRel = 1.0; dyn.pDecay = 0.0; dyn.tScramS = 0; dyn.I135 = 1.0; dyn.Xe135 = 1.0; dyn.Pm149 = 0.65; dyn.Sm149 = 0.65; dyn.rhoBaseTrim = 0;
   for (let i=0;i<6;i++) dyn.C[i] = 1.0;
-  hist.push({ p:0, rho:-4500, tf:st.tin, xe:0 }, { p:100, rho:0, tf:dyn.tFuel, xe:-2650 });
+  hist.push({ p:0, rho:-4500, tf:st.tin, xe:0, sm:smRef }, { p:100, rho:0, tf:dyn.tFuel, xe:xeRef, sm:smRef*0.65 });
   if (hist.length > 160) hist.splice(0, hist.length - 160);
   pushSnapshot();
   renderAll();
-  showToast(`Outage complete → Cycle ${cycleNum} BOC (Discharged 64 asm @ ${disch.toFixed(1)} GWd/t)`);
+  showToast(`1/3-Core Low-Leakage Refuel -> Cycle ${cycleNum} BOC (Discharged ${nDisch} asm @ ${disch.toFixed(1)} GWd/t)`);
 }
 
 function triggerScram() {
@@ -2193,7 +2582,7 @@ function buildExportPayload(kind) {
   const u5 = (st.enrich / 100).toFixed(5);
   const u8 = Math.max(0, 1 - st.enrich / 100).toFixed(5);
   const tInK = Math.round(st.tin + 273.15);
-  const tFuelK = Math.round((res.tFuel || 650) + 273.15);
+  const tFuelK = Math.round((res.peakFuelC || 650) + 273.15);
   const tInMeV = (tInK * 8.617333e-11).toExponential(4);
   const tFuelMeV = (tFuelK * 8.617333e-11).toExponential(4);
   const pW = (st.power * 1e6).toExponential(3);
@@ -2215,8 +2604,13 @@ function buildExportPayload(kind) {
       controls: { banks_steps: [...st.banks], boron_ppm: Math.round(st.boron), avg_enrichment_wt_pct: Number(st.enrich.toFixed(3)), burnable_poison_wt_pct: st.bp, rated_thermal_mw: st.power, flow_pct: st.flow, t_inlet_c: st.tin, pressure_mpa: st.press },
       physics_snapshot: {
         k_eff: Number(res.keff.toFixed(5)), rho_pcm: Number(res.rhoNetPcm.toFixed(1)), live_mw: Math.round(res.liveMW),
-        f_dh: Number(res.maxPow.toFixed(3)), dnbr: res.dnbr > 9 ? null : Number(res.dnbr.toFixed(2)),
-        t_fuel_peak_c: Math.round(res.tFuel), t_clad_peak_c: Math.round(res.tClad),
+        f_dh: Number(res.maxPow.toFixed(3)), f_q: Number(res.fQ.toFixed(3)),
+        axial_offset_pct: Number(res.axialOffset.toFixed(2)),
+        dnbr: res.dnbr > 9 ? null : Number(res.dnbr.toFixed(2)),
+        void_frac: res.isBWR ? Number(res.voidFrac.toFixed(3)) : 0,
+        beta_eff_pcm: Math.round(res.betaEffPcm),
+        xe135_pcm: Math.round(res.rhoXe), sm149_pcm: Math.round(res.rhoSm),
+        t_fuel_peak_c: Math.round(res.peakFuelC), t_clad_peak_c: Math.round(res.peakCladC),
         mtc_pcm_c: Number(res.mtcPcmC.toFixed(2)), alpha_d_pcm_k: ref.alphaD, rpv_fluence_1e19: Number(res.rpvFluence60.toFixed(2))
       },
       custom_edits: { templates: customTpl, zones: customZones, rods: customRods, pins: customPins, pin_enrichments: pinEnrich },
@@ -2228,8 +2622,8 @@ function buildExportPayload(kind) {
     const rows = ["Assembly_ID,Row,Col,Zone,Rod_Bank,Enrichment_wt_pct,Rel_Power,Power_MWth,Est_Tfuel_C,Est_Tclad_C"];
     cells.forEach(c => {
       const mw = avgAsmMW * c.relPower;
-      const tf = st.tin + (res.tFuel - st.tin) * Math.min(1.2, c.relPower / Math.max(0.5, res.maxPow));
-      const tc = st.tin + (res.tClad - st.tin) * Math.min(1.15, c.relPower / Math.max(0.5, res.maxPow));
+      const tf = st.tin + (res.peakFuelC - st.tin) * Math.min(1.2, c.relPower / Math.max(0.5, res.maxPow));
+      const tc = st.tin + (res.peakCladC - st.tin) * Math.min(1.15, c.relPower / Math.max(0.5, res.maxPow));
       rows.push(`${c.id},${c.r},${c.c},${c.zone},${c.bank || "None"},${c.enr.toFixed(3)},${c.relPower.toFixed(3)},${mw.toFixed(2)},${tf.toFixed(1)},${tc.toFixed(1)}`);
     });
     body = rows.join("\n");
@@ -2240,7 +2634,7 @@ function buildExportPayload(kind) {
       `INCOGNITA Core: ${curReactor.name} (Cycle ${cycleNum}, ${st.power} MWth)`,
       `c  Geometry: ${shapeLabel} ${CUR_GRID_N}x${CUR_GRID_N} (${cells.length} assemblies), H=${ref.hActive} m, P/D=${st.pd}`,
       `c  Controls: Banks A-D=[${st.banks.join(",")}] steps, Boron=${Math.round(st.boron)} ppm, Burnup=${st.burnup.toFixed(1)} GWd/t`,
-      `c  Predicted: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, T_fuel=${Math.round(res.tFuel)} C`,
+      `c  Predicted: k_eff=${res.keff.toFixed(5)}, F_dH=${res.maxPow.toFixed(3)}, T_fuel=${Math.round(res.peakFuelC)} C`,
       `1  1 -10.30   -1       imp:n=1 tmp=${tFuelMeV}  $ UO2 Fuel Pin (${st.enrich.toFixed(2)} wt% U-235)`,
       `2  3  -6.55    1 -2    imp:n=1 tmp=${tInMeV}    $ Zircaloy Cladding`,
       `3  2  -0.74    2 -3    imp:n=1 tmp=${tInMeV}    $ Primary Coolant (${ref.coolant})`,
@@ -2353,9 +2747,12 @@ function buildExportPayload(kind) {
       `| Metric | Value |`,
       `|---|---|`,
       `| Effective Multiplication (k_eff) | ${res.keff.toFixed(5)} (${res.rhoNetPcm >= 0 ? "+" : ""}${res.rhoNetPcm.toFixed(1)} pcm) |`,
-      `| Radial Peaking (F_ΔH) | ${res.maxPow.toFixed(3)} |`,
-      `| Minimum DNBR | ${res.dnbr > 9 ? "N/A (single-phase)" : res.dnbr.toFixed(2)} |`,
-      `| Peak Fuel / Clad Temp | ${Math.round(res.tFuel)} °C / ${Math.round(res.tClad)} °C |`,
+      `| Radial Peaking (F_ΔH) / F_Q | ${res.maxPow.toFixed(3)} / ${res.fQ.toFixed(3)} |`,
+      `| Axial Offset (CAOC ±6%) | ${res.axialOffset >= 0 ? "+" : ""}${res.axialOffset.toFixed(1)}% |`,
+      `| Minimum ${res.isBWR ? "MCPR" : "DNBR"} | ${res.dnbr > 9 ? "N/A (single-phase)" : res.dnbr.toFixed(2)} |`,
+      `| Peak Fuel / Clad Temp | ${Math.round(res.peakFuelC)} °C / ${Math.round(res.peakCladC)} °C |`,
+      `| Xe-135 / Sm-149 Poisons | ${Math.round(res.rhoXe)} pcm / ${Math.round(res.rhoSm)} pcm |`,
+      `| Effective Delayed Fraction (β_eff) | ${Math.round(res.betaEffPcm)} pcm |`,
       `| Moderator Temp Coeff (MTC) | ${res.mtcPcmC.toFixed(1)} pcm/°C |`,
       `| Doppler Coeff (α_D) | ${ref.alphaD} pcm/K |`,
       `| 60-yr RPV Fluence | ${res.rpvFluence60.toFixed(2)} ×10¹⁹ n/cm² |`,
@@ -2456,7 +2853,7 @@ rSel.onchange = e => {
   if (r) loadReactor(r);
 };
 
-["magB", "ionT", "tauE", "pAux"].forEach(k => {
+["magB", "ionT", "tauE", "pAux", "li6Enr"].forEach(k => {
   if ($(k)) $(k).addEventListener("input", e => { st.fusQuenched = false; st[k] = parseFloat(e.target.value); renderAll(); });
 });
 if ($("fusFuelSelect")) $("fusFuelSelect").onchange = e => {
@@ -2478,27 +2875,50 @@ if ($("fusDisruptBtn")) $("fusDisruptBtn").onclick = () => {
   showToast(st.fusQuenched ? "Plasma Quenched (0 MWth) - click Auto-Ignite to restart" : "Plasma restored");
 };
 
-let exoticState = { adsBeamMa: 14.0, twrWavePct: 35, spaceSinkK: 200 };
+let exoticState = { adsBeamMa: 14.0, twrWavePct: 35, spaceSinkK: 200, msrSpargeOn: true, msrDrained: false };
 function renderExoticCard(res) {
   const card = $("exoticCard");
   if (!card) return;
   const id = curReactor.id;
-  const isSfrStyle = id === "sfr" || (curReactor.cfg && curReactor.cfg.coolant && curReactor.cfg.coolant.includes("Na") && curReactor.cfg.fuel && curReactor.cfg.fuel.includes("U-10Zr"));
-  const isEx = isSfrStyle || ["ntr_mars", "lightbulb", "kilopower", "ads", "twr_fast"].includes(id);
+  const isSfrStyle = isSFRCore();
+  const isMsrStyle = isMSRCore();
+  const isBwrStyle = !!(curReactor.cfg && curReactor.cfg.isBWR);
+  const isEx = isSfrStyle || isMsrStyle || isBwrStyle || ["ntr_mars", "lightbulb", "kilopower", "ads", "twr_fast"].includes(id);
   card.style.display = isEx ? "block" : "none";
   if (!isEx) return;
   const title = $("exoticTitle"), tag = $("exoticTag"), rd = $("exoticReadout"), act = $("exoticActions");
   if (isSfrStyle) {
     const naBoil = 883, naMargin = Math.round(naBoil - res.tOut);
     const fastFlux = (3.4 * (res.liveMW / Math.max(10, curReactor.cfg.power))).toFixed(2);
-    const expPcm = Math.round(res.rhoTemp);
+    const fb = res.sfrFb || { axPcm: 0, radPcm: 0, bowPcm: 0 };
     title.textContent = "EBR-II Sodium Pool & Fast Core";
     tag.className = "tag " + (naMargin > 220 ? "PASS" : (naMargin > 80 ? "WARN" : "FAIL"));
     tag.textContent = `Na Margin +${naMargin} °C`;
-    rd.innerHTML = `Pool Tank: <b>${Math.round(st.tin)} → ${Math.round(res.tOut)} °C</b> (0.15 MPa, boils 883 °C)<br/>Fast Flux (~220 keV): <b>${fastFlux}×10¹⁵ n/cm²·s</b> · Xe: <b>${Math.round(res.rhoXe)} pcm</b><br/>U-10Zr Expansion Feedback: <b>${expPcm>=0?"+":""}${expPcm} pcm</b> · CR: <b>0.72</b> (Burner)`;
+    rd.innerHTML = `Pool Tank: <b>${Math.round(st.tin)} → ${Math.round(res.tOut)} °C</b> (0.15 MPa, boils 883 °C)<br/>Fast Flux (~220 keV): <b>${fastFlux}×10¹⁵ n/cm²·s</b> · Xe/Sm: <b>${Math.round(res.rhoXe)}/${Math.round(res.rhoSm)} pcm</b><br/>4-Term Feedback: Ax <b>${Math.round(fb.axPcm)}</b> · Rad <b>${Math.round(fb.radPcm)}</b> · Bow <b>${Math.round(fb.bowPcm)} pcm</b>`;
     act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">SHRT-45R (ULOF)</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Restore Pumps</button>`;
-    $("exBtn1").onclick = () => { activeScenario = "lofa"; autoControl = false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent = "Auto Trim: OFF"; simSpeed = 10; if ($("simSpeed")) $("simSpeed").value = "10"; setRunning(true); renderAll(); showToast("EBR-II SHRT-45R: Pumps tripped with NO SCRAM (passive U-10Zr shutdown)"); };
+    $("exBtn1").onclick = () => { activeScenario = "ulof"; autoControl = false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent = "Auto Trim: OFF"; simSpeed = 10; if ($("speedSelect")) $("speedSelect").value = "10"; setRunning(true); renderAll(); showToast("EBR-II SHRT-45R: Pumps tripped with NO SCRAM (passive U-10Zr shutdown)"); };
     $("exBtn2").onclick = () => { activeScenario = null; st.flow = 100; if ($("flow")) $("flow").value = 100; renderAll(); showToast("Primary sodium pumps restored to 100% flow"); };
+  } else if (isMsrStyle) {
+    const freezeMargin = Math.round(st.tin - 459), boilMargin = Math.round(1430 - res.tOut);
+    const beta0 = curReactor.cfg.beta || 650;
+    const lossPct = (((beta0 - res.betaEffPcm) / beta0) * 100).toFixed(1);
+    title.textContent = "MSR Circulating-Fuel & Off-Gas";
+    tag.className = "tag " + (exoticState.msrDrained ? "WARN" : ((freezeMargin > 40 && boilMargin > 400) ? "PASS" : "FAIL"));
+    tag.textContent = exoticState.msrDrained ? "DRAINED SAFE" : `β_eff ${Math.round(res.betaEffPcm)} pcm`;
+    rd.innerHTML = `Precursor Drift: <b>${Math.round(res.precursorLossPcm)} pcm</b> (-${lossPct}% vs static ${beta0})<br/>FLiBe Margin: Freeze <b>+${freezeMargin} °C</b> (459) · Boil <b>+${boilMargin} °C</b> (1430)<br/>He Sparging: <b>${exoticState.msrSpargeOn ? "ON" : "OFF"}</b> (Xe ${Math.round(res.rhoXe)} pcm · Sm ${Math.round(res.rhoSm)} pcm)`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">He Sparge: ${exoticState.msrSpargeOn ? "ON" : "OFF"}</button><button class="btn ${exoticState.msrDrained ? "" : "scram"}" id="exBtn2" style="flex:1;font-size:11.5px;">${exoticState.msrDrained ? "Refill Core" : "Freeze-Plug Drain"}</button>`;
+    $("exBtn1").onclick = () => { exoticState.msrSpargeOn = !exoticState.msrSpargeOn; renderAll(); showToast(`MSR Helium Off-Gas Sparging ${exoticState.msrSpargeOn ? "ENABLED (low Xe-135)" : "DISABLED (Xe-135 buildup)"}`); };
+    $("exBtn2").onclick = () => { exoticState.msrDrained = !exoticState.msrDrained; if (!exoticState.msrDrained) { dyn.pRel = 1.0; } else { setRunning(true); } renderAll(); showToast(exoticState.msrDrained ? "Freeze-Plug Melted: Fuel salt drained to passively cooled dump tank" : "Fuel salt pumped back into graphite core"); };
+  } else if (isBwrStyle) {
+    const vPct = (res.voidFrac * 100).toFixed(1);
+    const qualPct = (res.voidFrac * 35).toFixed(1);
+    title.textContent = "BWR Two-Phase Void & Recirc Control";
+    tag.className = "tag " + (res.dnbr >= 1.30 ? "PASS" : (res.dnbr >= 1.22 ? "WARN" : "FAIL"));
+    tag.textContent = `Void ${vPct}% · MCPR ${res.dnbr.toFixed(2)}`;
+    rd.innerHTML = `Drift-Flux Void α_v: <b>${vPct}%</b> · Exit Quality: <b>${qualPct}%</b><br/>Void Feedback: <b>${res.rhoVoid >= 0 ? "+" : ""}${Math.round(res.rhoVoid)} pcm</b> (-115 pcm/%)<br/>Recirc Flow: <b>${Math.round(st.flow)}%</b> (Adjust flow for rod-free load follow)`;
+    act.innerHTML = `<button class="btn primary" id="exBtn1" style="flex:1;font-size:11.5px;">Recirc 65% (Follow)</button><button class="btn" id="exBtn2" style="flex:1;font-size:11.5px;">Recirc 100% (Rated)</button>`;
+    $("exBtn1").onclick = () => { st.flow = 65; if ($("flow")) $("flow").value = 65; setRunning(true); renderAll(); showToast("BWR Recirculation Flow reduced to 65%: void feedback lowers power without rods"); };
+    $("exBtn2").onclick = () => { st.flow = 100; if ($("flow")) $("flow").value = 100; setRunning(true); renderAll(); showToast("BWR Recirculation Flow restored to 100%"); };
   } else if (id === "ntr_mars" || id === "lightbulb") {
     const isGas = id === "lightbulb";
     const tChamberK = Math.round((isGas ? 14000 : 2750) * Math.max(0.25, dyn.pRel));
@@ -2770,29 +3190,30 @@ $("adjointOptBtn").onclick = () => {
     g.flux = g.ids.reduce((s, id) => s + fluxOf(CORE_LAYOUT.find(x => x.id === id)), 0) / g.ids.length;
   });
   const balMode = $("balModeSelect") ? $("balModeSelect").value : "flat";
+  const enforceLowLeak = balMode === "lowleak" || b.rpvFluence60 > 3.25;
   const sorted = [...groups].sort((a, b) => b.flux - a.flux);
   const nG = sorted.length;
   sorted.forEach((g, idx) => {
     const f = idx / Math.max(1, nG - 1);
-    const t = (balMode === "lowleak" && g.rFrac >= 0.85) ? "T4"
+    const t = (enforceLowLeak && g.rFrac >= 0.85) ? "T4"
       : (f < 0.34 ? "T4" : (f < 0.56 ? "T3" : (f < 0.78 ? "T2" : "T1")));
     g.ids.forEach(id => { customTpl[id] = t; });
   });
 
-  // 2. Inventory-conserving pairwise swap optimizer minimizing F_dH + RMS flatness + RPV fluence
+  // 2. Inventory-conserving pairwise swap optimizer minimizing F_dH + F_Q + RMS flatness + RPV fluence
   const obj = r => {
     const rms = Math.sqrt(r.cells.reduce((s, c) => s + (c.relPower - 1) ** 2, 0) / r.cells.length);
     return balMode === "lowleak"
-      ? (0.65 * r.maxPow + 0.15 * rms + 0.35 * Math.max(0, r.rpvFluence60 - 2.65))
-      : (0.85 * r.maxPow + 0.15 * rms + 0.04 * Math.max(0, r.rpvFluence60 - 3.30));
+      ? (0.60 * r.maxPow + 0.12 * r.fQ + 0.15 * rms + 0.45 * Math.max(0, r.rpvFluence60 - 2.60))
+      : (0.78 * r.maxPow + 0.12 * r.fQ + 0.15 * rms + 0.20 * Math.max(0, r.rpvFluence60 - 3.25));
   };
   let curObj = obj(evaluateCore()), moves = 0;
   for (let pass = 0; pass < 3; pass++) {
     let improved = false;
     for (let i = 0; i < sorted.length; i++) {
-      if (balMode === "lowleak" && sorted[i].rFrac >= 0.85) continue;
+      if (enforceLowLeak && sorted[i].rFrac >= 0.85) continue;
       for (let j = i + 1; j < sorted.length; j++) {
-        if (balMode === "lowleak" && sorted[j].rFrac >= 0.85) continue;
+        if (enforceLowLeak && sorted[j].rFrac >= 0.85) continue;
         const ti = customTpl[sorted[i].ids[0]], tj = customTpl[sorted[j].ids[0]];
         if (ti === tj) continue;
         sorted[i].ids.forEach(id => { customTpl[id] = tj; });
@@ -2811,7 +3232,7 @@ $("adjointOptBtn").onclick = () => {
   // 3. Peak-shaving polish on any remaining hot group (handles small cores like 37-asm SMR)
   for (let p = 0; p < 2; p++) {
     for (const g of sorted) {
-      if (balMode === "lowleak" && g.rFrac >= 0.85) continue;
+      if (enforceLowLeak && g.rFrac >= 0.85) continue;
       const prevT = customTpl[g.ids[0]];
       let bestT = prevT, bestF = evaluateCore().maxPow;
       for (const cand of ["T1","T2","T3","T4"]) {
@@ -2825,8 +3246,10 @@ $("adjointOptBtn").onclick = () => {
     }
   }
   const a = evaluateCore(); renderAll();
+  const estEfpdOpt = Math.round(Math.max(120, Math.min(950, (st.enrich / 4.2) * 515 * (3411 / Math.max(400, st.power) * 0.25 + 0.75) * (1 + Math.max(0, b.maxPow - a.maxPow) * 0.18))));
+  const dStr = a.dnbr > 9 ? "" : ` | DNBR ${b.dnbr.toFixed(2)} -> ${a.dnbr.toFixed(2)}`;
   const mLabel = balMode === "lowleak" ? "Low-Leakage RPV" : "Flattest F_ΔH";
-  showToast(`${mLabel} (${moves} swaps): F_ΔH ${b.maxPow.toFixed(3)} → ${a.maxPow.toFixed(3)} | Fluence ${b.rpvFluence60.toFixed(2)} → ${a.rpvFluence60.toFixed(2)}e19`);
+  showToast(`${mLabel} (${moves} swaps): F_ΔH ${b.maxPow.toFixed(3)} -> ${a.maxPow.toFixed(3)}${dStr} | Fluence ${b.rpvFluence60.toFixed(2)} -> ${a.rpvFluence60.toFixed(2)}e19 | ~${estEfpdOpt} EFPD`);
 };
 
 $("btnAsmZone").onclick = () => {
@@ -2930,7 +3353,10 @@ function scheduleRustSolve() {
           reactor: curReactor.id,
           enrich_wt_pct: st.enrich,
           t_fuel_c: dyn.tFuel,
-          void_frac: curReactor.id === "bwr" ? 0.40 : Math.max(0, (100 - st.flow) / 180)
+          burnup_gwd_t: st.burnup,
+          boron_ppm: st.boron,
+          flow_pct: st.flow,
+          void_frac: curReactor.id === "bwr" ? bwrVoidFraction(dyn.pRel, st.flow, st.press) : Math.max(0, (100 - st.flow) / 180)
         })
       });
       if (resp.ok) {
@@ -2955,7 +3381,33 @@ $("refuelBtn").onclick = refuelOutage;
 $("run3CycBtn").onclick = () => { loadReactor(curReactor); for(let c=0;c<3;c++){jumpCycleMonths(18); if(c<2)refuelOutage();} showToast(`Completed 3-Cycle Campaign (54 mo)`); };
 $("scnRIA").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=228; dyn.rhoBaseTrim=520; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Rod Ejection (RIA) injected"); };
 $("scnLOFA").onclick = () => { resetDynamics(); setRunning(true); activeScenario="lofa"; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Loss of Flow (LOFA) active"); };
-$("scnLoad").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=Math.max(40,st.banks[3]-34); simSpeed=3600; $("speedSelect").value="3600"; renderAll(); showToast("Load Follow 100→50% @ 1h/s"); };
+if ($("scnULOF")) $("scnULOF").onclick = () => { resetDynamics(); autoControl=false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent="Auto Trim: OFF"; setRunning(true); activeScenario="ulof"; simSpeed=10; $("speedSelect").value="10"; renderAll(); showToast("ULOF / SHRT-45R active (No SCRAM: passive expansion feedback)"); };
+if ($("scnMSLB")) $("scnMSLB").onclick = () => { resetDynamics(); autoControl=false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent="Auto Trim: OFF"; setRunning(true); activeScenario="mslb"; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("Steam Line Break (MSLB): rapid cold-water inlet cooldown (-45 C)"); };
+if ($("scnATWS")) $("scnATWS").onclick = () => { resetDynamics(); autoControl=false; $("autoCtrlBtn").classList.remove("active"); $("autoCtrlBtn").textContent="Auto Trim: OFF"; setRunning(true); activeScenario="atws"; simSpeed=1; $("speedSelect").value="1"; renderAll(); showToast("ATWS: Loss of flow without SCRAM active"); };
+$("scnLoad").onclick = () => { resetDynamics(); setRunning(true); st.banks[3]=Math.max(40,st.banks[3]-34); simSpeed=3600; $("speedSelect").value="3600"; renderAll(); showToast("Load Follow 100->50% @ 1h/s"); };
+if ($("caocTrimBtn")) $("caocTrimBtn").onclick = () => {
+  if (isFusionCore()) return;
+  st.banks[0] = 228; st.banks[1] = 228; st.banks[2] = 228; st.banks[3] = 200;
+  if (curReactor.cfg.borWorth < 0) {
+    let bBest = st.boron, bE = 99999;
+    for (let b = 0; b <= 2200; b += 10) { st.boron = b; const e = Math.abs(evaluateCore().rhoNetPcm); if (e < bE) { bE = e; bBest = b; } }
+    st.boron = bBest; if ($("boron")) $("boron").value = Math.round(bBest);
+  } else {
+    trimCritical();
+  }
+  const r = evaluateCore();
+  renderAll();
+  showToast(`CAOC Trimmed: AO = ${r.axialOffset >= 0 ? "+" : ""}${r.axialOffset.toFixed(1)}% | k_eff = ${r.keff.toFixed(5)}`);
+};
+if ($("fpkaSweepBtn")) $("fpkaSweepBtn").onclick = () => {
+  if ($("opsPlotSeg")) {
+    $("opsPlotSeg").querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.plot === "op_fpka"));
+  }
+  document.querySelectorAll(".ops-plot-pane").forEach(p => p.classList.toggle("active", p.id === "op_fpka"));
+  const res = evaluateCore();
+  drawFpkaSensitivity(res, curReactor.cfg);
+  showToast(`FPKA Zero-XS Sensitivity Sweep complete (<1 ms) for ${curReactor.name}`);
+};
 $("hdrResetDefaultBtn").onclick = () => {
   try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
   $("recoveryBar").classList.remove("show");
