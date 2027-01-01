@@ -40,6 +40,28 @@
     <h1 data-i18n="sb4_h1">INCOGNITA vs. the major libraries</h1>
   </header>
 
+  <!-- 0. INCOGNITA V9.0 Differential & Chart Release (Jan 1, 2027) -->
+  <section class="sb4-sec" aria-labelledby="sb4-v9-h">
+    <h2 id="sb4-v9-h">INCOGNITA V9.0 — Frozen Differential &amp; Chart Release</h2>
+    <p class="sb4-sub">Frozen 1 January 2027 (commit <code>bc63954</code>). Fitted purely to differential EXFOR cross sections with zero criticality benchmarks in the fit.</p>
+    <div class="sb4-hero-card">
+      <div class="sb4-badge">
+        <span class="sb4-badge-n"><span class="n" data-num>−30.5</span>% / <span class="n" data-num>−48.7</span>%</span>
+        <span class="sb4-badge-t">strict leave-one-lab-out (LOLO) EXFOR error reduction on 266 non-actinides (5.098 → 3.542) and 33 actinides (17.595 → 9.030) — tested on left-out laboratories</span>
+      </div>
+      <div class="sb4-fams" style="margin-top:14px;">
+        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Core-299 Frozen Library</span><span class="sb4-pill">✓ 6/6 PASS</span></figcaption><div class="sb4-fn">299 tuned nuclides · 299/299 PSD covariances · 0 faults · 0 leaks · 264/264 allowed ENDF-6 tapes validated (35 proliferation-gated blocked)</div></figure>
+        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Chart-Wide ALL6K &amp; Astro MACS</span><span class="sb4-pill">✓ 7,395 curves</span></figcaption><div class="sb4-fn">7,395 calculated nuclides (0 NaN, 0 negative, 0 total sum-rule faults; 41 honest fission-barrier refusals) · 7,395 stellar MACS (5–100 keV) · 4-tier epistemic manifest</div></figure>
+        <figure class="sb4-fam sb4-st-behind"><figcaption><span class="sb4-ftitle">Blind Fast Criticals (Differential-Only)</span><span class="sb4-pill">↓ V9.1 target</span></figcaption><div class="sb4-fn">V9.0 U-238 improved HMF-002 (−285 → −45 pcm), but differential-only Pu-239 (+8.7% at 1 MeV) and U-235 (+3.4%) show +3,760 to +4,000 pcm fast-critical bias. The 162-reactor board below stays on the development build pending V9.1.</div></figure>
+      </div>
+      <div class="sb4-chips">
+        <span class="chip chip-go">Core-299 frozen &amp; SHA-256 verified</span>
+        <span class="chip">Zero IRDFF-II monitor contamination</span>
+        <span class="chip">4 closed EXFOR IDs strictly blocked</span>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. Criticality headline -->
   <section class="sb4-sec" aria-labelledby="sb4-crit-h">
     <h2 id="sb4-crit-h" data-i18n="sb4_crit_h">Criticality: 162 benchmark reactors</h2>
