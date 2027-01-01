@@ -981,6 +981,42 @@
 </div>
 
 <script>
+const V9_NUCLEAR_DATA = {
+  release: "INCOGNITA V9.0 (bc63954, frozen 2027-01-01)",
+  coreCount: 299, chartCount: 7395, covCount: 299, endfCount: 264, h5Count: 52,
+  lolo4a: "-30.50% (5.098 -> 3.542)", lolo4b: "-48.68% (17.595 -> 9.030)",
+  nuclides: {
+    "U-235":  { q:"092_235", e1: { tot:6.8791, el:3.8414, cap:0.07580, fis:1.2445 }, e14: { tot:5.8490, fis:2.1708 }, macs30: 754.84 },
+    "U-238":  { q:"092_238", e1: { tot:7.1919, el:4.4554, cap:0.14949, fis:0.0239 }, e14: { tot:5.8939, fis:1.2711 }, macs30: 462.37 },
+    "Pu-239": { q:"094_239", e1: { tot:7.1497, el:3.8341, cap:0.06438, fis:1.8778 }, e14: { tot:5.8940, fis:2.5464 }, macs30: 749.53 },
+    "Th-232": { q:"090_232", e1: { tot:6.9670, el:4.2995, cap:0.15234, fis:0.0010 }, e14: { tot:5.8226, fis:0.4842 }, macs30: 471.56 },
+    "Fe-56":  { q:"026_056", e1: { tot:3.5930, el:3.2131, cap:0.00417, fis:0.0 },    e14: { tot:2.5448, fis:0.0 },    macs30: 23.98 },
+    "Zr-90":  { q:"040_090", e1: { tot:6.0385, el:6.0277, cap:0.01073, fis:0.0 },    e14: { tot:3.9028, fis:0.0 },    macs30: 26.00 },
+    "Cr-52":  { q:"024_052", e1: { tot:3.4308, el:3.4260, cap:0.00478, fis:0.0 },    e14: { tot:2.4303, fis:0.0 },    macs30: 14.68 },
+    "Ni-58":  { q:"028_058", e1: { tot:3.8598, el:3.8377, cap:0.02109, fis:0.0 },    e14: { tot:2.8115, fis:0.0 },    macs30: 54.39 },
+    "Gd-155": { q:"064_155", e1: { tot:7.3784, el:3.8865, cap:0.19668, fis:0.0 },    e14: { tot:5.0932, fis:0.0 },    macs30: 2832.63 },
+    "Na-23":  { q:"011_023", e1: { tot:3.5480, el:3.1399, cap:0.00016, fis:0.0 },    e14: { tot:1.6672, fis:0.0 },    macs30: 2.71 },
+    "F-19":   { q:"009_019", e1: { tot:3.7746, el:2.8434, cap:0.00004, fis:0.0 },    e14: { tot:1.7094, fis:0.0 },    macs30: 1.43 },
+    "Al-27":  { q:"013_027", e1: { tot:3.6242, el:3.5891, cap:0.00056, fis:0.0 },    e14: { tot:1.7620, fis:0.0 },    macs30: 7.21 },
+    "Si-28":  { q:"014_028", e1: { tot:3.7622, el:3.7614, cap:0.00081, fis:0.0 },    e14: { tot:1.7337, fis:0.0 },    macs30: 5.16 },
+    "W-186":  { q:"074_186", e1: { tot:6.7800, el:4.4093, cap:0.05078, fis:0.0 },    e14: { tot:5.3126, fis:0.0 },    macs30: 236.00 }
+  }
+};
+
+function v9ActiveCrossSectionLine() {
+  const id = curReactor.id, n = V9_NUCLEAR_DATA.nuclides;
+  if (isFusionCore()) {
+    return `14.1 MeV V9.0 First-Wall: Fe-56 σ_tot=${n["Fe-56"].e14.tot}b | W-186 σ_tot=${n["W-186"].e14.tot}b | Cr-52 σ_tot=${n["Cr-52"].e14.tot}b`;
+  }
+  if (id === "sfr" || (curReactor.cfg && curReactor.cfg.isFast)) {
+    return `1 MeV V9.0 Fast: U-235 σ_f=${n["U-235"].e1.fis}b | U-238 σ_c=${n["U-238"].e1.cap}b | Na-23 σ_el=${n["Na-23"].e1.el}b | Zr-90 σ_tot=${n["Zr-90"].e1.tot}b`;
+  }
+  if (id === "msr") {
+    return `V9.0 MSR: U-235 σ_f(1M)=${n["U-235"].e1.fis}b | F-19 σ_el=${n["F-19"].e1.el}b | Ni-58 MACS30=${n["Ni-58"].macs30}mb`;
+  }
+  return `V9.0 Core-299: U-235 σ_f(1M)=${n["U-235"].e1.fis}b | U-238 σ_c=${n["U-238"].e1.cap}b | Zr-90 σ_tot=${n["Zr-90"].e1.tot}b | Gd-155 MACS30=${n["Gd-155"].macs30}mb`;
+}
+
 const REACTORS = [
   { id:"pwr",  name:"PWR (17×17 Commercial)", group:"Commercial",
     cfg:{ power:3411, boron:950, enrich:4.20, burnup:12.0, bp:4.0, pd:1.33, tin:292, press:15.5, flow:100, banks:[228,228,210,165], coolant:"H₂O (15.5 MPa)", fuel:"UO₂", alphaD:-2.8, alphaM:-18.5, beta:610, kBase:1.185, borWorth:-9.2, rodWorth:[1750,1500,1150,750], meltC:2800, cladLimitC:380, hActive:3.66, isBWR:false } },
@@ -1939,6 +1975,8 @@ function renderAll() {
   if ($("opsKpiXeSub")) $("opsKpiXeSub").textContent = `I-135 ${dyn.I135.toFixed(2)}× · Xe ${dyn.Xe135.toFixed(2)}× eq`;
   const kList = [
     ["Reactor / Coolant / Fuel", `${curReactor.name} | ${ref.coolant} | ${ref.fuel}`],
+    ["Nuclear Data Library", `${V9_NUCLEAR_DATA.release} | ${V9_NUCLEAR_DATA.chartCount} chart curves (${V9_NUCLEAR_DATA.coreCount} PSD covs)`],
+    ["Active V9.0 Cross Sections", v9ActiveCrossSectionLine()],
     ["Cycle / 3-Batch Burnup", `Cycle ${cycleNum} | ${batchBurn.map(b=>b.toFixed(1)).join(" / ")} GWd/t (Discharged: ${totalDischarged} asm)`],
     ["Control Rod / Boron Worth", `${Math.round(res.rhoRods)} pcm / ${Math.round(res.rhoBoron)} pcm`],
     ["Doppler + Mod / Xe-135", `${Math.round(res.rhoTemp)} pcm / ${Math.round(res.rhoXe)} pcm (${dyn.Xe135.toFixed(2)}× eq)`]
