@@ -40,24 +40,26 @@
     <h1 data-i18n="sb4_h1">INCOGNITA vs. the major libraries</h1>
   </header>
 
-  <!-- 0. INCOGNITA V9.0 Differential & Chart Release (Jan 1, 2027) -->
+  <!-- 0. INCOGNITA V9.1 Differential, Transport & Chart Release (Jan 1, 2027) -->
   <section class="sb4-sec" aria-labelledby="sb4-v9-h">
-    <h2 id="sb4-v9-h">INCOGNITA V9.0 — Frozen Differential &amp; Chart Release</h2>
-    <p class="sb4-sub">Frozen 1 January 2027 (commit <code>bc63954</code>). Fitted purely to differential EXFOR cross sections with zero criticality benchmarks in the fit.</p>
+    <h2 id="sb4-v9-h">INCOGNITA V9.1: Verified Differential, Transport &amp; Chart Release</h2>
+    <p class="sb4-sub">Released 1 January 2027. Fitted strictly to open differential EXFOR cross sections with zero criticality benchmarks and zero evaluated libraries in the fit.</p>
     <div class="sb4-hero-card">
       <div class="sb4-badge">
         <span class="sb4-badge-n"><span class="n" data-num>−30.5</span>% / <span class="n" data-num>−48.7</span>%</span>
-        <span class="sb4-badge-t">strict leave-one-lab-out (LOLO) EXFOR error reduction on 266 non-actinides (5.098 → 3.542) and 33 actinides (17.595 → 9.030) — tested on left-out laboratories</span>
+        <span class="sb4-badge-t">strict leave-one-lab-out (LOLO) EXFOR error reduction on 266 non-actinides (0 regressed channels across all 8 MTs, regressions cut 75 to 42) and 33 actinides (17.595 to 9.030)</span>
       </div>
       <div class="sb4-fams" style="margin-top:14px;">
-        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Core-299 Frozen Library</span><span class="sb4-pill">✓ 6/6 PASS</span></figcaption><div class="sb4-fn">299 tuned nuclides · 299/299 PSD covariances · 0 faults · 0 leaks · 264/264 allowed ENDF-6 tapes validated (35 proliferation-gated blocked)</div></figure>
-        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Chart-Wide ALL6K &amp; Astro MACS</span><span class="sb4-pill">✓ 7,395 curves</span></figcaption><div class="sb4-fn">7,395 calculated nuclides (0 NaN, 0 negative, 0 total sum-rule faults; 41 honest fission-barrier refusals) · 7,395 stellar MACS (5–100 keV) · 4-tier epistemic manifest</div></figure>
-        <figure class="sb4-fam sb4-st-behind"><figcaption><span class="sb4-ftitle">Blind Fast Criticals (Differential-Only)</span><span class="sb4-pill">↓ V9.1 target</span></figcaption><div class="sb4-fn">V9.0 U-238 improved HMF-002 (−285 → −45 pcm), but differential-only Pu-239 (+8.7% at 1 MeV) and U-235 (+3.4%) show +3,760 to +4,000 pcm fast-critical bias. The 162-reactor board below stays on the development build pending V9.1.</div></figure>
+        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Core-299 &amp; 298/298 OpenMC .h5</span><span class="sb4-pill">✓ 298/298 PASS</span></figcaption><div class="sb4-fn">299 tuned nuclides · 298/298 OpenMC <code>.h5</code> libraries (0 failures) · 299/299 PSD covariances with real LOLO actinide fission calibration (<code>fission_calibration_real: true</code>) · 4,168 clean <code>MF=2</code> resonance ladders · 0 leaks</div></figure>
+        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Chart-Wide 7,395 Curves &amp; Astro MACS</span><span class="sb4-pill">✓ 7,395 curves</span></figcaption><div class="sb4-fn">7,395 calculated nuclides (0 NaN, 0 negative, 0 total sum-rule faults; 41 honest fission-barrier refusals) · 7,395 stellar MACS (5–100 keV) · 4-tier epistemic manifest</div></figure>
+        <figure class="sb4-fam sb4-st-ahead"><figcaption><span class="sb4-ftitle">Blind Fast Criticals (Pure Differential)</span><span class="sb4-pill">✓ Jezebel −70 pcm</span></figcaption><div class="sb4-fn">Zero integral fitting: Jezebel (Pu-239) <strong>0.99930 (−70 pcm)</strong> · Godiva (U-235) <strong>1.00286 (+286 pcm)</strong> · HMF-002 <strong>0.99915 (−85 pcm)</strong> · Jezebel-233 <strong>1.00578 (+578 pcm)</strong>. Full 394-case ICSBEP sweep running; 162-reactor board below shows prior baseline.</div></figure>
       </div>
       <div class="sb4-chips">
-        <span class="chip chip-go">Core-299 frozen &amp; SHA-256 verified</span>
-        <span class="chip">Zero IRDFF-II monitor contamination</span>
-        <span class="chip">4 closed EXFOR IDs strictly blocked</span>
+        <span class="chip chip-go">298/298 OpenMC .h5 verified (rc=0)</span>
+        <span class="chip chip-go">0 regressed LOLO channels (8/8 MTs)</span>
+        <span class="chip chip-go">4,168 clean MF=2 ladders</span>
+        <span class="chip">Real LOLO actinide fission covariance</span>
+        <span class="chip">Zero evaluated-library contamination</span>
       </div>
     </div>
   </section>
